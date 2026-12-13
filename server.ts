@@ -12,6 +12,58 @@ const __dirname = path.dirname(__filename);
 const PORT = Number(process.env.PORT) || 3000;
 const GEMINI_MODEL = 'gemini-4-hydrogen';
 
+// AI Studio's egress proxy substitutes __AISTUDIO_* placeholder keys in ?key= query params
+// when requests reach generativelanguage.googleapis.com, whereas @google/genai sends x-goog-api-key.
+const originalFetch = globalThis.fetch.bind(globalThis);
+globalThis.fetch = ((
+  input: Parameters<typeof globalThis.fetch>[0],
+  init?: Parameters<typeof globalThis.fetch>[1]
+): ReturnType<typeof globalThis.fetch> => {
+  try {
+    const rawUrl =
+      typeof input === 'string'
+        ? input
+        : input instanceof URL
+        ? input.toString()
+        : input.url;
+
+    if (rawUrl.includes('generativelanguage.googleapis.com')) {
+      const headers = new Headers(
+        init?.headers ?? (input instanceof Request ? input.headers : undefined)
+      );
+      const headerKey = headers.get('x-goog-api-key');
+      const envKey = process.env.GEMINI_API_KEY?.trim();
+      const keyToUse =
+        headerKey && headerKey.startsWith('__AISTUDIO_')
+          ? headerKey
+          : envKey && envKey.startsWith('__AISTUDIO_')
+          ? envKey
+          : null;
+
+      if (keyToUse) {
+        const parsedUrl = new URL(rawUrl);
+        if (!parsedUrl.searchParams.has('key')) {
+          parsedUrl.searchParams.set('key', keyToUse);
+        }
+        headers.delete('x-goog-api-key');
+        if (input instanceof Request) {
+          return originalFetch(new Request(parsedUrl.toString(), input), {
+            ...init,
+            headers,
+          });
+        }
+        return originalFetch(parsedUrl.toString(), {
+          ...init,
+          headers,
+        });
+      }
+    }
+  } catch {
+    // Fall back to default fetch on unexpected input formats
+  }
+  return originalFetch(input, init);
+}) as typeof globalThis.fetch;
+
 function getAiClient(): GoogleGenAI {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey) {
