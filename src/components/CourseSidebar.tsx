@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ChevronDown,
   ChevronUp,
@@ -23,8 +23,12 @@ import {
   WEEK_DAYS,
   dayCodeFromDate,
   dayLabel,
+  formatCompactMeetings,
   formatMinutes,
+  formatReadableDate,
   getCourseKey,
+  getCourseSeatSummary,
+  parseSeatInfo,
   resolveColorClasses,
 } from '../utils/scheduleEngine';
 
@@ -55,6 +59,7 @@ interface CourseSidebarProps {
     crn: string,
     finalExam: FinalExam | null
   ) => void;
+  openBankSignal?: number;
 }
 
 const TIME_OPTIONS = Array.from({ length: 16 }, (_, idx) => {
@@ -85,12 +90,20 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
   onTogglePreventSameDayExams,
   onOpenBannerImport,
   onUpdateSectionFinal,
+  openBankSignal = 0,
 }) => {
   const [bankSearch, setBankSearch] = useState('');
   const [showBankPicker, setShowBankPicker] = useState(false);
+  const [constraintsOpenMobile, setConstraintsOpenMobile] = useState(true);
   const [editingFinalKey, setEditingFinalKey] = useState<string | null>(null);
   const [draftDate, setDraftDate] = useState('');
   const [draftDay, setDraftDay] = useState('U');
+
+  useEffect(() => {
+    if (openBankSignal > 0) {
+      setShowBankPicker(true);
+    }
+  }, [openBankSignal]);
 
   const addedKeys = new Set(courses.map((c) => getCourseKey(c)));
   const availableFromBank = courseBank.filter(
@@ -101,14 +114,28 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
   );
 
   return (
-    <aside className="no-print w-full lg:w-[370px] shrink-0 space-y-4">
+    <aside className="no-print order-2 lg:order-1 w-full lg:w-[368px] shrink-0 space-y-4">
       {/* Constraints & Preferences Card */}
       <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-4">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-2">
           <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
             القيود والتفضيلات
           </h2>
+          <button
+            type="button"
+            onClick={() => setConstraintsOpenMobile((v) => !v)}
+            className="lg:hidden text-xs font-semibold text-indigo-600 dark:text-indigo-400 inline-flex items-center gap-1 cursor-pointer"
+          >
+            <span>{constraintsOpenMobile ? 'طي' : 'تعديل القيود'}</span>
+            {constraintsOpenMobile ? (
+              <ChevronUp className="w-3.5 h-3.5" />
+            ) : (
+              <ChevronDown className="w-3.5 h-3.5" />
+            )}
+          </button>
         </div>
+
+        <div className={`${constraintsOpenMobile ? 'block' : 'hidden lg:block'} space-y-4`}>
 
         {/* Off days */}
         <div className="space-y-2">
@@ -222,10 +249,14 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
             />
           </label>
         </div>
+        </div>
       </div>
 
       {/* Courses List Card */}
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3">
+      <div
+        id="courses-sidebar-card"
+        className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3 scroll-mt-20"
+      >
         <div className="flex items-center justify-between gap-2">
           <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
             المقررات ({courses.filter((c) => c.enabled).length} مفعّل)
@@ -237,7 +268,7 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
               className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
-              <span>من المخزن</span>
+              <span>إضافة مقرر</span>
             </button>
             <button
               type="button"
@@ -268,34 +299,62 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
                   كل مقررات المخزن مضافة حالياً أو لا توجد نتائج.
                 </div>
               ) : (
-                availableFromBank.map((b) => (
-                  <button
-                    key={getCourseKey(b)}
-                    type="button"
-                    onClick={() => {
-                      onAddCourseFromBank(b);
-                    }}
-                    className="w-full py-2 px-1 text-right flex items-center justify-between gap-2 hover:bg-slate-100 dark:hover:bg-slate-900 rounded text-xs cursor-pointer"
-                  >
-                    <span className="font-semibold text-slate-800 dark:text-slate-200 truncate">
-                      {b.title}
-                    </span>
-                    <span className="font-mono tabular-nums text-slate-500 shrink-0">
-                      {b.code} · {b.sections.length} شعبة
-                    </span>
-                  </button>
-                ))
+                availableFromBank.map((b) => {
+                  const bankSeats = getCourseSeatSummary(b.sections);
+                  return (
+                    <button
+                      key={getCourseKey(b)}
+                      type="button"
+                      onClick={() => {
+                        onAddCourseFromBank(b);
+                      }}
+                      className="w-full py-2 px-1 text-right flex items-center justify-between gap-2 hover:bg-slate-100 dark:hover:bg-slate-900 rounded text-xs cursor-pointer"
+                    >
+                      <span className="font-semibold text-slate-800 dark:text-slate-200 truncate">
+                        {b.title}
+                      </span>
+                      <span className="font-mono tabular-nums text-slate-500 shrink-0">
+                        {b.code} · {b.sections.length} شعبة
+                        {bankSeats.hasSeatData
+                          ? ` · ${bankSeats.remainingTotal} مقعد`
+                          : ''}
+                      </span>
+                    </button>
+                  );
+                })
               )}
             </div>
           </div>
         )}
 
         {/* Active Courses */}
-        <div className="space-y-2 max-h-[540px] overflow-y-auto pl-0.5">
+        {courses.length === 0 ? (
+          <div className="rounded-lg border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/40 px-3 py-4 text-center text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+            لم تُضف أي مقررات بعد. اضغط على{' '}
+            <button
+              type="button"
+              onClick={() => setShowBankPicker(true)}
+              className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+            >
+              إضافة مقرر
+            </button>{' '}
+            أو{' '}
+            <button
+              type="button"
+              onClick={onOpenBannerImport}
+              className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+            >
+              استيراد بانر
+            </button>{' '}
+            للبدء.
+          </div>
+        ) : (
+          <div className="space-y-2 max-h-[540px] overflow-y-auto pl-0.5">
           {courses.map((course) => {
             const cKey = getCourseKey(course);
             const colors = resolveColorClasses(course.color);
             const openCount = course.sections.filter((s) => !s.isClosed).length;
+            const seatSummary = getCourseSeatSummary(course.sections);
             return (
               <div
                 key={cKey}
@@ -314,23 +373,38 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
                       aria-label={`تفعيل ${course.title}`}
                       className="w-4 h-4 accent-indigo-600 rounded shrink-0 cursor-pointer"
                     />
-                    <div className="min-w-0">
+                    <div className="min-w-0 space-y-0.5">
                       <div className="text-xs font-bold text-slate-900 dark:text-slate-100 truncate">
                         {course.title}
                       </div>
-                      <div className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
+                      <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
                         <span className="font-mono">{course.code}</span>
-                        <span className="mx-1" aria-hidden="true">·</span>
-                        <span>{openCount} مفتوحة من {course.sections.length}</span>
-                        {course.pinnedCrn && (
+                        <span aria-hidden="true">·</span>
+                        <span>
+                          {openCount}/{course.sections.length} شعبة
+                        </span>
+                        {seatSummary.hasSeatData && (
                           <>
-                            <span className="mx-1" aria-hidden="true">·</span>
-                            <span className="text-indigo-600 dark:text-indigo-400 font-semibold">
-                              مثبت {course.pinnedCrn}
+                            <span aria-hidden="true">·</span>
+                            <span
+                              className={
+                                seatSummary.remainingTotal === 0
+                                  ? 'text-rose-600 dark:text-rose-400 font-semibold'
+                                  : seatSummary.remainingTotal <= 10
+                                  ? 'text-amber-600 dark:text-amber-400 font-semibold'
+                                  : 'text-emerald-600 dark:text-emerald-400 font-semibold'
+                              }
+                            >
+                              {seatSummary.remainingTotal} مقعد
                             </span>
                           </>
                         )}
                       </div>
+                      {course.pinnedCrn && (
+                        <div className="text-[10.5px] text-indigo-600 dark:text-indigo-400 font-semibold tabular-nums">
+                          مثبتة: شعبة {course.pinnedCrn}
+                        </div>
+                      )}
                     </div>
                   </div>
 
@@ -367,21 +441,32 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
                     {course.sections.map((sec) => {
                       const isPinned = course.pinnedCrn === sec.crn;
                       const isExcluded = course.excludedCrns.includes(sec.crn);
+                      const seat = parseSeatInfo(sec.status, sec.isClosed);
                       return (
                         <div
                           key={sec.crn}
-                          className={`py-2 text-[11px] space-y-1 ${
+                          className={`py-2.5 text-xs space-y-1.5 ${
                             isExcluded ? 'opacity-45' : ''
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <div className="flex items-center gap-1.5 font-mono tabular-nums font-semibold text-slate-800 dark:text-slate-200">
+                            <div className="flex items-center gap-1.5 font-mono tabular-nums font-bold text-slate-900 dark:text-slate-100">
                               <span>{sec.crn}</span>
-                              {sec.isClosed && (
-                                <span className="inline-flex items-center gap-0.5 text-rose-600 dark:text-rose-400 font-sans">
+                              {sec.isClosed ? (
+                                <span className="inline-flex items-center gap-0.5 text-[11px] text-rose-600 dark:text-rose-400 font-sans">
                                   <Lock className="w-3 h-3" /> مغلقة
                                 </span>
-                              )}
+                              ) : seat ? (
+                                <span
+                                  className={`font-sans text-[11px] font-semibold ${
+                                    seat.remaining <= 5
+                                      ? 'text-amber-600 dark:text-amber-400'
+                                      : 'text-emerald-600 dark:text-emerald-400'
+                                  }`}
+                                >
+                                  · {seat.remaining}/{seat.capacity} مقعد
+                                </span>
+                              ) : null}
                             </div>
                             <div className="flex items-center gap-1">
                               <button
@@ -419,23 +504,19 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
                             </div>
                           </div>
 
-                          <div className="text-slate-600 dark:text-slate-400 tabular-nums leading-relaxed">
-                            {sec.meetings.length > 0
-                              ? sec.meetings
-                                  .map(
-                                    (m) =>
-                                      `${dayLabel(m.day)} ${formatMinutes(m.startMin)}`
-                                  )
-                                  .join(' · ')
-                              : 'بدون محاضرات حضورية'}
+                          <div className="text-xs font-medium text-slate-800 dark:text-slate-200 tabular-nums leading-relaxed">
+                            {formatCompactMeetings(sec.meetings)}
                           </div>
-                          <div className="flex items-center justify-between gap-2 text-[10px] text-slate-500 dark:text-slate-400 tabular-nums pt-0.5">
+                          <div className="flex items-center justify-between gap-2 text-[11.5px] font-medium text-slate-700 dark:text-slate-300 tabular-nums pt-0.5">
                             <span>
                               {sec.finals.length > 0 ? (
                                 <>
                                   فاينل: {dayLabel(sec.finals[0].day)}
-                                  {sec.finals[0].date ? ` · ${sec.finals[0].date}` : ''}{' '}
-                                  · {formatMinutes(sec.finals[0].startMin)}
+                                  {sec.finals[0].date
+                                    ? ` · ${formatReadableDate(sec.finals[0].date)}`
+                                    : ''}{' '}
+                                  · {formatMinutes(sec.finals[0].startMin)}–
+                                  {formatMinutes(sec.finals[0].endMin)}
                                 </>
                               ) : (
                                 'فاينل: غير محدد'
@@ -525,7 +606,8 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
               </div>
             );
           })}
-        </div>
+          </div>
+        )}
       </div>
     </aside>
   );

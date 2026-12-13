@@ -118,6 +118,155 @@ export function dayLabel(code: string): string {
   return DAY_NAME_MAP[code] || code || 'غير محدد';
 }
 
+const ARABIC_MONTH_NAMES: Record<number, string> = {
+  1: 'يناير',
+  2: 'فبراير',
+  3: 'مارس',
+  4: 'أبريل',
+  5: 'مايو',
+  6: 'يونيو',
+  7: 'يوليو',
+  8: 'أغسطس',
+  9: 'سبتمبر',
+  10: 'أكتوبر',
+  11: 'نوفمبر',
+  12: 'ديسمبر',
+};
+
+export function formatReadableDate(dateStr: string): string {
+  if (!dateStr) return '';
+  const parts = dateStr.split('-').map(Number);
+  if (parts.length !== 3 || parts.some((n) => !Number.isFinite(n))) {
+    return dateStr;
+  }
+  const [y, m, d] = parts;
+  const monthName = ARABIC_MONTH_NAMES[m];
+  return monthName ? `${d} ${monthName} ${y}` : dateStr.replace(/-/g, '/');
+}
+
+export interface SeatInfo {
+  remaining: number;
+  capacity: number;
+}
+
+export function parseSeatInfo(status: string, isClosed?: boolean): SeatInfo | null {
+  if (!status) return null;
+  const arabicMatch = status.match(/(\d+)\s+من\s+(\d+)/);
+  if (arabicMatch) {
+    const remaining = Number(arabicMatch[1]);
+    const capacity = Number(arabicMatch[2]);
+    if (Number.isFinite(remaining) && Number.isFinite(capacity) && capacity > 0) {
+      return {
+        remaining: isClosed ? 0 : remaining,
+        capacity,
+      };
+    }
+  }
+  const slashMatch = status.match(/(\d+)\s*\/\s*(\d+)/);
+  if (slashMatch) {
+    const remaining = Number(slashMatch[1]);
+    const capacity = Number(slashMatch[2]);
+    if (Number.isFinite(remaining) && Number.isFinite(capacity) && capacity > 0) {
+      return {
+        remaining: isClosed ? 0 : remaining,
+        capacity,
+      };
+    }
+  }
+  return null;
+}
+
+export function getCourseSeatSummary(sections: Section[]): {
+  remainingTotal: number;
+  capacityTotal: number;
+  hasSeatData: boolean;
+} {
+  let remainingTotal = 0;
+  let capacityTotal = 0;
+  let hasSeatData = false;
+
+  for (const sec of sections) {
+    const parsed = parseSeatInfo(sec.status, sec.isClosed);
+    if (parsed) {
+      hasSeatData = true;
+      remainingTotal += parsed.remaining;
+      capacityTotal += parsed.capacity;
+    }
+  }
+
+  return { remainingTotal, capacityTotal, hasSeatData };
+}
+
+export function formatCompactMeetings(meetings: Meeting[]): string {
+  if (meetings.length === 0) return 'بدون محاضرات حضورية';
+  const groups = new Map<string, { days: string[]; startMin: number; endMin: number }>();
+  for (const m of meetings) {
+    const key = `${m.startMin}-${m.endMin}`;
+    const existing = groups.get(key);
+    if (existing) {
+      if (!existing.days.includes(m.day)) existing.days.push(m.day);
+    } else {
+      groups.set(key, { days: [m.day], startMin: m.startMin, endMin: m.endMin });
+    }
+  }
+  return Array.from(groups.values())
+    .map(
+      (g) =>
+        `${g.days.map((d) => dayLabel(d)).join('، ')} ${formatMinutes(
+          g.startMin
+        )}–${formatMinutes(g.endMin)}`
+    )
+    .join(' · ');
+}
+
+export function getCompatibleAlternativeSections(
+  course: Course,
+  currentCrn: string,
+  schedule: GeneratedSchedule,
+  options: {
+    offDays: string[];
+    minTime: number;
+    maxTime: number;
+    excludeClosed: boolean;
+    preventSameDayExams: boolean;
+  }
+): Section[] {
+  const targetKey = getCourseKey(course);
+  const otherItems = schedule.items.filter(
+    (item) =>
+      getCourseKey({ code: item.courseCode, title: item.courseTitle }) !==
+      targetKey
+  );
+
+  return course.sections.filter((sec) => {
+    if (sec.crn === currentCrn) return false;
+    if (course.excludedCrns.includes(sec.crn)) return false;
+    if (options.excludeClosed && sec.isClosed) return false;
+
+    for (const m of sec.meetings) {
+      if (options.offDays.includes(m.day)) return false;
+      if (m.startMin < options.minTime || m.endMin > options.maxTime) {
+        return false;
+      }
+    }
+
+    for (const other of otherItems) {
+      if (meetingsConflict(sec.meetings, other.section.meetings)) return false;
+      if (
+        finalsConflict(
+          sec.finals,
+          other.section.finals,
+          options.preventSameDayExams
+        )
+      ) {
+        return false;
+      }
+    }
+
+    return true;
+  });
+}
+
 export function meetingsConflict(a: Meeting[], b: Meeting[]): boolean {
   for (const m1 of a) {
     for (const m2 of b) {

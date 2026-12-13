@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   AlertCircle,
   Code2,
+  Download,
 } from 'lucide-react';
 import type { ScrapedSectionInput } from '../types/schedule';
 import { dayLabel, formatMinutes } from '../utils/scheduleEngine';
@@ -21,6 +22,7 @@ interface BannerImportModalProps {
     addedCoursesCount: number;
   };
   onImportFullBackup?: (jsonData: unknown) => boolean;
+  onExportBackup?: () => void;
 }
 
 export const BannerImportModal: React.FC<BannerImportModalProps> = ({
@@ -28,6 +30,7 @@ export const BannerImportModal: React.FC<BannerImportModalProps> = ({
   onClose,
   onMergeSections,
   onImportFullBackup,
+  onExportBackup,
 }) => {
   const [activeTab, setActiveTab] = useState<'vision' | 'json'>('vision');
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
@@ -358,13 +361,25 @@ export const BannerImportModal: React.FC<BannerImportModalProps> = ({
                 placeholder='[{"crn": "23322", "course": "1358", "title": "فقه الأسرة 1", "meetings": [{"type": "CLASS", "day": "M", "startMin": 560, "endMin": 610}]}]'
                 className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-3 font-mono text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500"
               />
-              <button
-                type="button"
-                onClick={handleImportJson}
-                className="w-full h-11 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors cursor-pointer"
-              >
-                استيراد ودمج البيانات
-              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleImportJson}
+                  className="flex-1 h-11 px-4 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  استيراد ودمج البيانات
+                </button>
+                {onExportBackup && (
+                  <button
+                    type="button"
+                    onClick={onExportBackup}
+                    className="h-11 px-4 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
+                  >
+                    <Download className="w-4 h-4" />
+                    <span>تصدير نسخة احتياطية</span>
+                  </button>
+                )}
+              </div>
             </div>
           )}
 

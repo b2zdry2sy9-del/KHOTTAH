@@ -26,6 +26,7 @@ export const AiAssistantBar: React.FC<AiAssistantBarProps> = ({
 }) => {
   const [prompt, setPrompt] = useState('');
   const [loading, setLoading] = useState(false);
+  const [showExamples, setShowExamples] = useState(true);
   const [feedback, setFeedback] = useState<{
     type: 'success' | 'error';
     message: string;
@@ -76,16 +77,16 @@ export const AiAssistantBar: React.FC<AiAssistantBarProps> = ({
   return (
     <section
       aria-label="المساعد الذكي للجدول"
-      className="no-print rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4"
+      className="no-print rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5 sm:p-4"
     >
       <form
         onSubmit={(e) => {
           e.preventDefault();
           void handleSubmit();
         }}
-        className="flex flex-col gap-3"
+        className="flex flex-col gap-2.5"
       >
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
           <div className="relative flex-1">
             <Sparkles
               className="w-4 h-4 text-indigo-600 dark:text-indigo-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
@@ -97,41 +98,58 @@ export const AiAssistantBar: React.FC<AiAssistantBarProps> = ({
               onChange={(e) => setPrompt(e.target.value)}
               disabled={loading}
               placeholder="اكتب رغبتك في الجدول (مثلاً: أبي الخميس أوف ودوامي يبدأ بعد 9 وأخلص بدري)..."
-              className="w-full h-11 pr-10 pl-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition-colors"
+              className="w-full h-10 sm:h-11 pr-10 pl-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition-colors"
             />
           </div>
           <button
             type="submit"
             disabled={loading || !prompt.trim()}
-            className="h-11 px-5 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 dark:disabled:bg-slate-800 disabled:text-slate-500 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 transition-colors cursor-pointer disabled:cursor-not-allowed"
+            className="h-10 sm:h-11 px-4 sm:px-5 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 dark:disabled:bg-slate-800 disabled:text-slate-500 text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 transition-colors cursor-pointer disabled:cursor-not-allowed"
           >
             {loading ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
-                <span>جاري التحليل...</span>
+                <span>جاري الضبط...</span>
               </>
             ) : (
               <>
                 <Sparkles className="w-4 h-4" aria-hidden="true" />
-                <span>تطبيق بالذكاء الاصطناعي</span>
+                <span>ضبط الجدول</span>
               </>
             )}
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="text-slate-500 dark:text-slate-400">أمثلة سريعة:</span>
-          {EXAMPLE_PROMPTS.map((sample) => (
-            <button
-              key={sample}
-              type="button"
-              disabled={loading}
-              onClick={() => void handleSubmit(sample)}
-              className="px-2.5 py-1 rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition-colors whitespace-nowrap cursor-pointer"
-            >
-              {sample}
-            </button>
-          ))}
+        <div className="flex items-center justify-between gap-2 text-[11px] sm:text-xs">
+          {showExamples ? (
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 min-w-0">
+              <span className="text-slate-500 dark:text-slate-400 shrink-0">
+                أمثلة:
+              </span>
+              {EXAMPLE_PROMPTS.map((sample) => (
+                <button
+                  key={sample}
+                  type="button"
+                  disabled={loading}
+                  onClick={() => void handleSubmit(sample)}
+                  className="px-2.5 py-1 rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  {sample}
+                </button>
+              ))}
+            </div>
+          ) : (
+            <span className="text-slate-400 dark:text-slate-500">
+              المساعد الذكي جاهز لتحليل قيودك باللهجة العامية
+            </span>
+          )}
+          <button
+            type="button"
+            onClick={() => setShowExamples((v) => !v)}
+            className="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            {showExamples ? 'إخفاء' : 'عرض أمثلة'}
+          </button>
         </div>
 
         {feedback && (
