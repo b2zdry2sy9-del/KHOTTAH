@@ -19,6 +19,7 @@ interface BannerImportModalProps {
   onClose: () => void;
   onMergeSections: (items: ScrapedSectionInput[]) => {
     addedSectionsCount: number;
+    updatedSectionsCount: number;
     addedCoursesCount: number;
   };
   onImportFullBackup?: (jsonData: unknown) => boolean;
@@ -107,9 +108,23 @@ export const BannerImportModal: React.FC<BannerImportModalProps> = ({
 
       const mergeResult = onMergeSections(sections);
       setExtractedPreview(sections);
+      const parts: string[] = [];
+      if (mergeResult.addedSectionsCount > 0) {
+        parts.push(
+          `إضافة ${mergeResult.addedSectionsCount} شعبة جديدة (${mergeResult.addedCoursesCount} مقرر جديد)`
+        );
+      }
+      if (mergeResult.updatedSectionsCount > 0) {
+        parts.push(
+          `تحديث بيانات ${mergeResult.updatedSectionsCount} شعبة موجودة مسبقاً حسب الرقم المرجعي`
+        );
+      }
       setStatusMsg({
         type: 'success',
-        text: `تم استخراج ${sections.length} شعبة ودمجها في المخزن بنجاح (${mergeResult.addedCoursesCount} مقرر جديد، ${mergeResult.addedSectionsCount} شعبة مضافة).`,
+        text:
+          parts.length > 0
+            ? `تم بنجاح: ${parts.join('، و')}.`
+            : `تم فحص ${sections.length} شعبة.`,
       });
     } catch (err) {
       setStatusMsg({
@@ -136,9 +151,23 @@ export const BannerImportModal: React.FC<BannerImportModalProps> = ({
       const parsed = JSON.parse(trimmed);
       if (Array.isArray(parsed)) {
         const mergeResult = onMergeSections(parsed as ScrapedSectionInput[]);
+        const parts: string[] = [];
+        if (mergeResult.addedSectionsCount > 0) {
+          parts.push(
+            `إضافة ${mergeResult.addedSectionsCount} شعبة (${mergeResult.addedCoursesCount} مقرر جديد)`
+          );
+        }
+        if (mergeResult.updatedSectionsCount > 0) {
+          parts.push(
+            `تحديث ${mergeResult.updatedSectionsCount} شعبة موجودة مسبقاً حسب الرقم المرجعي`
+          );
+        }
         setStatusMsg({
           type: 'success',
-          text: `تم استيراد ودمج ${mergeResult.addedSectionsCount} شعبة (${mergeResult.addedCoursesCount} مقرر جديد).`,
+          text:
+            parts.length > 0
+              ? `تم بنجاح: ${parts.join('، و')}.`
+              : 'تمت معالجة البيانات بنجاح.',
         });
         setJsonText('');
         return;

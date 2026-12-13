@@ -596,6 +596,7 @@ export function mergeScrapedSectionsIntoBank(
   nextBank: BankCourse[];
   nextCourses: Course[];
   addedSectionsCount: number;
+  updatedSectionsCount: number;
   addedCoursesCount: number;
 } {
   const nextBank: BankCourse[] = prevBank.map((c) => ({
@@ -609,14 +610,28 @@ export function mergeScrapedSectionsIntoBank(
   }));
 
   let addedSectionsCount = 0;
+  let updatedSectionsCount = 0;
   let addedCoursesCount = 0;
+
+  const normalizeTitle = (t: string) => t.replace(/\s+/g, ' ').trim();
+
+  const mergeSection = (existing: Section, incoming: Section): Section => ({
+    crn: incoming.crn,
+    section: incoming.section || existing.section,
+    instructor: incoming.instructor || existing.instructor,
+    status: incoming.status || existing.status,
+    isClosed: incoming.isClosed,
+    meetings:
+      incoming.meetings.length > 0 ? incoming.meetings : existing.meetings,
+    finals: incoming.finals.length > 0 ? incoming.finals : existing.finals,
+  });
 
   for (const item of scrapedItems) {
     const code = String(item.course || '').trim();
     const crn = String(item.crn || '').trim();
     if (!code || !crn) continue;
 
-    const title = String(item.title || code).trim();
+    const title = normalizeTitle(String(item.title || code));
     const status = String(item.status || '').trim();
     const isClosed =
       typeof item.isClosed === 'boolean'
@@ -638,7 +653,11 @@ export function mergeScrapedSectionsIntoBank(
     for (const m of normalizedMeetings) {
       const startMin = Number(m.startMin);
       const endMin = Number(m.endMin);
-      if (!Number.isFinite(startMin) || !Number.isFinite(endMin) || endMin <= startMin) {
+      if (
+        !Number.isFinite(startMin) ||
+        !Number.isFinite(endMin) ||
+        endMin <= startMin
+      ) {
         continue;
       }
       const day = String(m.day || '').trim().toUpperCase();
@@ -668,8 +687,11 @@ export function mergeScrapedSectionsIntoBank(
       finals: finalExams,
     };
 
-    const matchesCourse = (c: { code: string; title: string }) =>
-      c.code === code && (title === code || c.title === title);
+    const matchesCourse = (c: { code: string; title: string; sections: Section[] }) =>
+      c.code === code &&
+      (title === code ||
+        normalizeTitle(c.title) === title ||
+        c.sections.some((s) => s.crn === crn));
 
     let bankCourse = nextBank.find(matchesCourse);
     if (!bankCourse) {
@@ -689,7 +711,11 @@ export function mergeScrapedSectionsIntoBank(
       }
       const existingIdx = bankCourse.sections.findIndex((s) => s.crn === crn);
       if (existingIdx >= 0) {
-        bankCourse.sections[existingIdx] = sectionObj;
+        bankCourse.sections[existingIdx] = mergeSection(
+          bankCourse.sections[existingIdx],
+          sectionObj
+        );
+        updatedSectionsCount++;
       } else {
         bankCourse.sections.push(sectionObj);
         addedSectionsCount++;
@@ -710,7 +736,10 @@ export function mergeScrapedSectionsIntoBank(
     } else {
       const existingIdx = activeCourse.sections.findIndex((s) => s.crn === crn);
       if (existingIdx >= 0) {
-        activeCourse.sections[existingIdx] = sectionObj;
+        activeCourse.sections[existingIdx] = mergeSection(
+          activeCourse.sections[existingIdx],
+          sectionObj
+        );
       } else {
         activeCourse.sections.push(sectionObj);
       }
@@ -721,6 +750,7 @@ export function mergeScrapedSectionsIntoBank(
     nextBank,
     nextCourses,
     addedSectionsCount,
+    updatedSectionsCount,
     addedCoursesCount,
   };
 }

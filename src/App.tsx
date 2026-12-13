@@ -524,6 +524,7 @@ export default function App() {
     setCurrentScheduleIdx(0);
     return {
       addedSectionsCount: result.addedSectionsCount,
+      updatedSectionsCount: result.updatedSectionsCount,
       addedCoursesCount: result.addedCoursesCount,
     };
   };
