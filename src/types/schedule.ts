@@ -1,0 +1,124 @@
+export type DayCode = 'U' | 'M' | 'T' | 'W' | 'R' | 'S';
+
+export type SortBy = 'early' | 'late' | 'compact' | 'days';
+
+export interface Meeting {
+  day: string;
+  startMin: number;
+  endMin: number;
+}
+
+export interface FinalExam {
+  day: string;
+  date: string;
+  startMin: number;
+  endMin: number;
+}
+
+export interface Section {
+  crn: string;
+  section: string;
+  instructor: string;
+  status: string;
+  isClosed: boolean;
+  meetings: Meeting[];
+  finals: FinalExam[];
+}
+
+export interface CourseColor {
+  bg: string;
+  border: string;
+  text: string;
+  badge: string;
+}
+
+export interface BankCourse {
+  code: string;
+  title: string;
+  sections: Section[];
+  color: CourseColor;
+}
+
+export interface Course extends BankCourse {
+  enabled: boolean;
+  expanded: boolean;
+  pinnedCrn: string | null;
+  excludedCrns: string[];
+}
+
+export interface GeneratedScheduleItem {
+  courseCode: string;
+  courseTitle: string;
+  color: CourseColor;
+  section: Section;
+}
+
+export interface GeneratedSchedule {
+  id: string;
+  items: GeneratedScheduleItem[];
+  daysUsed: DayCode[];
+  earliestStart: number;
+  latestEnd: number;
+  totalGapMin: number;
+}
+
+export interface ScrapedMeetingInput {
+  type: 'CLASS' | 'FINAL';
+  day: string;
+  date?: string;
+  startMin: number;
+  endMin: number;
+}
+
+export interface ScrapedSectionInput {
+  crn: string;
+  course: string;
+  title: string;
+  section?: string;
+  instructor?: string;
+  status?: string;
+  isClosed?: boolean;
+  meetings: (ScrapedMeetingInput | string)[];
+}
+
+export interface AIPreferencesResult {
+  offDays: DayCode[];
+  minTime: string;
+  maxTime: string;
+  excludeClosed: boolean;
+  preventSameDayExams: boolean;
+  sortBy: SortBy;
+  preferences?: {
+    preferEarly?: boolean;
+    preferLate?: boolean;
+    preferCompact?: boolean;
+    preferFewerDays?: boolean;
+  };
+  explanation: string;
+}
+
+export interface ConflictSuggestion {
+  label: string;
+  description: string;
+  actionType:
+    | 'remove_off_day'
+    | 'include_closed'
+    | 'widen_time'
+    | 'allow_same_day_exams'
+    | 'unpin_section'
+    | 'disable_course'
+    | 'info';
+  actionValue: string;
+}
+
+export interface ConflictCause {
+  title: string;
+  detail: string;
+  involvedCourses: string[];
+}
+
+export interface ConflictExplanationResult {
+  summary: string;
+  causes: ConflictCause[];
+  suggestions: ConflictSuggestion[];
+}

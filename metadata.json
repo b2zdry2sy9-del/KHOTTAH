@@ -1,0 +1,8 @@
+{
+  "name": "خُطّة — مولد الجداول الجامعية الذكي",
+  "description": "أداة ذكية باللغة العربية لتوليد الجداول الجامعية وفحص تعارض المحاضرات والاختبارات النهائية لنظام بانر مدعومة بالذكاء الاصطناعي.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

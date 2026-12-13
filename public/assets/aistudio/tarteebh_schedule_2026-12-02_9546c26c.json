@@ -1,0 +1,7915 @@
+{
+  "version": 8,
+  "savedAt": "2026-12-02T05:05:18.333Z",
+  "courseBank": [
+    {
+      "code": "1358",
+      "title": "فقه الأسرة 1",
+      "sections": [
+        {
+          "crn": "23322",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 560,
+              "endMin": 610
+            },
+            {
+              "day": "U",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "M",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "U",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23804",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "W",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "R",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "W",
+              "startMin": 560,
+              "endMin": 610
+            },
+            {
+              "day": "R",
+              "startMin": 560,
+              "endMin": 610
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23776",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "W",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "R",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "W",
+              "startMin": 670,
+              "endMin": 720
+            },
+            {
+              "day": "R",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23471",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "U",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "M",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "U",
+              "startMin": 560,
+              "endMin": 610
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23760",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 560,
+              "endMin": 610
+            },
+            {
+              "day": "U",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "M",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "U",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23350",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "W",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "R",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "W",
+              "startMin": 560,
+              "endMin": 610
+            },
+            {
+              "day": "R",
+              "startMin": 560,
+              "endMin": 610
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23310",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "W",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "R",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "W",
+              "startMin": 670,
+              "endMin": 720
+            },
+            {
+              "day": "R",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23819",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "U",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "M",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "U",
+              "startMin": 560,
+              "endMin": 610
+            }
+          ],
+          "finals": [
+            {
+              "day": "R",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23523",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 560,
+              "endMin": 610
+            },
+            {
+              "day": "U",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "M",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "U",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "25794",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "R",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "R",
+              "startMin": 670,
+              "endMin": 720
+            },
+            {
+              "day": "W",
+              "startMin": 750,
+              "endMin": 800
+            },
+            {
+              "day": "W",
+              "startMin": 805,
+              "endMin": 855
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 1140,
+              "endMin": 1260
+            }
+          ]
+        },
+        {
+          "crn": "25804",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "T",
+              "startMin": 670,
+              "endMin": 720
+            },
+            {
+              "day": "M",
+              "startMin": 940,
+              "endMin": 990
+            },
+            {
+              "day": "M",
+              "startMin": 995,
+              "endMin": 1045
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 1140,
+              "endMin": 1260
+            }
+          ]
+        },
+        {
+          "crn": "23476",
+          "section": "",
+          "instructor": "",
+          "status": "35 من 35 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "U",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "M",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "U",
+              "startMin": 560,
+              "endMin": 610
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        }
+      ],
+      "color": {
+        "bg": "bg-indigo-50",
+        "border": "border-indigo-500",
+        "text": "text-indigo-950",
+        "badge": "bg-indigo-600"
+      }
+    },
+    {
+      "code": "1451",
+      "title": "فقه الأسرة 2",
+      "sections": [
+        {
+          "crn": "23364",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "W",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "W",
+              "startMin": 505,
+              "endMin": 555
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23588",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "T",
+              "startMin": 505,
+              "endMin": 555
+            }
+          ],
+          "finals": [
+            {
+              "day": "R",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23338",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "U",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "U",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23409",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "U",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "U",
+              "startMin": 505,
+              "endMin": 555
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23516",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "W",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "W",
+              "startMin": 505,
+              "endMin": 555
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23948",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "T",
+              "startMin": 505,
+              "endMin": 555
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23949",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "U",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "U",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23950",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "U",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "U",
+              "startMin": 505,
+              "endMin": 555
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23951",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "W",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "W",
+              "startMin": 505,
+              "endMin": 555
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23952",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "U",
+              "startMin": 750,
+              "endMin": 800
+            },
+            {
+              "day": "U",
+              "startMin": 805,
+              "endMin": 855
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 1140,
+              "endMin": 1260
+            }
+          ]
+        },
+        {
+          "crn": "23953",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "U",
+              "startMin": 860,
+              "endMin": 910
+            },
+            {
+              "day": "U",
+              "startMin": 940,
+              "endMin": 990
+            }
+          ],
+          "finals": [
+            {
+              "day": "R",
+              "date": "",
+              "startMin": 1140,
+              "endMin": 1260
+            }
+          ]
+        }
+      ],
+      "color": {
+        "bg": "bg-emerald-50",
+        "border": "border-emerald-500",
+        "text": "text-emerald-950",
+        "badge": "bg-emerald-600"
+      }
+    },
+    {
+      "code": "1357",
+      "title": "القواعد الفقهية 2",
+      "sections": [
+        {
+          "crn": "23502",
+          "section": "",
+          "instructor": "",
+          "status": "35 من 35 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "W",
+              "startMin": 1140,
+              "endMin": 1190
+            },
+            {
+              "day": "W",
+              "startMin": 1230,
+              "endMin": 1280
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23470",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 1140,
+              "endMin": 1190
+            },
+            {
+              "day": "T",
+              "startMin": 1230,
+              "endMin": 1280
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23503",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 1140,
+              "endMin": 1190
+            },
+            {
+              "day": "M",
+              "startMin": 1230,
+              "endMin": 1280
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23741",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "U",
+              "startMin": 1140,
+              "endMin": 1190
+            },
+            {
+              "day": "U",
+              "startMin": 1230,
+              "endMin": 1280
+            }
+          ],
+          "finals": [
+            {
+              "day": "R",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23657",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "W",
+              "startMin": 1140,
+              "endMin": 1190
+            },
+            {
+              "day": "W",
+              "startMin": 1230,
+              "endMin": 1280
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23325",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 1140,
+              "endMin": 1190
+            },
+            {
+              "day": "T",
+              "startMin": 1230,
+              "endMin": 1280
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23894",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 1140,
+              "endMin": 1190
+            },
+            {
+              "day": "M",
+              "startMin": 1230,
+              "endMin": 1280
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23660",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "U",
+              "startMin": 1140,
+              "endMin": 1190
+            },
+            {
+              "day": "U",
+              "startMin": 1230,
+              "endMin": 1280
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23267",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "W",
+              "startMin": 1140,
+              "endMin": 1190
+            },
+            {
+              "day": "W",
+              "startMin": 1230,
+              "endMin": 1280
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23561",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 1140,
+              "endMin": 1190
+            },
+            {
+              "day": "T",
+              "startMin": 1230,
+              "endMin": 1280
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "25788",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "U",
+              "startMin": 1140,
+              "endMin": 1190
+            },
+            {
+              "day": "U",
+              "startMin": 1230,
+              "endMin": 1280
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 1140,
+              "endMin": 1260
+            }
+          ]
+        },
+        {
+          "crn": "25799",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 1140,
+              "endMin": 1190
+            },
+            {
+              "day": "M",
+              "startMin": 1230,
+              "endMin": 1280
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 1140,
+              "endMin": 1260
+            }
+          ]
+        }
+      ],
+      "color": {
+        "bg": "bg-amber-50",
+        "border": "border-amber-500",
+        "text": "text-amber-950",
+        "badge": "bg-amber-500"
+      }
+    },
+    {
+      "code": "1457",
+      "title": "نظام المرافعات",
+      "sections": [
+        {
+          "crn": "23336",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "R",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "R",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23314",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "W",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "W",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23499",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "M",
+              "startMin": 560,
+              "endMin": 610
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23315",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "M",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23449",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "R",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "R",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23969",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "W",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "W",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23970",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "M",
+              "startMin": 560,
+              "endMin": 610
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23971",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "M",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "R",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23972",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "R",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "R",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23973",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "R",
+              "startMin": 750,
+              "endMin": 800
+            },
+            {
+              "day": "R",
+              "startMin": 805,
+              "endMin": 855
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 1140,
+              "endMin": 1260
+            }
+          ]
+        },
+        {
+          "crn": "23974",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 860,
+              "endMin": 910
+            },
+            {
+              "day": "M",
+              "startMin": 940,
+              "endMin": 990
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 1140,
+              "endMin": 1260
+            }
+          ]
+        }
+      ],
+      "color": {
+        "bg": "bg-rose-50",
+        "border": "border-rose-500",
+        "text": "text-rose-950",
+        "badge": "bg-rose-600"
+      }
+    },
+    {
+      "code": "1458",
+      "title": "نظام الإثبات والتنفيذ",
+      "sections": [
+        {
+          "crn": "23346",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "M",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23780",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "M",
+              "startMin": 560,
+              "endMin": 610
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23573",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "U",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "U",
+              "startMin": 560,
+              "endMin": 610
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23227",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "U",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "U",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23339",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "M",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23976",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "M",
+              "startMin": 560,
+              "endMin": 610
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23977",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "U",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "U",
+              "startMin": 560,
+              "endMin": 610
+            }
+          ],
+          "finals": [
+            {
+              "day": "R",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23978",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "U",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "U",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23979",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "M",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23980",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "R",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "R",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 1140,
+              "endMin": 1260
+            }
+          ]
+        },
+        {
+          "crn": "23981",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "R",
+              "startMin": 805,
+              "endMin": 855
+            },
+            {
+              "day": "R",
+              "startMin": 860,
+              "endMin": 910
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 1140,
+              "endMin": 1260
+            }
+          ]
+        }
+      ],
+      "color": {
+        "bg": "bg-sky-50",
+        "border": "border-sky-500",
+        "text": "text-sky-950",
+        "badge": "bg-sky-600"
+      }
+    },
+    {
+      "code": "1356",
+      "title": "فقه القضاء",
+      "sections": [
+        {
+          "crn": "23474",
+          "section": "",
+          "instructor": "",
+          "status": "35 من 35 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "R",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "R",
+              "startMin": 505,
+              "endMin": 555
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23518",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "R",
+              "startMin": 750,
+              "endMin": 800
+            },
+            {
+              "day": "R",
+              "startMin": 805,
+              "endMin": 855
+            }
+          ],
+          "finals": [
+            {
+              "day": "R",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23579",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 560,
+              "endMin": 610
+            },
+            {
+              "day": "T",
+              "startMin": 615,
+              "endMin": 665
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23414",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "T",
+              "startMin": 505,
+              "endMin": 555
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23465",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "R",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "R",
+              "startMin": 505,
+              "endMin": 555
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23543",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "R",
+              "startMin": 750,
+              "endMin": 800
+            },
+            {
+              "day": "R",
+              "startMin": 805,
+              "endMin": 855
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23603",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 560,
+              "endMin": 610
+            },
+            {
+              "day": "T",
+              "startMin": 615,
+              "endMin": 665
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23779",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "T",
+              "startMin": 505,
+              "endMin": 555
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23612",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "R",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "R",
+              "startMin": 505,
+              "endMin": 555
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23788",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "R",
+              "startMin": 750,
+              "endMin": 800
+            },
+            {
+              "day": "R",
+              "startMin": 805,
+              "endMin": 855
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23999",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "W",
+              "startMin": 860,
+              "endMin": 910
+            },
+            {
+              "day": "W",
+              "startMin": 940,
+              "endMin": 990
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 1140,
+              "endMin": 1260
+            }
+          ]
+        },
+        {
+          "crn": "24000",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "W",
+              "startMin": 805,
+              "endMin": 855
+            },
+            {
+              "day": "W",
+              "startMin": 860,
+              "endMin": 910
+            }
+          ],
+          "finals": [
+            {
+              "day": "R",
+              "date": "",
+              "startMin": 1140,
+              "endMin": 1260
+            }
+          ]
+        },
+        {
+          "crn": "25809",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "U",
+              "startMin": 805,
+              "endMin": 855
+            },
+            {
+              "day": "U",
+              "startMin": 860,
+              "endMin": 910
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 480,
+              "endMin": 600
+            }
+          ]
+        },
+        {
+          "crn": "25810",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 805,
+              "endMin": 855
+            },
+            {
+              "day": "M",
+              "startMin": 860,
+              "endMin": 910
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 480,
+              "endMin": 600
+            }
+          ]
+        },
+        {
+          "crn": "25811",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "U",
+              "startMin": 750,
+              "endMin": 800
+            },
+            {
+              "day": "U",
+              "startMin": 805,
+              "endMin": 855
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 480,
+              "endMin": 600
+            }
+          ]
+        }
+      ],
+      "color": {
+        "bg": "bg-purple-50",
+        "border": "border-purple-500",
+        "text": "text-purple-950",
+        "badge": "bg-purple-600"
+      }
+    },
+    {
+      "code": "1001",
+      "title": "فقه العبادات والأسرة",
+      "sections": [
+        {
+          "crn": "10838",
+          "section": "",
+          "instructor": "",
+          "status": "150 من 150 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 570,
+              "endMin": 660
+            }
+          ]
+        },
+        {
+          "crn": "10474",
+          "section": "",
+          "instructor": "",
+          "status": "150 من 150 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 570,
+              "endMin": 660
+            }
+          ]
+        },
+        {
+          "crn": "10828",
+          "section": "",
+          "instructor": "",
+          "status": "150 من 150 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 570,
+              "endMin": 660
+            }
+          ]
+        },
+        {
+          "crn": "10765",
+          "section": "",
+          "instructor": "",
+          "status": "150 من 150 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 570,
+              "endMin": 660
+            }
+          ]
+        },
+        {
+          "crn": "10377",
+          "section": "",
+          "instructor": "",
+          "status": "150 من 150 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 570,
+              "endMin": 660
+            }
+          ]
+        },
+        {
+          "crn": "10759",
+          "section": "",
+          "instructor": "",
+          "status": "150 من 150 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 570,
+              "endMin": 660
+            }
+          ]
+        },
+        {
+          "crn": "10712",
+          "section": "",
+          "instructor": "",
+          "status": "150 من 150 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 570,
+              "endMin": 660
+            }
+          ]
+        },
+        {
+          "crn": "10286",
+          "section": "",
+          "instructor": "",
+          "status": "150 من 150 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 570,
+              "endMin": 660
+            }
+          ]
+        },
+        {
+          "crn": "10066",
+          "section": "",
+          "instructor": "",
+          "status": "150 من 150 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 570,
+              "endMin": 660
+            }
+          ]
+        },
+        {
+          "crn": "10242",
+          "section": "",
+          "instructor": "",
+          "status": "150 من 150 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 570,
+              "endMin": 660
+            }
+          ]
+        },
+        {
+          "crn": "10512",
+          "section": "",
+          "instructor": "",
+          "status": "150 من 150 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 570,
+              "endMin": 660
+            }
+          ]
+        },
+        {
+          "crn": "10593",
+          "section": "",
+          "instructor": "",
+          "status": "150 من 150 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 570,
+              "endMin": 660
+            }
+          ]
+        },
+        {
+          "crn": "24309",
+          "section": "",
+          "instructor": "",
+          "status": "150 من 150 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 570,
+              "endMin": 660
+            }
+          ]
+        },
+        {
+          "crn": "24310",
+          "section": "",
+          "instructor": "",
+          "status": "150 من 150 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 570,
+              "endMin": 660
+            }
+          ]
+        },
+        {
+          "crn": "24311",
+          "section": "",
+          "instructor": "",
+          "status": "150 من 150 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 570,
+              "endMin": 660
+            }
+          ]
+        },
+        {
+          "crn": "24312",
+          "section": "",
+          "instructor": "",
+          "status": "150 من 150 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 570,
+              "endMin": 660
+            }
+          ]
+        },
+        {
+          "crn": "10270",
+          "section": "",
+          "instructor": "",
+          "status": "150 من 150 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 570,
+              "endMin": 660
+            }
+          ]
+        },
+        {
+          "crn": "10346",
+          "section": "",
+          "instructor": "",
+          "status": "150 من 150 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 570,
+              "endMin": 660
+            }
+          ]
+        }
+      ],
+      "color": {
+        "bg": "bg-teal-50",
+        "border": "border-teal-500",
+        "text": "text-teal-950",
+        "badge": "bg-teal-600"
+      }
+    },
+    {
+      "code": "1352",
+      "title": "القانون الدولي",
+      "sections": [
+        {
+          "crn": "23532",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 940,
+              "endMin": 990
+            },
+            {
+              "day": "T",
+              "startMin": 995,
+              "endMin": 1045
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 930,
+              "endMin": 1050
+            }
+          ]
+        },
+        {
+          "crn": "23275",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 805,
+              "endMin": 855
+            },
+            {
+              "day": "T",
+              "startMin": 860,
+              "endMin": 910
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 930,
+              "endMin": 1050
+            }
+          ]
+        },
+        {
+          "crn": "23490",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 750,
+              "endMin": 800
+            },
+            {
+              "day": "M",
+              "startMin": 805,
+              "endMin": 855
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 930,
+              "endMin": 1050
+            }
+          ]
+        },
+        {
+          "crn": "23820",
+          "section": "",
+          "instructor": "",
+          "status": "35 من 35 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 940,
+              "endMin": 990
+            },
+            {
+              "day": "M",
+              "startMin": 995,
+              "endMin": 1045
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 930,
+              "endMin": 1050
+            }
+          ]
+        },
+        {
+          "crn": "23321",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 940,
+              "endMin": 990
+            },
+            {
+              "day": "T",
+              "startMin": 995,
+              "endMin": 1045
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 930,
+              "endMin": 1050
+            }
+          ]
+        },
+        {
+          "crn": "23377",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 805,
+              "endMin": 855
+            },
+            {
+              "day": "T",
+              "startMin": 860,
+              "endMin": 910
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 930,
+              "endMin": 1050
+            }
+          ]
+        },
+        {
+          "crn": "23596",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 750,
+              "endMin": 800
+            },
+            {
+              "day": "M",
+              "startMin": 805,
+              "endMin": 855
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 930,
+              "endMin": 1050
+            }
+          ]
+        },
+        {
+          "crn": "23454",
+          "section": "",
+          "instructor": "",
+          "status": "35 من 35 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 940,
+              "endMin": 990
+            },
+            {
+              "day": "M",
+              "startMin": 995,
+              "endMin": 1045
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 930,
+              "endMin": 1050
+            }
+          ]
+        },
+        {
+          "crn": "23675",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 940,
+              "endMin": 990
+            },
+            {
+              "day": "T",
+              "startMin": 995,
+              "endMin": 1045
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 930,
+              "endMin": 1050
+            }
+          ]
+        },
+        {
+          "crn": "23725",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 805,
+              "endMin": 855
+            },
+            {
+              "day": "T",
+              "startMin": 860,
+              "endMin": 910
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 930,
+              "endMin": 1050
+            }
+          ]
+        },
+        {
+          "crn": "24004",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 750,
+              "endMin": 800
+            },
+            {
+              "day": "M",
+              "startMin": 805,
+              "endMin": 855
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 930,
+              "endMin": 1050
+            }
+          ]
+        },
+        {
+          "crn": "25006",
+          "section": "",
+          "instructor": "",
+          "status": "35 من 35 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 940,
+              "endMin": 990
+            },
+            {
+              "day": "M",
+              "startMin": 995,
+              "endMin": 1045
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 930,
+              "endMin": 1050
+            }
+          ]
+        },
+        {
+          "crn": "25007",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 940,
+              "endMin": 990
+            },
+            {
+              "day": "T",
+              "startMin": 995,
+              "endMin": 1045
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 930,
+              "endMin": 1050
+            }
+          ]
+        },
+        {
+          "crn": "25814",
+          "section": "",
+          "instructor": "",
+          "status": "35 من 35 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "M",
+              "startMin": 505,
+              "endMin": 555
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 480,
+              "endMin": 600
+            }
+          ]
+        }
+      ],
+      "color": {
+        "bg": "bg-orange-50",
+        "border": "border-orange-500",
+        "text": "text-orange-950",
+        "badge": "bg-orange-500"
+      }
+    },
+    {
+      "code": "1453",
+      "title": "تخريج الفروع على الأصول",
+      "sections": [
+        {
+          "crn": "23778",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "T",
+              "startMin": 560,
+              "endMin": 610
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23222",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "T",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23444",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "R",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "R",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "R",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23611",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "R",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "R",
+              "startMin": 560,
+              "endMin": 610
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23941",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "T",
+              "startMin": 560,
+              "endMin": 610
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23942",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "T",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23292",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "R",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "R",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23943",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "R",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "R",
+              "startMin": 560,
+              "endMin": 610
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23944",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "T",
+              "startMin": 560,
+              "endMin": 610
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23945",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "T",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 1140,
+              "endMin": 1260
+            }
+          ]
+        },
+        {
+          "crn": "23946",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "R",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "R",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 1140,
+              "endMin": 1260
+            }
+          ]
+        }
+      ],
+      "color": {
+        "bg": "bg-indigo-50",
+        "border": "border-indigo-500",
+        "text": "text-indigo-950",
+        "badge": "bg-indigo-600"
+      }
+    },
+    {
+      "code": "1115",
+      "title": "تاريخ الفقه",
+      "sections": [
+        {
+          "crn": "10003",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "W",
+              "startMin": 1140,
+              "endMin": 1190
+            },
+            {
+              "day": "W",
+              "startMin": 1230,
+              "endMin": 1280
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 480,
+              "endMin": 600
+            }
+          ]
+        },
+        {
+          "crn": "23259",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "U",
+              "startMin": 1140,
+              "endMin": 1190
+            },
+            {
+              "day": "U",
+              "startMin": 1230,
+              "endMin": 1280
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 480,
+              "endMin": 600
+            }
+          ]
+        },
+        {
+          "crn": "23487",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 1140,
+              "endMin": 1190
+            },
+            {
+              "day": "M",
+              "startMin": 1230,
+              "endMin": 1280
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 480,
+              "endMin": 600
+            }
+          ]
+        },
+        {
+          "crn": "23266",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 1140,
+              "endMin": 1190
+            },
+            {
+              "day": "T",
+              "startMin": 1230,
+              "endMin": 1280
+            }
+          ],
+          "finals": [
+            {
+              "day": "R",
+              "date": "",
+              "startMin": 480,
+              "endMin": 600
+            }
+          ]
+        },
+        {
+          "crn": "23563",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "W",
+              "startMin": 1140,
+              "endMin": 1190
+            },
+            {
+              "day": "W",
+              "startMin": 1230,
+              "endMin": 1280
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 480,
+              "endMin": 600
+            }
+          ]
+        },
+        {
+          "crn": "23609",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "U",
+              "startMin": 1140,
+              "endMin": 1190
+            },
+            {
+              "day": "U",
+              "startMin": 1230,
+              "endMin": 1280
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 480,
+              "endMin": 600
+            }
+          ]
+        },
+        {
+          "crn": "23233",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 1140,
+              "endMin": 1190
+            },
+            {
+              "day": "M",
+              "startMin": 1230,
+              "endMin": 1280
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 480,
+              "endMin": 600
+            }
+          ]
+        },
+        {
+          "crn": "23793",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 1140,
+              "endMin": 1190
+            },
+            {
+              "day": "T",
+              "startMin": 1230,
+              "endMin": 1280
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 480,
+              "endMin": 600
+            }
+          ]
+        },
+        {
+          "crn": "23282",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "W",
+              "startMin": 1140,
+              "endMin": 1190
+            },
+            {
+              "day": "W",
+              "startMin": 1230,
+              "endMin": 1280
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 480,
+              "endMin": 600
+            }
+          ]
+        },
+        {
+          "crn": "23481",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "U",
+              "startMin": 1140,
+              "endMin": 1190
+            },
+            {
+              "day": "U",
+              "startMin": 1230,
+              "endMin": 1280
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 480,
+              "endMin": 600
+            }
+          ]
+        },
+        {
+          "crn": "23478",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 1140,
+              "endMin": 1190
+            },
+            {
+              "day": "M",
+              "startMin": 1230,
+              "endMin": 1280
+            }
+          ],
+          "finals": [
+            {
+              "day": "R",
+              "date": "",
+              "startMin": 480,
+              "endMin": 600
+            }
+          ]
+        },
+        {
+          "crn": "23722",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 1140,
+              "endMin": 1190
+            },
+            {
+              "day": "T",
+              "startMin": 1230,
+              "endMin": 1280
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 480,
+              "endMin": 600
+            }
+          ]
+        }
+      ],
+      "color": {
+        "bg": "bg-emerald-50",
+        "border": "border-emerald-500",
+        "text": "text-emerald-950",
+        "badge": "bg-emerald-600"
+      }
+    },
+    {
+      "code": "1116",
+      "title": "فقه العبادات 1",
+      "sections": [
+        {
+          "crn": "23748",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "U",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "W",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "U",
+              "startMin": 560,
+              "endMin": 610
+            },
+            {
+              "day": "W",
+              "startMin": 560,
+              "endMin": 610
+            },
+            {
+              "day": "T",
+              "startMin": 1140,
+              "endMin": 1190
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 480,
+              "endMin": 600
+            }
+          ]
+        },
+        {
+          "crn": "23427",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "U",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "W",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "U",
+              "startMin": 670,
+              "endMin": 720
+            },
+            {
+              "day": "W",
+              "startMin": 670,
+              "endMin": 720
+            },
+            {
+              "day": "T",
+              "startMin": 1230,
+              "endMin": 1280
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 480,
+              "endMin": 600
+            }
+          ]
+        },
+        {
+          "crn": "23349",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "M",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "R",
+              "startMin": 560,
+              "endMin": 610
+            },
+            {
+              "day": "R",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "W",
+              "startMin": 1230,
+              "endMin": 1280
+            }
+          ],
+          "finals": [
+            {
+              "day": "R",
+              "date": "",
+              "startMin": 480,
+              "endMin": 600
+            }
+          ]
+        },
+        {
+          "crn": "23369",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "W",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "R",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "R",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "M",
+              "startMin": 560,
+              "endMin": 610
+            },
+            {
+              "day": "M",
+              "startMin": 615,
+              "endMin": 665
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 480,
+              "endMin": 600
+            }
+          ]
+        },
+        {
+          "crn": "23243",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "U",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "W",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "U",
+              "startMin": 560,
+              "endMin": 610
+            },
+            {
+              "day": "W",
+              "startMin": 560,
+              "endMin": 610
+            },
+            {
+              "day": "T",
+              "startMin": 1140,
+              "endMin": 1190
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 480,
+              "endMin": 600
+            }
+          ]
+        },
+        {
+          "crn": "23569",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "U",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "W",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "U",
+              "startMin": 670,
+              "endMin": 720
+            },
+            {
+              "day": "W",
+              "startMin": 670,
+              "endMin": 720
+            },
+            {
+              "day": "T",
+              "startMin": 1230,
+              "endMin": 1280
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 480,
+              "endMin": 600
+            }
+          ]
+        },
+        {
+          "crn": "23379",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "M",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "R",
+              "startMin": 560,
+              "endMin": 610
+            },
+            {
+              "day": "R",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "W",
+              "startMin": 1230,
+              "endMin": 1280
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 480,
+              "endMin": 600
+            }
+          ]
+        },
+        {
+          "crn": "23357",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "R",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "R",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "M",
+              "startMin": 560,
+              "endMin": 610
+            },
+            {
+              "day": "M",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "W",
+              "startMin": 1140,
+              "endMin": 1190
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 480,
+              "endMin": 600
+            }
+          ]
+        },
+        {
+          "crn": "23365",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "U",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "W",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "U",
+              "startMin": 560,
+              "endMin": 610
+            },
+            {
+              "day": "W",
+              "startMin": 560,
+              "endMin": 610
+            },
+            {
+              "day": "T",
+              "startMin": 1140,
+              "endMin": 1190
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 480,
+              "endMin": 600
+            }
+          ]
+        },
+        {
+          "crn": "23798",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "U",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "W",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "U",
+              "startMin": 670,
+              "endMin": 720
+            },
+            {
+              "day": "W",
+              "startMin": 670,
+              "endMin": 720
+            },
+            {
+              "day": "T",
+              "startMin": 1230,
+              "endMin": 1280
+            }
+          ],
+          "finals": [
+            {
+              "day": "R",
+              "date": "",
+              "startMin": 480,
+              "endMin": 600
+            }
+          ]
+        },
+        {
+          "crn": "23825",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "M",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "R",
+              "startMin": 560,
+              "endMin": 610
+            },
+            {
+              "day": "R",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "W",
+              "startMin": 1230,
+              "endMin": 1280
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 480,
+              "endMin": 600
+            }
+          ]
+        },
+        {
+          "crn": "23826",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "R",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "R",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "M",
+              "startMin": 560,
+              "endMin": 610
+            },
+            {
+              "day": "M",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "W",
+              "startMin": 1140,
+              "endMin": 1190
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 480,
+              "endMin": 600
+            }
+          ]
+        }
+      ],
+      "color": {
+        "bg": "bg-amber-50",
+        "border": "border-amber-500",
+        "text": "text-amber-950",
+        "badge": "bg-amber-500"
+      }
+    },
+    {
+      "code": "1151",
+      "title": "فقه العبادات 2",
+      "sections": [
+        {
+          "crn": "23277",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 940,
+              "endMin": 990
+            },
+            {
+              "day": "T",
+              "startMin": 940,
+              "endMin": 990
+            },
+            {
+              "day": "M",
+              "startMin": 995,
+              "endMin": 1045
+            },
+            {
+              "day": "T",
+              "startMin": 995,
+              "endMin": 1045
+            },
+            {
+              "day": "W",
+              "startMin": 1230,
+              "endMin": 1280
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23613",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 750,
+              "endMin": 800
+            },
+            {
+              "day": "R",
+              "startMin": 750,
+              "endMin": 800
+            },
+            {
+              "day": "M",
+              "startMin": 805,
+              "endMin": 855
+            },
+            {
+              "day": "R",
+              "startMin": 805,
+              "endMin": 855
+            },
+            {
+              "day": "W",
+              "startMin": 1140,
+              "endMin": 1190
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23709",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "U",
+              "startMin": 805,
+              "endMin": 855
+            },
+            {
+              "day": "U",
+              "startMin": 860,
+              "endMin": 910
+            },
+            {
+              "day": "W",
+              "startMin": 940,
+              "endMin": 990
+            },
+            {
+              "day": "W",
+              "startMin": 995,
+              "endMin": 1045
+            },
+            {
+              "day": "T",
+              "startMin": 1230,
+              "endMin": 1280
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23419",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "W",
+              "startMin": 805,
+              "endMin": 855
+            },
+            {
+              "day": "W",
+              "startMin": 860,
+              "endMin": 910
+            },
+            {
+              "day": "U",
+              "startMin": 940,
+              "endMin": 990
+            },
+            {
+              "day": "U",
+              "startMin": 995,
+              "endMin": 1045
+            },
+            {
+              "day": "T",
+              "startMin": 1140,
+              "endMin": 1190
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23455",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 940,
+              "endMin": 990
+            },
+            {
+              "day": "T",
+              "startMin": 940,
+              "endMin": 990
+            },
+            {
+              "day": "M",
+              "startMin": 995,
+              "endMin": 1045
+            },
+            {
+              "day": "T",
+              "startMin": 995,
+              "endMin": 1045
+            },
+            {
+              "day": "W",
+              "startMin": 1230,
+              "endMin": 1280
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23491",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "W",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "M",
+              "startMin": 750,
+              "endMin": 800
+            },
+            {
+              "day": "R",
+              "startMin": 750,
+              "endMin": 800
+            },
+            {
+              "day": "M",
+              "startMin": 805,
+              "endMin": 855
+            },
+            {
+              "day": "R",
+              "startMin": 805,
+              "endMin": 855
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23360",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "U",
+              "startMin": 805,
+              "endMin": 855
+            },
+            {
+              "day": "U",
+              "startMin": 860,
+              "endMin": 910
+            },
+            {
+              "day": "W",
+              "startMin": 940,
+              "endMin": 990
+            },
+            {
+              "day": "W",
+              "startMin": 995,
+              "endMin": 1045
+            },
+            {
+              "day": "T",
+              "startMin": 1230,
+              "endMin": 1280
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23652",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "W",
+              "startMin": 805,
+              "endMin": 855
+            },
+            {
+              "day": "W",
+              "startMin": 860,
+              "endMin": 910
+            },
+            {
+              "day": "U",
+              "startMin": 940,
+              "endMin": 990
+            },
+            {
+              "day": "U",
+              "startMin": 995,
+              "endMin": 1045
+            },
+            {
+              "day": "T",
+              "startMin": 1140,
+              "endMin": 1190
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23326",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 940,
+              "endMin": 990
+            },
+            {
+              "day": "T",
+              "startMin": 940,
+              "endMin": 990
+            },
+            {
+              "day": "M",
+              "startMin": 995,
+              "endMin": 1045
+            },
+            {
+              "day": "T",
+              "startMin": 995,
+              "endMin": 1045
+            },
+            {
+              "day": "W",
+              "startMin": 1230,
+              "endMin": 1280
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23517",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 750,
+              "endMin": 800
+            },
+            {
+              "day": "R",
+              "startMin": 750,
+              "endMin": 800
+            },
+            {
+              "day": "M",
+              "startMin": 805,
+              "endMin": 855
+            },
+            {
+              "day": "R",
+              "startMin": 805,
+              "endMin": 855
+            },
+            {
+              "day": "W",
+              "startMin": 1140,
+              "endMin": 1190
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "24181",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "U",
+              "startMin": 805,
+              "endMin": 855
+            },
+            {
+              "day": "U",
+              "startMin": 860,
+              "endMin": 910
+            },
+            {
+              "day": "W",
+              "startMin": 940,
+              "endMin": 990
+            },
+            {
+              "day": "W",
+              "startMin": 995,
+              "endMin": 1045
+            },
+            {
+              "day": "T",
+              "startMin": 1230,
+              "endMin": 1280
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "24182",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "W",
+              "startMin": 805,
+              "endMin": 855
+            },
+            {
+              "day": "W",
+              "startMin": 860,
+              "endMin": 910
+            },
+            {
+              "day": "U",
+              "startMin": 940,
+              "endMin": 990
+            },
+            {
+              "day": "U",
+              "startMin": 995,
+              "endMin": 1045
+            },
+            {
+              "day": "T",
+              "startMin": 1140,
+              "endMin": 1190
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "24193",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 940,
+              "endMin": 990
+            },
+            {
+              "day": "T",
+              "startMin": 940,
+              "endMin": 990
+            },
+            {
+              "day": "M",
+              "startMin": 995,
+              "endMin": 1045
+            },
+            {
+              "day": "T",
+              "startMin": 995,
+              "endMin": 1045
+            },
+            {
+              "day": "W",
+              "startMin": 1230,
+              "endMin": 1280
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "24194",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 750,
+              "endMin": 800
+            },
+            {
+              "day": "R",
+              "startMin": 750,
+              "endMin": 800
+            },
+            {
+              "day": "M",
+              "startMin": 805,
+              "endMin": 855
+            },
+            {
+              "day": "R",
+              "startMin": 805,
+              "endMin": 855
+            },
+            {
+              "day": "W",
+              "startMin": 1140,
+              "endMin": 1190
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        }
+      ],
+      "color": {
+        "bg": "bg-rose-50",
+        "border": "border-rose-500",
+        "text": "text-rose-950",
+        "badge": "bg-rose-600"
+      }
+    },
+    {
+      "code": "1217",
+      "title": "فقه العبادات 3",
+      "sections": [
+        {
+          "crn": "23348",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 560,
+              "endMin": 610
+            },
+            {
+              "day": "T",
+              "startMin": 560,
+              "endMin": 610
+            },
+            {
+              "day": "M",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "T",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "U",
+              "startMin": 1230,
+              "endMin": 1280
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23810",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "T",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "M",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "T",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "U",
+              "startMin": 1140,
+              "endMin": 1190
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23693",
+          "section": "",
+          "instructor": "",
+          "status": "35 من 35 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "W",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "R",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "W",
+              "startMin": 670,
+              "endMin": 720
+            },
+            {
+              "day": "R",
+              "startMin": 670,
+              "endMin": 720
+            },
+            {
+              "day": "T",
+              "startMin": 1230,
+              "endMin": 1280
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23556",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "W",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "R",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "W",
+              "startMin": 560,
+              "endMin": 610
+            },
+            {
+              "day": "R",
+              "startMin": 560,
+              "endMin": 610
+            },
+            {
+              "day": "T",
+              "startMin": 1140,
+              "endMin": 1190
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23450",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 560,
+              "endMin": 610
+            },
+            {
+              "day": "T",
+              "startMin": 560,
+              "endMin": 610
+            },
+            {
+              "day": "M",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "T",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "U",
+              "startMin": 1230,
+              "endMin": 1280
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23460",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "T",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "M",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "T",
+              "startMin": 505,
+              "endMin": 555
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23846",
+          "section": "",
+          "instructor": "",
+          "status": "35 من 35 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "W",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "R",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "W",
+              "startMin": 670,
+              "endMin": 720
+            },
+            {
+              "day": "R",
+              "startMin": 670,
+              "endMin": 720
+            },
+            {
+              "day": "T",
+              "startMin": 1230,
+              "endMin": 1280
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23848",
+          "section": "",
+          "instructor": "",
+          "status": "35 من 35 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "W",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "R",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "W",
+              "startMin": 560,
+              "endMin": 610
+            },
+            {
+              "day": "R",
+              "startMin": 560,
+              "endMin": 610
+            },
+            {
+              "day": "T",
+              "startMin": 1140,
+              "endMin": 1190
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23510",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 560,
+              "endMin": 610
+            },
+            {
+              "day": "T",
+              "startMin": 560,
+              "endMin": 610
+            },
+            {
+              "day": "M",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "T",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "U",
+              "startMin": 1230,
+              "endMin": 1280
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23765",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "U",
+              "startMin": 750,
+              "endMin": 800
+            },
+            {
+              "day": "U",
+              "startMin": 805,
+              "endMin": 855
+            },
+            {
+              "day": "M",
+              "startMin": 860,
+              "endMin": 910
+            },
+            {
+              "day": "M",
+              "startMin": 940,
+              "endMin": 990
+            },
+            {
+              "day": "T",
+              "startMin": 1140,
+              "endMin": 1190
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 1140,
+              "endMin": 1260
+            }
+          ]
+        }
+      ],
+      "color": {
+        "bg": "bg-sky-50",
+        "border": "border-sky-500",
+        "text": "text-sky-950",
+        "badge": "bg-sky-600"
+      }
+    },
+    {
+      "code": "1456",
+      "title": "الاجتهاد",
+      "sections": [
+        {
+          "crn": "23571",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 560,
+              "endMin": 610
+            },
+            {
+              "day": "U",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "U",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23618",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "R",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "W",
+              "startMin": 560,
+              "endMin": 610
+            },
+            {
+              "day": "R",
+              "startMin": 560,
+              "endMin": 610
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23482",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "U",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "M",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "M",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23302",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "M",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "U",
+              "startMin": 560,
+              "endMin": 610
+            }
+          ],
+          "finals": [
+            {
+              "day": "R",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23287",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 560,
+              "endMin": 610
+            },
+            {
+              "day": "U",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "U",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23936",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "R",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "W",
+              "startMin": 560,
+              "endMin": 610
+            },
+            {
+              "day": "R",
+              "startMin": 560,
+              "endMin": 610
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23304",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "M",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23816",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "M",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "U",
+              "startMin": 560,
+              "endMin": 610
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23937",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 560,
+              "endMin": 610
+            },
+            {
+              "day": "U",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "U",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23938",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 805,
+              "endMin": 855
+            },
+            {
+              "day": "M",
+              "startMin": 860,
+              "endMin": 910
+            },
+            {
+              "day": "T",
+              "startMin": 995,
+              "endMin": 1045
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 1140,
+              "endMin": 1260
+            }
+          ]
+        },
+        {
+          "crn": "23939",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "W",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "W",
+              "startMin": 670,
+              "endMin": 720
+            },
+            {
+              "day": "T",
+              "startMin": 860,
+              "endMin": 910
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 1140,
+              "endMin": 1260
+            }
+          ]
+        }
+      ],
+      "color": {
+        "bg": "bg-purple-50",
+        "border": "border-purple-500",
+        "text": "text-purple-950",
+        "badge": "bg-purple-600"
+      }
+    }
+  ],
+  "courses": [
+    {
+      "code": "1451",
+      "title": "فقه الأسرة 2",
+      "enabled": true,
+      "expanded": false,
+      "pinnedCrn": null,
+      "excludedCrns": [],
+      "sections": [
+        {
+          "crn": "23364",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "W",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "W",
+              "startMin": 505,
+              "endMin": 555
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23588",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "T",
+              "startMin": 505,
+              "endMin": 555
+            }
+          ],
+          "finals": [
+            {
+              "day": "R",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23338",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "U",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "U",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23409",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "U",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "U",
+              "startMin": 505,
+              "endMin": 555
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23516",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "W",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "W",
+              "startMin": 505,
+              "endMin": 555
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23948",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "T",
+              "startMin": 505,
+              "endMin": 555
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23949",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "U",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "U",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23950",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "U",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "U",
+              "startMin": 505,
+              "endMin": 555
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23951",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "W",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "W",
+              "startMin": 505,
+              "endMin": 555
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23952",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "U",
+              "startMin": 750,
+              "endMin": 800
+            },
+            {
+              "day": "U",
+              "startMin": 805,
+              "endMin": 855
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 1140,
+              "endMin": 1260
+            }
+          ]
+        },
+        {
+          "crn": "23953",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "U",
+              "startMin": 860,
+              "endMin": 910
+            },
+            {
+              "day": "U",
+              "startMin": 940,
+              "endMin": 990
+            }
+          ],
+          "finals": [
+            {
+              "day": "R",
+              "date": "",
+              "startMin": 1140,
+              "endMin": 1260
+            }
+          ]
+        }
+      ],
+      "color": {
+        "bg": "bg-indigo-50",
+        "border": "border-indigo-500",
+        "text": "text-indigo-950",
+        "badge": "bg-indigo-600"
+      }
+    },
+    {
+      "code": "1358",
+      "title": "فقه الأسرة 1",
+      "enabled": true,
+      "expanded": false,
+      "pinnedCrn": null,
+      "excludedCrns": [],
+      "sections": [
+        {
+          "crn": "23322",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 560,
+              "endMin": 610
+            },
+            {
+              "day": "U",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "M",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "U",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23804",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "W",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "R",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "W",
+              "startMin": 560,
+              "endMin": 610
+            },
+            {
+              "day": "R",
+              "startMin": 560,
+              "endMin": 610
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23776",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "W",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "R",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "W",
+              "startMin": 670,
+              "endMin": 720
+            },
+            {
+              "day": "R",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23471",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "U",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "M",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "U",
+              "startMin": 560,
+              "endMin": 610
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23760",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 560,
+              "endMin": 610
+            },
+            {
+              "day": "U",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "M",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "U",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23350",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "W",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "R",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "W",
+              "startMin": 560,
+              "endMin": 610
+            },
+            {
+              "day": "R",
+              "startMin": 560,
+              "endMin": 610
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23310",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "W",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "R",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "W",
+              "startMin": 670,
+              "endMin": 720
+            },
+            {
+              "day": "R",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23819",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "U",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "M",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "U",
+              "startMin": 560,
+              "endMin": 610
+            }
+          ],
+          "finals": [
+            {
+              "day": "R",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23523",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 560,
+              "endMin": 610
+            },
+            {
+              "day": "U",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "M",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "U",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "25794",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "R",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "R",
+              "startMin": 670,
+              "endMin": 720
+            },
+            {
+              "day": "W",
+              "startMin": 750,
+              "endMin": 800
+            },
+            {
+              "day": "W",
+              "startMin": 805,
+              "endMin": 855
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 1140,
+              "endMin": 1260
+            }
+          ]
+        },
+        {
+          "crn": "25804",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "T",
+              "startMin": 670,
+              "endMin": 720
+            },
+            {
+              "day": "M",
+              "startMin": 940,
+              "endMin": 990
+            },
+            {
+              "day": "M",
+              "startMin": 995,
+              "endMin": 1045
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 1140,
+              "endMin": 1260
+            }
+          ]
+        },
+        {
+          "crn": "23476",
+          "section": "",
+          "instructor": "",
+          "status": "35 من 35 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "U",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "M",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "U",
+              "startMin": 560,
+              "endMin": 610
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        }
+      ],
+      "color": {
+        "bg": "bg-emerald-50",
+        "border": "border-emerald-500",
+        "text": "text-emerald-950",
+        "badge": "bg-emerald-600"
+      }
+    },
+    {
+      "code": "1457",
+      "title": "نظام المرافعات",
+      "enabled": true,
+      "expanded": false,
+      "pinnedCrn": null,
+      "excludedCrns": [],
+      "sections": [
+        {
+          "crn": "23336",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "R",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "R",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23314",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "W",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "W",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23499",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "M",
+              "startMin": 560,
+              "endMin": 610
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23315",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "M",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23449",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "R",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "R",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23969",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "W",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "W",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23970",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "M",
+              "startMin": 560,
+              "endMin": 610
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23971",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "M",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "R",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23972",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "R",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "R",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23973",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "R",
+              "startMin": 750,
+              "endMin": 800
+            },
+            {
+              "day": "R",
+              "startMin": 805,
+              "endMin": 855
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 1140,
+              "endMin": 1260
+            }
+          ]
+        },
+        {
+          "crn": "23974",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 860,
+              "endMin": 910
+            },
+            {
+              "day": "M",
+              "startMin": 940,
+              "endMin": 990
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 1140,
+              "endMin": 1260
+            }
+          ]
+        }
+      ],
+      "color": {
+        "bg": "bg-amber-50",
+        "border": "border-amber-500",
+        "text": "text-amber-950",
+        "badge": "bg-amber-500"
+      }
+    },
+    {
+      "code": "1458",
+      "title": "نظام الإثبات والتنفيذ",
+      "enabled": true,
+      "expanded": false,
+      "pinnedCrn": null,
+      "excludedCrns": [],
+      "sections": [
+        {
+          "crn": "23346",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "M",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23780",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "M",
+              "startMin": 560,
+              "endMin": 610
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23573",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "U",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "U",
+              "startMin": 560,
+              "endMin": 610
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23227",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "U",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "U",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23339",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "M",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23976",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "M",
+              "startMin": 560,
+              "endMin": 610
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23977",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "U",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "U",
+              "startMin": 560,
+              "endMin": 610
+            }
+          ],
+          "finals": [
+            {
+              "day": "R",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23978",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "U",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "U",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23979",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "M",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23980",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "R",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "R",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 1140,
+              "endMin": 1260
+            }
+          ]
+        },
+        {
+          "crn": "23981",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "R",
+              "startMin": 805,
+              "endMin": 855
+            },
+            {
+              "day": "R",
+              "startMin": 860,
+              "endMin": 910
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 1140,
+              "endMin": 1260
+            }
+          ]
+        }
+      ],
+      "color": {
+        "bg": "bg-rose-50",
+        "border": "border-rose-500",
+        "text": "text-rose-950",
+        "badge": "bg-rose-600"
+      }
+    },
+    {
+      "code": "1356",
+      "title": "فقه القضاء",
+      "enabled": true,
+      "expanded": false,
+      "pinnedCrn": null,
+      "excludedCrns": [],
+      "sections": [
+        {
+          "crn": "23474",
+          "section": "",
+          "instructor": "",
+          "status": "35 من 35 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "R",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "R",
+              "startMin": 505,
+              "endMin": 555
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23518",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "R",
+              "startMin": 750,
+              "endMin": 800
+            },
+            {
+              "day": "R",
+              "startMin": 805,
+              "endMin": 855
+            }
+          ],
+          "finals": [
+            {
+              "day": "R",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23579",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 560,
+              "endMin": 610
+            },
+            {
+              "day": "T",
+              "startMin": 615,
+              "endMin": 665
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23414",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "T",
+              "startMin": 505,
+              "endMin": 555
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23465",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "R",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "R",
+              "startMin": 505,
+              "endMin": 555
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23543",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "R",
+              "startMin": 750,
+              "endMin": 800
+            },
+            {
+              "day": "R",
+              "startMin": 805,
+              "endMin": 855
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23603",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 560,
+              "endMin": 610
+            },
+            {
+              "day": "T",
+              "startMin": 615,
+              "endMin": 665
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23779",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "T",
+              "startMin": 505,
+              "endMin": 555
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23612",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "R",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "R",
+              "startMin": 505,
+              "endMin": 555
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23788",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "R",
+              "startMin": 750,
+              "endMin": 800
+            },
+            {
+              "day": "R",
+              "startMin": 805,
+              "endMin": 855
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 780,
+              "endMin": 900
+            }
+          ]
+        },
+        {
+          "crn": "23999",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "W",
+              "startMin": 860,
+              "endMin": 910
+            },
+            {
+              "day": "W",
+              "startMin": 940,
+              "endMin": 990
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 1140,
+              "endMin": 1260
+            }
+          ]
+        },
+        {
+          "crn": "24000",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "W",
+              "startMin": 805,
+              "endMin": 855
+            },
+            {
+              "day": "W",
+              "startMin": 860,
+              "endMin": 910
+            }
+          ],
+          "finals": [
+            {
+              "day": "R",
+              "date": "",
+              "startMin": 1140,
+              "endMin": 1260
+            }
+          ]
+        },
+        {
+          "crn": "25809",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "U",
+              "startMin": 805,
+              "endMin": 855
+            },
+            {
+              "day": "U",
+              "startMin": 860,
+              "endMin": 910
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 480,
+              "endMin": 600
+            }
+          ]
+        },
+        {
+          "crn": "25810",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 805,
+              "endMin": 855
+            },
+            {
+              "day": "M",
+              "startMin": 860,
+              "endMin": 910
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 480,
+              "endMin": 600
+            }
+          ]
+        },
+        {
+          "crn": "25811",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "U",
+              "startMin": 750,
+              "endMin": 800
+            },
+            {
+              "day": "U",
+              "startMin": 805,
+              "endMin": 855
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 480,
+              "endMin": 600
+            }
+          ]
+        }
+      ],
+      "color": {
+        "bg": "bg-sky-50",
+        "border": "border-sky-500",
+        "text": "text-sky-950",
+        "badge": "bg-sky-600"
+      }
+    },
+    {
+      "code": "1352",
+      "title": "القانون الدولي",
+      "enabled": true,
+      "expanded": false,
+      "pinnedCrn": null,
+      "excludedCrns": [],
+      "sections": [
+        {
+          "crn": "23532",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 940,
+              "endMin": 990
+            },
+            {
+              "day": "T",
+              "startMin": 995,
+              "endMin": 1045
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 930,
+              "endMin": 1050
+            }
+          ]
+        },
+        {
+          "crn": "23275",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 805,
+              "endMin": 855
+            },
+            {
+              "day": "T",
+              "startMin": 860,
+              "endMin": 910
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 930,
+              "endMin": 1050
+            }
+          ]
+        },
+        {
+          "crn": "23490",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 750,
+              "endMin": 800
+            },
+            {
+              "day": "M",
+              "startMin": 805,
+              "endMin": 855
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 930,
+              "endMin": 1050
+            }
+          ]
+        },
+        {
+          "crn": "23820",
+          "section": "",
+          "instructor": "",
+          "status": "35 من 35 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 940,
+              "endMin": 990
+            },
+            {
+              "day": "M",
+              "startMin": 995,
+              "endMin": 1045
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 930,
+              "endMin": 1050
+            }
+          ]
+        },
+        {
+          "crn": "23321",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 940,
+              "endMin": 990
+            },
+            {
+              "day": "T",
+              "startMin": 995,
+              "endMin": 1045
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 930,
+              "endMin": 1050
+            }
+          ]
+        },
+        {
+          "crn": "23377",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 805,
+              "endMin": 855
+            },
+            {
+              "day": "T",
+              "startMin": 860,
+              "endMin": 910
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 930,
+              "endMin": 1050
+            }
+          ]
+        },
+        {
+          "crn": "23596",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 750,
+              "endMin": 800
+            },
+            {
+              "day": "M",
+              "startMin": 805,
+              "endMin": 855
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 930,
+              "endMin": 1050
+            }
+          ]
+        },
+        {
+          "crn": "23454",
+          "section": "",
+          "instructor": "",
+          "status": "35 من 35 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 940,
+              "endMin": 990
+            },
+            {
+              "day": "M",
+              "startMin": 995,
+              "endMin": 1045
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 930,
+              "endMin": 1050
+            }
+          ]
+        },
+        {
+          "crn": "23675",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 940,
+              "endMin": 990
+            },
+            {
+              "day": "T",
+              "startMin": 995,
+              "endMin": 1045
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 930,
+              "endMin": 1050
+            }
+          ]
+        },
+        {
+          "crn": "23725",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 805,
+              "endMin": 855
+            },
+            {
+              "day": "T",
+              "startMin": 860,
+              "endMin": 910
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 930,
+              "endMin": 1050
+            }
+          ]
+        },
+        {
+          "crn": "24004",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 750,
+              "endMin": 800
+            },
+            {
+              "day": "M",
+              "startMin": 805,
+              "endMin": 855
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 930,
+              "endMin": 1050
+            }
+          ]
+        },
+        {
+          "crn": "25006",
+          "section": "",
+          "instructor": "",
+          "status": "35 من 35 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 940,
+              "endMin": 990
+            },
+            {
+              "day": "M",
+              "startMin": 995,
+              "endMin": 1045
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 930,
+              "endMin": 1050
+            }
+          ]
+        },
+        {
+          "crn": "25007",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 940,
+              "endMin": 990
+            },
+            {
+              "day": "T",
+              "startMin": 995,
+              "endMin": 1045
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 930,
+              "endMin": 1050
+            }
+          ]
+        },
+        {
+          "crn": "25814",
+          "section": "",
+          "instructor": "",
+          "status": "35 من 35 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "M",
+              "startMin": 450,
+              "endMin": 500
+            },
+            {
+              "day": "M",
+              "startMin": 505,
+              "endMin": 555
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 480,
+              "endMin": 600
+            }
+          ]
+        }
+      ],
+      "color": {
+        "bg": "bg-purple-50",
+        "border": "border-purple-500",
+        "text": "text-purple-950",
+        "badge": "bg-purple-600"
+      }
+    },
+    {
+      "code": "1453",
+      "title": "تخريج الفروع على الأصول",
+      "enabled": false,
+      "expanded": false,
+      "pinnedCrn": null,
+      "excludedCrns": [],
+      "sections": [
+        {
+          "crn": "23778",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "T",
+              "startMin": 560,
+              "endMin": 610
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23222",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "T",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23444",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "R",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "R",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "R",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23611",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "R",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "R",
+              "startMin": 560,
+              "endMin": 610
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23941",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "T",
+              "startMin": 560,
+              "endMin": 610
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23942",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "T",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23292",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "R",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "R",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23943",
+          "section": "",
+          "instructor": "",
+          "status": "55 من 55 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "R",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "R",
+              "startMin": 560,
+              "endMin": 610
+            }
+          ],
+          "finals": [
+            {
+              "day": "U",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23944",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 505,
+              "endMin": 555
+            },
+            {
+              "day": "T",
+              "startMin": 560,
+              "endMin": 610
+            }
+          ],
+          "finals": [
+            {
+              "day": "M",
+              "date": "",
+              "startMin": 630,
+              "endMin": 750
+            }
+          ]
+        },
+        {
+          "crn": "23945",
+          "section": "",
+          "instructor": "",
+          "status": "45 من 45 هو عدد المقاعد المتبقي.",
+          "isClosed": false,
+          "meetings": [
+            {
+              "day": "T",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "T",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "T",
+              "date": "",
+              "startMin": 1140,
+              "endMin": 1260
+            }
+          ]
+        },
+        {
+          "crn": "23946",
+          "section": "",
+          "instructor": "",
+          "status": "40 من 40 هو عدد المقاعد المتبقي.",
+          "isClosed": true,
+          "meetings": [
+            {
+              "day": "R",
+              "startMin": 615,
+              "endMin": 665
+            },
+            {
+              "day": "R",
+              "startMin": 670,
+              "endMin": 720
+            }
+          ],
+          "finals": [
+            {
+              "day": "W",
+              "date": "",
+              "startMin": 1140,
+              "endMin": 1260
+            }
+          ]
+        }
+      ],
+      "color": {
+        "bg": "bg-teal-50",
+        "border": "border-teal-500",
+        "text": "text-teal-950",
+        "badge": "bg-teal-600"
+      }
+    }
+  ],
+  "offDays": [],
+  "minTime": "420",
+  "maxTime": "780",
+  "sortBy": "early",
+  "excludeClosed": false,
+  "preventSameDayExams": true,
+  "currentScheduleIdx": 10
+}

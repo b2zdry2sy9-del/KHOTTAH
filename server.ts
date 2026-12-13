@@ -1,0 +1,404 @@
+import 'dotenv/config';
+import express from 'express';
+import type { Request, Response } from 'express';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import { GoogleGenAI, Type } from '@google/genai';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const PORT = Number(process.env.PORT) || 3000;
+const GEMINI_MODEL = 'gemini-4-hydrogen';
+
+function getAiClient(): GoogleGenAI {
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  if (!apiKey) {
+    throw new Error('مفتاح Gemini API غير مضبوط في إعدادات الخادم (GEMINI_API_KEY).');
+  }
+  return new GoogleGenAI({
+    apiKey,
+    httpOptions: {
+      headers: {
+        'User-Agent': 'aistudio-build',
+      },
+    },
+  });
+}
+
+function handleAiError(res: Response, err: unknown) {
+  console.error('[Gemini API Error]', err);
+  const message =
+    err instanceof Error ? err.message : 'حدث خطأ غير متوقع أثناء الاتصال بالذكاء الاصطناعي.';
+
+  if (message.includes('GEMINI_API_KEY')) {
+    return res.status(503).json({ error: message });
+  }
+  if (message.includes('API_KEY_INVALID') || message.includes('PERMISSION_DENIED')) {
+    return res.status(401).json({
+      error: 'مفتاح Gemini API غير صالح أو لا يملك الصلاحية. يرجى التحقق من Settings > Secrets.',
+    });
+  }
+  if (message.includes('RESOURCE_EXHAUSTED') || message.includes('429')) {
+    return res.status(429).json({
+      error: 'تم تجاوز حد الطلبات مؤقتاً. يرجى المحاولة بعد قليل.',
+    });
+  }
+  return res.status(500).json({
+    error: `تعذر إتمام طلب الذكاء الاصطناعي: ${message}`,
+  });
+}
+
+async function createServer() {
+  const app = express();
+  app.use(express.json({ limit: '25mb' }));
+
+  // 1. AI Schedule Assistant: Colloquial Arabic -> Structured Schedule Constraints
+  app.post('/api/ai/parse-preferences', async (req: Request, res: Response) => {
+    try {
+      const { prompt, currentState } = req.body as {
+        prompt?: string;
+        currentState?: {
+          offDays?: string[];
+          minTime?: string;
+          maxTime?: string;
+          sortBy?: string;
+          excludeClosed?: boolean;
+          preventSameDayExams?: boolean;
+        };
+      };
+
+      if (!prompt || !prompt.trim()) {
+        return res.status(400).json({ error: 'يرجى كتابة رغبتك في الجدول أولاً.' });
+      }
+
+      const ai = getAiClient();
+      const response = await ai.models.generateContent({
+        model: GEMINI_MODEL,
+        contents: `طلب الطالب: "${prompt.trim()}"
+
+الإعدادات الحالية للجدول:
+${JSON.stringify(currentState ?? {}, null, 2)}`,
+        config: {
+          systemInstruction: `أنت مساعد ذكي متخصص في بناء الجداول الجامعية للطلاب في نظام بانر (Banner).
+مهمتك تحليل طلب الطالب المكتوب باللهجة العامية السعودية/الخليجية أو العربية، وتحويله إلى إعدادات وقيود دقيقة بصيغة JSON.
+
+قواعد التحويل المهمة:
+1. رموز الأيام (offDays):
+   - الأحد = "U"
+   - الاثنين = "M"
+   - الثلاثاء = "T"
+   - الأربعاء = "W"
+   - الخميس = "R"
+   - إذا طلب الطالب يوماً أوف (مثلاً "أبي الخميس أوف" أو "أوف الأحد والأربعاء")، ضعه في offDays.
+   - إذا طلب إلغاء أوف يوم معين أو قال "بدون أوف"، فعدّل offDays وفقاً لذلك.
+   - إذا لم يذكر الأيام في طلبه، حافظ على offDays الحالية.
+2. الأوقات (minTime و maxTime بالدقائق من منتصف الليل كنص رقمي):
+   - 7:00 صباحاً = "420"
+   - 8:00 صباحاً = "480"
+   - 9:00 صباحاً = "540"
+   - 10:00 صباحاً = "600"
+   - 11:00 صباحاً = "660"
+   - 12:00 ظهراً = "720"
+   - 1:00 ظهراً = "780"
+   - 2:00 ظهراً = "840"
+   - 3:00 عصراً = "900"
+   - 4:00 عصراً = "960"
+   - 5:00 مساءً = "1020"
+   - 6:00 مساءً = "1080"
+   - 8:00 مساءً = "1200"
+   - 10:00 مساءً = "1320"
+   - مثال: "دوامي يبدأ بعد 9" -> minTime = "540". "أخلص قبل 2" -> maxTime = "840". "دوام صباحي" -> minTime = "420", maxTime = "780". "دوام مسائي" -> minTime = "780", maxTime = "1320".
+   - يجب أن يكون minTime بين "420" و "1260"، و maxTime بين "480" و "1320"، وأن يكون maxTime أكبر من minTime. إذا لم يُذكر وقت محدد، حافظ على القيمة الحالية.
+3. الشعب المغلقة (excludeClosed):
+   - "فقط الشعب المفتوحة" / "شيل المغلقة" / "استبعد المغلقة" -> true
+   - "عادي مغلقة" / "اعرض المغلقة" / "فعّل الشعب المغلقة" -> false
+   - إن لم يُذكر، حافظ على القيمة الحالية.
+4. تعارض يوم الاختبار النهائي (preventSameDayExams):
+   - "لا تحط اختبارين بنفس اليوم" / "امنع تعارض الفاينل" -> true
+   - "عادي اختبارين بنفس اليوم" / "اسمح باختبارين بنفس اليوم" -> false
+   - إن لم يُذكر، حافظ على القيمة الحالية.
+5. الترتيب والتفضيلات (sortBy و preferences):
+   - "أخلص بدري" / "انتهاء مبكر" / "صباحي" -> sortBy = "early", preferEarly = true
+   - "أبدأ متأخر" / "ما أبي قومة بدري" -> sortBy = "late", preferLate = true
+   - "بدون فراغات" / "محاضرات متتالية" / "بدون بريكات" / "مضغوط" -> sortBy = "compact", preferCompact = true
+   - "أقل أيام" / "أكبر عدد أوفات" -> sortBy = "days", preferFewerDays = true
+6. explanation: اكتب رسالة قصيرة وواضحة بالعربية (جملة إلى جملتين) تلخص ما تم تطبيقه فعلياً على الجدول.`,
+          responseMimeType: 'application/json',
+          responseSchema: {
+            type: Type.OBJECT,
+            properties: {
+              offDays: {
+                type: Type.ARRAY,
+                items: { type: Type.STRING },
+                description: 'مصفوفة رموز أيام الإجازة من: U, M, T, W, R',
+              },
+              minTime: {
+                type: Type.STRING,
+                description: 'بداية الدوام بالدقائق كنص بين 420 و 1260',
+              },
+              maxTime: {
+                type: Type.STRING,
+                description: 'نهاية الدوام بالدقائق كنص بين 480 و 1320',
+              },
+              excludeClosed: {
+                type: Type.BOOLEAN,
+                description: 'استبعاد الشعب المغلقة',
+              },
+              preventSameDayExams: {
+                type: Type.BOOLEAN,
+                description: 'منع اختبارين نهائيين في نفس اليوم',
+              },
+              sortBy: {
+                type: Type.STRING,
+                description: 'أحد القيم: early, late, compact, days',
+              },
+              preferences: {
+                type: Type.OBJECT,
+                properties: {
+                  preferEarly: { type: Type.BOOLEAN },
+                  preferLate: { type: Type.BOOLEAN },
+                  preferCompact: { type: Type.BOOLEAN },
+                  preferFewerDays: { type: Type.BOOLEAN },
+                },
+              },
+              explanation: {
+                type: Type.STRING,
+                description: 'ملخص قصير باللغة العربية يوضح التعديلات التي طُبّقت',
+              },
+            },
+            required: [
+              'offDays',
+              'minTime',
+              'maxTime',
+              'excludeClosed',
+              'preventSameDayExams',
+              'sortBy',
+              'preferences',
+              'explanation',
+            ],
+          },
+        },
+      });
+
+      const parsed = JSON.parse((response.text ?? '{}').trim());
+      return res.json(parsed);
+    } catch (err) {
+      return handleAiError(res, err);
+    }
+  });
+
+  // 2. Smart Conflict Explainer
+  app.post('/api/ai/explain-conflict', async (req: Request, res: Response) => {
+    try {
+      const { courses, constraints } = req.body as {
+        courses?: unknown[];
+        constraints?: Record<string, unknown>;
+      };
+
+      if (!Array.isArray(courses) || courses.length === 0) {
+        return res.status(400).json({ error: 'لا توجد مقررات مفعلة لتحليل التعارض.' });
+      }
+
+      const ai = getAiClient();
+      const response = await ai.models.generateContent({
+        model: GEMINI_MODEL,
+        contents: `القيود الحالية:
+${JSON.stringify(constraints ?? {}, null, 2)}
+
+المقررات المفعلة وشعبها (الأوقات بالدقائق من منتصف الليل؛ الأيام: U=الأحد, M=الاثنين, T=الثلاثاء, W=الأربعاء, R=الخميس):
+${JSON.stringify(courses, null, 2)}`,
+        config: {
+          systemInstruction: `أنت مستشار أكاديمي ذكي متخصص في حل تعارضات الجداول الجامعية لنظام بانر.
+نتيجة توليد الجداول كانت (0) أي لا يوجد أي توليفة خالية من التعارض في ظل القيود الحالية.
+
+حلّل البيانات بدقة شديدة (تحقق من:
+- هل كل شعب مقرر معين مستبعدة بسبب أيام الأوف offDays أو نطاق الوقت minTime..maxTime أو استبعاد الشعب المغلقة excludeClosed أو التثبيت pinnedCrn؟
+- هل هناك تعارض مباشر في أوقات المحاضرات بين مقررين أو أكثر؟
+- هل هناك تعارض في أوقات الاختبارات النهائية أو تكرار الاختبار النهائي في نفس اليوم مع تفعيل preventSameDayExams؟)
+
+قدّم تحليلاً واضحاً ومبسطاً باللغة العربية مع اقتراحات عملية قابلة للتطبيق مباشرة.
+أنواع actionType المتاحة للاقتراحات:
+- "remove_off_day": لإلغاء يوم أوف محدد، ضع رمز اليوم (U أو M أو T أو W أو R) في actionValue.
+- "include_closed": لتفعيل الشعب المغلقة (excludeClosed = false)، ضع "false" في actionValue.
+- "widen_time": لتوسيع نطاق الوقت، ضع "min,max" بالدقائق في actionValue مثل "420,1320".
+- "allow_same_day_exams": للسماح باختبارين في نفس اليوم، ضع "false" في actionValue.
+- "unpin_section": لإلغاء تثبيت شعبة مقرر معين، ضع رمز المقرر (course.code) في actionValue.
+- "disable_course": لتعطيل مقرر مسبب للتعارض مؤقتاً، ضع رمز المقرر (course.code) في actionValue.
+- "info": لنصيحة عامة بدون زر تطبيق آلي (ضع "" في actionValue).`,
+          responseMimeType: 'application/json',
+          responseSchema: {
+            type: Type.OBJECT,
+            properties: {
+              summary: {
+                type: Type.STRING,
+                description: 'ملخص واضح ومباشر بالعربية لسبب عدم وجود جداول متوافقة',
+              },
+              causes: {
+                type: Type.ARRAY,
+                items: {
+                  type: Type.OBJECT,
+                  properties: {
+                    title: { type: Type.STRING },
+                    detail: { type: Type.STRING },
+                    involvedCourses: {
+                      type: Type.ARRAY,
+                      items: { type: Type.STRING },
+                    },
+                  },
+                  required: ['title', 'detail', 'involvedCourses'],
+                },
+              },
+              suggestions: {
+                type: Type.ARRAY,
+                items: {
+                  type: Type.OBJECT,
+                  properties: {
+                    label: { type: Type.STRING },
+                    description: { type: Type.STRING },
+                    actionType: { type: Type.STRING },
+                    actionValue: { type: Type.STRING },
+                  },
+                  required: ['label', 'description', 'actionType', 'actionValue'],
+                },
+              },
+            },
+            required: ['summary', 'causes', 'suggestions'],
+          },
+        },
+      });
+
+      const parsed = JSON.parse((response.text ?? '{}').trim());
+      return res.json(parsed);
+    } catch (err) {
+      return handleAiError(res, err);
+    }
+  });
+
+  // 3. Smart Vision / PDF Banner Extractor
+  app.post('/api/ai/extract-banner', async (req: Request, res: Response) => {
+    try {
+      const { fileBase64, mimeType } = req.body as {
+        fileBase64?: string;
+        mimeType?: string;
+      };
+
+      if (!fileBase64 || !mimeType) {
+        return res.status(400).json({ error: 'يرجى إرفاق صورة أو ملف PDF صحيح.' });
+      }
+
+      const allowedMime = [
+        'image/png',
+        'image/jpeg',
+        'image/jpg',
+        'image/webp',
+        'application/pdf',
+      ];
+      if (!allowedMime.includes(mimeType)) {
+        return res.status(400).json({
+          error: 'صيغة الملف غير مدعومة. الصيغ المدعومة: PNG, JPG, WEBP, PDF.',
+        });
+      }
+
+      const ai = getAiClient();
+      const response = await ai.models.generateContent({
+        model: GEMINI_MODEL,
+        contents: {
+          parts: [
+            {
+              inlineData: {
+                mimeType,
+                data: fileBase64,
+              },
+            },
+            {
+              text: `استخرج جميع الشعب الدراسية والمحاضرات والاختبارات النهائية الظاهرة في هذه الصورة أو ملف PDF (من نظام بانر الجامعي أو جدول اختبارات) وحوّلها بدقة إلى قائمة JSON.
+
+قواعد مهمة للاستخراج:
+1. crn: الرقم المرجعي للشعبة (مثل "23322"). إذا لم يظهر رقم مرجعي واضح، استنتجه من رقم الشعبة أو أنشئ معرفاً فريداً قصيراً.
+2. course: رمز المقرر (مثل "1358" أو "CS101").
+3. title: اسم المقرر بالعربية أو الإنجليزية كما يظهر.
+4. section: رقم الشعبة (إن وجد، وإلا "").
+5. instructor: اسم المحاضر (إن وجد، وإلا "").
+6. status: حالة الشعبة أو المقاعد المتبقية (مثل "مفتوحة" أو "مغلقة" أو النص الظاهر للمقاعد).
+7. isClosed: true إذا كانت الشعبة مغلقة أو مكتملة المقاعد (0 متبقي / Closed / مغلقة)، و false إذا كانت مفتوحة.
+8. meetings: مصفوفة تحتوي على كل أوقات المحاضرات (type: "CLASS") وأوقات الاختبار النهائي (type: "FINAL").
+   - day: رمز اليوم بحرف واحد فقط:
+     الأحد = "U", الاثنين = "M", الثلاثاء = "T", الأربعاء = "W", الخميس = "R", السبت = "S".
+     (إذا كان اليوم مكتوباً كأكثر من حرف مثل "UM" أو "الأحد والثلاثاء"، أنشئ عنصر meeting منفصلاً لكل يوم!).
+   - date: تاريخ الاختبار إن وجد (للنوع FINAL)، وإلا "".
+   - startMin و endMin: الوقت بالدقائق من منتصف الليل (أعداد صحيحة):
+     مثال: 08:00 ص = 480، 08:50 ص = 530، 12:00 م = 720، 01:00 م = 780، 07:00 م = 1140.
+   - تأكد من تحويل نظام 12 ساعة (AM/PM أو ص/م) بشكل صحيح إلى دقائق من منتصف الليل.`,
+            },
+          ],
+        },
+        config: {
+          responseMimeType: 'application/json',
+          responseSchema: {
+            type: Type.ARRAY,
+            items: {
+              type: Type.OBJECT,
+              properties: {
+                crn: { type: Type.STRING },
+                course: { type: Type.STRING },
+                title: { type: Type.STRING },
+                section: { type: Type.STRING },
+                instructor: { type: Type.STRING },
+                status: { type: Type.STRING },
+                isClosed: { type: Type.BOOLEAN },
+                meetings: {
+                  type: Type.ARRAY,
+                  items: {
+                    type: Type.OBJECT,
+                    properties: {
+                      type: { type: Type.STRING },
+                      day: { type: Type.STRING },
+                      date: { type: Type.STRING },
+                      startMin: { type: Type.INTEGER },
+                      endMin: { type: Type.INTEGER },
+                    },
+                    required: ['type', 'day', 'startMin', 'endMin'],
+                  },
+                },
+              },
+              required: ['crn', 'course', 'title', 'meetings'],
+            },
+          },
+        },
+      });
+
+      const parsed = JSON.parse((response.text ?? '[]').trim());
+      return res.json({ sections: Array.isArray(parsed) ? parsed : [] });
+    } catch (err) {
+      return handleAiError(res, err);
+    }
+  });
+
+  if (process.env.NODE_ENV !== 'production') {
+    const { createServer: createViteServer } = await import('vite');
+    const vite = await createViteServer({
+      server: { middlewareMode: true },
+      appType: 'spa',
+    });
+    app.use(vite.middlewares);
+  } else {
+    const distPath = path.resolve(__dirname, 'dist');
+    if (fs.existsSync(distPath)) {
+      app.use(express.static(distPath));
+      app.get('*', (_req, res) => {
+        res.sendFile(path.join(distPath, 'index.html'));
+      });
+    }
+  }
+
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Server listening on http://localhost:${PORT}`);
+  });
+}
+
+createServer().catch((err) => {
+  console.error('Failed to start server:', err);
+  process.exit(1);
+});
