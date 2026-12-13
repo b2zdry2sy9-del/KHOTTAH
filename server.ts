@@ -35,9 +35,17 @@ function handleAiError(res: Response, err: unknown) {
   if (message.includes('GEMINI_API_KEY')) {
     return res.status(503).json({ error: message });
   }
-  if (message.includes('API_KEY_INVALID') || message.includes('PERMISSION_DENIED')) {
+  if (
+    message.includes('API_KEY_INVALID') ||
+    message.includes('PERMISSION_DENIED') ||
+    message.includes('UNAUTHENTICATED') ||
+    message.includes('ACCESS_TOKEN_TYPE_UNSUPPORTED') ||
+    message.includes('API key not valid') ||
+    message.includes('"code":401')
+  ) {
     return res.status(401).json({
-      error: 'مفتاح Gemini API غير صالح أو لا يملك الصلاحية. يرجى التحقق من Settings > Secrets.',
+      error:
+        'مفتاح Gemini API غير صالح أو غير مفعّل. يرجى التحقق من المفتاح أو إعادة اختياره من لوحة Settings > Secrets.',
     });
   }
   if (message.includes('RESOURCE_EXHAUSTED') || message.includes('429')) {
