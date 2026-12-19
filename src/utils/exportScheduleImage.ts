@@ -74,6 +74,34 @@ const HEX_PALETTE: Record<string, HexColorSet> = {
     text: '#431407',
     subText: '#9A3412',
   },
+  'bg-cyan-50 dark:bg-cyan-950/60': {
+    bg: '#ECFEFF',
+    border: '#67E8F9',
+    accent: '#0891B2',
+    text: '#083344',
+    subText: '#155E75',
+  },
+  'bg-pink-50 dark:bg-pink-950/60': {
+    bg: '#FDF2F8',
+    border: '#F9A8D4',
+    accent: '#DB2777',
+    text: '#500724',
+    subText: '#9D174D',
+  },
+  'bg-lime-50 dark:bg-lime-950/60': {
+    bg: '#F7FEE7',
+    border: '#BEF264',
+    accent: '#65A30D',
+    text: '#1A2E05',
+    subText: '#3F6212',
+  },
+  'bg-violet-50 dark:bg-violet-950/60': {
+    bg: '#F5F3FF',
+    border: '#C4B5FD',
+    accent: '#7C3AED',
+    text: '#2E1065',
+    subText: '#5B21B6',
+  },
 };
 
 function getHexColors(color: CourseColor): HexColorSet {

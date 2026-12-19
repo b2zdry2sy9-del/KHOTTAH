@@ -142,10 +142,35 @@ export const COURSE_PALETTE: CourseColor[] = [
     text: 'text-orange-950 dark:text-orange-100',
     badge: 'bg-orange-500 dark:bg-orange-500',
   },
+  {
+    bg: 'bg-cyan-50 dark:bg-cyan-950/60',
+    border: 'border-cyan-500 dark:border-cyan-400',
+    text: 'text-cyan-950 dark:text-cyan-100',
+    badge: 'bg-cyan-600 dark:bg-cyan-500',
+  },
+  {
+    bg: 'bg-pink-50 dark:bg-pink-950/60',
+    border: 'border-pink-500 dark:border-pink-400',
+    text: 'text-pink-950 dark:text-pink-100',
+    badge: 'bg-pink-600 dark:bg-pink-500',
+  },
+  {
+    bg: 'bg-lime-50 dark:bg-lime-950/60',
+    border: 'border-lime-600 dark:border-lime-400',
+    text: 'text-lime-950 dark:text-lime-100',
+    badge: 'bg-lime-600 dark:bg-lime-500',
+  },
+  {
+    bg: 'bg-violet-50 dark:bg-violet-950/60',
+    border: 'border-violet-500 dark:border-violet-400',
+    text: 'text-violet-950 dark:text-violet-100',
+    badge: 'bg-violet-600 dark:bg-violet-500',
+  },
 ];
 
-// Map legacy light-only colors in DEFAULT_COURSE_BANK to dual-theme safe classes at render time
+// Map both legacy light-only colors and full COURSE_PALETTE entries cleanly
 export function resolveColorClasses(color: CourseColor): CourseColor {
+  const baseBg = (color?.bg || '').trim().split(/\s+/)[0];
   const map: Record<string, CourseColor> = {
     'bg-indigo-50': COURSE_PALETTE[0],
     'bg-emerald-50': COURSE_PALETTE[1],
@@ -155,8 +180,29 @@ export function resolveColorClasses(color: CourseColor): CourseColor {
     'bg-purple-50': COURSE_PALETTE[5],
     'bg-teal-50': COURSE_PALETTE[6],
     'bg-orange-50': COURSE_PALETTE[7],
+    'bg-cyan-50': COURSE_PALETTE[8],
+    'bg-pink-50': COURSE_PALETTE[9],
+    'bg-lime-50': COURSE_PALETTE[10],
+    'bg-violet-50': COURSE_PALETTE[11],
   };
-  return map[color.bg] ?? COURSE_PALETTE[0];
+  return map[baseBg] ?? COURSE_PALETTE[0];
+}
+
+export function ensureDistinctCourseColors<T extends { color: CourseColor }>(
+  list: T[]
+): T[] {
+  const usedBg = new Set<string>();
+  return list.map((item) => {
+    const resolved = resolveColorClasses(item.color);
+    if (!usedBg.has(resolved.bg)) {
+      usedBg.add(resolved.bg);
+      return resolved.bg === item.color?.bg ? item : { ...item, color: resolved };
+    }
+    const nextUnused = COURSE_PALETTE.find((c) => !usedBg.has(c.bg));
+    const chosen = nextUnused ?? COURSE_PALETTE[usedBg.size % COURSE_PALETTE.length];
+    usedBg.add(chosen.bg);
+    return { ...item, color: chosen };
+  });
 }
 
 export function formatMinutes(totalMin: number): string {
@@ -201,6 +247,47 @@ export function formatReadableDate(dateStr: string): string {
   const [y, m, d] = parts;
   const monthName = ARABIC_MONTH_NAMES[m];
   return monthName ? `${d} ${monthName} ${y}` : dateStr.replace(/-/g, '/');
+}
+
+export function getDaysUntilExam(
+  dateStr?: string,
+  referenceDate: Date = new Date()
+): number | null {
+  if (!dateStr) return null;
+  const parts = dateStr.trim().split('-').map(Number);
+  if (parts.length !== 3 || parts.some((n) => !Number.isFinite(n))) {
+    return null;
+  }
+  const [y, m, d] = parts;
+  const examDay = new Date(y, m - 1, d);
+  if (
+    examDay.getFullYear() !== y ||
+    examDay.getMonth() !== m - 1 ||
+    examDay.getDate() !== d
+  ) {
+    return null;
+  }
+  const today = new Date(
+    referenceDate.getFullYear(),
+    referenceDate.getMonth(),
+    referenceDate.getDate()
+  );
+  const diffMs = examDay.getTime() - today.getTime();
+  return Math.round(diffMs / (1000 * 60 * 60 * 24));
+}
+
+export function formatDaysRemaining(days: number | null): string {
+  if (days === null) return 'التاريخ غير محدد';
+  if (days === 0) return 'اليوم';
+  if (days === 1) return 'متبقي يوم واحد (غداً)';
+  if (days === 2) return 'متبقي يومان';
+  if (days >= 3 && days <= 10) return `متبقي ${days} أيام`;
+  if (days > 10) return `متبقي ${days} يوماً`;
+  const ago = Math.abs(days);
+  if (ago === 1) return 'انتهى قبل يوم';
+  if (ago === 2) return 'انتهى قبل يومين';
+  if (ago <= 10) return `انتهى قبل ${ago} أيام`;
+  return `انتهى قبل ${ago} يوماً`;
 }
 
 export interface SeatInfo {
@@ -466,7 +553,7 @@ export function generateSchedules(
   courses: Course[],
   options: GenerateOptions
 ): { schedules: GeneratedSchedule[]; truncated: boolean } {
-  const enabledCourses = courses.filter((c) => c.enabled);
+  const enabledCourses = ensureDistinctCourseColors(courses.filter((c) => c.enabled));
   if (enabledCourses.length === 0) {
     return { schedules: [], truncated: false };
   }
@@ -566,14 +653,17 @@ export function generateSchedules(
   // Order most constrained courses first for faster pruning
   candidateLists.sort((a, b) => a.candidates.length - b.candidates.length);
 
-  const MAX_FOUND = 2500;
+  const MAX_FOUND = 8000;
+  const MAX_VISITS = 80000;
   const rawSolutions: GeneratedScheduleItem[][] = [];
   let truncated = false;
+  let visits = 0;
 
   const chosen: GeneratedScheduleItem[] = [];
 
   function backtrack(idx: number) {
-    if (rawSolutions.length >= MAX_FOUND) {
+    visits++;
+    if (rawSolutions.length >= MAX_FOUND || visits >= MAX_VISITS) {
       truncated = true;
       return;
     }
@@ -608,7 +698,7 @@ export function generateSchedules(
       backtrack(idx + 1);
       chosen.pop();
 
-      if (rawSolutions.length >= MAX_FOUND) {
+      if (rawSolutions.length >= MAX_FOUND || visits >= MAX_VISITS) {
         truncated = true;
         return;
       }
@@ -674,6 +764,8 @@ export function isScheduleCompatible(
 
   const courseByKey = new Map(enabledCourses.map((c) => [getCourseKey(c), c]));
 
+  const resolvedSections: Section[] = [];
+
   for (let i = 0; i < schedule.items.length; i++) {
     const item = schedule.items[i];
     const key = getCourseKey({ code: item.courseCode, title: item.courseTitle });
@@ -698,15 +790,18 @@ export function isScheduleCompatible(
       if (m.startMin < options.minTime || m.endMin > options.maxTime) return false;
     }
 
-    for (let j = i + 1; j < schedule.items.length; j++) {
-      const other = schedule.items[j];
-      if (meetingsConflict(liveSection.meetings, other.section.meetings)) {
+    resolvedSections.push(liveSection);
+  }
+
+  for (let i = 0; i < resolvedSections.length; i++) {
+    for (let j = i + 1; j < resolvedSections.length; j++) {
+      if (meetingsConflict(resolvedSections[i].meetings, resolvedSections[j].meetings)) {
         return false;
       }
       if (
         finalsConflict(
-          liveSection.finals,
-          other.section.finals,
+          resolvedSections[i].finals,
+          resolvedSections[j].finals,
           options.preventSameDayExams
         )
       ) {
@@ -1072,6 +1167,5 @@ export const BANNER_SCRAPER_SNIPPET = `(() => {
   const rows = [...document.querySelectorAll('table.datadisplaytable tr')];
   const out = [];
   // انسخ مخرجات بانر أو الصق جدول الشعب هنا أو استخدم الاستيراد بالصورة/PDF
-  console.log('Rows detected:', rows.length);
-  return JSON.stringify(out);
+  return JSON.stringify({ detectedRows: rows.length, sections: out });
 })();`;

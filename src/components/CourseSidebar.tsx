@@ -18,11 +18,13 @@ import {
 import type {
   BankCourse,
   Course,
+  CourseColor,
   DayCode,
   FinalExam,
   SortBy,
 } from '../types/schedule';
 import {
+  COURSE_PALETTE,
   WEEK_DAYS,
   dayCodeFromDate,
   dayLabel,
@@ -68,6 +70,7 @@ interface CourseSidebarProps {
     courseKey: string,
     instructor: string | null
   ) => void;
+  onChangeCourseColor?: (courseKey: string, color: CourseColor) => void;
   isOwnerMode?: boolean;
 }
 
@@ -101,6 +104,7 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
   onOpenCatalog,
   onUpdateSectionFinal,
   onSetPreferredInstructor,
+  onChangeCourseColor,
   isOwnerMode = false,
 }) => {
   const [constraintsOpenMobile, setConstraintsOpenMobile] = useState(true);
@@ -117,6 +121,13 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
   const selectedCourse = selectedCourseKey
     ? courses.find((c) => getCourseKey(c) === selectedCourseKey) ?? null
     : null;
+
+  React.useEffect(() => {
+    if (selectedCourseKey && !selectedCourse) {
+      setSelectedCourseKey(null);
+      setEditingFinalKey(null);
+    }
+  }, [selectedCourseKey, selectedCourse]);
 
   return (
     <aside className="no-print order-2 lg:order-1 w-full lg:w-[368px] shrink-0 space-y-4">
@@ -415,6 +426,32 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
                           <span>المفتوحة فقط</span>
                         </label>
                       )}
+                    </div>
+                  )}
+
+                  {onChangeCourseColor && (
+                    <div className="flex items-center justify-between gap-2 pt-1 border-t border-slate-200/70 dark:border-slate-800/80">
+                      <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 shrink-0">
+                        لون المقرر:
+                      </span>
+                      <div className="flex flex-wrap items-center gap-1">
+                        {COURSE_PALETTE.map((swatch, sIdx) => {
+                          const active = colors.bg === swatch.bg;
+                          return (
+                            <button
+                              key={swatch.bg}
+                              type="button"
+                              onClick={() => onChangeCourseColor(cKey, swatch)}
+                              aria-label={`اختيار لون ${sIdx + 1}`}
+                              className={`w-4 h-4 rounded-sm ${swatch.badge} transition-transform cursor-pointer ${
+                                active
+                                  ? 'ring-2 ring-offset-1 ring-slate-900 dark:ring-white dark:ring-offset-slate-950 scale-110'
+                                  : 'opacity-75 hover:opacity-100 hover:scale-105'
+                              }`}
+                            />
+                          );
+                        })}
+                      </div>
                     </div>
                   )}
                 </div>

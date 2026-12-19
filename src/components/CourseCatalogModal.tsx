@@ -407,7 +407,6 @@ export const CourseCatalogModal: React.FC<CourseCatalogModalProps> = ({
                     type="text"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    autoFocus
                     placeholder="ابحث باسم المقرر، الرمز، اسم المحاضر، أو الرقم المرجعي (CRN)..."
                     className="w-full h-10 pr-10 pl-9 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500"
                   />
@@ -601,17 +600,20 @@ export const CourseCatalogModal: React.FC<CourseCatalogModalProps> = ({
                             </span>
                             <ChevronLeft className="w-3.5 h-3.5" />
                           </button>
-                          {course.sections[0]?.finals[0] && (
-                            <span className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
-                              فاينل:{' '}
-                              {dayLabel(course.sections[0].finals[0].day)}
-                              {course.sections[0].finals[0].date
-                                ? ` · ${formatReadableDate(
-                                    course.sections[0].finals[0].date
-                                  )}`
-                                : ''}
-                            </span>
-                          )}
+                          {(() => {
+                            const sampleFinal = course.sections.find(
+                              (s) => s.finals[0]
+                            )?.finals[0];
+                            if (!sampleFinal) return null;
+                            return (
+                              <span className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
+                                فاينل: {dayLabel(sampleFinal.day)}
+                                {sampleFinal.date
+                                  ? ` · ${formatReadableDate(sampleFinal.date)}`
+                                  : ''}
+                              </span>
+                            );
+                          })()}
                         </div>
                       </div>
                     );

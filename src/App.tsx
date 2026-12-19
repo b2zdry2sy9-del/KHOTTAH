@@ -29,6 +29,7 @@ import type {
   BankCourse,
   ConflictSuggestion,
   Course,
+  CourseColor,
   DayCode,
   FinalExam,
   GeneratedSchedule,
@@ -38,6 +39,7 @@ import type {
 import {
   autoFitCoursesFromBank,
   dayLabel,
+  ensureDistinctCourseColors,
   findMatchingInstructorName,
   formatMinutes,
   formatReadableDate,
@@ -199,7 +201,9 @@ function loadInitialState(): PersistedState {
       const parsed = JSON.parse(raw) as Partial<PersistedState>;
       if (Array.isArray(parsed.courseBank) && Array.isArray(parsed.courses)) {
         const syncedBank = syncWithDefaultBank(parsed.courseBank, true);
-        const syncedCourses = syncWithDefaultBank(parsed.courses, false);
+        const syncedCourses = ensureDistinctCourseColors(
+          syncWithDefaultBank(parsed.courses, false)
+        );
         return {
           courseBank: syncedBank,
           courses: syncedCourses,
@@ -217,7 +221,10 @@ function loadInitialState(): PersistedState {
               ? parsed.mergeIdenticalSections
               : true,
           favoriteSchedules: Array.isArray(parsed.favoriteSchedules)
-            ? parsed.favoriteSchedules
+            ? parsed.favoriteSchedules.map((fav) => ({
+                ...fav,
+                items: ensureDistinctCourseColors(fav.items),
+              }))
             : [],
           currentScheduleIdx: Number(parsed.currentScheduleIdx) || 0,
           darkMode: Boolean(parsed.darkMode),
@@ -297,6 +304,7 @@ export default function App() {
     crn: string;
     courseTitle: string;
   } | null>(null);
+  const [actionNotice, setActionNotice] = useState<string | null>(null);
   const [ownerToken, setOwnerToken] = useState<string | null>(null);
   const [isOwnerUnlockOpen, setIsOwnerUnlockOpen] = useState(false);
 
@@ -397,11 +405,26 @@ export default function App() {
     ]
   );
 
-  // Sync saved favorite schedules with live schedule objects when present in current results
+  // Sync saved favorite schedules with live schedule objects and current course colors
   const resolvedFavorites = useMemo(() => {
     const byId = new Map(schedules.map((s) => [s.id, s]));
-    return favoriteSchedules.map((fav) => byId.get(fav.id) ?? fav);
-  }, [favoriteSchedules, schedules]);
+    const colorByKey = new Map(
+      courses.map((c) => [getCourseKey(c), resolveColorClasses(c.color)])
+    );
+    return favoriteSchedules.map((fav) => {
+      const live = byId.get(fav.id);
+      if (live) return live;
+      const syncedItems = fav.items.map((item) => {
+        const k = getCourseKey({ code: item.courseCode, title: item.courseTitle });
+        const activeColor = colorByKey.get(k);
+        return activeColor ? { ...item, color: activeColor } : item;
+      });
+      return {
+        ...fav,
+        items: ensureDistinctCourseColors(syncedItems),
+      };
+    });
+  }, [favoriteSchedules, schedules, courses]);
 
   const favoriteIdSet = useMemo(
     () => new Set(favoriteSchedules.map((f) => f.id)),
@@ -456,13 +479,18 @@ export default function App() {
   ]);
 
   const handleToggleFavoriteSchedule = (sched: GeneratedSchedule) => {
-    setFavoriteSchedules((prev) => {
-      const exists = prev.some((f) => f.id === sched.id);
-      if (exists) {
-        return prev.filter((f) => f.id !== sched.id);
+    const exists = favoriteSchedules.some((f) => f.id === sched.id);
+    if (exists) {
+      const next = favoriteSchedules.filter((f) => f.id !== sched.id);
+      setFavoriteSchedules(next);
+      if (next.length === 0 && scheduleFilter === 'favorites') {
+        setScheduleFilter('all');
       }
-      return [...prev, sched];
-    });
+      return;
+    }
+    setFavoriteSchedules((prev) =>
+      prev.some((f) => f.id === sched.id) ? prev : [...prev, sched]
+    );
   };
 
   useEffect(() => {
@@ -510,11 +538,21 @@ export default function App() {
     setCurrentScheduleIdx(0);
   };
 
+  const handleChangeCourseColor = (courseKey: string, color: CourseColor) => {
+    const resolved = resolveColorClasses(color);
+    setCourses((prev) =>
+      prev.map((c) => (getCourseKey(c) === courseKey ? { ...c, color: resolved } : c))
+    );
+    setCourseBank((prev) =>
+      prev.map((b) => (getCourseKey(b) === courseKey ? { ...b, color: resolved } : b))
+    );
+  };
+
   const handleAddCourseFromBank = (bankCourse: BankCourse) => {
     setCourses((prev) => {
       const targetKey = getCourseKey(bankCourse);
       if (prev.some((c) => getCourseKey(c) === targetKey)) return prev;
-      return [
+      return ensureDistinctCourseColors([
         ...prev,
         {
           ...bankCourse,
@@ -523,7 +561,7 @@ export default function App() {
           pinnedCrn: null,
           excludedCrns: [],
         },
-      ];
+      ]);
     });
     setCurrentScheduleIdx(0);
   };
@@ -704,7 +742,8 @@ export default function App() {
       setCopiedItemCrn(crn);
       setTimeout(() => setCopiedItemCrn(null), 1500);
     } catch {
-      // ignore clipboard restrictions
+      setActionNotice(`تعذر النسخ التلقائي للحافظة — انسخ الرقم يدوياً: ${crn}`);
+      setTimeout(() => setActionNotice(null), 4000);
     }
   };
 
@@ -986,6 +1025,26 @@ export default function App() {
           )
         );
         break;
+      case 'clear_excluded_crns':
+        setCourses((prev) =>
+          prev.map((c) =>
+            getCourseKey(c) === sug.actionValue ||
+            c.code === sug.actionValue
+              ? { ...c, excludedCrns: [] }
+              : c
+          )
+        );
+        break;
+      case 'clear_instructor':
+        setCourses((prev) =>
+          prev.map((c) =>
+            getCourseKey(c) === sug.actionValue ||
+            c.code === sug.actionValue
+              ? { ...c, preferredInstructor: null }
+              : c
+          )
+        );
+        break;
       case 'disable_course':
         setCourses((prev) =>
           prev.map((c) =>
@@ -1183,7 +1242,8 @@ export default function App() {
       setCopiedAllCrns(true);
       setTimeout(() => setCopiedAllCrns(false), 1800);
     } catch {
-      // ignore clipboard error
+      setActionNotice(`تعذر النسخ التلقائي للحافظة — أرقام الشعب: ${crns}`);
+      setTimeout(() => setActionNotice(null), 5000);
     }
   };
 
@@ -1194,13 +1254,15 @@ export default function App() {
       await exportScheduleToPng({
         schedule: currentSchedule,
         scheduleNumber: safeIdx + 1,
-        totalSchedules: schedules.length,
+        totalSchedules: displayedSchedules.length,
         offDays,
       });
       setImageExportState('saved');
       setTimeout(() => setImageExportState('idle'), 2000);
     } catch {
       setImageExportState('idle');
+      setActionNotice('تعذر إنشاء صورة الجدول على هذا المتصفح. جرّب استخدام زر الطباعة أو متصفحاً آخر.');
+      setTimeout(() => setActionNotice(null), 4500);
     }
   };
 
@@ -1231,7 +1293,7 @@ export default function App() {
         excludedCrns: [],
       }));
     if (demoCourses.length > 0) {
-      setCourses(demoCourses);
+      setCourses(ensureDistinctCourseColors(demoCourses));
       setCurrentScheduleIdx(0);
     }
   };
@@ -1489,6 +1551,7 @@ export default function App() {
           onOpenCatalog={() => setIsCatalogModalOpen(true)}
           onUpdateSectionFinal={handleUpdateSectionFinal}
           onSetPreferredInstructor={handleSetPreferredInstructor}
+          onChangeCourseColor={handleChangeCourseColor}
           isOwnerMode={isOwnerMode}
         />
 
@@ -1511,6 +1574,19 @@ export default function App() {
                 onApplyPreferences={handleApplyAiPreferences}
               />
             </Suspense>
+          )}
+
+          {actionNotice && (
+            <div className="no-print rounded-xl border border-amber-200 dark:border-amber-800/70 bg-amber-50/90 dark:bg-amber-950/50 px-4 py-2.5 flex items-center justify-between gap-2 text-xs text-amber-900 dark:text-amber-200">
+              <span>{actionNotice}</span>
+              <button
+                type="button"
+                onClick={() => setActionNotice(null)}
+                className="text-amber-700 dark:text-amber-300 font-semibold hover:underline shrink-0 cursor-pointer"
+              >
+                إغلاق
+              </button>
+            </div>
           )}
 
           {lastExcludedToast && (
@@ -1671,25 +1747,54 @@ export default function App() {
               </div>
             </div>
           ) : scheduleFilter === 'favorites' && resolvedFavorites.length === 0 ? (
-            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-center space-y-3">
-              <div className="w-11 h-11 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 text-amber-500 flex items-center justify-center mx-auto">
-                <Star className="w-5 h-5" />
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
+              <div className="border-b border-slate-200 dark:border-slate-800 px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-0.5 p-1 rounded-lg bg-slate-100 dark:bg-slate-800/80 tabular-nums">
+                  <button
+                    type="button"
+                    onClick={() => setScheduleFilter('all')}
+                    className="px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 whitespace-nowrap transition-colors cursor-pointer"
+                  >
+                    الكل ({schedules.length}
+                    {truncated ? '+' : ''})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setScheduleFilter('favorites')}
+                    className="px-2.5 py-1 rounded-md text-xs font-semibold bg-white dark:bg-slate-900 text-amber-700 dark:text-amber-300 shadow-xs inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
+                  >
+                    <Star className="w-3 h-3" />
+                    <span>المفضلة (0)</span>
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setScheduleFilter('all')}
+                  className="h-8 px-3 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer"
+                >
+                  العودة إلى كل الجداول
+                </button>
               </div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">
-                لا توجد جداول مفضلة بعد
-              </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto leading-relaxed">
-                اضغط على زر «تفضيل» بجانب أي جدول يعجبك لحفظه هنا والرجوع إليه أو
-                المقارنة بين اختياراتك بسهولة.
-              </p>
-              <button
-                type="button"
-                onClick={() => setScheduleFilter('all')}
-                className="h-9 px-4 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer"
-              >
-                استعراض كل الجداول ({schedules.length}
-                {truncated ? '+' : ''})
-              </button>
+              <div className="p-8 text-center space-y-3">
+                <div className="w-11 h-11 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 text-amber-500 flex items-center justify-center mx-auto">
+                  <Star className="w-5 h-5" />
+                </div>
+                <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">
+                  لا توجد جداول مفضلة بعد
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto leading-relaxed">
+                  اضغط على زر «حفظ بالمفضلة» بجانب أي جدول يعجبك لحفظه هنا والرجوع
+                  إليه أو المقارنة بين اختياراتك بسهولة.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setScheduleFilter('all')}
+                  className="h-9 px-4 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer"
+                >
+                  استعراض كل الجداول ({schedules.length}
+                  {truncated ? '+' : ''})
+                </button>
+              </div>
             </div>
           ) : scheduleFilter === 'all' && schedules.length === 0 ? (
             <div className="space-y-3">
@@ -1734,7 +1839,9 @@ export default function App() {
                   excludeClosed,
                   preventSameDayExams,
                 }}
-                onBulkAssignFinalsWeek={handleBulkAssignFinalsWeek}
+                onBulkAssignFinalsWeek={
+                  isOwnerMode ? handleBulkAssignFinalsWeek : undefined
+                }
                 onQuickExcludeCrn={handleQuickExcludeCrn}
                 onSelectAlternativeSection={(courseKey, targetCrn) => {
                   if (scheduleFilter === 'favorites') setScheduleFilter('all');
@@ -1744,7 +1851,7 @@ export default function App() {
                 onToggleCourseEnabled={handleToggleCourseEnabled}
                 onSetPreferredInstructor={handleSetPreferredInstructor}
                 navigatorSlot={
-                  <div className="no-print md:sticky md:top-16 z-20 rounded-t-xl border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xs md:shadow-xs px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+                  <div className="no-print sticky top-16 z-20 rounded-t-xl border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xs shadow-xs px-3 sm:px-4 py-2 sm:py-2.5 flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
                       {/* Prev / Next arrows directly attached to the timetable */}
                       <div className="flex items-center gap-1">
@@ -1843,7 +1950,7 @@ export default function App() {
                               : ''
                           }`}
                         />
-                        <span>{isCurrentFavorite ? 'مفضل' : 'تفضيل'}</span>
+                        <span>{isCurrentFavorite ? 'محفوظ بالمفضلة' : 'حفظ بالمفضلة'}</span>
                       </button>
 
                       {/* All / Favorites Segmented Switch */}
@@ -1933,59 +2040,95 @@ export default function App() {
                   </div>
                 }
                 mobileBottomNavSlot={
-                  <div className="no-print md:hidden border-t border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-950/90 rounded-b-xl px-3 py-2 flex items-center justify-between gap-2">
-                    <button
-                      type="button"
-                      disabled={safeIdx <= 0}
-                      onClick={() =>
-                        setActiveScheduleIdx((i) => Math.max(0, i - 1))
-                      }
-                      className="h-9 px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 disabled:opacity-40 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer disabled:cursor-not-allowed"
-                    >
-                      <ChevronRight className="w-4 h-4" />
-                      <span>السابق</span>
-                    </button>
-
-                    <div className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-300 tabular-nums">
-                      <span>
-                        {safeIdx + 1} / {displayedSchedules.length}
-                      </span>
+                  <div className="no-print md:hidden border-t border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-950/90 rounded-b-xl px-3 py-2 space-y-2">
+                    <div className="flex items-center justify-between gap-2">
                       <button
                         type="button"
-                        aria-pressed={isCurrentFavorite}
+                        disabled={safeIdx <= 0}
                         onClick={() =>
-                          handleToggleFavoriteSchedule(currentSchedule)
+                          setActiveScheduleIdx((i) => Math.max(0, i - 1))
                         }
-                        className={`h-8 px-2.5 rounded-lg border inline-flex items-center gap-1 cursor-pointer ${
-                          isCurrentFavorite
-                            ? 'border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300'
-                            : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300'
+                        className="h-9 px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 disabled:opacity-40 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer disabled:cursor-not-allowed"
+                      >
+                        <ChevronRight className="w-4 h-4" />
+                        <span>السابق</span>
+                      </button>
+
+                      <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 tabular-nums">
+                        <span>
+                          {safeIdx + 1} / {displayedSchedules.length}
+                          {scheduleFilter === 'all' && truncated ? '+' : ''}
+                        </span>
+                        <button
+                          type="button"
+                          aria-pressed={isCurrentFavorite}
+                          onClick={() =>
+                            handleToggleFavoriteSchedule(currentSchedule)
+                          }
+                          className={`h-8 px-2.5 rounded-lg border inline-flex items-center gap-1 cursor-pointer ${
+                            isCurrentFavorite
+                              ? 'border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300'
+                              : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300'
+                          }`}
+                        >
+                          <Star
+                            className={`w-3.5 h-3.5 ${
+                              isCurrentFavorite
+                                ? 'fill-amber-400 text-amber-500'
+                                : ''
+                            }`}
+                          />
+                          <span>{isCurrentFavorite ? 'محفوظ' : 'حفظ'}</span>
+                        </button>
+                      </div>
+
+                      <button
+                        type="button"
+                        disabled={safeIdx >= displayedSchedules.length - 1}
+                        onClick={() =>
+                          setActiveScheduleIdx((i) =>
+                            Math.min(displayedSchedules.length - 1, i + 1)
+                          )
+                        }
+                        className="h-9 px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 disabled:opacity-40 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer disabled:cursor-not-allowed"
+                      >
+                        <span>التالي</span>
+                        <ChevronLeft className="w-4 h-4" />
+                      </button>
+                    </div>
+
+                    <div className="flex items-center justify-center gap-1 p-1 rounded-lg bg-slate-200/70 dark:bg-slate-800/80 tabular-nums">
+                      <button
+                        type="button"
+                        onClick={() => setScheduleFilter('all')}
+                        className={`flex-1 py-1 rounded-md text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                          scheduleFilter === 'all'
+                            ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs'
+                            : 'text-slate-600 dark:text-slate-400'
+                        }`}
+                      >
+                        الكل ({schedules.length}
+                        {truncated ? '+' : ''})
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setScheduleFilter('favorites')}
+                        className={`flex-1 py-1 rounded-md text-xs font-semibold inline-flex items-center justify-center gap-1 whitespace-nowrap transition-colors cursor-pointer ${
+                          scheduleFilter === 'favorites'
+                            ? 'bg-white dark:bg-slate-900 text-amber-700 dark:text-amber-300 shadow-xs'
+                            : 'text-slate-600 dark:text-slate-400'
                         }`}
                       >
                         <Star
-                          className={`w-3.5 h-3.5 ${
-                            isCurrentFavorite
+                          className={`w-3 h-3 ${
+                            resolvedFavorites.length > 0
                               ? 'fill-amber-400 text-amber-500'
                               : ''
                           }`}
                         />
-                        <span>{isCurrentFavorite ? 'مفضل' : 'تفضيل'}</span>
+                        <span>المفضلة ({resolvedFavorites.length})</span>
                       </button>
                     </div>
-
-                    <button
-                      type="button"
-                      disabled={safeIdx >= displayedSchedules.length - 1}
-                      onClick={() =>
-                        setActiveScheduleIdx((i) =>
-                          Math.min(displayedSchedules.length - 1, i + 1)
-                        )
-                      }
-                      className="h-9 px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 disabled:opacity-40 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer disabled:cursor-not-allowed"
-                    >
-                      <span>التالي</span>
-                      <ChevronLeft className="w-4 h-4" />
-                    </button>
                   </div>
                 }
               />

@@ -5,6 +5,7 @@ import type {
   ConflictSuggestion,
   Course,
 } from '../types/schedule';
+import { getCourseKey } from '../utils/scheduleEngine';
 
 interface ConflictExplainerPanelProps {
   courses: Course[];
@@ -78,7 +79,29 @@ export const ConflictExplainerPanel: React.FC<ConflictExplainerPanelProps> = ({
         label: `إلغاء تثبيت شعبة ${pinnedCourse.title}`,
         description: `الشعبة المثبتة (${pinnedCourse.pinnedCrn}) قد تتعارض مع بقية المواد.`,
         actionType: 'unpin_section',
-        actionValue: pinnedCourse.code,
+        actionValue: getCourseKey(pinnedCourse),
+      });
+    }
+    const instructorLockedCourse = courses.find(
+      (c) => c.enabled && Boolean(c.preferredInstructor)
+    );
+    if (instructorLockedCourse) {
+      list.push({
+        label: `إلغاء حصر محاضر ${instructorLockedCourse.title}`,
+        description: `المحاضر المحدد (${instructorLockedCourse.preferredInstructor}) قد لا تتوافق شعبه مع بقية المواد.`,
+        actionType: 'clear_instructor',
+        actionValue: getCourseKey(instructorLockedCourse),
+      });
+    }
+    const excludedCourse = courses.find(
+      (c) => c.enabled && c.excludedCrns.length > 0
+    );
+    if (excludedCourse) {
+      list.push({
+        label: `استعادة الشعب المستبعدة في ${excludedCourse.title}`,
+        description: `تم استبعاد ${excludedCourse.excludedCrns.length} شعبة يدوياً؛ إعادتها قد تفتح جداول متوافقة.`,
+        actionType: 'clear_excluded_crns',
+        actionValue: getCourseKey(excludedCourse),
       });
     }
     return list;

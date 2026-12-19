@@ -118,6 +118,8 @@ export interface ConflictSuggestion {
     | 'widen_time'
     | 'allow_same_day_exams'
     | 'unpin_section'
+    | 'clear_excluded_crns'
+    | 'clear_instructor'
     | 'disable_course'
     | 'info';
   actionValue: string;
