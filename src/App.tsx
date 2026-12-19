@@ -804,11 +804,11 @@ export default function App() {
         ? String(Math.round(parsedMin / 60) * 60)
         : minTime;
     let nextMaxTime =
-      Number.isFinite(parsedMax) && parsedMax >= 480 && parsedMax <= 1320
+      Number.isFinite(parsedMax) && parsedMax >= 480 && parsedMax <= 1380
         ? String(Math.round(parsedMax / 60) * 60)
         : maxTime;
     if (Number(nextMaxTime) <= Number(nextMinTime)) {
-      nextMaxTime = String(Math.min(1320, Number(nextMinTime) + 60));
+      nextMaxTime = String(Math.min(1380, Number(nextMinTime) + 60));
     }
 
     const nextExcludeClosed =
@@ -1012,7 +1012,7 @@ export default function App() {
       case 'widen_time': {
         const [mn, mx] = sug.actionValue.split(',').map(Number);
         setMinTime(Number.isFinite(mn) && mn >= 420 ? String(mn) : '420');
-        setMaxTime(Number.isFinite(mx) && mx <= 1320 ? String(mx) : '1320');
+        setMaxTime(Number.isFinite(mx) && mx <= 1380 ? String(mx) : '1380');
         break;
       }
       case 'unpin_section':
@@ -1519,7 +1519,7 @@ export default function App() {
           onChangeMinTime={(val) => {
             setMinTime(val);
             if (Number(val) >= Number(maxTime)) {
-              setMaxTime(String(Math.min(1320, Number(val) + 60)));
+              setMaxTime(String(Math.min(1380, Number(val) + 60)));
             }
             setCurrentScheduleIdx(0);
           }}

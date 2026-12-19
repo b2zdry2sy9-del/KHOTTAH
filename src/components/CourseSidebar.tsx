@@ -74,8 +74,8 @@ interface CourseSidebarProps {
   isOwnerMode?: boolean;
 }
 
-const TIME_OPTIONS = Array.from({ length: 16 }, (_, idx) => {
-  const min = 420 + idx * 60; // 07:00 to 22:00
+const TIME_OPTIONS = Array.from({ length: 17 }, (_, idx) => {
+  const min = 420 + idx * 60; // 07:00 to 23:00
   return { value: String(min), label: formatMinutes(min) };
 });
 

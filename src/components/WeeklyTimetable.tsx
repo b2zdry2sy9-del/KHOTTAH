@@ -233,7 +233,7 @@ export const WeeklyTimetable: React.FC<WeeklyTimetableProps> = ({
     Math.min(8, Math.floor(ghostRange.minStart / 60))
   );
   const endHour = Math.min(
-    22,
+    23,
     Math.max(15, Math.ceil(ghostRange.maxEnd / 60))
   );
   const totalHours = Math.max(8, endHour - startHour);
@@ -1154,6 +1154,57 @@ export const WeeklyTimetable: React.FC<WeeklyTimetableProps> = ({
               })}
             </div>
           </div>
+
+          {/* Courses without fixed weekly lecture meetings (e.g. online / final-only) */}
+          {(() => {
+            const unscheduledItems = schedule.items.filter(
+              (item) => item.section.meetings.length === 0
+            );
+            if (unscheduledItems.length === 0) return null;
+            return (
+              <div className="border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 px-3 sm:px-4 py-2.5 space-y-2">
+                <div className="text-[11px] font-bold text-slate-600 dark:text-slate-400">
+                  مقررات بدون أوقات محاضرات ثابتة ({unscheduledItems.length})
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {unscheduledItems.map((item) => {
+                    const colors = resolveColorClasses(item.color);
+                    const itemKey = getCourseKey({
+                      code: item.courseCode,
+                      title: item.courseTitle,
+                    });
+                    const final = item.section.finals[0];
+                    return (
+                      <button
+                        key={`${itemKey}-${item.section.crn}-unsched`}
+                        type="button"
+                        onClick={() => {
+                          setSelectedCourseKey(itemKey);
+                          setInspectorMode('modal');
+                        }}
+                        className={`rounded-lg border ${colors.bg} ${colors.border} ${colors.text} px-3 py-1.5 text-right text-xs flex flex-wrap items-center gap-x-2 gap-y-0.5 cursor-pointer hover:opacity-90 transition-opacity`}
+                      >
+                        <span className="font-bold">{item.courseTitle}</span>
+                        <span className="font-mono text-[11px] opacity-80 tabular-nums">
+                          {item.courseCode} · {item.section.crn}
+                        </span>
+                        {item.altCrns && item.altCrns.length > 0 && (
+                          <span className="text-[10.5px] opacity-75 tabular-nums">
+                            (+{item.altCrns.length} بديل)
+                          </span>
+                        )}
+                        {final && (
+                          <span className="text-[11px] font-semibold opacity-90 tabular-nums">
+                            · فاينل {dayLabel(final.day)} {formatMinutes(final.startMin)}
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })()}
         </div>
       ) : viewMode === 'daily' ? (
         <div>
@@ -1332,6 +1383,77 @@ export const WeeklyTimetable: React.FC<WeeklyTimetableProps> = ({
                 </div>
               );
             })}
+
+            {(() => {
+              const unscheduledItems = schedule.items.filter(
+                (item) => item.section.meetings.length === 0
+              );
+              if (unscheduledItems.length === 0) return null;
+              return (
+                <div className="rounded-lg border border-slate-200 dark:border-slate-800 overflow-hidden">
+                  <div className="px-3 py-2 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
+                    <span className="font-bold text-slate-900 dark:text-slate-100">
+                      مقررات بدون أوقات محاضرات ثابتة
+                    </span>
+                    <span className="text-slate-500 dark:text-slate-400 tabular-nums">
+                      {unscheduledItems.length} مقررات
+                    </span>
+                  </div>
+                  <div className="divide-y divide-slate-100 dark:divide-slate-800/80">
+                    {unscheduledItems.map((item) => {
+                      const colors = resolveColorClasses(item.color);
+                      const itemKey = getCourseKey({
+                        code: item.courseCode,
+                        title: item.courseTitle,
+                      });
+                      const final = item.section.finals[0];
+                      return (
+                        <button
+                          key={`${itemKey}-${item.section.crn}-daily-unsched`}
+                          type="button"
+                          onClick={() => {
+                            setSelectedCourseKey(itemKey);
+                            setInspectorMode('modal');
+                          }}
+                          className="w-full p-3 flex items-center justify-between gap-3 text-xs text-right hover:bg-slate-50/70 dark:hover:bg-slate-800/40 cursor-pointer"
+                        >
+                          <div className="flex items-start gap-2.5 min-w-0">
+                            <span
+                              className={`w-2 h-8 rounded-sm shrink-0 mt-0.5 ${colors.badge}`}
+                              aria-hidden="true"
+                            />
+                            <div className="min-w-0 space-y-0.5">
+                              <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 truncate">
+                                {item.courseTitle}
+                              </div>
+                              <div className="text-[11.5px] text-slate-600 dark:text-slate-300 tabular-nums">
+                                رمز {item.courseCode} · بدون محاضرات حضورية
+                                {final && (
+                                  <>
+                                    {' '}
+                                    · فاينل: {dayLabel(final.day)}
+                                    {final.date
+                                      ? ` ${formatReadableDate(final.date)}`
+                                      : ''}{' '}
+                                    {formatMinutes(final.startMin)}
+                                  </>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+                          <span className="font-mono font-semibold text-teal-700 dark:text-teal-400 shrink-0 tabular-nums">
+                            {item.section.crn}
+                            {item.altCrns && item.altCrns.length > 0
+                              ? ` (+${item.altCrns.length})`
+                              : ''}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })()}
           </div>
         </div>
       ) : (

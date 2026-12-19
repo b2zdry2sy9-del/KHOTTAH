@@ -19374,6 +19374,486 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       "text": "text-sky-950 dark:text-sky-100",
       "badge": "bg-sky-600 dark:bg-sky-500"
     }
+  },
+  {
+    "code": "1002",
+    "title": "التاريخ الوطني",
+    "sections": [
+      {
+        "crn": "10125",
+        "section": "",
+        "instructor": "منى بنت عبدالعزيز بن محمد العقل",
+        "status": "75 من 75 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          { "day": "U", "startMin": 1230, "endMin": 1280 },
+          { "day": "U", "startMin": 1285, "endMin": 1335 }
+        ],
+        "finals": [
+          { "day": "M", "date": "2027-05-31", "startMin": 750, "endMin": 840 }
+        ]
+      },
+      {
+        "crn": "10030",
+        "section": "",
+        "instructor": "محمد عبدالرحمن الشيحه",
+        "status": "75 من 75 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          { "day": "U", "startMin": 1230, "endMin": 1280 },
+          { "day": "U", "startMin": 1285, "endMin": 1335 }
+        ],
+        "finals": [
+          { "day": "M", "date": "2027-05-31", "startMin": 750, "endMin": 840 }
+        ]
+      },
+      {
+        "crn": "10031",
+        "section": "",
+        "instructor": "ضيف الله بن رازن",
+        "status": "75 من 75 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          { "day": "U", "startMin": 1230, "endMin": 1280 },
+          { "day": "U", "startMin": 1285, "endMin": 1335 }
+        ],
+        "finals": [
+          { "day": "M", "date": "2027-05-31", "startMin": 750, "endMin": 840 }
+        ]
+      },
+      {
+        "crn": "10491",
+        "section": "",
+        "instructor": "سالم اسعد الزارع",
+        "status": "75 من 75 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          { "day": "U", "startMin": 1230, "endMin": 1280 },
+          { "day": "U", "startMin": 1285, "endMin": 1335 }
+        ],
+        "finals": [
+          { "day": "M", "date": "2027-05-31", "startMin": 750, "endMin": 840 }
+        ]
+      },
+      {
+        "crn": "10278",
+        "section": "",
+        "instructor": "محمد عبدالرحمن الشيحه",
+        "status": "75 من 75 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          { "day": "M", "startMin": 1230, "endMin": 1280 },
+          { "day": "M", "startMin": 1285, "endMin": 1335 }
+        ],
+        "finals": [
+          { "day": "M", "date": "2027-05-31", "startMin": 750, "endMin": 840 }
+        ]
+      },
+      {
+        "crn": "10697",
+        "section": "",
+        "instructor": "محمد بن سالم الوهابي",
+        "status": "75 من 75 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          { "day": "M", "startMin": 1230, "endMin": 1280 },
+          { "day": "M", "startMin": 1285, "endMin": 1335 }
+        ],
+        "finals": [
+          { "day": "M", "date": "2027-05-31", "startMin": 750, "endMin": 840 }
+        ]
+      },
+      {
+        "crn": "10460",
+        "section": "",
+        "instructor": "ضيف الله بن رازن",
+        "status": "75 من 75 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          { "day": "M", "startMin": 1230, "endMin": 1280 },
+          { "day": "M", "startMin": 1285, "endMin": 1335 }
+        ],
+        "finals": [
+          { "day": "M", "date": "2027-05-31", "startMin": 750, "endMin": 840 }
+        ]
+      },
+      {
+        "crn": "10124",
+        "section": "",
+        "instructor": "فيصل بن سالم بن محمد الشدقاء",
+        "status": "75 من 75 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          { "day": "M", "startMin": 1230, "endMin": 1280 },
+          { "day": "M", "startMin": 1285, "endMin": 1335 }
+        ],
+        "finals": [
+          { "day": "M", "date": "2027-05-31", "startMin": 750, "endMin": 840 }
+        ]
+      },
+      {
+        "crn": "10261",
+        "section": "",
+        "instructor": "منى بنت عبدالعزيز بن محمد العقل",
+        "status": "75 من 75 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          { "day": "T", "startMin": 1230, "endMin": 1280 },
+          { "day": "T", "startMin": 1285, "endMin": 1335 }
+        ],
+        "finals": [
+          { "day": "M", "date": "2027-05-31", "startMin": 750, "endMin": 840 }
+        ]
+      },
+      {
+        "crn": "10008",
+        "section": "",
+        "instructor": "راكان عبدالكريم الاحمدي",
+        "status": "75 من 75 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          { "day": "T", "startMin": 1230, "endMin": 1280 },
+          { "day": "T", "startMin": 1285, "endMin": 1335 }
+        ],
+        "finals": [
+          { "day": "M", "date": "2027-05-31", "startMin": 750, "endMin": 840 }
+        ]
+      },
+      {
+        "crn": "10428",
+        "section": "",
+        "instructor": "غادة بنت عبدالرحمن جلوي المسعود",
+        "status": "75 من 75 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          { "day": "T", "startMin": 1230, "endMin": 1280 },
+          { "day": "T", "startMin": 1285, "endMin": 1335 }
+        ],
+        "finals": [
+          { "day": "M", "date": "2027-05-31", "startMin": 750, "endMin": 840 }
+        ]
+      },
+      {
+        "crn": "10687",
+        "section": "",
+        "instructor": "راكان عبدالكريم الاحمدي",
+        "status": "75 من 75 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          { "day": "T", "startMin": 1230, "endMin": 1280 },
+          { "day": "T", "startMin": 1285, "endMin": 1335 }
+        ],
+        "finals": [
+          { "day": "M", "date": "2027-05-31", "startMin": 750, "endMin": 840 }
+        ]
+      },
+      {
+        "crn": "10260",
+        "section": "",
+        "instructor": "منى بنت عبدالعزيز بن محمد العقل",
+        "status": "75 من 75 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          { "day": "W", "startMin": 1230, "endMin": 1280 },
+          { "day": "W", "startMin": 1285, "endMin": 1335 }
+        ],
+        "finals": [
+          { "day": "M", "date": "2027-05-31", "startMin": 750, "endMin": 840 }
+        ]
+      },
+      {
+        "crn": "10498",
+        "section": "",
+        "instructor": "علي عبدالعزيز علي الجليفي",
+        "status": "75 من 75 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          { "day": "W", "startMin": 1230, "endMin": 1280 },
+          { "day": "W", "startMin": 1285, "endMin": 1335 }
+        ],
+        "finals": [
+          { "day": "M", "date": "2027-05-31", "startMin": 750, "endMin": 840 }
+        ]
+      },
+      {
+        "crn": "10528",
+        "section": "",
+        "instructor": "احمد محمد هزازي",
+        "status": "75 من 75 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          { "day": "W", "startMin": 1230, "endMin": 1280 },
+          { "day": "W", "startMin": 1285, "endMin": 1335 }
+        ],
+        "finals": [
+          { "day": "M", "date": "2027-05-31", "startMin": 750, "endMin": 840 }
+        ]
+      },
+      {
+        "crn": "24207",
+        "section": "",
+        "instructor": "علي عبدالعزيز علي الجليفي",
+        "status": "75 من 75 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          { "day": "W", "startMin": 1230, "endMin": 1280 },
+          { "day": "W", "startMin": 1285, "endMin": 1335 }
+        ],
+        "finals": [
+          { "day": "M", "date": "2027-05-31", "startMin": 750, "endMin": 840 }
+        ]
+      },
+      {
+        "crn": "25913",
+        "section": "",
+        "instructor": "عبدالاله عبدالله الأحمري",
+        "status": "75 من 75 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          { "day": "U", "startMin": 1230, "endMin": 1280 },
+          { "day": "U", "startMin": 1285, "endMin": 1335 }
+        ],
+        "finals": [
+          { "day": "M", "date": "2027-05-31", "startMin": 750, "endMin": 840 }
+        ]
+      },
+      {
+        "crn": "25914",
+        "section": "",
+        "instructor": "منى بنت عبدالعزيز بن محمد العقل",
+        "status": "75 من 75 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          { "day": "M", "startMin": 1230, "endMin": 1280 },
+          { "day": "M", "startMin": 1285, "endMin": 1335 }
+        ],
+        "finals": [
+          { "day": "M", "date": "2027-05-31", "startMin": 750, "endMin": 840 }
+        ]
+      },
+      {
+        "crn": "25915",
+        "section": "",
+        "instructor": "عبدالاله عبدالله الأحمري",
+        "status": "75 من 75 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          { "day": "T", "startMin": 1230, "endMin": 1280 },
+          { "day": "T", "startMin": 1285, "endMin": 1335 }
+        ],
+        "finals": [
+          { "day": "M", "date": "2027-05-31", "startMin": 750, "endMin": 840 }
+        ]
+      },
+      {
+        "crn": "25916",
+        "section": "",
+        "instructor": "عبدالاله عبدالله الأحمري",
+        "status": "75 من 75 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          { "day": "W", "startMin": 1230, "endMin": 1280 },
+          { "day": "W", "startMin": 1285, "endMin": 1335 }
+        ],
+        "finals": [
+          { "day": "M", "date": "2027-05-31", "startMin": 750, "endMin": 840 }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-amber-50 dark:bg-amber-950/60",
+      "border": "border-amber-500 dark:border-amber-400",
+      "text": "text-amber-950 dark:text-amber-100",
+      "badge": "bg-amber-500 dark:bg-amber-500"
+    }
+  },
+  {
+    "code": "1001",
+    "title": "أساسيات الذكاء الاصطناعي",
+    "sections": [
+      {
+        "crn": "10838",
+        "section": "",
+        "instructor": "",
+        "status": "104 من 150 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [
+          { "day": "T", "date": "2027-06-01", "startMin": 570, "endMin": 660 }
+        ]
+      },
+      {
+        "crn": "10474",
+        "section": "",
+        "instructor": "",
+        "status": "103 من 150 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [
+          { "day": "T", "date": "2027-06-01", "startMin": 570, "endMin": 660 }
+        ]
+      },
+      {
+        "crn": "10828",
+        "section": "",
+        "instructor": "",
+        "status": "105 من 150 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [
+          { "day": "T", "date": "2027-06-01", "startMin": 570, "endMin": 660 }
+        ]
+      },
+      {
+        "crn": "10765",
+        "section": "",
+        "instructor": "",
+        "status": "105 من 150 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [
+          { "day": "T", "date": "2027-06-01", "startMin": 570, "endMin": 660 }
+        ]
+      },
+      {
+        "crn": "10377",
+        "section": "",
+        "instructor": "محمد عبدالله الجماز",
+        "status": "109 من 150 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [
+          { "day": "T", "date": "2027-06-01", "startMin": 570, "endMin": 660 }
+        ]
+      },
+      {
+        "crn": "10759",
+        "section": "",
+        "instructor": "",
+        "status": "129 من 150 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [
+          { "day": "T", "date": "2027-06-01", "startMin": 570, "endMin": 660 }
+        ]
+      },
+      {
+        "crn": "10712",
+        "section": "",
+        "instructor": "",
+        "status": "77 من 150 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [
+          { "day": "T", "date": "2027-06-01", "startMin": 570, "endMin": 660 }
+        ]
+      },
+      {
+        "crn": "10286",
+        "section": "",
+        "instructor": "",
+        "status": "102 من 150 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [
+          { "day": "T", "date": "2027-06-01", "startMin": 570, "endMin": 660 }
+        ]
+      },
+      {
+        "crn": "10066",
+        "section": "",
+        "instructor": "",
+        "status": "102 من 150 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [
+          { "day": "T", "date": "2027-06-01", "startMin": 570, "endMin": 660 }
+        ]
+      },
+      {
+        "crn": "10242",
+        "section": "",
+        "instructor": "",
+        "status": "100 من 150 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [
+          { "day": "T", "date": "2027-06-01", "startMin": 570, "endMin": 660 }
+        ]
+      },
+      {
+        "crn": "10512",
+        "section": "",
+        "instructor": "محمد ثعيل العتيبي",
+        "status": "82 من 150 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [
+          { "day": "T", "date": "2027-06-01", "startMin": 570, "endMin": 660 }
+        ]
+      },
+      {
+        "crn": "10593",
+        "section": "",
+        "instructor": "",
+        "status": "129 من 150 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [
+          { "day": "T", "date": "2027-06-01", "startMin": 570, "endMin": 660 }
+        ]
+      },
+      {
+        "crn": "24309",
+        "section": "",
+        "instructor": "عادل إبراهيم السالم",
+        "status": "76 من 150 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [
+          { "day": "T", "date": "2027-06-01", "startMin": 570, "endMin": 660 }
+        ]
+      },
+      {
+        "crn": "24310",
+        "section": "",
+        "instructor": "ناصر محمد أحمد",
+        "status": "129 من 150 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [
+          { "day": "T", "date": "2027-06-01", "startMin": 570, "endMin": 660 }
+        ]
+      },
+      {
+        "crn": "24311",
+        "section": "",
+        "instructor": "ميلاد محمد التزغدانتي",
+        "status": "109 من 150 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [
+          { "day": "T", "date": "2027-06-01", "startMin": 570, "endMin": 660 }
+        ]
+      },
+      {
+        "crn": "24312",
+        "section": "",
+        "instructor": "ميلاد محمد التزغدانتي",
+        "status": "82 من 150 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [
+          { "day": "T", "date": "2027-06-01", "startMin": 570, "endMin": 660 }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-teal-50 dark:bg-teal-950/60",
+      "border": "border-teal-500 dark:border-teal-400",
+      "text": "text-teal-950 dark:text-teal-100",
+      "badge": "bg-teal-600 dark:bg-teal-500"
+    }
   }
 ];
 

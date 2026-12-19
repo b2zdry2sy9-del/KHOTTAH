@@ -57,12 +57,12 @@ export const ConflictExplainerPanel: React.FC<ConflictExplainerPanelProps> = ({
         actionValue: firstOff,
       });
     }
-    if (constraints.minTime !== '420' || constraints.maxTime !== '1320') {
+    if (constraints.minTime !== '420' || constraints.maxTime !== '1380') {
       list.push({
-        label: 'توسيع نطاق أوقات الدوام (7 ص – 10 م)',
+        label: 'توسيع نطاق أوقات الدوام (7 ص – 11 م)',
         description: 'تضييق وقت الدوام قد يستبعد جميع شعب بعض المقررات.',
         actionType: 'widen_time',
-        actionValue: '420,1320',
+        actionValue: '420,1380',
       });
     }
     if (constraints.preventSameDayExams) {

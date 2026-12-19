@@ -239,7 +239,7 @@ export async function exportScheduleToPng(
     Math.min(8, Math.floor(schedule.earliestStart / 60))
   );
   const endHour = Math.min(
-    22,
+    23,
     Math.max(15, Math.ceil(schedule.latestEnd / 60))
   );
   const totalHours = Math.max(8, endHour - startHour);
