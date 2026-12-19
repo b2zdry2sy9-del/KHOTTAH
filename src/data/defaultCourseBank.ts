@@ -8,7 +8,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "10584",
         "section": "",
-        "instructor": "",
+        "instructor": "احمد ابراهيم الضويحي",
         "status": "75 من 75 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -35,7 +35,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "10060",
         "section": "",
-        "instructor": "",
+        "instructor": "احمد ابراهيم الضويحي",
         "status": "75 من 75 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -62,7 +62,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "10442",
         "section": "",
-        "instructor": "",
+        "instructor": "حسن بن علي السفياني",
         "status": "75 من 75 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -89,7 +89,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "10339",
         "section": "",
-        "instructor": "",
+        "instructor": "محمد فهد الزريقي",
         "status": "75 من 75 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -128,8 +128,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23695",
         "section": "",
-        "instructor": "",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "instructor": "عبدالله عبدالرحمن الدهمش",
+        "status": "22 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -160,8 +160,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23650",
         "section": "",
-        "instructor": "",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "instructor": "عبدالله عبدالرحمن الدهمش",
+        "status": "22 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -192,8 +192,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23629",
         "section": "",
-        "instructor": "",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "instructor": "عبدالله عبدالرحمن الدهمش",
+        "status": "12 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -224,8 +224,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23514",
         "section": "",
-        "instructor": "",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "instructor": "عبدالله عبدالرحمن الدهمش",
+        "status": "22 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -256,8 +256,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23284",
         "section": "",
-        "instructor": "",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "instructor": "عبدالله احمد السلمان",
+        "status": "22 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -288,8 +288,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23421",
         "section": "",
-        "instructor": "",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "instructor": "عبدالله احمد السلمان",
+        "status": "23 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -320,8 +320,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23718",
         "section": "",
-        "instructor": "",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "instructor": "عبدالله احمد السلمان",
+        "status": "22 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -352,8 +352,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23667",
         "section": "",
-        "instructor": "",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "instructor": "عبدالله احمد السلمان",
+        "status": "22 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -384,8 +384,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23488",
         "section": "",
-        "instructor": "",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "instructor": "محمد صالح بن سعيد",
+        "status": "22 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -416,8 +416,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23221",
         "section": "",
-        "instructor": "",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "instructor": "محمد صالح بن سعيد",
+        "status": "23 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -448,8 +448,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23827",
         "section": "",
-        "instructor": "",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "instructor": "محمد صالح بن سعيد",
+        "status": "23 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -480,8 +480,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23828",
         "section": "",
-        "instructor": "",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "instructor": "محمد صالح بن سعيد",
+        "status": "22 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -524,8 +524,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23254",
         "section": "",
-        "instructor": "",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "instructor": "يزيد احمد عبدالله النصيان",
+        "status": "36 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -561,8 +561,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23728",
         "section": "",
-        "instructor": "",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "instructor": "يزيد احمد عبدالله النصيان",
+        "status": "36 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -598,8 +598,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23263",
         "section": "",
-        "instructor": "",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "instructor": "مهند عمير ال متعب",
+        "status": "36 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -635,8 +635,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23680",
         "section": "",
-        "instructor": "",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "instructor": "يزيد احمد عبدالله النصيان",
+        "status": "36 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -672,8 +672,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23784",
         "section": "",
-        "instructor": "",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "instructor": "مهند عمير ال متعب",
+        "status": "36 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -710,7 +710,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23638",
         "section": "",
         "instructor": "",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "36 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -746,8 +746,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23261",
         "section": "",
-        "instructor": "",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "instructor": "محمد صالح السليم",
+        "status": "37 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -784,7 +784,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23462",
         "section": "",
         "instructor": "",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "36 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -821,7 +821,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23671",
         "section": "",
         "instructor": "",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "37 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -857,8 +857,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23771",
         "section": "",
-        "instructor": "",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "instructor": "المثنى عبدالعزيز الجربا",
+        "status": "27 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -894,8 +894,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "24183",
         "section": "",
-        "instructor": "",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "instructor": "المثنى عبدالعزيز الجربا",
+        "status": "27 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -931,8 +931,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "24184",
         "section": "",
-        "instructor": "",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "instructor": "مصعب حمد سعد العجلان",
+        "status": "37 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -968,8 +968,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "24195",
         "section": "",
-        "instructor": "",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "instructor": "محمد صالح السليم",
+        "status": "37 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -1005,8 +1005,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "24196",
         "section": "",
-        "instructor": "",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "instructor": "مصعب حمد سعد العجلان",
+        "status": "36 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -1054,8 +1054,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23250",
         "section": "",
-        "instructor": "",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "instructor": "عبدالله عبدالرحمن الدهمش",
+        "status": "38 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -1081,8 +1081,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23422",
         "section": "",
-        "instructor": "",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "instructor": "عمر عبدالعزيز الصامل",
+        "status": "38 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -1108,8 +1108,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23648",
         "section": "",
-        "instructor": "",
-        "status": "35 من 35 هو عدد المقاعد المتبقي.",
+        "instructor": "عمر عبدالعزيز الصامل",
+        "status": "28 من 35 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -1135,8 +1135,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23631",
         "section": "",
-        "instructor": "",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "instructor": "عمر عبدالعزيز الصامل",
+        "status": "38 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -1162,8 +1162,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23536",
         "section": "",
-        "instructor": "",
-        "status": "40 من 40 هو عدد المقاعد المتبقي.",
+        "instructor": "بدر بن محمد الحمدان",
+        "status": "33 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -1179,8 +1179,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         ],
         "finals": [
           {
-            "day": "U",
-            "date": "2027-06-06",
+            "day": "W",
+            "date": "2027-06-16",
             "startMin": 780,
             "endMin": 900
           }
@@ -1189,8 +1189,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23229",
         "section": "",
-        "instructor": "",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "instructor": "بدر بن محمد الحمدان",
+        "status": "39 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -1216,8 +1216,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23541",
         "section": "",
-        "instructor": "",
-        "status": "35 من 35 هو عدد المقاعد المتبقي.",
+        "instructor": "بدر بن محمد الحمدان",
+        "status": "29 من 35 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -1243,8 +1243,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23564",
         "section": "",
-        "instructor": "",
-        "status": "35 من 35 هو عدد المقاعد المتبقي.",
+        "instructor": "بدر بن محمد الحمدان",
+        "status": "29 من 35 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -1270,8 +1270,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23461",
         "section": "",
-        "instructor": "",
-        "status": "40 من 40 هو عدد المقاعد المتبقي.",
+        "instructor": "عيسى علي السهيمي",
+        "status": "34 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -1298,7 +1298,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23389",
         "section": "",
         "instructor": "",
-        "status": "40 من 40 هو عدد المقاعد المتبقي.",
+        "status": "34 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -1324,8 +1324,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23859",
         "section": "",
-        "instructor": "",
-        "status": "35 من 35 هو عدد المقاعد المتبقي.",
+        "instructor": "بدر بن محمد الحمدان",
+        "status": "28 من 35 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -1363,8 +1363,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23418",
         "section": "",
-        "instructor": "",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "instructor": "احمد بن هزاع الهزاع",
+        "status": "48 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -1395,8 +1395,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23329",
         "section": "",
-        "instructor": "",
-        "status": "40 من 40 هو عدد المقاعد المتبقي.",
+        "instructor": "احمد بن هزاع الهزاع",
+        "status": "34 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -1427,8 +1427,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23497",
         "section": "",
-        "instructor": "",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "instructor": "احمد بن هزاع الهزاع",
+        "status": "39 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -1459,8 +1459,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23533",
         "section": "",
-        "instructor": "",
-        "status": "35 من 35 هو عدد المقاعد المتبقي.",
+        "instructor": "احمد بن هزاع الهزاع",
+        "status": "29 من 35 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -1491,8 +1491,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23262",
         "section": "",
-        "instructor": "",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "instructor": "عبدالعزيز سعد الحقباني",
+        "status": "39 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -1523,8 +1523,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23387",
         "section": "",
-        "instructor": "",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "instructor": "عبدالعزيز سعد الحقباني",
+        "status": "49 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -1556,7 +1556,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23545",
         "section": "",
         "instructor": "",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "status": "39 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -1587,8 +1587,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23719",
         "section": "",
-        "instructor": "",
-        "status": "35 من 35 هو عدد المقاعد المتبقي.",
+        "instructor": "عبدالرحمن عايض آل مسبل",
+        "status": "29 من 35 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -1619,8 +1619,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23753",
         "section": "",
-        "instructor": "",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "instructor": "عبدالرحمن عايض آل مسبل",
+        "status": "39 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -1652,7 +1652,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23642",
         "section": "",
         "instructor": "",
-        "status": "40 من 40 هو عدد المقاعد المتبقي.",
+        "status": "34 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -1683,8 +1683,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "24996",
         "section": "",
-        "instructor": "",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "instructor": "توفيق عبدالرحمن سالم العكايلة",
+        "status": "39 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -1715,8 +1715,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "24997",
         "section": "",
-        "instructor": "",
-        "status": "35 من 35 هو عدد المقاعد المتبقي.",
+        "instructor": "توفيق عبدالرحمن سالم العكايلة",
+        "status": "29 من 35 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -1747,8 +1747,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "24998",
         "section": "",
-        "instructor": "",
-        "status": "40 من 40 هو عدد المقاعد المتبقي.",
+        "instructor": "توفيق عبدالرحمن سالم العكايلة",
+        "status": "34 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -1791,8 +1791,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23294",
         "section": "",
-        "instructor": "",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "instructor": "عمر عوض الشهراني",
+        "status": "48 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -1818,8 +1818,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23307",
         "section": "",
-        "instructor": "",
-        "status": "40 من 40 هو عدد المقاعد المتبقي.",
+        "instructor": "عمر عوض الشهراني",
+        "status": "34 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -1845,8 +1845,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23769",
         "section": "",
-        "instructor": "",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "instructor": "عمر عوض الشهراني",
+        "status": "39 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -1872,8 +1872,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23340",
         "section": "",
-        "instructor": "",
-        "status": "35 من 35 هو عدد المقاعد المتبقي.",
+        "instructor": "عبدالرحمن محمد عبدالله العوض",
+        "status": "29 من 35 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -1899,8 +1899,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23656",
         "section": "",
-        "instructor": "",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "instructor": "بدر بن محمد الحمدان",
+        "status": "39 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -1926,8 +1926,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23473",
         "section": "",
-        "instructor": "",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "instructor": "عبدالرحمن محمد عبدالله العوض",
+        "status": "49 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -1953,8 +1953,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23535",
         "section": "",
-        "instructor": "",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "instructor": "بدر بن محمد الحمدان",
+        "status": "39 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -1980,8 +1980,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23412",
         "section": "",
-        "instructor": "",
-        "status": "35 من 35 هو عدد المقاعد المتبقي.",
+        "instructor": "احمد بن هزاع الهزاع",
+        "status": "29 من 35 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -2007,8 +2007,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23399",
         "section": "",
-        "instructor": "",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "instructor": "احمد بن هزاع الهزاع",
+        "status": "39 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -2034,8 +2034,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23318",
         "section": "",
-        "instructor": "",
-        "status": "40 من 40 هو عدد المقاعد المتبقي.",
+        "instructor": "احمد بن هزاع الهزاع",
+        "status": "34 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -2061,8 +2061,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "24999",
         "section": "",
-        "instructor": "",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "instructor": "محمد ابراهيم الشامي",
+        "status": "39 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -2088,8 +2088,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "25000",
         "section": "",
-        "instructor": "",
-        "status": "35 من 35 هو عدد المقاعد المتبقي.",
+        "instructor": "المثنى عبدالعزيز الجربا",
+        "status": "29 من 35 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -2115,8 +2115,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "25001",
         "section": "",
-        "instructor": "",
-        "status": "40 من 40 هو عدد المقاعد المتبقي.",
+        "instructor": "محمد ابراهيم الشامي",
+        "status": "34 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -2154,8 +2154,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23335",
         "section": "",
-        "instructor": "",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "instructor": "فيصل خالد المبدل",
+        "status": "48 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -2186,8 +2186,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23495",
         "section": "",
-        "instructor": "",
-        "status": "40 من 40 هو عدد المقاعد المتبقي.",
+        "instructor": "فيصل خالد المبدل",
+        "status": "34 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -2218,8 +2218,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23822",
         "section": "",
-        "instructor": "",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "instructor": "فيصل خالد المبدل",
+        "status": "39 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -2250,8 +2250,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23595",
         "section": "",
-        "instructor": "",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "instructor": "فيصل خالد المبدل",
+        "status": "39 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -2282,8 +2282,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23386",
         "section": "",
-        "instructor": "",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "instructor": "محمد فهد الزريقي",
+        "status": "39 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -2314,8 +2314,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23498",
         "section": "",
-        "instructor": "",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "instructor": "محمد فهد الزريقي",
+        "status": "49 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -2346,8 +2346,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23530",
         "section": "",
-        "instructor": "",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "instructor": "محمد ابراهيم محمد القنام",
+        "status": "39 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -2378,8 +2378,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23801",
         "section": "",
-        "instructor": "",
-        "status": "35 من 35 هو عدد المقاعد المتبقي.",
+        "instructor": "محمد ابراهيم محمد القنام",
+        "status": "29 من 35 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -2411,7 +2411,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23475",
         "section": "",
         "instructor": "",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "status": "39 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -2443,7 +2443,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23869",
         "section": "",
         "instructor": "",
-        "status": "40 من 40 هو عدد المقاعد المتبقي.",
+        "status": "34 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -2474,8 +2474,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "24993",
         "section": "",
-        "instructor": "",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "instructor": "يزيد احمد عبدالله النصيان",
+        "status": "39 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -2506,8 +2506,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "24994",
         "section": "",
-        "instructor": "",
-        "status": "35 من 35 هو عدد المقاعد المتبقي.",
+        "instructor": "دسوقي يوسف دسوقي نصر",
+        "status": "29 من 35 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -2538,8 +2538,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "24995",
         "section": "",
-        "instructor": "",
-        "status": "40 من 40 هو عدد المقاعد المتبقي.",
+        "instructor": "دسوقي يوسف دسوقي نصر",
+        "status": "34 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -2582,7 +2582,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23763",
         "section": "",
-        "instructor": "",
+        "instructor": "مسفر هادي علي ال دواس",
         "status": "45 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -2609,7 +2609,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23705",
         "section": "",
-        "instructor": "",
+        "instructor": "مسفر هادي علي ال دواس",
         "status": "40 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -2636,7 +2636,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23633",
         "section": "",
-        "instructor": "",
+        "instructor": "مسفر هادي علي ال دواس",
         "status": "55 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -2663,7 +2663,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23762",
         "section": "",
-        "instructor": "",
+        "instructor": "مسفر هادي علي ال دواس",
         "status": "55 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -2690,7 +2690,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23231",
         "section": "",
-        "instructor": "",
+        "instructor": "احمد ابراهيم الضويحي",
         "status": "40 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -2717,7 +2717,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23694",
         "section": "",
-        "instructor": "",
+        "instructor": "احمد ابراهيم الضويحي",
         "status": "40 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -2744,7 +2744,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23343",
         "section": "",
-        "instructor": "",
+        "instructor": "احمد محمد العنقري",
         "status": "55 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -2771,7 +2771,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23220",
         "section": "",
-        "instructor": "",
+        "instructor": "احمد محمد العنقري",
         "status": "45 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -2798,7 +2798,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23817",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالله عيسى العيسى",
         "status": "45 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -2825,7 +2825,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23413",
         "section": "",
-        "instructor": "",
+        "instructor": "حسن بن علي السفياني",
         "status": "40 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -2852,7 +2852,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23876",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالله عيسى العيسى",
         "status": "40 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -2891,7 +2891,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23661",
         "section": "",
-        "instructor": "",
+        "instructor": "محمد ابراهيم الشامي",
         "status": "45 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -2918,7 +2918,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23635",
         "section": "",
-        "instructor": "",
+        "instructor": "محمد ابراهيم الشامي",
         "status": "40 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -2945,7 +2945,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23439",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالرحمن محمد عبدالله العوض",
         "status": "55 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -2972,7 +2972,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23806",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالرحمن محمد عبدالله العوض",
         "status": "55 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -2999,7 +2999,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23643",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالرحمن محمد عبدالله العوض",
         "status": "40 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -3026,7 +3026,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23550",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالعزيز سعد الشثري",
         "status": "40 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -3053,7 +3053,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23299",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالعزيز سعد الشثري",
         "status": "55 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -3080,7 +3080,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23214",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالعزيز غانم القحطاني",
         "status": "45 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -3107,7 +3107,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23323",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالعزيز سعد الشثري",
         "status": "45 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -3161,7 +3161,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23878",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالعزيز غانم القحطاني",
         "status": "40 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -3200,7 +3200,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23777",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالمجيد خالد المبارك",
         "status": "35 من 35 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -3237,7 +3237,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23781",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالمجيد خالد المبارك",
         "status": "40 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -3274,7 +3274,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23274",
         "section": "",
-        "instructor": "",
+        "instructor": "سعد محمد الزعاقي",
         "status": "45 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -3311,7 +3311,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23525",
         "section": "",
-        "instructor": "",
+        "instructor": "سعد محمد الزعاقي",
         "status": "40 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -3348,7 +3348,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23251",
         "section": "",
-        "instructor": "",
+        "instructor": "سعد محمد الزعاقي",
         "status": "45 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -3385,7 +3385,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23230",
         "section": "",
-        "instructor": "",
+        "instructor": "سعد محمد الزعاقي",
         "status": "45 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -3422,7 +3422,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23893",
         "section": "",
-        "instructor": "",
+        "instructor": "ياسر عوض معيض القحطاني",
         "status": "40 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -3496,7 +3496,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23903",
         "section": "",
-        "instructor": "",
+        "instructor": "ياسر عوض معيض القحطاني",
         "status": "45 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -3533,7 +3533,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23904",
         "section": "",
-        "instructor": "",
+        "instructor": "ياسر عوض معيض القحطاني",
         "status": "40 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -3570,7 +3570,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "25787",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالله عثمان السنيدي",
         "status": "40 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -3607,7 +3607,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "25798",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالله عثمان السنيدي",
         "status": "45 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -3992,7 +3992,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23594",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالرحمن عزاز آل عزاز",
         "status": "55 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -4029,7 +4029,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23754",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالرحمن عزاز آل عزاز",
         "status": "40 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -4066,7 +4066,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23383",
         "section": "",
-        "instructor": "",
+        "instructor": "معاذ ابراهيم السياري",
         "status": "40 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -4103,7 +4103,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23382",
         "section": "",
-        "instructor": "",
+        "instructor": "معاذ ابراهيم السياري",
         "status": "55 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -4140,7 +4140,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23928",
         "section": "",
-        "instructor": "",
+        "instructor": "احمد بن نجيب السويلم",
         "status": "45 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -4177,7 +4177,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23929",
         "section": "",
-        "instructor": "",
+        "instructor": "احمد بن نجيب السويلم",
         "status": "40 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -4214,7 +4214,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23930",
         "section": "",
-        "instructor": "",
+        "instructor": "عيسى محمد العويس",
         "status": "40 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -4251,7 +4251,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23931",
         "section": "",
-        "instructor": "",
+        "instructor": "ناصر محمد المقبل",
         "status": "55 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -4288,7 +4288,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23932",
         "section": "",
-        "instructor": "",
+        "instructor": "محمد سليمان العريني",
         "status": "45 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -4325,7 +4325,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23933",
         "section": "",
-        "instructor": "",
+        "instructor": "ناصر محمد المقبل",
         "status": "45 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -4362,7 +4362,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23934",
         "section": "",
-        "instructor": "",
+        "instructor": "ناصر محمد المقبل",
         "status": "40 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -4411,7 +4411,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23644",
         "section": "",
-        "instructor": "",
+        "instructor": "محمد عبدالعزيز المبارك",
         "status": "35 من 35 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -4465,7 +4465,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23458",
         "section": "",
-        "instructor": "",
+        "instructor": "محمد عبدالعزيز المبارك",
         "status": "45 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -4492,7 +4492,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23654",
         "section": "",
-        "instructor": "",
+        "instructor": "حسن بن علي السفياني",
         "status": "40 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -4519,7 +4519,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23528",
         "section": "",
-        "instructor": "",
+        "instructor": "توفيق عبدالرحمن سالم العكايلة",
         "status": "45 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -4546,7 +4546,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23442",
         "section": "",
-        "instructor": "",
+        "instructor": "حسن بن علي السفياني",
         "status": "45 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -4600,7 +4600,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23905",
         "section": "",
-        "instructor": "",
+        "instructor": "احمد ابراهيم الضويحي",
         "status": "45 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -4627,7 +4627,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23906",
         "section": "",
-        "instructor": "",
+        "instructor": "احمد ابراهيم الضويحي",
         "status": "45 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -4654,7 +4654,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23907",
         "section": "",
-        "instructor": "",
+        "instructor": "احمد ابراهيم الضويحي",
         "status": "40 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -4681,7 +4681,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "25789",
         "section": "",
-        "instructor": "",
+        "instructor": "حسن بن علي السفياني",
         "status": "40 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -4708,7 +4708,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "25800",
         "section": "",
-        "instructor": "",
+        "instructor": "حسن بن علي السفياني",
         "status": "45 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -4747,7 +4747,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23778",
         "section": "",
-        "instructor": "",
+        "instructor": "احمد محمد السراح",
         "status": "55 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -4774,7 +4774,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23222",
         "section": "",
-        "instructor": "",
+        "instructor": "احمد محمد السراح",
         "status": "40 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -4801,7 +4801,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23444",
         "section": "",
-        "instructor": "",
+        "instructor": "احمد محمد السراح",
         "status": "40 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -4828,7 +4828,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23611",
         "section": "",
-        "instructor": "",
+        "instructor": "احمد محمد السراح",
         "status": "55 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -4855,7 +4855,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23941",
         "section": "",
-        "instructor": "",
+        "instructor": "حمد عامر البسام",
         "status": "45 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -4882,7 +4882,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23942",
         "section": "",
-        "instructor": "",
+        "instructor": "حمد عامر البسام",
         "status": "40 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -4909,7 +4909,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23292",
         "section": "",
-        "instructor": "",
+        "instructor": "حمد عامر البسام",
         "status": "40 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -4936,7 +4936,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23943",
         "section": "",
-        "instructor": "",
+        "instructor": "عيسى علي السهيمي",
         "status": "55 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -4963,7 +4963,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23944",
         "section": "",
-        "instructor": "",
+        "instructor": "طارق بن الحميدي الدغيلبي العتيبي",
         "status": "45 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -4990,7 +4990,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23945",
         "section": "",
-        "instructor": "",
+        "instructor": "طارق بن الحميدي الدغيلبي العتيبي",
         "status": "45 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -5017,7 +5017,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23946",
         "section": "",
-        "instructor": "",
+        "instructor": "عيسى علي السهيمي",
         "status": "40 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -5056,7 +5056,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23571",
         "section": "",
-        "instructor": "",
+        "instructor": "دسوقي يوسف دسوقي نصر",
         "status": "55 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -5120,7 +5120,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23482",
         "section": "",
-        "instructor": "",
+        "instructor": "دسوقي يوسف دسوقي نصر",
         "status": "40 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -5152,7 +5152,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23302",
         "section": "",
-        "instructor": "",
+        "instructor": "خالد مساعد الرويتع",
         "status": "55 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -5184,7 +5184,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23287",
         "section": "",
-        "instructor": "",
+        "instructor": "خالد مساعد الرويتع",
         "status": "45 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -5216,7 +5216,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23936",
         "section": "",
-        "instructor": "",
+        "instructor": "دسوقي يوسف دسوقي نصر",
         "status": "40 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -5248,7 +5248,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23304",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالعزيز عبدالرحمن المشعل",
         "status": "40 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -5280,7 +5280,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23816",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالعزيز عبدالرحمن المشعل",
         "status": "55 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -5312,7 +5312,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23937",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالعزيز عبدالرحمن المشعل",
         "status": "45 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -5344,7 +5344,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23938",
         "section": "",
-        "instructor": "",
+        "instructor": "جميل عبدالمحسن الخلف",
         "status": "45 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -5376,7 +5376,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23939",
         "section": "",
-        "instructor": "",
+        "instructor": "دسوقي يوسف دسوقي نصر",
         "status": "40 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -5408,7 +5408,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "27094",
         "section": "",
-        "instructor": "",
+        "instructor": "هشام محمد السعيد",
         "status": "40 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -5452,7 +5452,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23406",
         "section": "",
-        "instructor": "",
+        "instructor": "حسن بن علي السفياني",
         "status": "13 من 13 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -5467,7 +5467,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23290",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالرحمن عزاز آل عزاز",
         "status": "13 من 13 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -5482,7 +5482,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23616",
         "section": "",
-        "instructor": "",
+        "instructor": "هشام محمد السعيد",
         "status": "13 من 13 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -5497,7 +5497,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23235",
         "section": "",
-        "instructor": "",
+        "instructor": "احمد محمد السراح",
         "status": "13 من 13 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -5512,7 +5512,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23685",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالمجيد خالد المبارك",
         "status": "13 من 13 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -5527,7 +5527,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23225",
         "section": "",
-        "instructor": "",
+        "instructor": "محمد صالح بن سعيد",
         "status": "13 من 13 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -5542,7 +5542,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23285",
         "section": "",
-        "instructor": "",
+        "instructor": "محمد صالح بن سعيد",
         "status": "13 من 13 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -5557,7 +5557,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23649",
         "section": "",
-        "instructor": "",
+        "instructor": "ناصر محمد المقبل",
         "status": "13 من 13 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -5572,7 +5572,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23505",
         "section": "",
-        "instructor": "",
+        "instructor": "ناصر محمد المقبل",
         "status": "13 من 13 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -5587,7 +5587,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23723",
         "section": "",
-        "instructor": "",
+        "instructor": "عمر عبدالعزيز الصامل",
         "status": "13 من 13 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -5614,8 +5614,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "11023",
         "section": "",
-        "instructor": "",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "instructor": "Saad Abdullah Saad BinMutrib",
+        "status": "29 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -5641,8 +5641,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "11157",
         "section": "",
-        "instructor": "",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "instructor": "Saad Abdullah Saad BinMutrib",
+        "status": "37 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -5669,7 +5669,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "11150",
         "section": "",
         "instructor": "",
-        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "status": "43 من 50 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -5707,8 +5707,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "11074",
         "section": "",
-        "instructor": "",
-        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "instructor": "Saad Abdullah Saad BinMutrib",
+        "status": "44 من 50 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -5734,8 +5734,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "11171",
         "section": "",
-        "instructor": "",
-        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "instructor": "Saad Abdullah Saad BinMutrib",
+        "status": "48 من 50 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -5761,8 +5761,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "11145",
         "section": "",
-        "instructor": "",
-        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "instructor": "Saad Abdullah Saad BinMutrib",
+        "status": "47 من 50 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -5800,8 +5800,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "11084",
         "section": "",
-        "instructor": "",
-        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "instructor": "Saad Abdullah Saad BinMutrib",
+        "status": "44 من 50 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -5827,8 +5827,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "11068",
         "section": "",
-        "instructor": "",
-        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "instructor": "Saad Abdullah Saad BinMutrib",
+        "status": "48 من 50 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -5854,8 +5854,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "11347",
         "section": "",
-        "instructor": "",
-        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "instructor": "Saad Abdullah Saad BinMutrib",
+        "status": "47 من 50 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -5893,7 +5893,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "26081",
         "section": "",
-        "instructor": "",
+        "instructor": "توفيق عبدالرحمن سالم العكايلة",
         "status": "25 من 25 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -5927,7 +5927,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "26082",
         "section": "",
-        "instructor": "",
+        "instructor": "يحيى حسين الظلمي",
         "status": "25 من 25 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -5961,7 +5961,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "26072",
         "section": "",
-        "instructor": "",
+        "instructor": "علي عبدالعزيز المطرودي",
         "status": "25 من 25 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -5995,7 +5995,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "26074",
         "section": "",
-        "instructor": "",
+        "instructor": "احمد عبدالله الضويحي",
         "status": "25 من 25 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -6029,7 +6029,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "26086",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالله بن سعد آل مغيرة",
         "status": "25 من 25 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -6063,7 +6063,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "26085",
         "section": "",
-        "instructor": "",
+        "instructor": "جميل عبدالمحسن الخلف",
         "status": "25 من 25 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -6097,7 +6097,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "26091",
         "section": "",
-        "instructor": "",
+        "instructor": "وليد فهد الودعان",
         "status": "25 من 25 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -6136,7 +6136,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "26092",
         "section": "",
-        "instructor": "",
+        "instructor": "اسامة محمد الشيبان",
         "status": "25 من 25 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -6170,7 +6170,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "26093",
         "section": "",
-        "instructor": "",
+        "instructor": "احمد عبدالله الضويحي",
         "status": "25 من 25 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -6204,7 +6204,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "26102",
         "section": "",
-        "instructor": "",
+        "instructor": "عبداللطيف سعود الصرامي",
         "status": "25 من 25 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -6238,7 +6238,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "26103",
         "section": "",
-        "instructor": "",
+        "instructor": "احمد عبدالله الضويحي",
         "status": "25 من 25 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -6273,7 +6273,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23402",
         "section": "",
         "instructor": "عثمان صالح البليهي",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "22 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -6300,7 +6300,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23380",
         "section": "",
         "instructor": "عثمان صالح البليهي",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "22 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -6327,7 +6327,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23356",
         "section": "",
         "instructor": "",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "status": "12 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -6354,7 +6354,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23453",
         "section": "",
         "instructor": "",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "22 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -6381,7 +6381,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23604",
         "section": "",
         "instructor": "",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "22 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -6408,7 +6408,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23637",
         "section": "",
         "instructor": "",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "23 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -6435,7 +6435,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23355",
         "section": "",
         "instructor": "",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "22 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -6462,7 +6462,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23417",
         "section": "",
         "instructor": "",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "22 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -6489,7 +6489,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23558",
         "section": "",
         "instructor": "",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "22 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -6516,7 +6516,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23589",
         "section": "",
         "instructor": "",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "23 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -6543,7 +6543,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23829",
         "section": "",
         "instructor": "",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "23 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -6570,7 +6570,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23830",
         "section": "",
         "instructor": "",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "22 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -6609,7 +6609,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23313",
         "section": "",
         "instructor": "",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "status": "38 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -6636,7 +6636,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23252",
         "section": "",
         "instructor": "ابراهيم عبدالله اللحيدان",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "status": "38 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -6652,8 +6652,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         ],
         "finals": [
           {
-            "day": "U",
-            "date": "2027-06-13",
+            "day": "M",
+            "date": "2027-06-14",
             "startMin": 780,
             "endMin": 900
           }
@@ -6663,7 +6663,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23615",
         "section": "",
         "instructor": "",
-        "status": "35 من 35 هو عدد المقاعد المتبقي.",
+        "status": "28 من 35 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -6690,7 +6690,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23286",
         "section": "",
         "instructor": "",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "status": "38 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -6717,7 +6717,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23714",
         "section": "",
         "instructor": "",
-        "status": "40 من 40 هو عدد المقاعد المتبقي.",
+        "status": "33 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -6744,7 +6744,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23587",
         "section": "",
         "instructor": "",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "status": "39 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -6771,7 +6771,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23526",
         "section": "",
         "instructor": "",
-        "status": "35 من 35 هو عدد المقاعد المتبقي.",
+        "status": "29 من 35 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -6798,7 +6798,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23403",
         "section": "",
         "instructor": "",
-        "status": "35 من 35 هو عدد المقاعد المتبقي.",
+        "status": "29 من 35 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -6825,7 +6825,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23598",
         "section": "",
         "instructor": "",
-        "status": "40 من 40 هو عدد المقاعد المتبقي.",
+        "status": "34 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -6852,7 +6852,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23666",
         "section": "",
         "instructor": "",
-        "status": "40 من 40 هو عدد المقاعد المتبقي.",
+        "status": "34 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -6879,7 +6879,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23861",
         "section": "",
         "instructor": "",
-        "status": "35 من 35 هو عدد المقاعد المتبقي.",
+        "status": "28 من 35 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -7816,8 +7816,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         ],
         "finals": [
           {
-            "day": "T",
-            "date": "2027-06-08",
+            "day": "M",
+            "date": "2027-06-07",
             "startMin": 930,
             "endMin": 1050
           }
@@ -8040,8 +8040,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         ],
         "finals": [
           {
-            "day": "U",
-            "date": "2027-06-06",
+            "day": "W",
+            "date": "2027-06-16",
             "startMin": 1140,
             "endMin": 1260
           }
@@ -8148,8 +8148,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         ],
         "finals": [
           {
-            "day": "T",
-            "date": "2027-06-08",
+            "day": "W",
+            "date": "2027-06-16",
             "startMin": 780,
             "endMin": 900
           }
@@ -8459,7 +8459,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23228",
         "section": "",
         "instructor": "",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "48 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -8486,7 +8486,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23448",
         "section": "",
         "instructor": "",
-        "status": "40 من 40 هو عدد المقاعد المتبقي.",
+        "status": "34 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -8513,7 +8513,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23739",
         "section": "",
         "instructor": "",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "status": "39 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -8540,7 +8540,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23795",
         "section": "",
         "instructor": "",
-        "status": "35 من 35 هو عدد المقاعد المتبقي.",
+        "status": "29 من 35 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -8567,7 +8567,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23807",
         "section": "",
         "instructor": "",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "status": "39 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -8594,7 +8594,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23513",
         "section": "",
         "instructor": "",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "49 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -8621,7 +8621,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23672",
         "section": "",
         "instructor": "",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "status": "39 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -8648,7 +8648,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23265",
         "section": "",
         "instructor": "",
-        "status": "35 من 35 هو عدد المقاعد المتبقي.",
+        "status": "29 من 35 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -8675,7 +8675,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23554",
         "section": "",
         "instructor": "",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "status": "39 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -8702,7 +8702,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23789",
         "section": "",
         "instructor": "",
-        "status": "40 من 40 هو عدد المقاعد المتبقي.",
+        "status": "34 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -8729,7 +8729,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "25008",
         "section": "",
         "instructor": "",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "status": "39 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -8756,7 +8756,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "25009",
         "section": "",
         "instructor": "",
-        "status": "35 من 35 هو عدد المقاعد المتبقي.",
+        "status": "29 من 35 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -8783,7 +8783,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "25010",
         "section": "",
         "instructor": "",
-        "status": "40 من 40 هو عدد المقاعد المتبقي.",
+        "status": "34 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -8919,8 +8919,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         ],
         "finals": [
           {
-            "day": "T",
-            "date": "2027-06-08",
+            "day": "M",
+            "date": "2027-06-07",
             "startMin": 780,
             "endMin": 900
           }
@@ -10745,7 +10745,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "26070",
         "section": "",
-        "instructor": "",
+        "instructor": "صالح ابراهيم التويجري",
         "status": "25 من 25 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -10858,7 +10858,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "10003",
         "section": "",
         "instructor": "فراس خالد عبدالعزيز الغنام",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "22 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -10885,7 +10885,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23259",
         "section": "",
         "instructor": "عمر عبدالعزيز الغديان",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "22 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -10912,7 +10912,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23487",
         "section": "",
         "instructor": "فهد عبدالعزيز الكثيري",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "status": "12 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -10939,7 +10939,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23266",
         "section": "",
         "instructor": "عبدالرحمن سعد الحيد",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "22 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -10966,7 +10966,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23563",
         "section": "",
         "instructor": "فهد عبدالعزيز الكثيري",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "22 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -10993,7 +10993,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23609",
         "section": "",
         "instructor": "عبدالرحمن علي هديان",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "23 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -11020,7 +11020,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23233",
         "section": "",
         "instructor": "فهد علي الأحيدب",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "22 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -11047,7 +11047,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23793",
         "section": "",
         "instructor": "عبدالرحمن علي هديان",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "22 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -11074,7 +11074,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23282",
         "section": "",
         "instructor": "مشاري سليمان ابابطين",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "22 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -11101,7 +11101,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23481",
         "section": "",
         "instructor": "عبدالحميد عبدالله عبدالرحمن بن خنين",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "23 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -11128,7 +11128,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23478",
         "section": "",
         "instructor": "فراس خالد عبدالعزيز الغنام",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "23 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -11155,7 +11155,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23722",
         "section": "",
         "instructor": "عمر عبدالعزيز الغديان",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "22 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -11194,7 +11194,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23748",
         "section": "",
         "instructor": "",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "22 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -11236,7 +11236,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23427",
         "section": "",
         "instructor": "هشام مزروع المزروع",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "22 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -11278,7 +11278,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23349",
         "section": "",
         "instructor": "ناصر سعد العصفور",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "status": "12 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -11320,7 +11320,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23369",
         "section": "",
         "instructor": "ابراهيم سليمان الزمامي",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "22 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -11362,7 +11362,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23243",
         "section": "",
         "instructor": "هشام مزروع المزروع",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "22 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -11404,7 +11404,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23569",
         "section": "",
         "instructor": "عبدالحكيم بن مزروع المزروع",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "23 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -11446,7 +11446,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23379",
         "section": "",
         "instructor": "عبدالرحمن عبدالله عبدالرحمن الراشد",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "22 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -11488,7 +11488,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23357",
         "section": "",
         "instructor": "عبدالرحمن عبدالله عبدالرحمن الراشد",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "22 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -11530,7 +11530,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23365",
         "section": "",
         "instructor": "عبدالمجيد بدر الجويان",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "22 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -11572,7 +11572,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23798",
         "section": "",
         "instructor": "عبدالمجيد بدر الجويان",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "23 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -11614,7 +11614,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23825",
         "section": "",
         "instructor": "ابراهيم سليمان الزمامي",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "23 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -11656,7 +11656,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23826",
         "section": "",
         "instructor": "ناصر سعد العصفور",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "22 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -11710,7 +11710,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23277",
         "section": "",
         "instructor": "",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "36 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -11752,7 +11752,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23613",
         "section": "",
         "instructor": "عبدالله ناصر المشعل",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "36 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -11794,7 +11794,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23709",
         "section": "",
         "instructor": "ماجد هديب القحطاني",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "36 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -11836,7 +11836,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23419",
         "section": "",
         "instructor": "ماجد هديب القحطاني",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "36 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -11878,7 +11878,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23455",
         "section": "",
         "instructor": "عبدالله بن صالح المضحي",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "36 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -11920,7 +11920,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23491",
         "section": "",
         "instructor": "عثمان بن محمد ابا حسين",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "36 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -11962,7 +11962,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23360",
         "section": "",
         "instructor": "عبدالحميد عبدالله عبدالرحمن بن خنين",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "37 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -12004,7 +12004,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23652",
         "section": "",
         "instructor": "سلامة مسلط السبيعي",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "36 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -12046,7 +12046,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23326",
         "section": "",
         "instructor": "تميم عثمان السلوم",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "37 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -12088,7 +12088,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23517",
         "section": "",
         "instructor": "",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "status": "27 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -12130,7 +12130,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "24181",
         "section": "",
         "instructor": "سلامة مسلط السبيعي",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "status": "27 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -12172,7 +12172,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "24182",
         "section": "",
         "instructor": "عبدالحميد عبدالله عبدالرحمن بن خنين",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "37 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -12214,7 +12214,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "24193",
         "section": "",
         "instructor": "ماجد هديب القحطاني",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "37 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -12256,7 +12256,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "24194",
         "section": "",
         "instructor": "تميم عثمان السلوم",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "36 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -12310,7 +12310,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23348",
         "section": "",
         "instructor": "ياسر بن ابراهيم الخضيري",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "status": "38 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -12352,7 +12352,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23810",
         "section": "",
         "instructor": "صالح علي الجوعي",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "status": "38 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -12394,7 +12394,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23693",
         "section": "",
         "instructor": "مشاري سليمان ابابطين",
-        "status": "35 من 35 هو عدد المقاعد المتبقي.",
+        "status": "28 من 35 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -12436,7 +12436,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23556",
         "section": "",
         "instructor": "مشاري سليمان ابابطين",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "status": "38 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -12478,7 +12478,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23450",
         "section": "",
         "instructor": "عبدالله بن راشد الفضلي",
-        "status": "40 من 40 هو عدد المقاعد المتبقي.",
+        "status": "33 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -12520,7 +12520,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23460",
         "section": "",
         "instructor": "ياسر بن ابراهيم الخضيري",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "status": "39 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -12562,7 +12562,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23846",
         "section": "",
         "instructor": "عثمان بن محمد ابا حسين",
-        "status": "35 من 35 هو عدد المقاعد المتبقي.",
+        "status": "29 من 35 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -12604,7 +12604,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23848",
         "section": "",
         "instructor": "عثمان بن محمد ابا حسين",
-        "status": "35 من 35 هو عدد المقاعد المتبقي.",
+        "status": "29 من 35 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -12646,7 +12646,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23510",
         "section": "",
         "instructor": "صالح علي الجوعي",
-        "status": "40 من 40 هو عدد المقاعد المتبقي.",
+        "status": "34 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -12688,7 +12688,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23765",
         "section": "",
         "instructor": "فهد عبدالعزيز الكثيري",
-        "status": "40 من 40 هو عدد المقاعد المتبقي.",
+        "status": "34 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -12730,7 +12730,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23857",
         "section": "",
         "instructor": "فهد عبدالعزيز الكثيري",
-        "status": "35 من 35 هو عدد المقاعد المتبقي.",
+        "status": "28 من 35 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -12784,7 +12784,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23636",
         "section": "",
         "instructor": "عبدالحميد عبدالله عبدالرحمن بن خنين",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "48 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -12811,7 +12811,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23434",
         "section": "",
         "instructor": "خالد عبدالله القحطاني",
-        "status": "40 من 40 هو عدد المقاعد المتبقي.",
+        "status": "34 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -12838,7 +12838,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23687",
         "section": "",
         "instructor": "تميم عثمان السلوم",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "status": "39 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -12865,7 +12865,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23799",
         "section": "",
         "instructor": "تميم عثمان السلوم",
-        "status": "35 من 35 هو عدد المقاعد المتبقي.",
+        "status": "29 من 35 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -12892,7 +12892,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23770",
         "section": "",
         "instructor": "زيد عبدالله آل قرون",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "status": "39 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -12919,7 +12919,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23464",
         "section": "",
         "instructor": "زيد عبدالله آل قرون",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "49 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -12946,7 +12946,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23746",
         "section": "",
         "instructor": "احمد بن عيسى العلي",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "status": "39 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -12973,7 +12973,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23645",
         "section": "",
         "instructor": "احمد بن عيسى العلي",
-        "status": "35 من 35 هو عدد المقاعد المتبقي.",
+        "status": "29 من 35 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -13000,7 +13000,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23802",
         "section": "",
         "instructor": "خالد عبدالله القحطاني",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "status": "39 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -13027,7 +13027,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23236",
         "section": "",
         "instructor": "عبدالله عبدالعزيز المسند",
-        "status": "40 من 40 هو عدد المقاعد المتبقي.",
+        "status": "34 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -13054,7 +13054,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23995",
         "section": "",
         "instructor": "عبدالرحمن علي هديان",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "status": "39 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -13081,7 +13081,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23996",
         "section": "",
         "instructor": "عبدالرحمن علي هديان",
-        "status": "35 من 35 هو عدد المقاعد المتبقي.",
+        "status": "29 من 35 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -13108,7 +13108,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "25002",
         "section": "",
         "instructor": "عبدالله عبدالعزيز المسند",
-        "status": "40 من 40 هو عدد المقاعد المتبقي.",
+        "status": "34 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -13201,7 +13201,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23506",
         "section": "",
         "instructor": "عبدالرحمن سعد الحيد",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "48 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -13238,7 +13238,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23494",
         "section": "",
         "instructor": "عبدالرحمن سعد الحيد",
-        "status": "40 من 40 هو عدد المقاعد المتبقي.",
+        "status": "34 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -13275,7 +13275,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23226",
         "section": "",
         "instructor": "عبدالله عبدالرحمن بخاري",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "status": "39 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -13312,7 +13312,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23208",
         "section": "",
         "instructor": "احمد بن عيسى العلي",
-        "status": "35 من 35 هو عدد المقاعد المتبقي.",
+        "status": "29 من 35 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -13349,7 +13349,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23812",
         "section": "",
         "instructor": "هشام مزروع المزروع",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "status": "39 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -13386,7 +13386,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23219",
         "section": "",
         "instructor": "احمد حمود المخلفي",
-        "status": "55 من 55 هو عدد المقاعد المتبقي.",
+        "status": "49 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -13423,7 +13423,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23328",
         "section": "",
         "instructor": "احمد بن عيسى العلي",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "status": "39 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -13460,7 +13460,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23278",
         "section": "",
         "instructor": "عبدالله عبدالرحمن بخاري",
-        "status": "35 من 35 هو عدد المقاعد المتبقي.",
+        "status": "29 من 35 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -13497,7 +13497,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23504",
         "section": "",
         "instructor": "",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "status": "39 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -13534,7 +13534,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23688",
         "section": "",
         "instructor": "",
-        "status": "40 من 40 هو عدد المقاعد المتبقي.",
+        "status": "34 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -13571,7 +13571,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "25003",
         "section": "",
         "instructor": "عمر محمد العجلان",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "status": "39 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -13608,7 +13608,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "25004",
         "section": "",
         "instructor": "عمر محمد العجلان",
-        "status": "35 من 35 هو عدد المقاعد المتبقي.",
+        "status": "29 من 35 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -13645,7 +13645,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "25005",
         "section": "",
         "instructor": "",
-        "status": "40 من 40 هو عدد المقاعد المتبقي.",
+        "status": "34 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -17508,7 +17508,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "11354",
         "section": "",
         "instructor": "خالد عبدالله القحطاني",
-        "status": "40 من 40 هو عدد المقاعد المتبقي.",
+        "status": "7 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -17535,7 +17535,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "11182",
         "section": "",
         "instructor": "عبدالله خالد الشافي",
-        "status": "40 من 40 هو عدد المقاعد المتبقي.",
+        "status": "7 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -17562,7 +17562,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "11008",
         "section": "",
         "instructor": "",
-        "status": "40 من 40 هو عدد المقاعد المتبقي.",
+        "status": "7 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -17589,7 +17589,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "11268",
         "section": "",
         "instructor": "فهد علي الأحيدب",
-        "status": "40 من 40 هو عدد المقاعد المتبقي.",
+        "status": "7 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -17616,7 +17616,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "11357",
         "section": "",
         "instructor": "",
-        "status": "40 من 40 هو عدد المقاعد المتبقي.",
+        "status": "9 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -17643,7 +17643,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "11312",
         "section": "",
         "instructor": "خالد عبدالله القحطاني",
-        "status": "40 من 40 هو عدد المقاعد المتبقي.",
+        "status": "7 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -17670,7 +17670,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "11300",
         "section": "",
         "instructor": "",
-        "status": "40 من 40 هو عدد المقاعد المتبقي.",
+        "status": "8 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -17697,7 +17697,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "11017",
         "section": "",
         "instructor": "",
-        "status": "40 من 40 هو عدد المقاعد المتبقي.",
+        "status": "8 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -17724,7 +17724,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "11378",
         "section": "",
         "instructor": "",
-        "status": "40 من 40 هو عدد المقاعد المتبقي.",
+        "status": "8 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -17751,7 +17751,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "11384",
         "section": "",
         "instructor": "فهد علي الأحيدب",
-        "status": "40 من 40 هو عدد المقاعد المتبقي.",
+        "status": "7 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -17790,7 +17790,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "11372",
         "section": "",
         "instructor": "محمد سعود الخميس",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "status": "16 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -17817,7 +17817,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "11297",
         "section": "",
         "instructor": "محمد سعود الخميس",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "status": "17 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -17844,7 +17844,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "11102",
         "section": "",
         "instructor": "محمد سعود الخميس",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "status": "17 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -17871,7 +17871,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "11358",
         "section": "",
         "instructor": "",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "status": "17 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -17898,7 +17898,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "11217",
         "section": "",
         "instructor": "",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "status": "17 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -17925,7 +17925,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "11251",
         "section": "",
         "instructor": "هشام مزروع المزروع",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "status": "17 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -17952,7 +17952,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "11321",
         "section": "",
         "instructor": "خالد عبدالله القحطاني",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "status": "17 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -17979,7 +17979,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "11231",
         "section": "",
         "instructor": "",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "status": "17 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -18006,7 +18006,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "21543",
         "section": "",
         "instructor": "",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "status": "17 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -18033,7 +18033,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "21553",
         "section": "",
         "instructor": "خالد عبدالله القحطاني",
-        "status": "45 من 45 هو عدد المقاعد المتبقي.",
+        "status": "17 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -18072,7 +18072,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "11092",
         "section": "",
         "instructor": "",
-        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "status": "34 من 50 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -18099,7 +18099,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "11165",
         "section": "",
         "instructor": "فهد علي الأحيدب",
-        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "status": "27 من 50 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -18126,7 +18126,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "11073",
         "section": "",
         "instructor": "فهد علي الأحيدب",
-        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "status": "43 من 50 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -18165,7 +18165,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "11192",
         "section": "",
         "instructor": "",
-        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "status": "44 من 50 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -18192,7 +18192,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "11324",
         "section": "",
         "instructor": "",
-        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "status": "48 من 50 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -18219,7 +18219,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "11244",
         "section": "",
         "instructor": "محمد سعود الخميس",
-        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "status": "47 من 50 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -18823,7 +18823,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "26067",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالرحمن ابراهيم العثمان",
         "status": "25 من 25 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -18857,7 +18857,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "26071",
         "section": "",
-        "instructor": "",
+        "instructor": "سعد عبدالعزيز الشويرخ",
         "status": "25 من 25 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -18891,7 +18891,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "26079",
         "section": "",
-        "instructor": "",
+        "instructor": "احمد بن عبدالله الشلالي",
         "status": "25 من 25 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -18925,7 +18925,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "26073",
         "section": "",
-        "instructor": "",
+        "instructor": "فهد بن عبدالعزيز الداود",
         "status": "25 من 25 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -18959,7 +18959,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "26069",
         "section": "",
-        "instructor": "",
+        "instructor": "محمد بن سعد الحنين",
         "status": "25 من 25 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -18993,7 +18993,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "26097",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالعزيز بن إبراهيم محمد الشبل",
         "status": "25 من 25 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -19027,7 +19027,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "26100",
         "section": "",
-        "instructor": "",
+        "instructor": "سعد تركي الخثلان",
         "status": "25 من 25 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -19061,7 +19061,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "26099",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالرحمن ابراهيم العثمان",
         "status": "25 من 25 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -19095,7 +19095,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "26088",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالله محمد العمراني",
         "status": "25 من 25 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -19129,7 +19129,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "26089",
         "section": "",
-        "instructor": "",
+        "instructor": "محمد بن سعد الحنين",
         "status": "25 من 25 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -19154,6 +19154,225 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       "border": "border-rose-500",
       "text": "text-rose-950",
       "badge": "bg-rose-600"
+    }
+  },
+  {
+    "code": "1496",
+    "title": "التدريب الميداني",
+    "sections": [
+      {
+        "crn": "23276",
+        "section": "",
+        "instructor": "",
+        "status": "8 من 8 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "23646",
+        "section": "",
+        "instructor": "",
+        "status": "8 من 8 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "23293",
+        "section": "",
+        "instructor": "",
+        "status": "8 من 8 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "23583",
+        "section": "",
+        "instructor": "",
+        "status": "8 من 8 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "23420",
+        "section": "",
+        "instructor": "",
+        "status": "8 من 8 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "23408",
+        "section": "",
+        "instructor": "",
+        "status": "8 من 8 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "23752",
+        "section": "",
+        "instructor": "",
+        "status": "8 من 8 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "23548",
+        "section": "",
+        "instructor": "",
+        "status": "8 من 8 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "23782",
+        "section": "",
+        "instructor": "",
+        "status": "8 من 8 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "23593",
+        "section": "",
+        "instructor": "",
+        "status": "8 من 8 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "23742",
+        "section": "",
+        "instructor": "",
+        "status": "8 من 8 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "23568",
+        "section": "",
+        "instructor": "",
+        "status": "8 من 8 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "23451",
+        "section": "",
+        "instructor": "",
+        "status": "8 من 8 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "23212",
+        "section": "",
+        "instructor": "",
+        "status": "8 من 8 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "23368",
+        "section": "",
+        "instructor": "",
+        "status": "8 من 8 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "23678",
+        "section": "",
+        "instructor": "",
+        "status": "8 من 8 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "23690",
+        "section": "",
+        "instructor": "",
+        "status": "8 من 8 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "23404",
+        "section": "",
+        "instructor": "",
+        "status": "8 من 8 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "23394",
+        "section": "",
+        "instructor": "",
+        "status": "8 من 8 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "23352",
+        "section": "",
+        "instructor": "",
+        "status": "8 من 8 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "23210",
+        "section": "",
+        "instructor": "",
+        "status": "8 من 8 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "23540",
+        "section": "",
+        "instructor": "",
+        "status": "8 من 8 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "23351",
+        "section": "",
+        "instructor": "",
+        "status": "8 من 8 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      }
+    ],
+    "color": {
+      "bg": "bg-sky-50 dark:bg-sky-950/60",
+      "border": "border-sky-500 dark:border-sky-400",
+      "text": "text-sky-950 dark:text-sky-100",
+      "badge": "bg-sky-600 dark:bg-sky-500"
     }
   }
 ];

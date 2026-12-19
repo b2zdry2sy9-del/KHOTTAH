@@ -21,6 +21,7 @@ import {
   Star,
   AlertTriangle,
   User,
+  Lock,
 } from 'lucide-react';
 import { DEFAULT_COURSE_BANK, INITIAL_COURSES } from './data/defaultCourseBank';
 import type {
@@ -58,6 +59,7 @@ import { WeeklyTimetable } from './components/WeeklyTimetable';
 import { CourseSidebar } from './components/CourseSidebar';
 import { CourseCatalogModal } from './components/CourseCatalogModal';
 import { WelcomePage } from './components/WelcomePage';
+import { OwnerUnlockModal } from './components/OwnerUnlockModal';
 import { exportScheduleToPng } from './utils/exportScheduleImage';
 
 const STORAGE_KEY = 'khutta_schedule_state_v10';
@@ -117,11 +119,30 @@ function syncWithDefaultBank<T extends BankCourse>(list: T[], appendMissingCours
       const nextStatus = shouldUpdateStatus ? defSec.status : sec.status;
       const nextClosed = shouldUpdateStatus ? defSec.isClosed : sec.isClosed;
 
+      const outdatedFinalDateByCrn: Record<string, string> = {
+        '23536': '2027-06-06',
+        '23252': '2027-06-13',
+        '23426': '2027-06-08',
+        '23888': '2027-06-06',
+        '23623': '2027-06-08',
+        '23207': '2027-06-08',
+      };
+      const outdatedFinalDate = outdatedFinalDateByCrn[sec.crn];
+      const shouldUpdateFinals = Boolean(
+        outdatedFinalDate &&
+          sec.finals.length === 1 &&
+          sec.finals[0].date === outdatedFinalDate &&
+          defSec.finals.length > 0 &&
+          defSec.finals[0].date !== outdatedFinalDate
+      );
+      const nextFinals = shouldUpdateFinals ? defSec.finals : sec.finals;
+
       if (
         nextInstructor === sec.instructor &&
         nextSection === sec.section &&
         nextStatus === sec.status &&
-        nextClosed === sec.isClosed
+        nextClosed === sec.isClosed &&
+        nextFinals === sec.finals
       ) {
         return sec;
       }
@@ -131,6 +152,7 @@ function syncWithDefaultBank<T extends BankCourse>(list: T[], appendMissingCours
         section: nextSection,
         status: nextStatus,
         isClosed: nextClosed,
+        finals: nextFinals,
       };
     });
 
@@ -256,6 +278,38 @@ export default function App() {
     crn: string;
     courseTitle: string;
   } | null>(null);
+  const [ownerToken, setOwnerToken] = useState<string | null>(null);
+  const [isOwnerUnlockOpen, setIsOwnerUnlockOpen] = useState(false);
+
+  const isOwnerMode = Boolean(ownerToken);
+
+  // Support ?owner=1 URL trigger and Ctrl/Cmd+Shift+K shortcut for Owner Mode
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('owner') === '1') {
+      setIsOwnerUnlockOpen(true);
+      params.delete('owner');
+      const nextSearch = params.toString();
+      const nextUrl = `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ''}${window.location.hash}`;
+      window.history.replaceState({}, '', nextUrl);
+    }
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setOwnerToken((prev) => {
+          if (prev) {
+            setIsBannerModalOpen(false);
+            return null;
+          }
+          setIsOwnerUnlockOpen(true);
+          return prev;
+        });
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   // Sync dark class on <html>
   useEffect(() => {
@@ -1185,16 +1239,25 @@ export default function App() {
 
   if (!hasSeenWelcome || isRevisitingWelcome) {
     return (
-      <WelcomePage
-        courseBankCount={courseBank.length}
-        totalSectionsCount={totalSectionsCount}
-        darkMode={darkMode}
-        onToggleDarkMode={() => setDarkMode((v) => !v)}
-        onStartFromBank={handleWelcomeStartFromBank}
-        onStartFromBanner={handleWelcomeStartFromBanner}
-        onStartWithDemo={handleWelcomeStartWithDemo}
-        onEnterWorkspace={dismissWelcome}
-      />
+      <>
+        <WelcomePage
+          courseBankCount={courseBank.length}
+          totalSectionsCount={totalSectionsCount}
+          darkMode={darkMode}
+          isOwnerMode={isOwnerMode}
+          onToggleDarkMode={() => setDarkMode((v) => !v)}
+          onStartFromBank={handleWelcomeStartFromBank}
+          onStartFromBanner={handleWelcomeStartFromBanner}
+          onStartWithDemo={handleWelcomeStartWithDemo}
+          onEnterWorkspace={dismissWelcome}
+          onOpenOwnerUnlock={() => setIsOwnerUnlockOpen(true)}
+        />
+        <OwnerUnlockModal
+          isOpen={isOwnerUnlockOpen}
+          onClose={() => setIsOwnerUnlockOpen(false)}
+          onUnlocked={(token) => setOwnerToken(token)}
+        />
+      </>
     );
   }
 
@@ -1227,22 +1290,26 @@ export default function App() {
             </button>
 
             <nav className="hidden md:flex items-center gap-1 text-xs font-semibold text-slate-600 dark:text-slate-300">
-              <button
-                type="button"
-                onClick={() => setIsBannerModalOpen(true)}
-                className="h-9 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
-              >
-                <UploadCloud className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-                <span>استيراد من بانر</span>
-              </button>
-              <button
-                type="button"
-                onClick={handleExportJson}
-                className="h-9 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
-              >
-                <Download className="w-3.5 h-3.5" />
-                <span>نسخة احتياطية</span>
-              </button>
+              {isOwnerMode && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setIsBannerModalOpen(true)}
+                    className="h-9 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
+                  >
+                    <UploadCloud className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+                    <span>استيراد من بانر</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleExportJson}
+                    className="h-9 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>نسخة احتياطية</span>
+                  </button>
+                </>
+              )}
               <button
                 type="button"
                 onClick={handleRequestReset}
@@ -1265,14 +1332,30 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => setIsBannerModalOpen(true)}
-              className="md:hidden h-9 px-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
-            >
-              <UploadCloud className="w-4 h-4" />
-              <span>استيراد</span>
-            </button>
+            {isOwnerMode && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setIsBannerModalOpen(true)}
+                  className="md:hidden h-9 px-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                >
+                  <UploadCloud className="w-4 h-4" />
+                  <span>استيراد</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOwnerToken(null);
+                    setIsBannerModalOpen(false);
+                  }}
+                  title="إغلاق وضع المالك والعودة لوضع الطالب"
+                  className="h-9 px-2.5 rounded-lg border border-amber-300 dark:border-amber-700/70 bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-900/40 text-amber-800 dark:text-amber-200 text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
+                >
+                  <Lock className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">قفل وضع المالك</span>
+                </button>
+              </>
+            )}
             {courses.length > 0 && (
               <button
                 type="button"
@@ -1380,23 +1463,27 @@ export default function App() {
           onOpenCatalog={() => setIsCatalogModalOpen(true)}
           onUpdateSectionFinal={handleUpdateSectionFinal}
           onSetPreferredInstructor={handleSetPreferredInstructor}
+          isOwnerMode={isOwnerMode}
         />
 
         {/* Schedule & AI Main Area (appears first on mobile) */}
         <div className="order-1 lg:order-2 flex-1 min-w-0 w-full space-y-4">
-          {/* 1. AI Schedule Assistant Bar */}
-          <AiAssistantBar
-            currentState={{
-              offDays,
-              minTime,
-              maxTime,
-              sortBy,
-              excludeClosed,
-              preventSameDayExams,
-            }}
-            coursesContext={aiCoursesContext}
-            onApplyPreferences={handleApplyAiPreferences}
-          />
+          {/* 1. AI Schedule Assistant Bar (Owner Mode Only) */}
+          {isOwnerMode && (
+            <AiAssistantBar
+              currentState={{
+                offDays,
+                minTime,
+                maxTime,
+                sortBy,
+                excludeClosed,
+                preventSameDayExams,
+              }}
+              coursesContext={aiCoursesContext}
+              ownerToken={ownerToken}
+              onApplyPreferences={handleApplyAiPreferences}
+            />
+          )}
 
           {lastExcludedToast && (
             <div className="no-print rounded-xl border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/70 dark:bg-indigo-950/40 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-indigo-950 dark:text-indigo-200">
@@ -1452,8 +1539,9 @@ export default function App() {
                     </h3>
                   </div>
                   <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                    اختر موادك من المخزن المدمج ({courseBank.length} مقرراً) أو
-                    ارفع لقطة شاشة/PDF من نظام بانر لاستخراج الشعب تلقائياً.
+                    {isOwnerMode
+                      ? `اختر موادك من المخزن المدمج (${courseBank.length} مقرراً) أو ارفع لقطة شاشة/PDF من نظام بانر لاستخراج الشعب تلقائياً.`
+                      : `اختر موادك مباشرة من المخزن المدمج (${courseBank.length} مقرراً) مع استعراض الشعب والمحاضرين والمقاعد المتبقية.`}
                   </p>
                 </div>
 
@@ -1467,8 +1555,9 @@ export default function App() {
                     </h3>
                   </div>
                   <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                    اختر أيام الإجازة (الأوف) وأوقات الدوام، أو اكتب رغبتك بالعامية
-                    للمساعد الذكي بالأعلى ليضبطها عنك فوراً.
+                    {isOwnerMode
+                      ? 'اختر أيام الإجازة (الأوف) وأوقات الدوام، أو اكتب رغبتك بالعامية للمساعد الذكي بالأعلى ليضبطها عنك فوراً.'
+                      : 'اختر أيام الإجازة (الأوف) وأوقات الدوام المناسبة، وحدّد المحاضر المفضّل لكل مقرر أو استبعد الشعب المغلقة.'}
                   </p>
                 </div>
 
@@ -1497,14 +1586,16 @@ export default function App() {
                   <Plus className="w-4 h-4" />
                   <span>اختر مقرراتك من المخزن ({courseBank.length})</span>
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setIsBannerModalOpen(true)}
-                  className="h-10 px-4 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
-                >
-                  <UploadCloud className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-                  <span>استيراد من بانر (صورة / PDF / JSON)</span>
-                </button>
+                {isOwnerMode && (
+                  <button
+                    type="button"
+                    onClick={() => setIsBannerModalOpen(true)}
+                    className="h-10 px-4 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
+                  >
+                    <UploadCloud className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                    <span>استيراد من بانر (صورة / PDF / JSON)</span>
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={handleLoadDemoSample}
@@ -1598,6 +1689,8 @@ export default function App() {
                   excludeClosed,
                   preventSameDayExams,
                 }}
+                isOwnerMode={isOwnerMode}
+                ownerToken={ownerToken}
                 onApplySuggestion={handleApplyConflictSuggestion}
               />
             </div>
@@ -2042,14 +2135,35 @@ export default function App() {
         </div>
       </main>
 
-      {/* Banner Import Modal */}
-      <BannerImportModal
-        isOpen={isBannerModalOpen}
-        onClose={() => setIsBannerModalOpen(false)}
-        onMergeSections={handleMergeScrapedSections}
-        onImportFullBackup={handleImportFullBackup}
-        onExportBackup={handleExportJson}
-      />
+      {/* Quiet Workspace Footer */}
+      <footer className="no-print border-t border-slate-200/80 dark:border-slate-800/80 bg-white/60 dark:bg-slate-900/40">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3 text-[11px] text-slate-400 dark:text-slate-500">
+          <span>خُطّة · تُحفظ بيانات جدولك محلياً على جهازك</span>
+          {!isOwnerMode && (
+            <button
+              type="button"
+              onClick={() => setIsOwnerUnlockOpen(true)}
+              title="فتح وضع المالك"
+              aria-label="فتح وضع المالك"
+              className="p-1 rounded text-slate-300 dark:text-slate-700 hover:text-slate-500 dark:hover:text-slate-400 transition-colors cursor-pointer"
+            >
+              <Lock className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+          )}
+        </div>
+      </footer>
+
+      {/* Banner Import Modal (Owner Mode Only) */}
+      {isOwnerMode && (
+        <BannerImportModal
+          isOpen={isBannerModalOpen}
+          onClose={() => setIsBannerModalOpen(false)}
+          onMergeSections={handleMergeScrapedSections}
+          onImportFullBackup={handleImportFullBackup}
+          onExportBackup={handleExportJson}
+          ownerToken={ownerToken}
+        />
+      )}
 
       {/* Spacious Course Catalog Modal */}
       <CourseCatalogModal
@@ -2059,6 +2173,13 @@ export default function App() {
         activeCourses={courses}
         onAddCourse={handleAddCourseFromBank}
         onRemoveCourse={handleRemoveCourse}
+      />
+
+      {/* Owner Passcode Modal */}
+      <OwnerUnlockModal
+        isOpen={isOwnerUnlockOpen}
+        onClose={() => setIsOwnerUnlockOpen(false)}
+        onUnlocked={(token) => setOwnerToken(token)}
       />
     </div>
   );

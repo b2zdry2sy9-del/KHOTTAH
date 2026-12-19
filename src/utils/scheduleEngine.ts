@@ -914,7 +914,7 @@ export function mergeScrapedSectionsIntoBank(
 
   const normalizeTitle = (t: string) =>
     t
-      .replace(/\s*(نظري\s*-\s*محاضرة|عملي\s*-\s*تطبيق)\s*$/g, '')
+      .replace(/\s*(نظري\s*-\s*محاضرة|عملي\s*-\s*تطبيق|تدريب)\s*$/g, '')
       .replace(/\s+/g, ' ')
       .trim();
 

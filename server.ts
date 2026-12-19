@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import express from 'express';
-import type { Request, Response } from 'express';
+import type { NextFunction, Request, Response } from 'express';
+import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -11,6 +12,139 @@ const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT) || 3000;
 const GEMINI_MODEL = 'gemini-4-hydrogen';
+const SESSION_TTL_MS = 12 * 60 * 60 * 1000; // 12 hours
+const SESSION_SIGNING_SECRET =
+  process.env.OWNER_SESSION_SECRET?.trim() || crypto.randomBytes(32).toString('hex');
+
+// Fallback in-memory credential hash used ONLY when OWNER_ACCESS_CODE env var is unset
+let claimedPasscodeHash: string | null = null;
+
+// Simple per-IP failed-attempt rate limiter for unlock requests
+const failedAttemptsByIp = new Map<string, { count: number; resetAt: number }>();
+const MAX_FAILED_ATTEMPTS = 10;
+const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
+
+function getClientIp(req: Request): string {
+  const forwarded = req.headers['x-forwarded-for'];
+  if (typeof forwarded === 'string' && forwarded.trim()) {
+    return forwarded.split(',')[0].trim();
+  }
+  return req.ip || 'unknown';
+}
+
+function isRateLimited(ip: string): boolean {
+  const entry = failedAttemptsByIp.get(ip);
+  if (!entry) return false;
+  if (Date.now() > entry.resetAt) {
+    failedAttemptsByIp.delete(ip);
+    return false;
+  }
+  return entry.count >= MAX_FAILED_ATTEMPTS;
+}
+
+function recordFailedAttempt(ip: string): void {
+  const now = Date.now();
+  const entry = failedAttemptsByIp.get(ip);
+  if (!entry || now > entry.resetAt) {
+    failedAttemptsByIp.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+  } else {
+    entry.count += 1;
+  }
+}
+
+function clearFailedAttempts(ip: string): void {
+  failedAttemptsByIp.delete(ip);
+}
+
+function hashPasscodeScrypt(passcode: string): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const salt = crypto.randomBytes(16).toString('hex');
+    crypto.scrypt(passcode, salt, 64, (err, derivedKey) => {
+      if (err) return reject(err);
+      resolve(`${salt}:${derivedKey.toString('hex')}`);
+    });
+  });
+}
+
+function verifyPasscodeScrypt(passcode: string, stored: string): Promise<boolean> {
+  return new Promise((resolve) => {
+    const [salt, hexHash] = stored.split(':');
+    if (!salt || !hexHash) return resolve(false);
+    crypto.scrypt(passcode, salt, 64, (err, derivedKey) => {
+      if (err) return resolve(false);
+      const expected = Buffer.from(hexHash, 'hex');
+      if (expected.length !== derivedKey.length) return resolve(false);
+      resolve(crypto.timingSafeEqual(expected, derivedKey));
+    });
+  });
+}
+
+function verifyConstantTimeString(input: string, expected: string): boolean {
+  const a = crypto.createHash('sha256').update(input, 'utf8').digest();
+  const b = crypto.createHash('sha256').update(expected, 'utf8').digest();
+  return crypto.timingSafeEqual(a, b);
+}
+
+function issueOwnerToken(): { token: string; expiresAt: number } {
+  const now = Date.now();
+  const expiresAt = now + SESSION_TTL_MS;
+  const payload = Buffer.from(
+    JSON.stringify({ role: 'owner', iat: now, exp: expiresAt }),
+    'utf8'
+  ).toString('base64url');
+  const sig = crypto
+    .createHmac('sha256', SESSION_SIGNING_SECRET)
+    .update(payload)
+    .digest('base64url');
+  return { token: `${payload}.${sig}`, expiresAt };
+}
+
+function verifyOwnerToken(token: string): boolean {
+  const parts = token.split('.');
+  if (parts.length !== 2) return false;
+  const [payload, sig] = parts;
+  if (!payload || !sig) return false;
+
+  const expectedSig = crypto
+    .createHmac('sha256', SESSION_SIGNING_SECRET)
+    .update(payload)
+    .digest('base64url');
+
+  const sigBuf = Buffer.from(sig, 'utf8');
+  const expectedBuf = Buffer.from(expectedSig, 'utf8');
+  if (sigBuf.length !== expectedBuf.length) return false;
+  if (!crypto.timingSafeEqual(sigBuf, expectedBuf)) return false;
+
+  try {
+    const parsed = JSON.parse(
+      Buffer.from(payload, 'base64url').toString('utf8')
+    ) as { role?: string; exp?: number };
+    return (
+      parsed.role === 'owner' &&
+      typeof parsed.exp === 'number' &&
+      parsed.exp > Date.now()
+    );
+  } catch {
+    return false;
+  }
+}
+
+function extractBearerToken(req: Request): string | null {
+  const authHeader = req.headers.authorization;
+  if (!authHeader || !authHeader.startsWith('Bearer ')) return null;
+  const token = authHeader.slice('Bearer '.length).trim();
+  return token || null;
+}
+
+function requireOwnerAuth(req: Request, res: Response, next: NextFunction) {
+  const token = extractBearerToken(req);
+  if (!token || !verifyOwnerToken(token)) {
+    return res.status(401).json({
+      error: 'هذه الميزة مخصّصة لوضع المالك فقط. يرجى فتح وضع المالك بالرمز السري أولاً.',
+    });
+  }
+  return next();
+}
 
 // AI Studio's egress proxy substitutes __AISTUDIO_* placeholder keys in ?key= query params
 // when requests reach generativelanguage.googleapis.com, whereas @google/genai sends x-goog-api-key.
@@ -112,10 +246,116 @@ function handleAiError(res: Response, err: unknown) {
 
 async function createServer() {
   const app = express();
+  app.set('trust proxy', 1);
   app.use(express.json({ limit: '25mb' }));
 
+  // Owner Auth Status & Unlock Endpoints
+  app.get('/api/owner/status', (req: Request, res: Response) => {
+    const envCode = process.env.OWNER_ACCESS_CODE?.trim();
+    const token = extractBearerToken(req);
+    const unlocked = Boolean(token && verifyOwnerToken(token));
+
+    if (envCode) {
+      return res.json({
+        unlocked,
+        needsSetup: false,
+        source: 'env',
+      });
+    }
+    if (claimedPasscodeHash) {
+      return res.json({
+        unlocked,
+        needsSetup: false,
+        source: 'claimed',
+      });
+    }
+    return res.json({
+      unlocked,
+      needsSetup: true,
+      source: 'none',
+    });
+  });
+
+  app.post('/api/owner/claim', async (req: Request, res: Response) => {
+    const envCode = process.env.OWNER_ACCESS_CODE?.trim();
+    if (envCode || claimedPasscodeHash) {
+      return res.status(409).json({
+        error: 'الرمز السري للمالك مضبوط مسبقاً ولا يمكن إعادة تعيينه من هنا.',
+      });
+    }
+
+    const { passcode } = req.body as { passcode?: string };
+    const trimmed = typeof passcode === 'string' ? passcode.trim() : '';
+    if (trimmed.length < 4) {
+      return res.status(400).json({
+        error: 'يرجى اختيار رمز سري لا يقل عن 4 أحرف أو أرقام.',
+      });
+    }
+
+    try {
+      claimedPasscodeHash = await hashPasscodeScrypt(trimmed);
+      const session = issueOwnerToken();
+      return res.json({
+        token: session.token,
+        expiresAt: session.expiresAt,
+      });
+    } catch {
+      return res.status(500).json({
+        error: 'تعذر حفظ الرمز السري على الخادم.',
+      });
+    }
+  });
+
+  app.post('/api/owner/unlock', async (req: Request, res: Response) => {
+    const ip = getClientIp(req);
+    if (isRateLimited(ip)) {
+      return res.status(429).json({
+        error: 'محاولات كثيرة غير صحيحة. يرجى الانتظار 15 دقيقة ثم المحاولة مجدداً.',
+      });
+    }
+
+    const { passcode } = req.body as { passcode?: string };
+    const candidate = typeof passcode === 'string' ? passcode.trim() : '';
+    if (!candidate) {
+      return res.status(400).json({ error: 'يرجى إدخال الرمز السري.' });
+    }
+
+    const envCode = process.env.OWNER_ACCESS_CODE?.trim();
+    if (envCode) {
+      if (!verifyConstantTimeString(candidate, envCode)) {
+        recordFailedAttempt(ip);
+        return res.status(401).json({ error: 'الرمز السري غير صحيح.' });
+      }
+      clearFailedAttempts(ip);
+      const session = issueOwnerToken();
+      return res.json({
+        token: session.token,
+        expiresAt: session.expiresAt,
+      });
+    }
+
+    if (!claimedPasscodeHash) {
+      return res.status(409).json({
+        error: 'لم يتم تعيين رمز سري للمالك بعد. يرجى إعداده الآن.',
+      });
+    }
+
+    const ok = await verifyPasscodeScrypt(candidate, claimedPasscodeHash);
+    if (!ok) {
+      recordFailedAttempt(ip);
+      return res.status(401).json({ error: 'الرمز السري غير صحيح.' });
+    }
+
+    clearFailedAttempts(ip);
+    const session = issueOwnerToken();
+    return res.json({
+      token: session.token,
+      expiresAt: session.expiresAt,
+    });
+  });
+
   // 1. AI Schedule Assistant: Colloquial Arabic -> Structured Schedule Constraints
-  app.post('/api/ai/parse-preferences', async (req: Request, res: Response) => {
+  app.post('/api/ai/parse-preferences', requireOwnerAuth, async (req: Request, res: Response) => {
     try {
       const { prompt, currentState, coursesContext } = req.body as {
         prompt?: string;
@@ -320,7 +560,7 @@ ${JSON.stringify(compactCourses)}`,
   });
 
   // 2. Smart Conflict Explainer
-  app.post('/api/ai/explain-conflict', async (req: Request, res: Response) => {
+  app.post('/api/ai/explain-conflict', requireOwnerAuth, async (req: Request, res: Response) => {
     try {
       const { courses, constraints } = req.body as {
         courses?: unknown[];
@@ -407,7 +647,7 @@ ${JSON.stringify(courses, null, 2)}`,
   });
 
   // 3. Smart Vision / PDF Banner Extractor
-  app.post('/api/ai/extract-banner', async (req: Request, res: Response) => {
+  app.post('/api/ai/extract-banner', requireOwnerAuth, async (req: Request, res: Response) => {
     try {
       const { fileBase64, mimeType } = req.body as {
         fileBase64?: string;

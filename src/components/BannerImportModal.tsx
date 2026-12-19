@@ -28,6 +28,7 @@ interface BannerImportModalProps {
   };
   onImportFullBackup?: (jsonData: unknown) => boolean;
   onExportBackup?: () => void;
+  ownerToken?: string | null;
 }
 
 export const BannerImportModal: React.FC<BannerImportModalProps> = ({
@@ -36,6 +37,7 @@ export const BannerImportModal: React.FC<BannerImportModalProps> = ({
   onMergeSections,
   onImportFullBackup,
   onExportBackup,
+  ownerToken,
 }) => {
   const [activeTab, setActiveTab] = useState<'vision' | 'json'>('vision');
   const [addToSchedule, setAddToSchedule] = useState(false);
@@ -91,7 +93,10 @@ export const BannerImportModal: React.FC<BannerImportModalProps> = ({
       const fileBase64 = await fileToBase64(selectedFile);
       const res = await fetch('/api/ai/extract-banner', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          ...(ownerToken ? { Authorization: `Bearer ${ownerToken}` } : {}),
+        },
         body: JSON.stringify({
           fileBase64,
           mimeType: selectedFile.type,

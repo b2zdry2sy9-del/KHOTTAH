@@ -4,6 +4,7 @@ import {
   CalendarRange,
   CheckCircle2,
   ImageDown,
+  Lock,
   Moon,
   Plus,
   RefreshCw,
@@ -11,28 +12,33 @@ import {
   Sparkles,
   Sun,
   UploadCloud,
+  UserCheck,
 } from 'lucide-react';
 
 interface WelcomePageProps {
   courseBankCount: number;
   totalSectionsCount: number;
   darkMode: boolean;
+  isOwnerMode?: boolean;
   onToggleDarkMode: () => void;
   onStartFromBank: () => void;
   onStartFromBanner: () => void;
   onStartWithDemo: () => void;
   onEnterWorkspace: () => void;
+  onOpenOwnerUnlock?: () => void;
 }
 
 export const WelcomePage: React.FC<WelcomePageProps> = ({
   courseBankCount,
   totalSectionsCount,
   darkMode,
+  isOwnerMode = false,
   onToggleDarkMode,
   onStartFromBank,
   onStartFromBanner,
   onStartWithDemo,
   onEnterWorkspace,
+  onOpenOwnerUnlock,
 }) => {
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
@@ -121,9 +127,9 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
               </h1>
 
               <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-[1.75] max-w-xl">
-                اختر مقرراتك من المخزن الجاهز أو استوردها من لقطات شاشة بانر،
-                حدّد أيام الإجازة وأوقاتك المناسبة، واحصل فوراً على جميع الجداول
-                المتوافقة مع إمكانية حفظها كصورة واضحة وقت التسجيل.
+                {isOwnerMode
+                  ? 'اختر مقرراتك من المخزن الجاهز أو استوردها من لقطات شاشة بانر، حدّد أيام الإجازة وأوقاتك المناسبة، واحصل فوراً على جميع الجداول المتوافقة مع إمكانية حفظها كصورة واضحة وقت التسجيل.'
+                  : 'اختر مقرراتك من المخزن الجاهز، حدّد أيام الإجازة وأوقات دوامك المفضّلة، واحصل فوراً على جميع الجداول المتوافقة مع إمكانية حفظها كصورة واضحة وقت التسجيل.'}
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -136,17 +142,19 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
                   <span>اختر مقرراتك من المخزن</span>
                 </button>
 
-                <button
-                  type="button"
-                  onClick={onStartFromBanner}
-                  className="h-11 px-4 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm font-semibold inline-flex items-center gap-2 whitespace-nowrap shrink-0 transition-colors cursor-pointer"
-                >
-                  <UploadCloud
-                    className="w-4 h-4 text-indigo-600 dark:text-indigo-400"
-                    aria-hidden="true"
-                  />
-                  <span>استيراد من بانر</span>
-                </button>
+                {isOwnerMode && (
+                  <button
+                    type="button"
+                    onClick={onStartFromBanner}
+                    className="h-11 px-4 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm font-semibold inline-flex items-center gap-2 whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+                  >
+                    <UploadCloud
+                      className="w-4 h-4 text-indigo-600 dark:text-indigo-400"
+                      aria-hidden="true"
+                    />
+                    <span>استيراد من بانر</span>
+                  </button>
+                )}
 
                 <button
                   type="button"
@@ -163,8 +171,12 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
                 <span>{courseBankCount} مقرراً جاهزاً</span>
                 <span aria-hidden="true">·</span>
                 <span>{totalSectionsCount} شعبة بمواعيد الفاينل</span>
-                <span aria-hidden="true">·</span>
-                <span>استيراد الصور وPDF</span>
+                {isOwnerMode && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span>استيراد الصور وPDF</span>
+                  </>
+                )}
                 <span aria-hidden="true">·</span>
                 <span>حفظ كصورة PNG بيضاء</span>
               </div>
@@ -335,12 +347,14 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
                 01.
               </div>
               <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                أضف مقرراتك بالطريقة الأنسب لك
+                {isOwnerMode
+                  ? 'أضف مقرراتك بالطريقة الأنسب لك'
+                  : 'اختر مقرراتك من المخزن الجاهز'}
               </h3>
               <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                اختر موادك مباشرة من المخزن المدمج ({courseBankCount} مقرراً
-                محدّثاً)، أو ارفع صورة شاشة أو ملف PDF من بانر لاستخراج الشعب
-                وأوقاتها تلقائياً.
+                {isOwnerMode
+                  ? `اختر موادك مباشرة من المخزن المدمج (${courseBankCount} مقرراً محدّثاً)، أو ارفع صورة شاشة أو ملف PDF من بانر لاستخراج الشعب وأوقاتها تلقائياً.`
+                  : `تصفح ${courseBankCount} مقرراً مدمجاً ومحدّثاً مع استعراض جميع الشعب وأسماء المحاضرين والمقاعد المتبقية وإضافتها بضغطة زر.`}
               </p>
             </div>
 
@@ -352,9 +366,9 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
                 حدّد تفضيلاتك وأيام الإجازة
               </h3>
               <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                اختر أيام الأوف ونطاق ساعات الدوام، واستبعد الشعب المغلقة أو
-                تعارض اختبارين في نفس اليوم — أو اكتب رغبتك للمساعد الذكي
-                بالعامية.
+                {isOwnerMode
+                  ? 'اختر أيام الأوف ونطاق ساعات الدوام، واستبعد الشعب المغلقة أو تعارض اختبارين في نفس اليوم — أو اكتب رغبتك للمساعد الذكي بالعامية.'
+                  : 'اختر أيام الأوف ونطاق ساعات الدوام، وحدّد المحاضر المفضّل لكل مقرر مع استبعاد الشعب المغلقة وتعارض اختبارين في نفس اليوم.'}
               </p>
             </div>
 
@@ -430,18 +444,27 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
 
               <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/60 p-5 sm:p-6 space-y-2">
                 <div className="flex items-center gap-2.5 text-slate-900 dark:text-white">
-                  <Sparkles
-                    className="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0"
-                    aria-hidden="true"
-                  />
+                  {isOwnerMode ? (
+                    <Sparkles
+                      className="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0"
+                      aria-hidden="true"
+                    />
+                  ) : (
+                    <UserCheck
+                      className="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0"
+                      aria-hidden="true"
+                    />
+                  )}
                   <h3 className="text-base font-bold">
-                    فهم الرغبات بالعامية وشرح أسباب التعارض
+                    {isOwnerMode
+                      ? 'فهم الرغبات بالعامية وشرح أسباب التعارض'
+                      : 'تخصيص المحاضرين وترتيب الجداول'}
                   </h3>
                 </div>
                 <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  اكتب تفضيلك مثل «أبي أوف الخميس ودوام بعد 9» لضبط القيود
-                  تلقائياً، وعند حدوث تعارض يشرح لك المساعد السبب ويقترح حلولاً
-                  بضغطة زر.
+                  {isOwnerMode
+                    ? 'اكتب تفضيلك مثل «أبي أوف الخميس ودوام بعد 9» لضبط القيود تلقائياً، وعند حدوث تعارض يشرح لك المساعد السبب ويقترح حلولاً بضغطة زر.'
+                    : 'عيّن محاضراً مفضّلاً لأي مقرر، ورتّب النتائج حسب الخروج المبكر أو تقليل الفراغات أو تقليل أيام الدوام، مع حفظ الجداول المفضلة للمقارنة.'}
                 </p>
               </div>
 
@@ -494,14 +517,16 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
                 <Plus className="w-4 h-4" aria-hidden="true" />
                 <span>اختيار من المخزن ({courseBankCount})</span>
               </button>
-              <button
-                type="button"
-                onClick={onStartFromBanner}
-                className="h-11 px-4 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm font-semibold inline-flex items-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
-              >
-                <UploadCloud className="w-4 h-4 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
-                <span>استيراد من بانر</span>
-              </button>
+              {isOwnerMode && (
+                <button
+                  type="button"
+                  onClick={onStartFromBanner}
+                  className="h-11 px-4 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm font-semibold inline-flex items-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
+                >
+                  <UploadCloud className="w-4 h-4 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
+                  <span>استيراد من بانر</span>
+                </button>
+              )}
               <button
                 type="button"
                 onClick={onEnterWorkspace}
@@ -524,13 +549,26 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
             <span aria-hidden="true">·</span>
             <span>بياناتك محفوظة محلياً على متصفحك</span>
           </div>
-          <button
-            type="button"
-            onClick={onEnterWorkspace}
-            className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline whitespace-nowrap cursor-pointer"
-          >
-            الانتقال إلى مخطط الجداول
-          </button>
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={onEnterWorkspace}
+              className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline whitespace-nowrap cursor-pointer"
+            >
+              الانتقال إلى مخطط الجداول
+            </button>
+            {onOpenOwnerUnlock && !isOwnerMode && (
+              <button
+                type="button"
+                onClick={onOpenOwnerUnlock}
+                title="وضع المالك"
+                aria-label="فتح وضع المالك"
+                className="p-1 text-slate-300 dark:text-slate-700 hover:text-slate-500 dark:hover:text-slate-400 transition-colors cursor-pointer"
+              >
+                <Lock className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+            )}
+          </div>
         </div>
       </footer>
     </div>

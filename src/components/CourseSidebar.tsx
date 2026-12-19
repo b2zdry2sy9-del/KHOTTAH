@@ -68,6 +68,7 @@ interface CourseSidebarProps {
     courseKey: string,
     instructor: string | null
   ) => void;
+  isOwnerMode?: boolean;
 }
 
 const TIME_OPTIONS = Array.from({ length: 16 }, (_, idx) => {
@@ -100,6 +101,7 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
   onOpenCatalog,
   onUpdateSectionFinal,
   onSetPreferredInstructor,
+  isOwnerMode = false,
 }) => {
   const [constraintsOpenMobile, setConstraintsOpenMobile] = useState(true);
   const [selectedCourseKey, setSelectedCourseKey] = useState<string | null>(
@@ -535,30 +537,33 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
                                 'فاينل: غير محدد'
                               )}
                             </span>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                const key = `${cKey}:${sec.crn}`;
-                                if (editingFinalKey === key) {
-                                  setEditingFinalKey(null);
-                                } else {
-                                  setEditingFinalKey(key);
-                                  setDraftDate(sec.finals[0]?.date || '');
-                                  setDraftDay(sec.finals[0]?.day || 'U');
-                                }
-                              }}
-                              className="inline-flex items-center gap-1 text-indigo-600 dark:text-indigo-400 hover:underline font-sans cursor-pointer shrink-0"
-                            >
-                              <CalendarDays className="w-3 h-3" />
-                              <span>
-                                {sec.finals[0]?.date
-                                  ? 'تعديل التاريخ'
-                                  : 'إضافة تاريخ'}
-                              </span>
-                            </button>
+                            {isOwnerMode && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  const key = `${cKey}:${sec.crn}`;
+                                  if (editingFinalKey === key) {
+                                    setEditingFinalKey(null);
+                                  } else {
+                                    setEditingFinalKey(key);
+                                    setDraftDate(sec.finals[0]?.date || '');
+                                    setDraftDay(sec.finals[0]?.day || 'U');
+                                  }
+                                }}
+                                className="inline-flex items-center gap-1 text-indigo-600 dark:text-indigo-400 hover:underline font-sans cursor-pointer shrink-0"
+                              >
+                                <CalendarDays className="w-3 h-3" />
+                                <span>
+                                  {sec.finals[0]?.date
+                                    ? 'تعديل التاريخ'
+                                    : 'إضافة تاريخ'}
+                                </span>
+                              </button>
+                            )}
                           </div>
 
-                          {editingFinalKey === `${cKey}:${sec.crn}` && (
+                          {isOwnerMode &&
+                            editingFinalKey === `${cKey}:${sec.crn}` && (
                             <div className="mt-1.5 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 space-y-2">
                               <div className="grid grid-cols-2 gap-1.5">
                                 <input
@@ -631,18 +636,20 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
                 <button
                   type="button"
                   onClick={onOpenCatalog}
-                  className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
+                  className="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>تصفح المقررات ({courseBank.length})</span>
                 </button>
-                <button
-                  type="button"
-                  onClick={onOpenBannerImport}
-                  className="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold whitespace-nowrap cursor-pointer"
-                >
-                  استيراد بانر
-                </button>
+                {isOwnerMode && (
+                  <button
+                    type="button"
+                    onClick={onOpenBannerImport}
+                    className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 whitespace-nowrap cursor-pointer"
+                  >
+                    استيراد بانر
+                  </button>
+                )}
               </div>
             </div>
 
@@ -655,15 +662,20 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
                   className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
                 >
                   تصفح المقررات ({courseBank.length})
-                </button>{' '}
-                أو{' '}
-                <button
-                  type="button"
-                  onClick={onOpenBannerImport}
-                  className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
-                >
-                  استيراد بانر
-                </button>{' '}
+                </button>
+                {isOwnerMode && (
+                  <>
+                    {' '}
+                    أو{' '}
+                    <button
+                      type="button"
+                      onClick={onOpenBannerImport}
+                      className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+                    >
+                      استيراد بانر
+                    </button>
+                  </>
+                )}{' '}
                 للبدء.
               </div>
             ) : (

@@ -22,6 +22,7 @@ interface AiAssistantBarProps {
     preventSameDayExams: boolean;
   };
   coursesContext: AiCourseContextItem[];
+  ownerToken: string | null;
   onApplyPreferences: (
     result: AIPreferencesResult
   ) => { note?: string; warning?: string } | void;
@@ -37,6 +38,7 @@ const EXAMPLE_PROMPTS = [
 export const AiAssistantBar: React.FC<AiAssistantBarProps> = ({
   currentState,
   coursesContext,
+  ownerToken,
   onApplyPreferences,
 }) => {
   const [prompt, setPrompt] = useState('');
@@ -61,7 +63,10 @@ export const AiAssistantBar: React.FC<AiAssistantBarProps> = ({
     try {
       const res = await fetch('/api/ai/parse-preferences', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          ...(ownerToken ? { Authorization: `Bearer ${ownerToken}` } : {}),
+        },
         body: JSON.stringify({
           prompt: query,
           currentState,
