@@ -490,7 +490,7 @@ export async function exportScheduleToPng(
   ctx.fillStyle = '#0F172A';
   ctx.font = `800 24px ${FONT_AR}`;
   ctx.textAlign = 'right';
-  ctx.fillText('خُطّة — الجدول الدراسي المتكامل', titleX, cursorY + 22);
+  ctx.fillText('خُطّة — منظم الجداول لطلاب كلية الشريعة', titleX, cursorY + 22);
 
   const offDaysText =
     offDays.length > 0

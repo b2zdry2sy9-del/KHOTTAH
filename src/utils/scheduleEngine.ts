@@ -249,6 +249,56 @@ export function formatReadableDate(dateStr: string): string {
   return monthName ? `${d} ${monthName} ${y}` : dateStr.replace(/-/g, '/');
 }
 
+export function formatShortGregorianDate(dateStr: string): string {
+  if (!dateStr) return '';
+  const parts = dateStr.split('-').map(Number);
+  if (parts.length !== 3 || parts.some((n) => !Number.isFinite(n))) {
+    return dateStr;
+  }
+  const [, m, d] = parts;
+  const monthName = ARABIC_MONTH_NAMES[m];
+  return monthName ? `${d} ${monthName}` : dateStr.replace(/-/g, '/');
+}
+
+export function formatHijriDate(dateStr?: string): string {
+  if (!dateStr) return '';
+  const parts = dateStr.trim().split('-').map(Number);
+  if (parts.length !== 3 || parts.some((n) => !Number.isFinite(n))) {
+    return '';
+  }
+  const [y, m, d] = parts;
+  // Use midday UTC so timezone offsets never shift the calendar day
+  const dateObj = new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
+  if (
+    dateObj.getUTCFullYear() !== y ||
+    dateObj.getUTCMonth() !== m - 1 ||
+    dateObj.getUTCDate() !== d
+  ) {
+    return '';
+  }
+  const locales = [
+    'ar-SA-u-ca-islamic-umalqura-nu-latn',
+    'ar-SA-u-ca-islamic-nu-latn',
+  ];
+  for (const locale of locales) {
+    try {
+      const formatter = new Intl.DateTimeFormat(locale, {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+        timeZone: 'UTC',
+      });
+      const formatted = formatter.format(dateObj);
+      if (formatted) {
+        return formatted.includes('هـ') ? formatted : `${formatted} هـ`;
+      }
+    } catch {
+      // try next fallback locale
+    }
+  }
+  return '';
+}
+
 export function getDaysUntilExam(
   dateStr?: string,
   referenceDate: Date = new Date()

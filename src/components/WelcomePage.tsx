@@ -114,7 +114,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
             {/* Right Column: Proposition & Primary Action */}
             <div className="lg:col-span-6 flex flex-col justify-center space-y-6 text-right">
               <p className="text-xs sm:text-sm font-semibold text-teal-700 dark:text-teal-400">
-                مخطط الجداول الجامعية لنظام بانر
+                منظم الجداول لطلاب كلية الشريعة
               </p>
 
               <h1
@@ -540,10 +540,12 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
       {/* Quiet Footer */}
       <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-8 py-6 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="font-bold text-slate-800 dark:text-slate-200">
               خُطّة
             </span>
+            <span aria-hidden="true">·</span>
+            <span>منظم الجداول لطلاب كلية الشريعة</span>
             <span aria-hidden="true">·</span>
             <span>بياناتك محفوظة محلياً على متصفحك</span>
           </div>

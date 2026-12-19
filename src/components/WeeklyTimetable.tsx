@@ -26,8 +26,10 @@ import {
   dayLabel,
   formatCompactMeetings,
   formatDaysRemaining,
+  formatHijriDate,
   formatMinutes,
   formatReadableDate,
+  formatShortGregorianDate,
   getCompatibleAlternativeSections,
   getCourseKey,
   getDaysUntilExam,
@@ -1512,158 +1514,245 @@ export const WeeklyTimetable: React.FC<WeeklyTimetableProps> = ({
             </div>
           )}
 
-          {/* Compact Finals Summary Strip */}
+          {/* Finals Header & Subtle Disclaimer */}
           {(() => {
             const totalScheduled = sortedFinalItems.filter(
               (item) => item.section.finals.length > 0
             ).length;
 
             return (
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 px-3 py-1.5 text-xs">
-                <div className="flex flex-wrap items-center gap-2 tabular-nums">
-                  <span className="font-bold text-slate-900 dark:text-slate-100">
-                    الاختبارات النهائية ({totalScheduled}/{sortedFinalItems.length})
-                  </span>
-                  {nextExamEntry && (
-                    <span className="text-slate-600 dark:text-slate-300">
-                      · الأقرب:{' '}
-                      <strong className="text-teal-700 dark:text-teal-300">
-                        {nextExamEntry.item.courseTitle}
-                      </strong>{' '}
-                      ({formatDaysRemaining(nextExamEntry.days)})
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 px-3.5 py-2.5">
+                <div className="space-y-0.5 min-w-0">
+                  <div className="flex flex-wrap items-center gap-2 text-sm font-extrabold text-slate-900 dark:text-slate-100 tabular-nums">
+                    <span>
+                      الاختبارات النهائية ({totalScheduled}/
+                      {sortedFinalItems.length})
                     </span>
-                  )}
+                    {nextExamEntry && (
+                      <span className="text-[11.5px] font-semibold text-teal-700 dark:text-teal-300">
+                        · الأقرب: {nextExamEntry.item.courseTitle} (
+                        {formatDaysRemaining(nextExamEntry.days)})
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                    قد تكون مواعيد الاختبارات غير دقيقة — يُرجى مطابقتها مع نظام
+                    بانر.
+                  </p>
                 </div>
-                <span className="text-[11px] text-slate-400 dark:text-slate-500">
+                <span className="hidden sm:inline text-[11px] text-slate-400 dark:text-slate-500 shrink-0">
                   اضغط على المقرر للتفاصيل والبدائل
                 </span>
               </div>
             );
           })()}
 
-          {/* Compact Full-Color Finals Strips (~50% height) */}
-          <div className="space-y-1.5">
-            {sortedFinalItems.map((item) => {
+          {/* Grouped-by-Day Finals Cards with Date + Countdown Header Bar & Hijri Date */}
+          {(() => {
+            interface FinalGroup {
+              key: string;
+              date?: string;
+              day?: string;
+              daysUntil: number | null;
+              items: typeof sortedFinalItems;
+            }
+            const groups: FinalGroup[] = [];
+            const groupMap = new Map<string, FinalGroup>();
+
+            for (const item of sortedFinalItems) {
               const final = item.section.finals[0];
-              const colors = resolveColorClasses(item.color);
-              const itemKey = getCourseKey({
-                code: item.courseCode,
-                title: item.courseTitle,
-              });
-              const dateKey = final?.date?.trim()
+              const gKey = final?.date?.trim()
                 ? `date:${final.date.trim()}`
                 : final?.day
                 ? `day:${final.day}`
-                : '';
-              const isRepeatedDay =
-                Boolean(dateKey) && (examDateCounts.get(dateKey) ?? 0) > 1;
-              const isConsecutive = consecutiveExamKeys.has(itemKey);
-              const isNextUpcoming = nextExamEntry?.itemKey === itemKey;
-              const daysUntil = getDaysUntilExam(final?.date);
-              const remainingLabel = formatDaysRemaining(daysUntil);
+                : 'unscheduled';
+              let group = groupMap.get(gKey);
+              if (!group) {
+                group = {
+                  key: gKey,
+                  date: final?.date?.trim() || undefined,
+                  day: final?.day || undefined,
+                  daysUntil: getDaysUntilExam(final?.date),
+                  items: [],
+                };
+                groupMap.set(gKey, group);
+                groups.push(group);
+              }
+              group.items.push(item);
+            }
 
-              return (
-                <div
-                  key={`${item.courseCode}-${item.courseTitle}-${item.section.crn}-final-card`}
-                  className={`print:break-inside-avoid rounded-lg border ${colors.bg} ${colors.border} ${
-                    colors.text
-                  } px-3 py-2 sm:px-3.5 sm:py-2 transition-all hover:scale-[1.003] ${
-                    isRepeatedDay
-                      ? 'ring-2 ring-amber-500/80 dark:ring-amber-400/80'
-                      : isNextUpcoming
-                      ? 'ring-2 ring-teal-600/70 dark:ring-teal-400/70'
-                      : ''
-                  }`}
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-x-2.5 gap-y-1.5">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSelectedCourseKey(itemKey);
-                        setInspectorMode('modal');
-                      }}
-                      className="flex-1 min-w-0 flex flex-wrap md:grid md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] items-center justify-between gap-x-3 gap-y-1 text-right cursor-pointer focus-visible:outline-none focus-visible:underline"
+            return (
+              <div className="space-y-3">
+                {groups.map((group) => {
+                  const isClashDay =
+                    group.key !== 'unscheduled' && group.items.length > 1;
+                  const isNextDayGroup = Boolean(
+                    nextExamEntry &&
+                      group.items.some(
+                        (it) =>
+                          getCourseKey({
+                            code: it.courseCode,
+                            title: it.courseTitle,
+                          }) === nextExamEntry.itemKey
+                      )
+                  );
+                  const isConsecutiveGroup = group.items.some((it) =>
+                    consecutiveExamKeys.has(
+                      getCourseKey({
+                        code: it.courseCode,
+                        title: it.courseTitle,
+                      })
+                    )
+                  );
+                  const hijriDateLabel = formatHijriDate(group.date);
+                  const remainingLabel =
+                    group.key === 'unscheduled'
+                      ? 'غير محدد'
+                      : formatDaysRemaining(group.daysUntil);
+
+                  const dayHeading =
+                    group.key === 'unscheduled'
+                      ? 'بدون اختبار نهائي محدد'
+                      : group.date
+                      ? `${dayLabel(group.day || '')} – ${formatShortGregorianDate(
+                          group.date
+                        )}`
+                      : dayLabel(group.day || '');
+
+                  return (
+                    <div
+                      key={group.key}
+                      className="print:break-inside-avoid space-y-1.5"
                     >
-                      {/* 1. Course Title, Code, Instructor, Badges */}
-                      <div className="min-w-0 flex flex-wrap items-center gap-x-2 gap-y-1">
-                        <span
-                          className={`w-2 h-2 rounded-xs shrink-0 ${colors.badge}`}
-                          aria-hidden="true"
-                        />
-                        <span className="text-xs sm:text-sm font-extrabold truncate">
-                          {item.courseTitle}
-                        </span>
-                        <span className="font-mono text-[11px] font-bold opacity-75 tabular-nums">
-                          {item.courseCode}
-                        </span>
-                        {item.section.instructor?.trim() && (
-                          <span className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-semibold opacity-85 truncate max-w-[180px]">
-                            <User className="w-3 h-3 shrink-0 opacity-75" />
-                            <span className="truncate">{item.section.instructor.trim()}</span>
-                          </span>
-                        )}
-                        {isNextUpcoming && (
-                          <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-teal-700 text-white text-[10px] font-bold">
-                            الأقرب
-                          </span>
-                        )}
-                        {isRepeatedDay && (
-                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-900/70 text-amber-900 dark:text-amber-100 text-[10.5px] font-bold">
-                            <AlertTriangle className="w-3 h-3" />
-                            <span>نفس اليوم</span>
-                          </span>
-                        )}
-                        {isConsecutive && !isRepeatedDay && (
-                          <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-sky-100 dark:bg-sky-900/70 text-sky-900 dark:text-sky-100 text-[10px] font-bold">
-                            متتالي
-                          </span>
-                        )}
-                      </div>
-
-                      {/* 2. Day, Date, and Time */}
-                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 md:border-r border-current/15 md:pr-3 text-xs tabular-nums">
-                        <span className="inline-flex items-center gap-1 font-bold">
-                          <Calendar className="w-3.5 h-3.5 shrink-0 opacity-75" />
-                          <span>{final ? dayLabel(final.day) : 'غير محدد'}</span>
-                          {final?.date && (
-                            <span className="opacity-85">· {formatReadableDate(final.date)}</span>
-                          )}
-                        </span>
-                        <span className="inline-flex items-center gap-1 font-mono text-[11.5px] font-semibold opacity-90">
-                          <Clock className="w-3 h-3 shrink-0 opacity-75" />
-                          <span>
-                            {final
-                              ? `${formatMinutes(final.startMin)}–${formatMinutes(final.endMin)}`
-                              : '—'}
-                          </span>
-                        </span>
-                      </div>
-                    </button>
-
-                    {/* 3. Sibling Copy CRN & Days Remaining */}
-                    <div className="flex items-center gap-1.5 shrink-0">
-                      <button
-                        type="button"
-                        onClick={() => void handleCopyCrn(item.section.crn)}
-                        title="نسخ الرقم المرجعي (CRN)"
-                        className="inline-flex items-center gap-1 px-1.5 py-1 rounded bg-white/75 dark:bg-slate-950/55 border border-current/15 hover:bg-white dark:hover:bg-slate-900 font-mono text-[11px] font-bold tabular-nums transition-colors cursor-pointer"
+                      {/* Slim Day + Countdown Header Bar */}
+                      <div
+                        className={`flex items-center justify-between gap-2 rounded-lg px-3 py-1.5 text-xs sm:text-[13px] font-bold border ${
+                          isClashDay
+                            ? 'bg-amber-100/90 dark:bg-amber-950/60 border-amber-300 dark:border-amber-800/80 text-amber-950 dark:text-amber-100'
+                            : isNextDayGroup
+                            ? 'bg-teal-50 dark:bg-teal-950/55 border-teal-200 dark:border-teal-800/70 text-teal-950 dark:text-teal-100'
+                            : 'bg-slate-100/90 dark:bg-slate-800/85 border-slate-200/80 dark:border-slate-700/70 text-slate-900 dark:text-slate-100'
+                        }`}
                       >
-                        <span>{item.section.crn}</span>
-                        {copiedCrn === item.section.crn ? (
-                          <Check className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
-                        ) : (
-                          <Copy className="w-2.5 h-2.5 opacity-65" />
-                        )}
-                      </button>
-                      <div className="rounded-md bg-white/80 dark:bg-slate-950/60 border border-current/20 px-2.5 py-1 text-[11.5px] font-extrabold tabular-nums whitespace-nowrap text-center">
-                        {remainingLabel}
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0 tabular-nums">
+                          <span>{dayHeading}</span>
+                          {isNextDayGroup && (
+                            <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-teal-700 text-white text-[10px] font-bold leading-none">
+                              الأقرب
+                            </span>
+                          )}
+                          {isClashDay && (
+                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-900 dark:text-amber-100 text-[10px] font-bold leading-none">
+                              <AlertTriangle className="w-3 h-3" />
+                              <span>{group.items.length} اختبارات نفس اليوم</span>
+                            </span>
+                          )}
+                          {isConsecutiveGroup && !isClashDay && (
+                            <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-900 dark:text-sky-200 text-[10px] font-bold leading-none">
+                              متتالي
+                            </span>
+                          )}
+                        </div>
+                        <span className="text-[11.5px] sm:text-xs font-extrabold tabular-nums whitespace-nowrap shrink-0">
+                          {remainingLabel}
+                        </span>
+                      </div>
+
+                      {/* Full-Color Exam Card(s) for This Day */}
+                      <div className="space-y-1.5">
+                        {group.items.map((item) => {
+                          const final = item.section.finals[0];
+                          const colors = resolveColorClasses(item.color);
+                          const itemKey = getCourseKey({
+                            code: item.courseCode,
+                            title: item.courseTitle,
+                          });
+                          return (
+                            <div
+                              key={`${item.courseCode}-${item.courseTitle}-${item.section.crn}-final-card`}
+                              className={`rounded-lg border-2 ${colors.bg} ${colors.border} ${colors.text} px-3 py-2.5 sm:px-4 sm:py-2.5 transition-colors hover:brightness-[0.985] dark:hover:brightness-105 ${
+                                isClashDay
+                                  ? 'ring-1 ring-amber-400/70 dark:ring-amber-500/60'
+                                  : ''
+                              }`}
+                            >
+                              <div className="flex items-start justify-between gap-2.5">
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setSelectedCourseKey(itemKey);
+                                    setInspectorMode('modal');
+                                  }}
+                                  className="flex-1 min-w-0 text-right space-y-1.5 cursor-pointer focus-visible:outline-none focus-visible:underline"
+                                >
+                                  {/* Line 1: Course Title + Code + Instructor */}
+                                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                                    <span className="text-sm sm:text-[15px] font-extrabold leading-snug">
+                                      {item.courseTitle}
+                                    </span>
+                                    <span className="font-mono text-[11px] font-bold opacity-70 tabular-nums">
+                                      {item.courseCode}
+                                    </span>
+                                    {item.section.instructor?.trim() && (
+                                      <span className="inline-flex items-center gap-1 text-[11.5px] font-semibold opacity-80 truncate max-w-[200px]">
+                                        <User className="w-3 h-3 shrink-0 opacity-75" />
+                                        <span className="truncate">
+                                          {item.section.instructor.trim()}
+                                        </span>
+                                      </span>
+                                    )}
+                                  </div>
+
+                                  {/* Line 2: Hijri Date + Time Range */}
+                                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-[13px] font-semibold tabular-nums">
+                                    {hijriDateLabel && (
+                                      <span className="whitespace-nowrap opacity-90">
+                                        {hijriDateLabel}
+                                      </span>
+                                    )}
+                                    <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                                      <Clock className="w-3.5 h-3.5 shrink-0 opacity-80" />
+                                      <span className="font-mono font-bold text-xs sm:text-[12.5px]">
+                                        {final
+                                          ? `${formatMinutes(final.startMin)} – ${formatMinutes(final.endMin)}`
+                                          : 'الوقت غير محدد'}
+                                      </span>
+                                    </span>
+                                    {item.section.meetings.length === 0 && (
+                                      <span className="text-[11px] opacity-75 whitespace-nowrap">
+                                        · بدون محاضرات حضورية
+                                      </span>
+                                    )}
+                                  </div>
+                                </button>
+
+                                {/* CRN Copy Button */}
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    void handleCopyCrn(item.section.crn)
+                                  }
+                                  title="نسخ الرقم المرجعي (CRN)"
+                                  className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white/75 dark:bg-slate-950/55 border border-current/20 hover:bg-white dark:hover:bg-slate-900 font-mono text-[11.5px] font-bold tabular-nums transition-colors cursor-pointer shrink-0"
+                                >
+                                  <span>{item.section.crn}</span>
+                                  {copiedCrn === item.section.crn ? (
+                                    <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                                  ) : (
+                                    <Copy className="w-3 h-3 opacity-65" />
+                                  )}
+                                </button>
+                              </div>
+                            </div>
+                          );
+                        })}
                       </div>
                     </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+                  );
+                })}
+              </div>
+            );
+          })()}
         </div>
       )}
       {mobileBottomNavSlot}
