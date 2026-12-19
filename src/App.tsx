@@ -58,7 +58,7 @@ import { CourseSidebar } from './components/CourseSidebar';
 import { CourseCatalogModal } from './components/CourseCatalogModal';
 import { WelcomePage } from './components/WelcomePage';
 import { KhuttaLogo } from './components/KhuttaLogo';
-import { exportScheduleToPng } from './utils/exportScheduleImage';
+import { ExportScheduleModal } from './components/ExportScheduleModal';
 
 const LazyAiAssistantBar = __ENABLE_OWNER_TOOLS__
   ? lazy(() =>
@@ -296,9 +296,7 @@ export default function App() {
   const [copiedItemCrn, setCopiedItemCrn] = useState<string | null>(null);
   const [isSummaryExpanded, setIsSummaryExpanded] = useState(false);
   const [confirmingReset, setConfirmingReset] = useState(false);
-  const [imageExportState, setImageExportState] = useState<
-    'idle' | 'exporting' | 'saved'
-  >('idle');
+  const [isExportModalOpen, setIsExportModalOpen] = useState(false);
   const [jumpInput, setJumpInput] = useState('1');
   const [lastExcludedToast, setLastExcludedToast] = useState<{
     courseKey: string;
@@ -500,7 +498,14 @@ export default function App() {
 
   // Keyboard arrow navigation between schedules (RTL: ArrowRight=prev, ArrowLeft=next)
   useEffect(() => {
-    if (displayedSchedules.length <= 1 || isBannerModalOpen || isCatalogModalOpen) return;
+    if (
+      displayedSchedules.length <= 1 ||
+      isBannerModalOpen ||
+      isCatalogModalOpen ||
+      isExportModalOpen
+    ) {
+      return;
+    }
     const onKeyDown = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
@@ -516,7 +521,13 @@ export default function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [displayedSchedules.length, isBannerModalOpen, isCatalogModalOpen, scheduleFilter]);
+  }, [
+    displayedSchedules.length,
+    isBannerModalOpen,
+    isCatalogModalOpen,
+    isExportModalOpen,
+    scheduleFilter,
+  ]);
 
   const handleToggleOffDay = (day: DayCode) => {
     setOffDays((prev) =>
@@ -1245,25 +1256,6 @@ export default function App() {
     } catch {
       setActionNotice(`تعذر النسخ التلقائي للحافظة — أرقام الشعب: ${crns}`);
       setTimeout(() => setActionNotice(null), 5000);
-    }
-  };
-
-  const handleSaveScheduleImage = async () => {
-    if (!currentSchedule || imageExportState === 'exporting') return;
-    setImageExportState('exporting');
-    try {
-      await exportScheduleToPng({
-        schedule: currentSchedule,
-        scheduleNumber: safeIdx + 1,
-        totalSchedules: displayedSchedules.length,
-        offDays,
-      });
-      setImageExportState('saved');
-      setTimeout(() => setImageExportState('idle'), 2000);
-    } catch {
-      setImageExportState('idle');
-      setActionNotice('تعذر إنشاء صورة الجدول على هذا المتصفح. جرّب استخدام زر الطباعة أو متصفحاً آخر.');
-      setTimeout(() => setActionNotice(null), 4500);
     }
   };
 
@@ -2013,25 +2005,11 @@ export default function App() {
 
                       <button
                         type="button"
-                        onClick={() => void handleSaveScheduleImage()}
-                        disabled={imageExportState === 'exporting'}
-                        className="h-9 px-3 rounded-lg bg-teal-700 hover:bg-teal-800 disabled:opacity-60 text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer disabled:cursor-wait"
+                        onClick={() => setIsExportModalOpen(true)}
+                        className="h-9 px-3 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
                       >
-                        {imageExportState === 'saved' ? (
-                          <>
-                            <Check className="w-3.5 h-3.5" />
-                            <span>تم الحفظ</span>
-                          </>
-                        ) : (
-                          <>
-                            <ImageDown className="w-3.5 h-3.5" />
-                            <span>
-                              {imageExportState === 'exporting'
-                                ? 'جاري التجهيز...'
-                                : 'حفظ كصورة'}
-                            </span>
-                          </>
-                        )}
+                        <ImageDown className="w-3.5 h-3.5" />
+                        <span>حفظ كصورة</span>
                       </button>
                     </div>
                   </div>
@@ -2344,6 +2322,19 @@ export default function App() {
         onAddCourse={handleAddCourseFromBank}
         onRemoveCourse={handleRemoveCourse}
       />
+
+      {/* Export Schedule Image / Lock-Screen Wallpaper Modal */}
+      {currentSchedule && (
+        <ExportScheduleModal
+          isOpen={isExportModalOpen}
+          onClose={() => setIsExportModalOpen(false)}
+          schedule={currentSchedule}
+          scheduleNumber={safeIdx + 1}
+          totalSchedules={displayedSchedules.length}
+          offDays={offDays}
+          appDarkMode={darkMode}
+        />
+      )}
 
       {/* Owner Passcode Modal */}
       {__ENABLE_OWNER_TOOLS__ && isOwnerUnlockOpen && LazyOwnerUnlockModal && (

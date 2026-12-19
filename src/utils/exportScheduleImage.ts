@@ -3,11 +3,16 @@ import {
   WEEK_DAYS,
   dayLabel,
   formatCompactMeetings,
+  formatHijriDate,
   formatMinutes,
   formatReadableDate,
+  formatShortGregorianDate,
   parseSeatInfo,
   resolveColorClasses,
 } from './scheduleEngine';
+
+export type ExportTheme = 'light' | 'dark' | 'emerald';
+export type ExportFormat = 'landscape' | 'wallpaper';
 
 interface HexColorSet {
   bg: string;
@@ -17,7 +22,40 @@ interface HexColorSet {
   subText: string;
 }
 
-const HEX_PALETTE: Record<string, HexColorSet> = {
+interface ThemeTokens {
+  canvasBg: string;
+  canvasBgEnd?: string;
+  cardBg: string;
+  headerRowBg: string;
+  altRowBg: string;
+  offDayBg: string;
+  borderStrong: string;
+  borderSoft: string;
+  dashLine: string;
+  titleText: string;
+  bodyText: string;
+  mutedText: string;
+  timeText: string;
+  crnBg: string;
+  crnBorder: string;
+  crnText: string;
+  accentPrimary: string;
+  accentGold: string;
+  accentSoftText: string;
+  statBg: string;
+  statBorder: string;
+  warnBg: string;
+  warnBorder: string;
+  warnText: string;
+  warnSubText: string;
+  seatFull: string;
+  seatLow: string;
+  seatOk: string;
+  seatNone: string;
+  palette: Record<string, HexColorSet>;
+}
+
+const LIGHT_HEX_PALETTE: Record<string, HexColorSet> = {
   'bg-indigo-50 dark:bg-indigo-950/60': {
     bg: '#EEF2FF',
     border: '#A5B4FC',
@@ -104,11 +142,201 @@ const HEX_PALETTE: Record<string, HexColorSet> = {
   },
 };
 
-function getHexColors(color: CourseColor): HexColorSet {
+const DARK_HEX_PALETTE: Record<string, HexColorSet> = {
+  'bg-indigo-50 dark:bg-indigo-950/60': {
+    bg: '#1E1B4B',
+    border: '#6366F1',
+    accent: '#818CF8',
+    text: '#EEF2FF',
+    subText: '#C7D2FE',
+  },
+  'bg-emerald-50 dark:bg-emerald-950/60': {
+    bg: '#063B2D',
+    border: '#10B981',
+    accent: '#34D399',
+    text: '#ECFDF5',
+    subText: '#A7F3D0',
+  },
+  'bg-amber-50 dark:bg-amber-950/60': {
+    bg: '#3B2306',
+    border: '#D97706',
+    accent: '#FBBF24',
+    text: '#FEF3C7',
+    subText: '#FDE68A',
+  },
+  'bg-rose-50 dark:bg-rose-950/60': {
+    bg: '#3F0E1D',
+    border: '#E11D48',
+    accent: '#FB7185',
+    text: '#FFE4E6',
+    subText: '#FECDD3',
+  },
+  'bg-sky-50 dark:bg-sky-950/60': {
+    bg: '#0B2E45',
+    border: '#0EA5E9',
+    accent: '#38BDF8',
+    text: '#E0F2FE',
+    subText: '#BAE6FD',
+  },
+  'bg-purple-50 dark:bg-purple-950/60': {
+    bg: '#2E1049',
+    border: '#A855F7',
+    accent: '#C084FC',
+    text: '#F3E8FF',
+    subText: '#E9D5FF',
+  },
+  'bg-teal-50 dark:bg-teal-950/60': {
+    bg: '#0B3534',
+    border: '#14B8A6',
+    accent: '#2DD4BF',
+    text: '#CCFBF1',
+    subText: '#99F6E4',
+  },
+  'bg-orange-50 dark:bg-orange-950/60': {
+    bg: '#3C1B09',
+    border: '#EA580C',
+    accent: '#FB923C',
+    text: '#FFEDD5',
+    subText: '#FED7AA',
+  },
+  'bg-cyan-50 dark:bg-cyan-950/60': {
+    bg: '#083344',
+    border: '#06B6D4',
+    accent: '#22D3EE',
+    text: '#CFFAFE',
+    subText: '#A5F3FC',
+  },
+  'bg-pink-50 dark:bg-pink-950/60': {
+    bg: '#400E26',
+    border: '#EC4899',
+    accent: '#F472B6',
+    text: '#FCE7F3',
+    subText: '#FBCFE8',
+  },
+  'bg-lime-50 dark:bg-lime-950/60': {
+    bg: '#1E2F09',
+    border: '#84CC16',
+    accent: '#A3E635',
+    text: '#ECFCCB',
+    subText: '#D9F99D',
+  },
+  'bg-violet-50 dark:bg-violet-950/60': {
+    bg: '#27134D',
+    border: '#8B5CF6',
+    accent: '#A78BFA',
+    text: '#EDE9FE',
+    subText: '#DDD6FE',
+  },
+};
+
+function getThemeTokens(theme: ExportTheme): ThemeTokens {
+  if (theme === 'dark') {
+    return {
+      canvasBg: '#0B1120',
+      canvasBgEnd: '#0F172A',
+      cardBg: '#111827',
+      headerRowBg: '#162033',
+      altRowBg: '#131C2E',
+      offDayBg: '#0D1526',
+      borderStrong: '#334155',
+      borderSoft: '#1E293B',
+      dashLine: '#172033',
+      titleText: '#F8FAFC',
+      bodyText: '#E2E8F0',
+      mutedText: '#94A3B8',
+      timeText: '#CBD5E1',
+      crnBg: '#0B3534',
+      crnBorder: '#0F766E',
+      crnText: '#5EEAD4',
+      accentPrimary: '#2DD4BF',
+      accentGold: '#FBBF24',
+      accentSoftText: '#5EEAD4',
+      statBg: '#162033',
+      statBorder: '#334155',
+      warnBg: '#3B2306',
+      warnBorder: '#D97706',
+      warnText: '#FDE68A',
+      warnSubText: '#FBBF24',
+      seatFull: '#FB7185',
+      seatLow: '#FBBF24',
+      seatOk: '#34D399',
+      seatNone: '#94A3B8',
+      palette: DARK_HEX_PALETTE,
+    };
+  }
+  if (theme === 'emerald') {
+    return {
+      canvasBg: '#ECF7F5',
+      canvasBgEnd: '#F8FCFB',
+      cardBg: '#FFFFFF',
+      headerRowBg: '#E6F5F3',
+      altRowBg: '#F4FBFA',
+      offDayBg: '#EDF4F3',
+      borderStrong: '#5FAEA5',
+      borderSoft: '#CBE8E4',
+      dashLine: '#E8F4F2',
+      titleText: '#0B3532',
+      bodyText: '#134E4A',
+      mutedText: '#3E6F6B',
+      timeText: '#115E59',
+      crnBg: '#E6F7F5',
+      crnBorder: '#5EEAD4',
+      crnText: '#0F766E',
+      accentPrimary: '#0F766E',
+      accentGold: '#D97706',
+      accentSoftText: '#0F766E',
+      statBg: '#FFFFFF',
+      statBorder: '#99D5CD',
+      warnBg: '#FFFBEB',
+      warnBorder: '#F59E0B',
+      warnText: '#92400E',
+      warnSubText: '#B45309',
+      seatFull: '#BE123C',
+      seatLow: '#B45309',
+      seatOk: '#047857',
+      seatNone: '#3E6F6B',
+      palette: LIGHT_HEX_PALETTE,
+    };
+  }
+  // Classic Light
+  return {
+    canvasBg: '#FFFFFF',
+    cardBg: '#FFFFFF',
+    headerRowBg: '#F8FAFC',
+    altRowBg: '#FCFDFF',
+    offDayBg: '#F1F5F9',
+    borderStrong: '#94A3B8',
+    borderSoft: '#E2E8F0',
+    dashLine: '#F1F5F9',
+    titleText: '#0F172A',
+    bodyText: '#1E293B',
+    mutedText: '#475569',
+    timeText: '#334155',
+    crnBg: '#F0FDFA',
+    crnBorder: '#99F6E4',
+    crnText: '#115E59',
+    accentPrimary: '#0F766E',
+    accentGold: '#FBBF24',
+    accentSoftText: '#0F766E',
+    statBg: '#F8FAFC',
+    statBorder: '#CBD5E1',
+    warnBg: '#FFFBEB',
+    warnBorder: '#F59E0B',
+    warnText: '#92400E',
+    warnSubText: '#B45309',
+    seatFull: '#BE123C',
+    seatLow: '#B45309',
+    seatOk: '#047857',
+    seatNone: '#334155',
+    palette: LIGHT_HEX_PALETTE,
+  };
+}
+
+function getHexColors(color: CourseColor, tokens: ThemeTokens): HexColorSet {
   const resolved = resolveColorClasses(color);
   return (
-    HEX_PALETTE[resolved.bg] ??
-    HEX_PALETTE['bg-indigo-50 dark:bg-indigo-950/60']
+    tokens.palette[resolved.bg] ??
+    tokens.palette['bg-indigo-50 dark:bg-indigo-950/60']
   );
 }
 
@@ -164,9 +392,11 @@ function wrapLines(
         lines.push(current);
         current = word;
       } else {
-        // Single long word fallback
         let sliced = word;
-        while (sliced.length > 1 && ctx.measureText(`${sliced}…`).width > maxWidth) {
+        while (
+          sliced.length > 1 &&
+          ctx.measureText(`${sliced}…`).width > maxWidth
+        ) {
           sliced = sliced.slice(0, -1);
         }
         lines.push(`${sliced}…`);
@@ -204,36 +434,121 @@ function truncateLine(
   return `${s}…`;
 }
 
+function drawKhuttaLogoMark(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  size: number
+) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(size / 64, size / 64);
+
+  const brandGrad = ctx.createLinearGradient(6, 4, 58, 60);
+  brandGrad.addColorStop(0, '#0D9488');
+  brandGrad.addColorStop(1, '#0F766E');
+  ctx.fillStyle = brandGrad;
+  drawRoundedRect(ctx, 2, 2, 60, 60, 16);
+  ctx.fill();
+
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.94)';
+  ctx.lineWidth = 3.2;
+  ctx.lineCap = 'round';
+  drawRoundedRect(ctx, 13, 14, 38, 36, 7);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(13, 24);
+  ctx.lineTo(51, 24);
+  ctx.moveTo(23, 10);
+  ctx.lineTo(23, 17);
+  ctx.moveTo(41, 10);
+  ctx.lineTo(41, 17);
+  ctx.stroke();
+
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+  drawRoundedRect(ctx, 19, 30, 10, 6, 2);
+  ctx.fill();
+
+  ctx.fillStyle = '#FBBF24';
+  drawRoundedRect(ctx, 34, 30, 11, 6, 2);
+  ctx.fill();
+  drawRoundedRect(ctx, 19, 39, 17, 5.5, 2);
+  ctx.fill();
+
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+  drawRoundedRect(ctx, 39, 39, 6, 5.5, 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function formatShortTime(totalMin: number): string {
+  const h24 = Math.floor(totalMin / 60);
+  const m = totalMin % 60;
+  const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+  return `${h12}:${String(m).padStart(2, '0')}`;
+}
+
+function sortScheduleItemsByFinal(schedule: GeneratedSchedule) {
+  return [...schedule.items].sort((a, b) => {
+    const fa = a.section.finals[0];
+    const fb = b.section.finals[0];
+    if (!fa && !fb) return a.courseCode.localeCompare(b.courseCode);
+    if (!fa) return 1;
+    if (!fb) return -1;
+    if (fa.date && fb.date && fa.date !== fb.date) {
+      return fa.date.localeCompare(fb.date);
+    }
+    const dayDiff = (DAY_ORDER[fa.day] ?? 9) - (DAY_ORDER[fb.day] ?? 9);
+    if (dayDiff !== 0) return dayDiff;
+    return fa.startMin - fb.startMin;
+  });
+}
+
+function fillCanvasBackground(
+  ctx: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+  tokens: ThemeTokens
+) {
+  if (tokens.canvasBgEnd) {
+    const grad = ctx.createLinearGradient(0, 0, width, height);
+    grad.addColorStop(0, tokens.canvasBg);
+    grad.addColorStop(1, tokens.canvasBgEnd);
+    ctx.fillStyle = grad;
+  } else {
+    ctx.fillStyle = tokens.canvasBg;
+  }
+  ctx.fillRect(0, 0, width, height);
+}
+
 export interface ExportScheduleImageOptions {
   schedule: GeneratedSchedule;
   scheduleNumber: number;
   totalSchedules: number;
   offDays: string[];
+  theme?: ExportTheme;
+  format?: ExportFormat;
+  showFinalsOnWallpaper?: boolean;
+  showCrnsOnWallpaper?: boolean;
 }
 
-export async function exportScheduleToPng(
-  options: ExportScheduleImageOptions
-): Promise<void> {
-  const { schedule, scheduleNumber, totalSchedules, offDays } = options;
+const FONT_AR = '"Cairo", "Segoe UI", Tahoma, Arial, sans-serif';
+const FONT_MONO = '"IBM Plex Mono", "Cairo", monospace';
 
-  if (document.fonts?.ready) {
-    try {
-      await document.fonts.ready;
-    } catch {
-      // proceed with fallback fonts
-    }
-  }
-
-  const FONT_AR = '"Cairo", "Segoe UI", Tahoma, Arial, sans-serif';
-  const FONT_MONO = '"IBM Plex Mono", "Cairo", monospace';
+function renderLandscapeCanvas(
+  options: ExportScheduleImageOptions,
+  targetCanvas?: HTMLCanvasElement
+): HTMLCanvasElement {
+  const { schedule, scheduleNumber, totalSchedules, offDays, theme = 'light' } =
+    options;
+  const tokens = getThemeTokens(theme);
 
   const WIDTH = 1400;
   const PADDING = 40;
-  const CONTENT_W = WIDTH - PADDING * 2; // 1320
-  const RIGHT_EDGE = WIDTH - PADDING; // 1360
-  const LEFT_EDGE = PADDING; // 40
+  const CONTENT_W = WIDTH - PADDING * 2;
+  const RIGHT_EDGE = WIDTH - PADDING;
+  const LEFT_EDGE = PADDING;
 
-  // Grid metrics
   const startHour = Math.max(
     7,
     Math.min(8, Math.floor(schedule.earliestStart / 60))
@@ -249,24 +564,10 @@ export async function exportScheduleToPng(
   const GRID_HEADER_H = 48;
   const GRID_BODY_H = totalHours * PX_PER_HOUR;
   const TIME_COL_W = 100;
-  const DAY_COL_W = (CONTENT_W - TIME_COL_W) / WEEK_DAYS.length; // 244
+  const DAY_COL_W = (CONTENT_W - TIME_COL_W) / WEEK_DAYS.length;
 
-  // Prepare sorted table rows (chronological finals or original order)
-  const items = [...schedule.items].sort((a, b) => {
-    const fa = a.section.finals[0];
-    const fb = b.section.finals[0];
-    if (!fa && !fb) return a.courseCode.localeCompare(b.courseCode);
-    if (!fa) return 1;
-    if (!fb) return -1;
-    if (fa.date && fb.date && fa.date !== fb.date) {
-      return fa.date.localeCompare(fb.date);
-    }
-    const dayDiff = (DAY_ORDER[fa.day] ?? 9) - (DAY_ORDER[fb.day] ?? 9);
-    if (dayDiff !== 0) return dayDiff;
-    return fa.startMin - fb.startMin;
-  });
+  const items = sortScheduleItemsByFinal(schedule);
 
-  // Detect same-day exams
   const examDateCounts = new Map<string, number>();
   for (const item of items) {
     const f = item.section.finals[0];
@@ -282,7 +583,6 @@ export async function exportScheduleToPng(
     (cnt) => cnt > 1
   );
 
-  // Measure canvas context for dynamic table row heights
   const measureCanvas = document.createElement('canvas');
   const mCtx = measureCanvas.getContext('2d');
   if (!mCtx) {
@@ -290,7 +590,6 @@ export async function exportScheduleToPng(
   }
   mCtx.direction = 'rtl';
 
-  // Table column widths (Right to Left, summing to CONTENT_W = 1320)
   const COL_COURSE_W = 280;
   const COL_CRN_W = 150;
   const COL_INFO_W = 220;
@@ -393,7 +692,6 @@ export async function exportScheduleToPng(
     };
   });
 
-  // Layout vertical flow
   const HEADER_H = 88;
   const GAP_1 = 22;
   const GRID_TOTAL_H = GRID_HEADER_H + GRID_BODY_H;
@@ -420,7 +718,7 @@ export async function exportScheduleToPng(
     PADDING;
 
   const SCALE = 2;
-  const canvas = document.createElement('canvas');
+  const canvas = targetCanvas ?? document.createElement('canvas');
   canvas.width = WIDTH * SCALE;
   canvas.height = TOTAL_HEIGHT * SCALE;
 
@@ -429,65 +727,34 @@ export async function exportScheduleToPng(
     throw new Error('تعذر تهيئة سياق الرسم.');
   }
 
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.scale(SCALE, SCALE);
   ctx.direction = 'rtl';
   ctx.textBaseline = 'middle';
 
-  // 1. Pure crisp white canvas background
-  ctx.fillStyle = '#FFFFFF';
-  ctx.fillRect(0, 0, WIDTH, TOTAL_HEIGHT);
+  // 1. Background
+  fillCanvasBackground(ctx, WIDTH, TOTAL_HEIGHT, tokens);
 
   let cursorY = PADDING;
 
-  // 2. Top Header
-  // Brand icon square (top right) matching KhuttaLogo & favicon
+  // Emerald subtle top accent strip
+  if (theme === 'emerald') {
+    const topBar = ctx.createLinearGradient(0, 0, WIDTH, 0);
+    topBar.addColorStop(0, '#0F766E');
+    topBar.addColorStop(0.85, '#0D9488');
+    topBar.addColorStop(1, '#FBBF24');
+    ctx.fillStyle = topBar;
+    ctx.fillRect(0, 0, WIDTH, 7);
+  }
+
+  // 2. Header
   const brandBoxSize = 52;
   const brandBoxX = RIGHT_EDGE - brandBoxSize;
   const brandBoxY = cursorY + 8;
-  ctx.save();
-  ctx.translate(brandBoxX, brandBoxY);
-  ctx.scale(brandBoxSize / 64, brandBoxSize / 64);
+  drawKhuttaLogoMark(ctx, brandBoxX, brandBoxY, brandBoxSize);
 
-  const brandGrad = ctx.createLinearGradient(6, 4, 58, 60);
-  brandGrad.addColorStop(0, '#0D9488');
-  brandGrad.addColorStop(1, '#0F766E');
-  ctx.fillStyle = brandGrad;
-  drawRoundedRect(ctx, 2, 2, 60, 60, 16);
-  ctx.fill();
-
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.94)';
-  ctx.lineWidth = 3.2;
-  ctx.lineCap = 'round';
-  drawRoundedRect(ctx, 13, 14, 38, 36, 7);
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(13, 24);
-  ctx.lineTo(51, 24);
-  ctx.moveTo(23, 10);
-  ctx.lineTo(23, 17);
-  ctx.moveTo(41, 10);
-  ctx.lineTo(41, 17);
-  ctx.stroke();
-
-  // Conflict-free slot blocks inside emblem (white + warm gold)
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
-  drawRoundedRect(ctx, 19, 30, 10, 6, 2);
-  ctx.fill();
-
-  ctx.fillStyle = '#FBBF24';
-  drawRoundedRect(ctx, 34, 30, 11, 6, 2);
-  ctx.fill();
-  drawRoundedRect(ctx, 19, 39, 17, 5.5, 2);
-  ctx.fill();
-
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
-  drawRoundedRect(ctx, 39, 39, 6, 5.5, 2);
-  ctx.fill();
-  ctx.restore();
-
-  // Brand Title & Subtitle
   const titleX = brandBoxX - 16;
-  ctx.fillStyle = '#0F172A';
+  ctx.fillStyle = tokens.titleText;
   ctx.font = `800 24px ${FONT_AR}`;
   ctx.textAlign = 'right';
   ctx.fillText('خُطّة — منظم الجداول لطلاب كلية الشريعة', titleX, cursorY + 22);
@@ -496,7 +763,7 @@ export async function exportScheduleToPng(
     offDays.length > 0
       ? ` · أيام الإجازة: ${offDays.map((d) => dayLabel(d)).join('، ')}`
       : '';
-  ctx.fillStyle = '#475569';
+  ctx.fillStyle = tokens.mutedText;
   ctx.font = `600 13.5px ${FONT_AR}`;
   ctx.fillText(
     `عدد المقررات: ${items.length} · أيام الدوام: ${schedule.daysUsed.length} · أوقات المحاضرات: ${formatMinutes(
@@ -506,43 +773,35 @@ export async function exportScheduleToPng(
     cursorY + 52
   );
 
-  // Left-side summary badges (sharp clean cards)
   const statCards = [
-    {
-      label: 'رقم الخطة',
-      value: `${scheduleNumber} / ${totalSchedules}`,
-    },
-    {
-      label: 'إجمالي الفراغات',
-      value: `${schedule.totalGapMin} دقيقة`,
-    },
+    { label: 'رقم الخطة', value: `${scheduleNumber} / ${totalSchedules}` },
+    { label: 'إجمالي الفراغات', value: `${schedule.totalGapMin} دقيقة` },
   ];
   let cardCursorX = LEFT_EDGE;
   for (const card of statCards) {
     const cardW = 144;
     const cardH = 56;
     const cardY = cursorY + 6;
-    ctx.fillStyle = '#F8FAFC';
-    ctx.strokeStyle = '#CBD5E1';
+    ctx.fillStyle = tokens.statBg;
+    ctx.strokeStyle = tokens.statBorder;
     ctx.lineWidth = 1.2;
     drawRoundedRect(ctx, cardCursorX, cardY, cardW, cardH, 10);
     ctx.fill();
     ctx.stroke();
 
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#64748B';
+    ctx.fillStyle = tokens.mutedText;
     ctx.font = `600 11.5px ${FONT_AR}`;
     ctx.fillText(card.label, cardCursorX + cardW / 2, cardY + 19);
 
-    ctx.fillStyle = '#0F172A';
+    ctx.fillStyle = tokens.titleText;
     ctx.font = `700 14.5px ${FONT_AR}`;
     ctx.fillText(card.value, cardCursorX + cardW / 2, cardY + 40);
 
     cardCursorX += cardW + 12;
   }
 
-  // Subtle divider under header
-  ctx.strokeStyle = '#E2E8F0';
+  ctx.strokeStyle = tokens.borderSoft;
   ctx.lineWidth = 1.2;
   ctx.beginPath();
   ctx.moveTo(LEFT_EDGE, cursorY + HEADER_H - 6);
@@ -551,30 +810,26 @@ export async function exportScheduleToPng(
 
   cursorY += HEADER_H + GAP_1;
 
-  // 3. Weekly Timetable Grid Card
+  // 3. Weekly Grid Card
   const gridTop = cursorY;
   const gridLeft = LEFT_EDGE;
 
-  // Outer card background + clip for clean rounded corners
   ctx.save();
   drawRoundedRect(ctx, gridLeft, gridTop, CONTENT_W, GRID_TOTAL_H, 12);
-  ctx.fillStyle = '#FFFFFF';
+  ctx.fillStyle = tokens.cardBg;
   ctx.fill();
   ctx.clip();
 
-  // Header row background
-  ctx.fillStyle = '#F8FAFC';
+  ctx.fillStyle = tokens.headerRowBg;
   ctx.fillRect(gridLeft, gridTop, CONTENT_W, GRID_HEADER_H);
 
-  // Day columns background (shade offDays softly)
   const timeColRight = RIGHT_EDGE;
   const timeColLeft = timeColRight - TIME_COL_W;
 
-  ctx.fillStyle = '#F8FAFC';
+  ctx.fillStyle = tokens.headerRowBg;
   ctx.fillRect(timeColLeft, gridTop + GRID_HEADER_H, TIME_COL_W, GRID_BODY_H);
 
-  // Header label: الوقت
-  ctx.fillStyle = '#475569';
+  ctx.fillStyle = tokens.mutedText;
   ctx.font = `700 13.5px ${FONT_AR}`;
   ctx.textAlign = 'center';
   ctx.fillText(
@@ -583,19 +838,17 @@ export async function exportScheduleToPng(
     gridTop + GRID_HEADER_H / 2
   );
 
-  // Draw 5 day columns (Right to Left: Sunday is closest to time column)
   WEEK_DAYS.forEach((day, idx) => {
     const colRight = timeColLeft - idx * DAY_COL_W;
     const colLeft = colRight - DAY_COL_W;
     const isOff = offDays.includes(day.code);
 
     if (isOff) {
-      ctx.fillStyle = '#F1F5F9';
+      ctx.fillStyle = tokens.offDayBg;
       ctx.fillRect(colLeft, gridTop, DAY_COL_W, GRID_TOTAL_H);
     }
 
-    // Header text
-    ctx.fillStyle = isOff ? '#64748B' : '#0F172A';
+    ctx.fillStyle = isOff ? tokens.mutedText : tokens.titleText;
     ctx.font = `700 14.5px ${FONT_AR}`;
     ctx.textAlign = 'center';
     ctx.fillText(
@@ -604,8 +857,7 @@ export async function exportScheduleToPng(
       gridTop + GRID_HEADER_H / 2
     );
 
-    // Vertical divider on the right edge of this day column
-    ctx.strokeStyle = '#CBD5E1';
+    ctx.strokeStyle = tokens.borderSoft;
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(colRight, gridTop);
@@ -613,47 +865,41 @@ export async function exportScheduleToPng(
     ctx.stroke();
   });
 
-  // Header bottom border
-  ctx.strokeStyle = '#CBD5E1';
+  ctx.strokeStyle = tokens.borderStrong;
   ctx.lineWidth = 1.2;
   ctx.beginPath();
   ctx.moveTo(gridLeft, gridTop + GRID_HEADER_H);
   ctx.lineTo(RIGHT_EDGE, gridTop + GRID_HEADER_H);
   ctx.stroke();
 
-  // Horizontal hour lines & time labels
   const bodyTop = gridTop + GRID_HEADER_H;
   for (let i = 0; i < totalHours; i++) {
     const h = startHour + i;
     const y = bodyTop + i * PX_PER_HOUR;
 
-    // Horizontal line across whole grid
-    ctx.strokeStyle = '#E2E8F0';
+    ctx.strokeStyle = tokens.borderSoft;
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(gridLeft, y);
     ctx.lineTo(RIGHT_EDGE, y);
     ctx.stroke();
 
-    // Half-hour subtle dashed guide
     const halfY = y + PX_PER_HOUR / 2;
     ctx.save();
     ctx.setLineDash([4, 4]);
-    ctx.strokeStyle = '#F1F5F9';
+    ctx.strokeStyle = tokens.dashLine;
     ctx.beginPath();
     ctx.moveTo(gridLeft, halfY);
     ctx.lineTo(timeColLeft, halfY);
     ctx.stroke();
     ctx.restore();
 
-    // Hour label in time column
-    ctx.fillStyle = '#334155';
+    ctx.fillStyle = tokens.timeText;
     ctx.font = `700 13px ${FONT_AR}`;
     ctx.textAlign = 'center';
     ctx.fillText(formatMinutes(h * 60), timeColLeft + TIME_COL_W / 2, y + 18);
   }
 
-  // Lecture blocks inside each day column
   WEEK_DAYS.forEach((day, dayIdx) => {
     const colRight = timeColLeft - dayIdx * DAY_COL_W;
     const colLeft = colRight - DAY_COL_W;
@@ -676,22 +922,19 @@ export async function exportScheduleToPng(
       const blockX = colLeft + 6;
       const blockW = DAY_COL_W - 12;
 
-      const hex = getHexColors(item.color);
+      const hex = getHexColors(item.color, tokens);
 
-      // Block background & border
       ctx.fillStyle = hex.bg;
       ctx.strokeStyle = hex.border;
-      ctx.lineWidth = 1.2;
+      ctx.lineWidth = 1.4;
       drawRoundedRect(ctx, blockX, blockY, blockW, blockH, 8);
       ctx.fill();
       ctx.stroke();
 
-      // Right accent bar inside block (RTL side)
       ctx.fillStyle = hex.accent;
       drawRoundedRect(ctx, blockX + blockW - 5, blockY + 2, 5, blockH - 4, 3);
       ctx.fill();
 
-      // Text inside block
       const textRightX = blockX + blockW - 14;
       const textMaxW = blockW - 22;
 
@@ -709,7 +952,11 @@ export async function exportScheduleToPng(
             ? ` (+${item.altCrns.length})`
             : '';
         const metaText = `${item.courseCode} · CRN ${item.section.crn}${altSuffix}`;
-        ctx.fillText(truncateLine(ctx, metaText, textMaxW), textRightX, blockY + 35);
+        ctx.fillText(
+          truncateLine(ctx, metaText, textMaxW),
+          textRightX,
+          blockY + 35
+        );
 
         ctx.fillStyle = hex.text;
         ctx.font = `700 12px ${FONT_AR}`;
@@ -718,30 +965,32 @@ export async function exportScheduleToPng(
         )}`;
         ctx.fillText(timeStr, textRightX, blockY + blockH - 14);
       } else {
-        // Compact 2-line layout for shorter blocks
         ctx.fillStyle = hex.subText;
         ctx.font = `700 11.5px ${FONT_AR}`;
         const timeStr = `${item.courseCode} · ${formatMinutes(
           meeting.startMin
         )}–${formatMinutes(meeting.endMin)}`;
-        ctx.fillText(truncateLine(ctx, timeStr, textMaxW), textRightX, blockY + blockH - 14);
+        ctx.fillText(
+          truncateLine(ctx, timeStr, textMaxW),
+          textRightX,
+          blockY + blockH - 14
+        );
       }
     }
   });
 
   ctx.restore();
 
-  // Outer crisp border around the whole grid card
-  ctx.strokeStyle = '#94A3B8';
+  ctx.strokeStyle = tokens.borderStrong;
   ctx.lineWidth = 1.5;
   drawRoundedRect(ctx, gridLeft, gridTop, CONTENT_W, GRID_TOTAL_H, 12);
   ctx.stroke();
 
   cursorY += GRID_TOTAL_H + GAP_2;
 
-  // 4. Courses, CRNs, and Finals Summary Table
+  // 4. Summary Table
   ctx.textAlign = 'right';
-  ctx.fillStyle = '#0F172A';
+  ctx.fillStyle = tokens.titleText;
   ctx.font = `800 18px ${FONT_AR}`;
   ctx.fillText(
     'تفاصيل المقررات وأرقام التسجيل (CRN) والاختبارات النهائية',
@@ -750,7 +999,7 @@ export async function exportScheduleToPng(
   );
 
   ctx.textAlign = 'left';
-  ctx.fillStyle = '#475569';
+  ctx.fillStyle = tokens.mutedText;
   ctx.font = `600 13px ${FONT_AR}`;
   ctx.fillText(
     `إجمالي الشعب المختارة: ${items.length}`,
@@ -761,15 +1010,15 @@ export async function exportScheduleToPng(
   cursorY += SECTION_TITLE_H;
 
   if (hasSameDayFinals) {
-    ctx.fillStyle = '#FFFBEB';
-    ctx.strokeStyle = '#F59E0B';
+    ctx.fillStyle = tokens.warnBg;
+    ctx.strokeStyle = tokens.warnBorder;
     ctx.lineWidth = 1.2;
     drawRoundedRect(ctx, LEFT_EDGE, cursorY, CONTENT_W, 34, 8);
     ctx.fill();
     ctx.stroke();
 
     ctx.textAlign = 'right';
-    ctx.fillStyle = '#92400E';
+    ctx.fillStyle = tokens.warnText;
     ctx.font = `700 12.5px ${FONT_AR}`;
     ctx.fillText(
       'تنبيه: يوجد أكثر من اختبار نهائي في نفس اليوم ضمن هذا الجدول (مُميّز باللون الكهرماني بالأسفل).',
@@ -784,11 +1033,10 @@ export async function exportScheduleToPng(
 
   ctx.save();
   drawRoundedRect(ctx, LEFT_EDGE, tableTop, CONTENT_W, tableTotalH, 12);
-  ctx.fillStyle = '#FFFFFF';
+  ctx.fillStyle = tokens.cardBg;
   ctx.fill();
   ctx.clip();
 
-  // Column x boundaries (right to left)
   const colStarts = {
     courseRight: RIGHT_EDGE,
     courseLeft: RIGHT_EDGE - COL_COURSE_W,
@@ -804,11 +1052,10 @@ export async function exportScheduleToPng(
     finalLeft: LEFT_EDGE,
   };
 
-  // Table header background
-  ctx.fillStyle = '#F8FAFC';
+  ctx.fillStyle = tokens.headerRowBg;
   ctx.fillRect(LEFT_EDGE, tableTop, CONTENT_W, TABLE_HEADER_H);
 
-  ctx.fillStyle = '#334155';
+  ctx.fillStyle = tokens.timeText;
   ctx.font = `700 13.5px ${FONT_AR}`;
   ctx.textAlign = 'right';
   const headerMidY = tableTop + TABLE_HEADER_H / 2;
@@ -818,8 +1065,7 @@ export async function exportScheduleToPng(
   ctx.fillText('أوقات المحاضرات', colStarts.meetingsRight - 14, headerMidY);
   ctx.fillText('الاختبار النهائي', colStarts.finalRight - 14, headerMidY);
 
-  // Header bottom border
-  ctx.strokeStyle = '#CBD5E1';
+  ctx.strokeStyle = tokens.borderStrong;
   ctx.lineWidth = 1.2;
   ctx.beginPath();
   ctx.moveTo(LEFT_EDGE, tableTop + TABLE_HEADER_H);
@@ -829,24 +1075,29 @@ export async function exportScheduleToPng(
   let rowY = tableTop + TABLE_HEADER_H;
   measuredRows.forEach((row, idx) => {
     const { item, rowHeight } = row;
-    const hex = getHexColors(item.color);
+    const hex = getHexColors(item.color, tokens);
 
-    // Subtle alternating clean white / ultra-light tint
     if (idx % 2 === 1) {
-      ctx.fillStyle = '#FCFDFF';
+      ctx.fillStyle = tokens.altRowBg;
       ctx.fillRect(LEFT_EDGE, rowY, CONTENT_W, rowHeight);
     }
 
     const rowTop = rowY;
     const rowMidY = rowTop + rowHeight / 2;
 
-    // 1. Course column (colored vertical bar + title + code)
     ctx.fillStyle = hex.accent;
-    drawRoundedRect(ctx, colStarts.courseRight - 14, rowTop + 12, 6, rowHeight - 24, 3);
+    drawRoundedRect(
+      ctx,
+      colStarts.courseRight - 14,
+      rowTop + 12,
+      6,
+      rowHeight - 24,
+      3
+    );
     ctx.fill();
 
     ctx.textAlign = 'right';
-    ctx.fillStyle = '#0F172A';
+    ctx.fillStyle = tokens.titleText;
     ctx.font = `700 14px ${FONT_AR}`;
     const titleStartY =
       row.courseTitleLines.length === 1 ? rowMidY - 10 : rowMidY - 18;
@@ -854,7 +1105,7 @@ export async function exportScheduleToPng(
       ctx.fillText(line, colStarts.courseRight - 28, titleStartY + lIdx * 20);
     });
 
-    ctx.fillStyle = '#475569';
+    ctx.fillStyle = tokens.mutedText;
     ctx.font = `600 12px ${FONT_AR}`;
     ctx.fillText(
       `رمز المقرر: ${item.courseCode}`,
@@ -862,26 +1113,25 @@ export async function exportScheduleToPng(
       titleStartY + row.courseTitleLines.length * 20 + 2
     );
 
-    // 2. CRN & Section column
     const badgeW = 114;
     const badgeH = 28;
     const badgeX = colStarts.crnRight - 14 - badgeW;
     const hasAlts = Boolean(item.altCrns && item.altCrns.length > 0);
     const badgeY = hasAlts ? rowMidY - 28 : rowMidY - 22;
-    ctx.fillStyle = '#F0FDFA';
-    ctx.strokeStyle = '#99F6E4';
+    ctx.fillStyle = tokens.crnBg;
+    ctx.strokeStyle = tokens.crnBorder;
     ctx.lineWidth = 1;
     drawRoundedRect(ctx, badgeX, badgeY, badgeW, badgeH, 6);
     ctx.fill();
     ctx.stroke();
 
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#115E59';
+    ctx.fillStyle = tokens.crnText;
     ctx.font = `700 14px ${FONT_MONO}`;
     ctx.fillText(item.section.crn, badgeX + badgeW / 2, badgeY + badgeH / 2 + 1);
 
     ctx.textAlign = 'right';
-    ctx.fillStyle = '#475569';
+    ctx.fillStyle = tokens.mutedText;
     ctx.font = `600 12px ${FONT_AR}`;
     ctx.fillText(
       `شعبة ${item.section.section || '-'}`,
@@ -890,36 +1140,38 @@ export async function exportScheduleToPng(
     );
 
     if (item.altCrns && item.altCrns.length > 0) {
-      ctx.fillStyle = '#0F766E';
+      ctx.fillStyle = tokens.accentPrimary;
       ctx.font = `600 11px ${FONT_AR}`;
       const altsLine = truncateLine(
         ctx,
-        `+${item.altCrns.length} ${item.altCrns.length === 1 ? 'بديل' : 'بدائل'}: ${item.altCrns.join('، ')}`,
+        `+${item.altCrns.length} ${
+          item.altCrns.length === 1 ? 'بديل' : 'بدائل'
+        }: ${item.altCrns.join('، ')}`,
         COL_CRN_W - 24
       );
       ctx.fillText(altsLine, colStarts.crnRight - 16, rowMidY + 28);
     }
 
-    // 3. Seats & Instructor column
     ctx.textAlign = 'right';
     ctx.fillStyle =
       row.seatTone === 'full'
-        ? '#BE123C'
+        ? tokens.seatFull
         : row.seatTone === 'low'
-        ? '#B45309'
+        ? tokens.seatLow
         : row.seatTone === 'ok'
-        ? '#047857'
-        : '#334155';
+        ? tokens.seatOk
+        : tokens.seatNone;
     ctx.font = `700 12.5px ${FONT_AR}`;
     ctx.fillText(row.seatLabel, colStarts.infoRight - 14, rowMidY - 10);
 
-    ctx.fillStyle = item.section.instructor?.trim() ? '#0F172A' : '#64748B';
+    ctx.fillStyle = item.section.instructor?.trim()
+      ? tokens.titleText
+      : tokens.mutedText;
     ctx.font = `700 13.5px ${FONT_AR}`;
     ctx.fillText(row.instructorLine, colStarts.infoRight - 14, rowMidY + 13);
 
-    // 4. Meetings column
     ctx.textAlign = 'right';
-    ctx.fillStyle = '#1E293B';
+    ctx.fillStyle = tokens.bodyText;
     ctx.font = `600 13px ${FONT_AR}`;
     const meetTotalH = row.meetingsLines.length * 20;
     const meetStartY = rowMidY - meetTotalH / 2 + 10;
@@ -927,30 +1179,30 @@ export async function exportScheduleToPng(
       ctx.fillText(line, colStarts.meetingsRight - 14, meetStartY + lIdx * 20);
     });
 
-    // 5. Final Exam column
     if (row.isFinalClash) {
-      ctx.fillStyle = '#FFFBEB';
+      ctx.fillStyle = tokens.warnBg;
       ctx.fillRect(colStarts.finalLeft, rowTop, COL_FINAL_W, rowHeight);
     }
 
     ctx.textAlign = 'right';
     if (row.finalLine2) {
-      ctx.fillStyle = row.isFinalClash ? '#92400E' : '#0F172A';
+      ctx.fillStyle = row.isFinalClash ? tokens.warnText : tokens.titleText;
       ctx.font = `700 13px ${FONT_AR}`;
       ctx.fillText(row.finalLine1, colStarts.finalRight - 14, rowMidY - 10);
 
-      ctx.fillStyle = row.isFinalClash ? '#B45309' : '#0F766E';
+      ctx.fillStyle = row.isFinalClash
+        ? tokens.warnSubText
+        : tokens.accentSoftText;
       ctx.font = `700 12.5px ${FONT_AR}`;
       ctx.fillText(row.finalLine2, colStarts.finalRight - 14, rowMidY + 12);
     } else {
-      ctx.fillStyle = '#64748B';
+      ctx.fillStyle = tokens.mutedText;
       ctx.font = `600 12.5px ${FONT_AR}`;
       ctx.fillText(row.finalLine1, colStarts.finalRight - 14, rowMidY);
     }
 
-    // Bottom row divider
     if (idx < measuredRows.length - 1) {
-      ctx.strokeStyle = '#E2E8F0';
+      ctx.strokeStyle = tokens.borderSoft;
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(LEFT_EDGE, rowTop + rowHeight);
@@ -961,8 +1213,7 @@ export async function exportScheduleToPng(
     rowY += rowHeight;
   });
 
-  // Vertical column separators inside table (drawn once across full table height)
-  ctx.strokeStyle = '#E2E8F0';
+  ctx.strokeStyle = tokens.borderSoft;
   ctx.lineWidth = 1;
   for (const xLine of [
     colStarts.courseLeft,
@@ -978,16 +1229,15 @@ export async function exportScheduleToPng(
 
   ctx.restore();
 
-  // Outer border of summary table
-  ctx.strokeStyle = '#94A3B8';
+  ctx.strokeStyle = tokens.borderStrong;
   ctx.lineWidth = 1.5;
   drawRoundedRect(ctx, LEFT_EDGE, tableTop, CONTENT_W, tableTotalH, 12);
   ctx.stroke();
 
-  // 5. Footer Strip
+  // 5. Footer
   const footerY = tableTop + tableTotalH + FOOTER_GAP + 14;
   ctx.textAlign = 'right';
-  ctx.fillStyle = '#64748B';
+  ctx.fillStyle = tokens.mutedText;
   ctx.font = `600 12.5px ${FONT_AR}`;
   ctx.fillText(
     'تم إنشاء هذه الصورة عبر أداة خُطّة · يرجى مطابقة الأرقام المرجعية عند التسجيل في نظام بانر',
@@ -997,11 +1247,474 @@ export async function exportScheduleToPng(
 
   const crnList = items.map((i) => i.section.crn).join(' · ');
   ctx.textAlign = 'left';
-  ctx.fillStyle = '#334155';
+  ctx.fillStyle = tokens.timeText;
   ctx.font = `700 12.5px ${FONT_MONO}`;
   ctx.fillText(`CRNs: ${crnList}`, LEFT_EDGE, footerY);
 
-  // Convert to PNG blob and download
+  return canvas;
+}
+
+function renderWallpaperCanvas(
+  options: ExportScheduleImageOptions,
+  targetCanvas?: HTMLCanvasElement
+): HTMLCanvasElement {
+  const {
+    schedule,
+    offDays,
+    theme = 'dark',
+    showFinalsOnWallpaper = true,
+    showCrnsOnWallpaper = false,
+  } = options;
+  const tokens = getThemeTokens(theme);
+
+  // Modern phone lock-screen resolution (iPhone 14/15/16 class 1170 x 2532)
+  const WIDTH = 1170;
+  const HEIGHT = 2532;
+  const PAD_X = 48;
+  const CONTENT_W = WIDTH - PAD_X * 2;
+  const RIGHT_EDGE = WIDTH - PAD_X;
+  const LEFT_EDGE = PAD_X;
+
+  const canvas = targetCanvas ?? document.createElement('canvas');
+  canvas.width = WIDTH;
+  canvas.height = HEIGHT;
+
+  const ctx = canvas.getContext('2d');
+  if (!ctx) {
+    throw new Error('تعذر تهيئة سياق الرسم.');
+  }
+
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.direction = 'rtl';
+  ctx.textBaseline = 'middle';
+
+  // Background gradient
+  fillCanvasBackground(ctx, WIDTH, HEIGHT, tokens);
+
+  // Subtle decorative glow in top-left/bottom-right for dark & emerald wallpapers
+  if (theme === 'dark') {
+    const glow = ctx.createRadialGradient(
+      WIDTH * 0.2,
+      HEIGHT * 0.14,
+      20,
+      WIDTH * 0.2,
+      HEIGHT * 0.14,
+      580
+    );
+    glow.addColorStop(0, 'rgba(13, 148, 136, 0.20)');
+    glow.addColorStop(1, 'rgba(11, 17, 32, 0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, WIDTH, 900);
+  } else if (theme === 'emerald') {
+    const glow = ctx.createRadialGradient(
+      WIDTH * 0.8,
+      HEIGHT * 0.1,
+      20,
+      WIDTH * 0.8,
+      HEIGHT * 0.1,
+      560
+    );
+    glow.addColorStop(0, 'rgba(15, 118, 110, 0.16)');
+    glow.addColorStop(1, 'rgba(236, 247, 245, 0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, WIDTH, 860);
+  }
+
+  // Reserve generous safe top area for lock-screen clock & date widgets
+  let cursorY = 620;
+
+  // Compact Brand Header directly below clock safe zone
+  const logoSize = 56;
+  drawKhuttaLogoMark(ctx, RIGHT_EDGE - logoSize, cursorY, logoSize);
+
+  ctx.textAlign = 'right';
+  ctx.fillStyle = tokens.titleText;
+  ctx.font = `800 34px ${FONT_AR}`;
+  ctx.fillText('خُطّة', RIGHT_EDGE - logoSize - 18, cursorY + 18);
+
+  ctx.fillStyle = tokens.mutedText;
+  ctx.font = `600 20px ${FONT_AR}`;
+  ctx.fillText(
+    'جدولي الدراسي — كلية الشريعة',
+    RIGHT_EDGE - logoSize - 18,
+    cursorY + 50
+  );
+
+  // Compact pill on left side with days/courses summary
+  const pillText = `${schedule.items.length} مقررات · ${schedule.daysUsed.length} أيام`;
+  ctx.font = `700 20px ${FONT_AR}`;
+  const pillW = Math.max(185, ctx.measureText(pillText).width + 36);
+  const pillH = 44;
+  ctx.fillStyle = tokens.crnBg;
+  ctx.strokeStyle = tokens.crnBorder;
+  ctx.lineWidth = 1.5;
+  drawRoundedRect(ctx, LEFT_EDGE, cursorY + 8, pillW, pillH, 14);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = tokens.crnText;
+  ctx.fillText(pillText, LEFT_EDGE + pillW / 2, cursorY + 30);
+
+  cursorY += 86;
+
+  // Subtle gold/teal divider line
+  const dividerGrad = ctx.createLinearGradient(LEFT_EDGE, 0, RIGHT_EDGE, 0);
+  dividerGrad.addColorStop(0, theme === 'dark' ? '#1E293B' : '#CBD5E1');
+  dividerGrad.addColorStop(0.7, tokens.accentPrimary);
+  dividerGrad.addColorStop(1, tokens.accentGold);
+  ctx.fillStyle = dividerGrad;
+  ctx.fillRect(LEFT_EDGE, cursorY, CONTENT_W, 3);
+  cursorY += 26;
+
+  const items = sortScheduleItemsByFinal(schedule);
+  const unscheduledItems = items.filter((i) => i.section.meetings.length === 0);
+  const scheduledFinals = showFinalsOnWallpaper
+    ? items.filter((i) => i.section.finals.length > 0)
+    : [];
+
+  // Calculate remaining vertical budget before bottom safe margin (170px for flashlight/camera)
+  const BOTTOM_SAFE = 165;
+  const UNSCHED_H =
+    unscheduledItems.length > 0
+      ? 48 + Math.ceil(unscheduledItems.length / 2) * 56 + 18
+      : 0;
+  const FINALS_ROWS = Math.min(scheduledFinals.length, 6);
+  const FINALS_CARD_H =
+    FINALS_ROWS > 0 ? 52 + Math.ceil(FINALS_ROWS / 2) * 76 + 16 : 0;
+  const FINALS_GAP = FINALS_CARD_H > 0 ? 22 : 0;
+  const FOOTER_TEXT_H = 38;
+
+  const availForGrid =
+    HEIGHT -
+    BOTTOM_SAFE -
+    FOOTER_TEXT_H -
+    FINALS_CARD_H -
+    FINALS_GAP -
+    UNSCHED_H -
+    cursorY;
+
+  const GRID_HEADER_H = 60;
+  const startHour = Math.max(
+    7,
+    Math.min(8, Math.floor(schedule.earliestStart / 60))
+  );
+  const endHour = Math.min(
+    23,
+    Math.max(14, Math.ceil(schedule.latestEnd / 60))
+  );
+  const totalHours = Math.max(7, endHour - startHour);
+  const gridStartMin = startHour * 60;
+  const gridEndMin = endHour * 60;
+
+  const gridTotalH = Math.max(660, Math.min(1180, availForGrid - 10));
+  const gridBodyH = gridTotalH - GRID_HEADER_H;
+  const pxPerHour = gridBodyH / totalHours;
+
+  const TIME_COL_W = 86;
+  const DAY_COL_W = (CONTENT_W - TIME_COL_W) / WEEK_DAYS.length;
+
+  // Weekly Timetable Card
+  ctx.save();
+  drawRoundedRect(ctx, LEFT_EDGE, cursorY, CONTENT_W, gridTotalH, 24);
+  ctx.fillStyle = tokens.cardBg;
+  ctx.fill();
+  ctx.clip();
+
+  // Header Row
+  ctx.fillStyle = tokens.headerRowBg;
+  ctx.fillRect(LEFT_EDGE, cursorY, CONTENT_W, GRID_HEADER_H);
+
+  const timeColRight = RIGHT_EDGE;
+  const timeColLeft = timeColRight - TIME_COL_W;
+
+  ctx.fillStyle = tokens.mutedText;
+  ctx.font = `700 20px ${FONT_AR}`;
+  ctx.textAlign = 'center';
+  ctx.fillText(
+    'الوقت',
+    timeColLeft + TIME_COL_W / 2,
+    cursorY + GRID_HEADER_H / 2
+  );
+
+  WEEK_DAYS.forEach((day, idx) => {
+    const colRight = timeColLeft - idx * DAY_COL_W;
+    const colLeft = colRight - DAY_COL_W;
+    const isOff = offDays.includes(day.code);
+
+    if (isOff) {
+      ctx.fillStyle = tokens.offDayBg;
+      ctx.fillRect(colLeft, cursorY, DAY_COL_W, gridTotalH);
+    }
+
+    ctx.fillStyle = isOff ? tokens.mutedText : tokens.titleText;
+    ctx.font = `800 23px ${FONT_AR}`;
+    ctx.textAlign = 'center';
+    ctx.fillText(
+      isOff ? `${day.short} (أوف)` : day.label,
+      colLeft + DAY_COL_W / 2,
+      cursorY + GRID_HEADER_H / 2
+    );
+
+    ctx.strokeStyle = tokens.borderSoft;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(colRight, cursorY);
+    ctx.lineTo(colRight, cursorY + gridTotalH);
+    ctx.stroke();
+  });
+
+  ctx.strokeStyle = tokens.borderStrong;
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.moveTo(LEFT_EDGE, cursorY + GRID_HEADER_H);
+  ctx.lineTo(RIGHT_EDGE, cursorY + GRID_HEADER_H);
+  ctx.stroke();
+
+  const bodyTop = cursorY + GRID_HEADER_H;
+  for (let i = 0; i < totalHours; i++) {
+    const h = startHour + i;
+    const y = bodyTop + i * pxPerHour;
+
+    ctx.strokeStyle = tokens.borderSoft;
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(LEFT_EDGE, y);
+    ctx.lineTo(RIGHT_EDGE, y);
+    ctx.stroke();
+
+    const h12 = h % 12 === 0 ? 12 : h % 12;
+    const period = h >= 12 ? 'م' : 'ص';
+    ctx.fillStyle = tokens.timeText;
+    ctx.font = `700 21px ${FONT_AR}`;
+    ctx.textAlign = 'center';
+    ctx.fillText(`${h12} ${period}`, timeColLeft + TIME_COL_W / 2, y + 22);
+  }
+
+  // Class blocks
+  WEEK_DAYS.forEach((day, dayIdx) => {
+    const colRight = timeColLeft - dayIdx * DAY_COL_W;
+    const colLeft = colRight - DAY_COL_W;
+
+    const dayBlocks = items.flatMap((item) =>
+      item.section.meetings
+        .filter((m) => m.day === day.code)
+        .map((m) => ({ item, meeting: m }))
+    );
+
+    for (const { item, meeting } of dayBlocks) {
+      const clampedStart = Math.max(meeting.startMin, gridStartMin);
+      const clampedEnd = Math.min(meeting.endMin, gridEndMin);
+      if (clampedEnd <= clampedStart) continue;
+
+      const topOffset = ((clampedStart - gridStartMin) / 60) * pxPerHour;
+      const rawH = ((clampedEnd - clampedStart) / 60) * pxPerHour;
+      const blockH = Math.max(54, rawH - 6);
+      const blockY = bodyTop + topOffset + 3;
+      const blockX = colLeft + 7;
+      const blockW = DAY_COL_W - 14;
+
+      const hex = getHexColors(item.color, tokens);
+
+      ctx.fillStyle = hex.bg;
+      ctx.strokeStyle = hex.border;
+      ctx.lineWidth = 2.2;
+      drawRoundedRect(ctx, blockX, blockY, blockW, blockH, 14);
+      ctx.fill();
+      ctx.stroke();
+
+      // Right vertical accent stripe
+      ctx.fillStyle = hex.accent;
+      drawRoundedRect(ctx, blockX + blockW - 7, blockY + 5, 5, blockH - 10, 3);
+      ctx.fill();
+
+      const textRightX = blockX + blockW - 16;
+      const textMaxW = blockW - 24;
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = hex.text;
+      ctx.font = `800 20px ${FONT_AR}`;
+
+      if (blockH >= 88) {
+        const titleLines = wrapLines(ctx, item.courseTitle, textMaxW, 2);
+        titleLines.forEach((line, idx) => {
+          ctx.fillText(line, textRightX, blockY + 24 + idx * 24);
+        });
+        if (showCrnsOnWallpaper && blockH >= 112) {
+          ctx.fillStyle = hex.subText;
+          ctx.font = `600 16px ${FONT_MONO}`;
+          ctx.fillText(item.section.crn, textRightX, blockY + blockH - 42);
+        }
+        ctx.fillStyle = hex.subText;
+        ctx.font = `700 17px ${FONT_MONO}`;
+        ctx.fillText(
+          `${formatShortTime(meeting.startMin)}–${formatShortTime(meeting.endMin)}`,
+          textRightX,
+          blockY + blockH - 18
+        );
+      } else {
+        ctx.fillText(
+          truncateLine(ctx, item.courseTitle, textMaxW),
+          textRightX,
+          blockY + 20
+        );
+        ctx.fillStyle = hex.subText;
+        ctx.font = `700 16px ${FONT_MONO}`;
+        ctx.fillText(
+          `${formatShortTime(meeting.startMin)}–${formatShortTime(meeting.endMin)}`,
+          textRightX,
+          blockY + blockH - 15
+        );
+      }
+    }
+  });
+
+  ctx.restore();
+
+  // Crisp outer border
+  ctx.strokeStyle = tokens.borderStrong;
+  ctx.lineWidth = 2;
+  drawRoundedRect(ctx, LEFT_EDGE, cursorY, CONTENT_W, gridTotalH, 24);
+  ctx.stroke();
+
+  cursorY += gridTotalH + 22;
+
+  // Unscheduled / Online courses strip (e.g., أساسيات الذكاء الاصطناعي)
+  if (unscheduledItems.length > 0) {
+    ctx.textAlign = 'right';
+    ctx.fillStyle = tokens.mutedText;
+    ctx.font = `700 19px ${FONT_AR}`;
+    ctx.fillText('مقررات بدون أوقات محاضرات ثابتة', RIGHT_EDGE, cursorY + 14);
+    cursorY += 36;
+
+    const pillGap = 14;
+    const cols = unscheduledItems.length === 1 ? 1 : 2;
+    const chipW = (CONTENT_W - pillGap * (cols - 1)) / cols;
+    const chipH = 52;
+
+    unscheduledItems.forEach((item, idx) => {
+      const col = idx % cols;
+      const row = Math.floor(idx / cols);
+      const chipX = RIGHT_EDGE - chipW - col * (chipW + pillGap);
+      const chipY = cursorY + row * (chipH + 10);
+      const hex = getHexColors(item.color, tokens);
+
+      ctx.fillStyle = hex.bg;
+      ctx.strokeStyle = hex.border;
+      ctx.lineWidth = 2;
+      drawRoundedRect(ctx, chipX, chipY, chipW, chipH, 14);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = hex.text;
+      ctx.font = `700 19px ${FONT_AR}`;
+      const crnSuffix = showCrnsOnWallpaper ? ` · ${item.section.crn}` : '';
+      ctx.fillText(
+        truncateLine(ctx, `${item.courseTitle}${crnSuffix}`, chipW - 32),
+        chipX + chipW - 18,
+        chipY + chipH / 2
+      );
+    });
+
+    cursorY +=
+      Math.ceil(unscheduledItems.length / cols) * (chipH + 10) + 12;
+  }
+
+  // Optional Mini Finals Strip on Wallpaper
+  if (FINALS_ROWS > 0) {
+    ctx.textAlign = 'right';
+    ctx.fillStyle = tokens.titleText;
+    ctx.font = `800 22px ${FONT_AR}`;
+    ctx.fillText('الاختبارات النهائية', RIGHT_EDGE, cursorY + 16);
+    cursorY += 40;
+
+    const gap = 14;
+    const cardW = (CONTENT_W - gap) / 2;
+    const cardH = 66;
+    const shownFinals = scheduledFinals.slice(0, 6);
+
+    shownFinals.forEach((item, idx) => {
+      const col = idx % 2;
+      const row = Math.floor(idx / 2);
+      const cx = RIGHT_EDGE - cardW - col * (cardW + gap);
+      const cy = cursorY + row * (cardH + 10);
+      const final = item.section.finals[0];
+      const hex = getHexColors(item.color, tokens);
+
+      ctx.fillStyle = hex.bg;
+      ctx.strokeStyle = hex.border;
+      ctx.lineWidth = 2;
+      drawRoundedRect(ctx, cx, cy, cardW, cardH, 14);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = hex.text;
+      ctx.font = `800 18px ${FONT_AR}`;
+      ctx.fillText(
+        truncateLine(ctx, item.courseTitle, cardW - 28),
+        cx + cardW - 16,
+        cy + 22
+      );
+
+      const dateStr = final?.date
+        ? `${dayLabel(final.day)} ${formatShortGregorianDate(final.date)}`
+        : dayLabel(final?.day || '');
+      const hijriShort = final?.date ? formatHijriDate(final.date) : '';
+      const timeStr = final
+        ? `${formatShortTime(final.startMin)}–${formatShortTime(final.endMin)}`
+        : '';
+      const meta = hijriShort
+        ? `${dateStr} · ${hijriShort} · ${timeStr}`
+        : `${dateStr} · ${timeStr}`;
+
+      ctx.fillStyle = hex.subText;
+      ctx.font = `600 14.5px ${FONT_AR}`;
+      ctx.fillText(
+        truncateLine(ctx, meta, cardW - 28),
+        cx + cardW - 16,
+        cy + 47
+      );
+    });
+  }
+
+  // Quiet bottom mark above iPhone home indicator / flashlight buttons
+  ctx.textAlign = 'center';
+  ctx.fillStyle = tokens.mutedText;
+  ctx.font = `600 18px ${FONT_AR}`;
+  ctx.fillText('خُطّة — منظم الجداول لطلاب كلية الشريعة', WIDTH / 2, HEIGHT - 150);
+
+  return canvas;
+}
+
+export async function ensureExportFontsReady(): Promise<void> {
+  if (document.fonts?.ready) {
+    try {
+      await document.fonts.ready;
+    } catch {
+      // proceed with fallback fonts
+    }
+  }
+}
+
+export function renderScheduleToCanvas(
+  options: ExportScheduleImageOptions,
+  targetCanvas?: HTMLCanvasElement
+): HTMLCanvasElement {
+  const format = options.format ?? 'landscape';
+  if (format === 'wallpaper') {
+    return renderWallpaperCanvas(options, targetCanvas);
+  }
+  return renderLandscapeCanvas(options, targetCanvas);
+}
+
+export async function exportScheduleToPng(
+  options: ExportScheduleImageOptions
+): Promise<void> {
+  await ensureExportFontsReady();
+
+  const canvas = renderScheduleToCanvas(options);
   const blob = await new Promise<Blob | null>((resolve) =>
     canvas.toBlob(resolve, 'image/png', 1.0)
   );
@@ -1009,11 +1722,18 @@ export async function exportScheduleToPng(
     throw new Error('تعذر توليد ملف الصورة.');
   }
 
+  const format = options.format ?? 'landscape';
+  const theme = options.theme ?? 'light';
+  const fileName =
+    format === 'wallpaper'
+      ? `khutta-wallpaper-${options.scheduleNumber}-${theme}.png`
+      : `khutta-schedule-${options.scheduleNumber}-${theme}.png`;
+
   const url = URL.createObjectURL(blob);
   try {
     const a = document.createElement('a');
     a.href = url;
-    a.download = `khutta-schedule-${scheduleNumber}.png`;
+    a.download = fileName;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
