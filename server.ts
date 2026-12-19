@@ -284,8 +284,10 @@ async function createServer() {
       });
     }
 
-    const { passcode } = req.body as { passcode?: string };
-    const trimmed = typeof passcode === 'string' ? passcode.trim() : '';
+    const body = (req.body && typeof req.body === 'object' ? req.body : {}) as {
+      passcode?: string;
+    };
+    const trimmed = typeof body.passcode === 'string' ? body.passcode.trim() : '';
     if (trimmed.length < 4) {
       return res.status(400).json({
         error: 'يرجى اختيار رمز سري لا يقل عن 4 أحرف أو أرقام.',
@@ -314,8 +316,10 @@ async function createServer() {
       });
     }
 
-    const { passcode } = req.body as { passcode?: string };
-    const candidate = typeof passcode === 'string' ? passcode.trim() : '';
+    const body = (req.body && typeof req.body === 'object' ? req.body : {}) as {
+      passcode?: string;
+    };
+    const candidate = typeof body.passcode === 'string' ? body.passcode.trim() : '';
     if (!candidate) {
       return res.status(400).json({ error: 'يرجى إدخال الرمز السري.' });
     }
@@ -552,7 +556,8 @@ ${JSON.stringify(compactCourses)}`,
         },
       });
 
-      const parsed = JSON.parse((response.text ?? '{}').trim());
+      const rawText = (response.text ?? '').trim() || '{}';
+      const parsed = JSON.parse(rawText);
       return res.json(parsed);
     } catch (err) {
       return handleAiError(res, err);
@@ -639,7 +644,8 @@ ${JSON.stringify(courses, null, 2)}`,
         },
       });
 
-      const parsed = JSON.parse((response.text ?? '{}').trim());
+      const rawText = (response.text ?? '').trim() || '{}';
+      const parsed = JSON.parse(rawText);
       return res.json(parsed);
     } catch (err) {
       return handleAiError(res, err);
@@ -739,11 +745,41 @@ ${JSON.stringify(courses, null, 2)}`,
         },
       });
 
-      const parsed = JSON.parse((response.text ?? '[]').trim());
+      const rawText = (response.text ?? '').trim() || '[]';
+      const parsed = JSON.parse(rawText);
       return res.json({ sections: Array.isArray(parsed) ? parsed : [] });
     } catch (err) {
       return handleAiError(res, err);
     }
+  });
+
+  // Ensure unknown /api/* paths always return JSON instead of falling through
+  app.all('/api/*', (_req: Request, res: Response) => {
+    return res.status(404).json({ error: 'نقطة النهاية المطلوبة غير موجودة.' });
+  });
+
+  // Global JSON error handler for Express middleware errors (e.g., invalid JSON or 413 payload too large)
+  app.use((err: unknown, req: Request, res: Response, next: NextFunction) => {
+    if (res.headersSent) {
+      return next(err);
+    }
+    const errObj = err as { type?: string; status?: number; message?: string };
+    if (errObj?.type === 'entity.too.large' || errObj?.status === 413) {
+      return res.status(413).json({
+        error: 'حجم الملف أو الطلب كبير جداً (الحد الأقصى 25 ميجابايت). يرجى تصغير الملف.',
+      });
+    }
+    if (errObj?.type === 'entity.parse.failed' || errObj?.status === 400) {
+      return res.status(400).json({
+        error: 'صيغة البيانات المرسلة غير صالحة.',
+      });
+    }
+    if (req.path.startsWith('/api/')) {
+      return res.status(errObj?.status || 500).json({
+        error: errObj?.message || 'حدث خطأ داخلي في الخادم.',
+      });
+    }
+    return next(err);
   });
 
   if (process.env.NODE_ENV !== 'production') {

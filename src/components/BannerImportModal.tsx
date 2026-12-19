@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import type { ScrapedSectionInput } from '../types/schedule';
 import { dayLabel, formatMinutes } from '../utils/scheduleEngine';
+import { parseJsonResponse } from '../utils/apiClient';
 
 interface BannerImportModalProps {
   isOpen: boolean;
@@ -104,10 +105,10 @@ export const BannerImportModal: React.FC<BannerImportModalProps> = ({
         }),
       });
 
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || 'تعذر قراءة البيانات من الملف.');
-      }
+      const data = await parseJsonResponse<{ sections?: ScrapedSectionInput[] }>(
+        res,
+        'تعذر قراءة البيانات من الملف.'
+      );
 
       const sections = (data.sections || []) as ScrapedSectionInput[];
       if (sections.length === 0) {

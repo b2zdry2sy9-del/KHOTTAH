@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Sparkles, Loader2, X, CheckCircle2, AlertCircle } from 'lucide-react';
 import type { AIPreferencesResult, SortBy } from '../types/schedule';
+import { parseJsonResponse } from '../utils/apiClient';
 
 export interface AiCourseContextItem {
   key: string;
@@ -74,12 +75,10 @@ export const AiAssistantBar: React.FC<AiAssistantBarProps> = ({
         }),
       });
 
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || 'تعذر تحليل الطلب حالياً.');
-      }
-
-      const result = data as AIPreferencesResult;
+      const result = await parseJsonResponse<AIPreferencesResult>(
+        res,
+        'تعذر تحليل الطلب حالياً.'
+      );
       const outcome = onApplyPreferences(result);
       const baseMsg =
         result.explanation ||

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { KeyRound, Loader2, Lock, ShieldCheck, X } from 'lucide-react';
+import { parseJsonResponse } from '../utils/apiClient';
 
 interface OwnerUnlockModalProps {
   isOpen: boolean;
@@ -28,14 +29,21 @@ export const OwnerUnlockModal: React.FC<OwnerUnlockModalProps> = ({
     setChecking(true);
 
     fetch('/api/owner/status')
-      .then((res) => res.json())
-      .then((data: { needsSetup?: boolean }) => {
+      .then((res) =>
+        parseJsonResponse<{ needsSetup?: boolean }>(
+          res,
+          'تعذر التحقق من حالة الخادم.'
+        )
+      )
+      .then((data) => {
         if (!active) return;
         setNeedsSetup(Boolean(data.needsSetup));
       })
-      .catch(() => {
+      .catch((err) => {
         if (!active) return;
-        setError('تعذر التحقق من حالة الخادم.');
+        setError(
+          err instanceof Error ? err.message : 'تعذر التحقق من حالة الخادم.'
+        );
       })
       .finally(() => {
         if (active) setChecking(false);
@@ -89,8 +97,11 @@ export const OwnerUnlockModal: React.FC<OwnerUnlockModalProps> = ({
         body: JSON.stringify({ passcode: trimmed }),
       });
 
-      const data = (await res.json()) as { token?: string; error?: string };
-      if (!res.ok || !data.token) {
+      const data = await parseJsonResponse<{ token?: string; error?: string }>(
+        res,
+        'تعذر التحقق من الرمز السري.'
+      );
+      if (!data.token) {
         throw new Error(data.error || 'تعذر التحقق من الرمز السري.');
       }
 

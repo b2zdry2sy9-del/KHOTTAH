@@ -5,6 +5,7 @@ import type {
   ConflictSuggestion,
   Course,
 } from '../types/schedule';
+import { parseJsonResponse } from '../utils/apiClient';
 
 interface ConflictExplainerPanelProps {
   courses: Course[];
@@ -117,11 +118,11 @@ export const ConflictExplainerPanel: React.FC<ConflictExplainerPanelProps> = ({
         }),
       });
 
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || 'تعذر تحليل التعارض.');
-      }
-      setAnalysis(data as ConflictExplanationResult);
+      const data = await parseJsonResponse<ConflictExplanationResult>(
+        res,
+        'تعذر تحليل التعارض.'
+      );
+      setAnalysis(data);
     } catch (err) {
       setError(
         err instanceof Error ? err.message : 'حدث خطأ أثناء تحليل سبب التعارض.'
