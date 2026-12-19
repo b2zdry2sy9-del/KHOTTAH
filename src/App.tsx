@@ -18,6 +18,9 @@ import {
   Plus,
   Sparkles,
   ImageDown,
+  Star,
+  AlertTriangle,
+  User,
 } from 'lucide-react';
 import { DEFAULT_COURSE_BANK, INITIAL_COURSES } from './data/defaultCourseBank';
 import type {
@@ -27,24 +30,33 @@ import type {
   Course,
   DayCode,
   FinalExam,
+  GeneratedSchedule,
   ScrapedSectionInput,
   SortBy,
 } from './types/schedule';
 import {
+  autoFitCoursesFromBank,
   dayLabel,
+  findMatchingInstructorName,
   formatMinutes,
   formatReadableDate,
   generateSchedules,
   getCourseKey,
+  instructorMatches,
+  isScheduleCompatible,
   mergeScrapedSectionsIntoBank,
   parseSeatInfo,
   resolveColorClasses,
 } from './utils/scheduleEngine';
-import { AiAssistantBar } from './components/AiAssistantBar';
+import {
+  AiAssistantBar,
+  type AiCourseContextItem,
+} from './components/AiAssistantBar';
 import { ConflictExplainerPanel } from './components/ConflictExplainerPanel';
 import { BannerImportModal } from './components/BannerImportModal';
 import { WeeklyTimetable } from './components/WeeklyTimetable';
 import { CourseSidebar } from './components/CourseSidebar';
+import { CourseCatalogModal } from './components/CourseCatalogModal';
 import { WelcomePage } from './components/WelcomePage';
 import { exportScheduleToPng } from './utils/exportScheduleImage';
 
@@ -59,9 +71,84 @@ interface PersistedState {
   sortBy: SortBy;
   excludeClosed: boolean;
   preventSameDayExams: boolean;
+  mergeIdenticalSections?: boolean;
+  favoriteSchedules?: GeneratedSchedule[];
   currentScheduleIdx: number;
   darkMode?: boolean;
   hasSeenWelcome?: boolean;
+}
+
+function syncWithDefaultBank<T extends BankCourse>(list: T[], appendMissingCourses: boolean): T[] {
+  const defaultByKey = new Map(DEFAULT_COURSE_BANK.map((c) => [getCourseKey(c), c]));
+  const existingKeys = new Set<string>();
+
+  const synced = list.map((course) => {
+    const key = getCourseKey(course);
+    existingKeys.add(key);
+    const builtIn = defaultByKey.get(key);
+    if (!builtIn) return course;
+
+    const builtInSecByCrn = new Map(builtIn.sections.map((s) => [s.crn, s]));
+    const existingCrns = new Set<string>();
+
+    const updatedSections = course.sections.map((sec) => {
+      existingCrns.add(sec.crn);
+      const defSec = builtInSecByCrn.get(sec.crn);
+      if (!defSec) return sec;
+      const isReplacedBuiltInInstructor =
+        sec.crn === '23657' &&
+        sec.instructor?.trim() === 'تميم عثمان السلوم' &&
+        defSec.instructor === 'عبدالله احمد السلمان';
+      const nextInstructor =
+        isReplacedBuiltInInstructor || !sec.instructor?.trim()
+          ? defSec.instructor
+          : sec.instructor;
+      const nextSection = sec.section?.trim() ? sec.section : defSec.section;
+
+      const secSeat = parseSeatInfo(sec.status, sec.isClosed);
+      const defSeat = parseSeatInfo(defSec.status, defSec.isClosed);
+      const shouldUpdateStatus = Boolean(
+        secSeat &&
+          defSeat &&
+          secSeat.capacity === defSeat.capacity &&
+          secSeat.remaining === secSeat.capacity &&
+          defSeat.remaining < defSeat.capacity
+      );
+      const nextStatus = shouldUpdateStatus ? defSec.status : sec.status;
+      const nextClosed = shouldUpdateStatus ? defSec.isClosed : sec.isClosed;
+
+      if (
+        nextInstructor === sec.instructor &&
+        nextSection === sec.section &&
+        nextStatus === sec.status &&
+        nextClosed === sec.isClosed
+      ) {
+        return sec;
+      }
+      return {
+        ...sec,
+        instructor: nextInstructor,
+        section: nextSection,
+        status: nextStatus,
+        isClosed: nextClosed,
+      };
+    });
+
+    const missingSections = builtIn.sections.filter((s) => !existingCrns.has(s.crn));
+    return missingSections.length > 0 || updatedSections.some((s, i) => s !== course.sections[i])
+      ? { ...course, sections: [...updatedSections, ...missingSections] }
+      : course;
+  });
+
+  if (appendMissingCourses) {
+    for (const defCourse of DEFAULT_COURSE_BANK) {
+      if (!existingKeys.has(getCourseKey(defCourse))) {
+        synced.push(defCourse as T);
+      }
+    }
+  }
+
+  return synced;
 }
 
 function loadInitialState(): PersistedState {
@@ -70,9 +157,11 @@ function loadInitialState(): PersistedState {
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<PersistedState>;
       if (Array.isArray(parsed.courseBank) && Array.isArray(parsed.courses)) {
+        const syncedBank = syncWithDefaultBank(parsed.courseBank, true);
+        const syncedCourses = syncWithDefaultBank(parsed.courses, false);
         return {
-          courseBank: parsed.courseBank,
-          courses: parsed.courses,
+          courseBank: syncedBank,
+          courses: syncedCourses,
           offDays: Array.isArray(parsed.offDays) ? parsed.offDays : [],
           minTime: parsed.minTime || '420',
           maxTime: parsed.maxTime || '780',
@@ -82,12 +171,19 @@ function loadInitialState(): PersistedState {
             typeof parsed.preventSameDayExams === 'boolean'
               ? parsed.preventSameDayExams
               : true,
+          mergeIdenticalSections:
+            typeof parsed.mergeIdenticalSections === 'boolean'
+              ? parsed.mergeIdenticalSections
+              : true,
+          favoriteSchedules: Array.isArray(parsed.favoriteSchedules)
+            ? parsed.favoriteSchedules
+            : [],
           currentScheduleIdx: Number(parsed.currentScheduleIdx) || 0,
           darkMode: Boolean(parsed.darkMode),
           hasSeenWelcome:
             typeof parsed.hasSeenWelcome === 'boolean'
               ? parsed.hasSeenWelcome
-              : parsed.courses.length > 0,
+              : syncedCourses.length > 0,
         };
       }
     }
@@ -104,6 +200,8 @@ function loadInitialState(): PersistedState {
     sortBy: 'early',
     excludeClosed: false,
     preventSameDayExams: true,
+    mergeIdenticalSections: true,
+    favoriteSchedules: [],
     currentScheduleIdx: 0,
     darkMode: false,
     hasSeenWelcome: false,
@@ -125,6 +223,16 @@ export default function App() {
   const [preventSameDayExams, setPreventSameDayExams] = useState<boolean>(
     initial.preventSameDayExams
   );
+  const [mergeIdenticalSections, setMergeIdenticalSections] = useState<boolean>(
+    initial.mergeIdenticalSections ?? true
+  );
+  const [favoriteSchedules, setFavoriteSchedules] = useState<GeneratedSchedule[]>(
+    initial.favoriteSchedules ?? []
+  );
+  const [scheduleFilter, setScheduleFilter] = useState<'all' | 'favorites'>(
+    'all'
+  );
+  const [favoriteIdx, setFavoriteIdx] = useState<number>(0);
   const [currentScheduleIdx, setCurrentScheduleIdx] = useState<number>(
     initial.currentScheduleIdx
   );
@@ -134,7 +242,7 @@ export default function App() {
   );
   const [isRevisitingWelcome, setIsRevisitingWelcome] = useState(false);
   const [isBannerModalOpen, setIsBannerModalOpen] = useState(false);
-  const [openBankSignal, setOpenBankSignal] = useState(0);
+  const [isCatalogModalOpen, setIsCatalogModalOpen] = useState(false);
   const [copiedAllCrns, setCopiedAllCrns] = useState(false);
   const [copiedItemCrn, setCopiedItemCrn] = useState<string | null>(null);
   const [isSummaryExpanded, setIsSummaryExpanded] = useState(false);
@@ -166,6 +274,8 @@ export default function App() {
         sortBy,
         excludeClosed,
         preventSameDayExams,
+        mergeIdenticalSections,
+        favoriteSchedules,
         currentScheduleIdx,
         darkMode,
         hasSeenWelcome,
@@ -183,6 +293,8 @@ export default function App() {
     sortBy,
     excludeClosed,
     preventSameDayExams,
+    mergeIdenticalSections,
+    favoriteSchedules,
     currentScheduleIdx,
     darkMode,
     hasSeenWelcome,
@@ -197,15 +309,87 @@ export default function App() {
         sortBy,
         excludeClosed,
         preventSameDayExams,
+        mergeIdenticalSections,
       }),
-    [courses, offDays, minTime, maxTime, sortBy, excludeClosed, preventSameDayExams]
+    [
+      courses,
+      offDays,
+      minTime,
+      maxTime,
+      sortBy,
+      excludeClosed,
+      preventSameDayExams,
+      mergeIdenticalSections,
+    ]
   );
 
-  // Clamp index when schedules count changes
+  // Sync saved favorite schedules with live schedule objects when present in current results
+  const resolvedFavorites = useMemo(() => {
+    const byId = new Map(schedules.map((s) => [s.id, s]));
+    return favoriteSchedules.map((fav) => byId.get(fav.id) ?? fav);
+  }, [favoriteSchedules, schedules]);
+
+  const favoriteIdSet = useMemo(
+    () => new Set(favoriteSchedules.map((f) => f.id)),
+    [favoriteSchedules]
+  );
+
+  const displayedSchedules =
+    scheduleFilter === 'favorites' ? resolvedFavorites : schedules;
+
+  const activeRawIdx =
+    scheduleFilter === 'favorites' ? favoriteIdx : currentScheduleIdx;
+
+  const setActiveScheduleIdx = (updater: number | ((prev: number) => number)) => {
+    if (scheduleFilter === 'favorites') {
+      setFavoriteIdx(updater);
+    } else {
+      setCurrentScheduleIdx(updater);
+    }
+  };
+
+  // Clamp index when displayed schedules count changes
   const safeIdx =
-    schedules.length > 0 ? Math.min(currentScheduleIdx, schedules.length - 1) : 0;
-  const currentSchedule = schedules[safeIdx] ?? null;
+    displayedSchedules.length > 0
+      ? Math.min(activeRawIdx, displayedSchedules.length - 1)
+      : 0;
+  const currentSchedule = displayedSchedules[safeIdx] ?? null;
   const enabledCount = courses.filter((c) => c.enabled).length;
+
+  const isCurrentFavorite = Boolean(
+    currentSchedule && favoriteIdSet.has(currentSchedule.id)
+  );
+
+  const isCurrentCompatible = useMemo(() => {
+    if (!currentSchedule) return true;
+    if (scheduleFilter === 'all') return true;
+    return isScheduleCompatible(currentSchedule, courses, {
+      offDays,
+      minTime: Number(minTime),
+      maxTime: Number(maxTime),
+      excludeClosed,
+      preventSameDayExams,
+    });
+  }, [
+    currentSchedule,
+    scheduleFilter,
+    courses,
+    offDays,
+    minTime,
+    maxTime,
+    excludeClosed,
+    preventSameDayExams,
+  ]);
+
+  const handleToggleFavoriteSchedule = (sched: GeneratedSchedule) => {
+    setFavoriteSchedules((prev) => {
+      const exists = prev.some((f) => f.id === sched.id);
+      if (exists) {
+        return prev.filter((f) => f.id !== sched.id);
+      }
+      return [...prev, sched];
+    });
+  };
 
   useEffect(() => {
     setJumpInput(String(safeIdx + 1));
@@ -213,21 +397,23 @@ export default function App() {
 
   // Keyboard arrow navigation between schedules (RTL: ArrowRight=prev, ArrowLeft=next)
   useEffect(() => {
-    if (schedules.length <= 1 || isBannerModalOpen) return;
+    if (displayedSchedules.length <= 1 || isBannerModalOpen || isCatalogModalOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
       if (e.key === 'ArrowRight') {
         e.preventDefault();
-        setCurrentScheduleIdx((i) => Math.max(0, i - 1));
+        setActiveScheduleIdx((i) => Math.max(0, i - 1));
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        setCurrentScheduleIdx((i) => Math.min(schedules.length - 1, i + 1));
+        setActiveScheduleIdx((i) =>
+          Math.min(displayedSchedules.length - 1, i + 1)
+        );
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [schedules.length, isBannerModalOpen]);
+  }, [displayedSchedules.length, isBannerModalOpen, isCatalogModalOpen, scheduleFilter]);
 
   const handleToggleOffDay = (day: DayCode) => {
     setOffDays((prev) =>
@@ -243,14 +429,6 @@ export default function App() {
       )
     );
     setCurrentScheduleIdx(0);
-  };
-
-  const handleToggleCourseExpanded = (courseKey: string) => {
-    setCourses((prev) =>
-      prev.map((c) =>
-        getCourseKey(c) === courseKey ? { ...c, expanded: !c.expanded } : c
-      )
-    );
   };
 
   const handleRemoveCourse = (courseKey: string) => {
@@ -304,6 +482,31 @@ export default function App() {
           excludedCrns: exists
             ? c.excludedCrns.filter((x) => x !== crn)
             : [...c.excludedCrns, crn],
+        };
+      })
+    );
+    setCurrentScheduleIdx(0);
+  };
+
+  const handleSetPreferredInstructor = (
+    courseKey: string,
+    instructor: string | null
+  ) => {
+    const cleaned = instructor?.trim() ? instructor.trim() : null;
+    setCourses((prev) =>
+      prev.map((c) => {
+        if (getCourseKey(c) !== courseKey) return c;
+        let nextPinned = c.pinnedCrn;
+        if (cleaned && nextPinned) {
+          const pinnedSec = c.sections.find((s) => s.crn === nextPinned);
+          if (pinnedSec && !instructorMatches(pinnedSec.instructor, cleaned)) {
+            nextPinned = null;
+          }
+        }
+        return {
+          ...c,
+          preferredInstructor: cleaned,
+          pinnedCrn: nextPinned,
         };
       })
     );
@@ -381,6 +584,7 @@ export default function App() {
       sortBy,
       excludeClosed,
       preventSameDayExams,
+      mergeIdenticalSections,
     });
 
     let bestIdx = 0;
@@ -430,46 +634,254 @@ export default function App() {
     }
   };
 
-  const handleApplyAiPreferences = (result: AIPreferencesResult) => {
-    const validDays: DayCode[] = ['U', 'M', 'T', 'W', 'R'];
-    if (Array.isArray(result.offDays)) {
-      setOffDays(
-        result.offDays.filter((d): d is DayCode =>
-          validDays.includes(d as DayCode)
+  const aiCoursesContext = useMemo<AiCourseContextItem[]>(() => {
+    const byKey = new Map<string, AiCourseContextItem>();
+    const extractInstructors = (sections: BankCourse['sections']) =>
+      Array.from(
+        new Set(
+          sections
+            .map((s) => s.instructor?.trim() || '')
+            .filter((name) => name.length > 0)
         )
       );
+
+    for (const c of courses) {
+      const key = getCourseKey(c);
+      byKey.set(key, {
+        key,
+        code: c.code,
+        title: c.title,
+        inSidebar: true,
+        enabled: c.enabled,
+        preferredInstructor: c.preferredInstructor ?? null,
+        instructors: extractInstructors(c.sections),
+      });
     }
+    for (const b of courseBank) {
+      const key = getCourseKey(b);
+      if (byKey.has(key)) continue;
+      byKey.set(key, {
+        key,
+        code: b.code,
+        title: b.title,
+        inSidebar: false,
+        enabled: false,
+        preferredInstructor: null,
+        instructors: extractInstructors(b.sections),
+      });
+    }
+    return Array.from(byKey.values());
+  }, [courses, courseBank]);
+
+  const handleApplyAiPreferences = (
+    result: AIPreferencesResult
+  ): { note?: string; warning?: string } | void => {
+    const validDays: DayCode[] = ['U', 'M', 'T', 'W', 'R'];
+    const nextOffDays = Array.isArray(result.offDays)
+      ? result.offDays.filter((d): d is DayCode =>
+          validDays.includes(d as DayCode)
+        )
+      : offDays;
 
     const parsedMin = Number(result.minTime);
     const parsedMax = Number(result.maxTime);
-    if (Number.isFinite(parsedMin) && parsedMin >= 420 && parsedMin <= 1260) {
-      setMinTime(String(Math.round(parsedMin / 60) * 60));
-    }
-    if (Number.isFinite(parsedMax) && parsedMax >= 480 && parsedMax <= 1320) {
-      setMaxTime(String(Math.round(parsedMax / 60) * 60));
+    const nextMinTime =
+      Number.isFinite(parsedMin) && parsedMin >= 420 && parsedMin <= 1260
+        ? String(Math.round(parsedMin / 60) * 60)
+        : minTime;
+    let nextMaxTime =
+      Number.isFinite(parsedMax) && parsedMax >= 480 && parsedMax <= 1320
+        ? String(Math.round(parsedMax / 60) * 60)
+        : maxTime;
+    if (Number(nextMaxTime) <= Number(nextMinTime)) {
+      nextMaxTime = String(Math.min(1320, Number(nextMinTime) + 60));
     }
 
-    if (typeof result.excludeClosed === 'boolean') {
-      setExcludeClosed(result.excludeClosed);
-    }
-    if (typeof result.preventSameDayExams === 'boolean') {
-      setPreventSameDayExams(result.preventSameDayExams);
-    }
+    const nextExcludeClosed =
+      typeof result.excludeClosed === 'boolean'
+        ? result.excludeClosed
+        : excludeClosed;
+    const nextPreventSameDayExams =
+      typeof result.preventSameDayExams === 'boolean'
+        ? result.preventSameDayExams
+        : preventSameDayExams;
 
     const validSorts: SortBy[] = ['early', 'late', 'compact', 'days'];
+    let nextSortBy = sortBy;
     if (validSorts.includes(result.sortBy)) {
-      setSortBy(result.sortBy);
+      nextSortBy = result.sortBy;
     } else if (result.preferences?.preferCompact) {
-      setSortBy('compact');
+      nextSortBy = 'compact';
     } else if (result.preferences?.preferFewerDays) {
-      setSortBy('days');
+      nextSortBy = 'days';
     } else if (result.preferences?.preferLate) {
-      setSortBy('late');
+      nextSortBy = 'late';
     } else if (result.preferences?.preferEarly) {
-      setSortBy('early');
+      nextSortBy = 'early';
     }
 
+    let nextCourses: Course[] = courses.map((c) => ({
+      ...c,
+      sections: [...c.sections],
+      excludedCrns: [...c.excludedCrns],
+    }));
+
+    if (result.clearAllInstructorFilters) {
+      nextCourses = nextCourses.map((c) => ({
+        ...c,
+        preferredInstructor: null,
+      }));
+    }
+
+    if (Array.isArray(result.disableCourseKeys) && result.disableCourseKeys.length > 0) {
+      const disableSet = new Set(result.disableCourseKeys);
+      nextCourses = nextCourses.map((c) =>
+        disableSet.has(getCourseKey(c)) ? { ...c, enabled: false } : c
+      );
+    }
+
+    const bankByKey = new Map(courseBank.map((b) => [getCourseKey(b), b]));
+
+    const ensureCourseInList = (courseKey: string): Course | null => {
+      const existing = nextCourses.find((c) => getCourseKey(c) === courseKey);
+      if (existing) {
+        existing.enabled = true;
+        return existing;
+      }
+      const bankCourse = bankByKey.get(courseKey);
+      if (!bankCourse) return null;
+      const added: Course = {
+        ...bankCourse,
+        sections: [...bankCourse.sections],
+        enabled: true,
+        expanded: false,
+        pinnedCrn: null,
+        excludedCrns: [],
+        preferredInstructor: null,
+      };
+      nextCourses.push(added);
+      return added;
+    };
+
+    if (Array.isArray(result.enableCourseKeys)) {
+      for (const key of result.enableCourseKeys) {
+        ensureCourseInList(key);
+      }
+    }
+
+    const unmatchedInstructors: string[] = [];
+    const appliedInstructors: string[] = [];
+
+    if (Array.isArray(result.instructorPreferences)) {
+      for (const pref of result.instructorPreferences) {
+        if (!pref?.courseKey) continue;
+        const targetInstructor = (pref.instructor || '').trim();
+        if (!targetInstructor) {
+          nextCourses = nextCourses.map((c) =>
+            getCourseKey(c) === pref.courseKey
+              ? { ...c, preferredInstructor: null }
+              : c
+          );
+          continue;
+        }
+
+        const targetCourse = ensureCourseInList(pref.courseKey);
+        if (!targetCourse) {
+          unmatchedInstructors.push(targetInstructor);
+          continue;
+        }
+
+        const matchedName = findMatchingInstructorName(
+          targetCourse,
+          targetInstructor
+        );
+        if (!matchedName) {
+          unmatchedInstructors.push(`${targetInstructor} (${targetCourse.title})`);
+          continue;
+        }
+
+        targetCourse.preferredInstructor = matchedName;
+        if (targetCourse.pinnedCrn) {
+          const pinnedSec = targetCourse.sections.find(
+            (s) => s.crn === targetCourse.pinnedCrn
+          );
+          if (pinnedSec && !instructorMatches(pinnedSec.instructor, matchedName)) {
+            targetCourse.pinnedCrn = null;
+          }
+        }
+        appliedInstructors.push(`${matchedName} (${targetCourse.title})`);
+      }
+    }
+
+    const nextOptions = {
+      offDays: nextOffDays,
+      minTime: Number(nextMinTime),
+      maxTime: Number(nextMaxTime),
+      sortBy: nextSortBy,
+      excludeClosed: nextExcludeClosed,
+      preventSameDayExams: nextPreventSameDayExams,
+      mergeIdenticalSections,
+    };
+
+    let autoAddedTitles: string[] = [];
+    const targetTotal = Number(result.autoFillTotalCourses) || 0;
+    if (targetTotal > 0) {
+      const autoRes = autoFitCoursesFromBank(
+        nextCourses,
+        courseBank,
+        nextOptions,
+        Math.min(8, Math.max(2, targetTotal))
+      );
+      nextCourses = autoRes.nextCourses;
+      autoAddedTitles = autoRes.addedTitles;
+    }
+
+    setOffDays(nextOffDays);
+    setMinTime(nextMinTime);
+    setMaxTime(nextMaxTime);
+    setExcludeClosed(nextExcludeClosed);
+    setPreventSameDayExams(nextPreventSameDayExams);
+    setSortBy(nextSortBy);
+    setCourses(nextCourses);
+    setScheduleFilter('all');
     setCurrentScheduleIdx(0);
+
+    const enabledCountAfter = nextCourses.filter((c) => c.enabled).length;
+    const generatedAfter =
+      enabledCountAfter > 0
+        ? generateSchedules(nextCourses, nextOptions)
+        : { schedules: [] };
+
+    const noteParts: string[] = [];
+    if (appliedInstructors.length > 0) {
+      noteParts.push(`تم حصر المحاضر: ${appliedInstructors.join('، ')}`);
+    }
+    if (autoAddedTitles.length > 0) {
+      noteParts.push(`أضيفت مقررات متوافقة: ${autoAddedTitles.join('، ')}`);
+    }
+
+    const warningParts: string[] = [];
+    if (unmatchedInstructors.length > 0) {
+      warningParts.push(
+        `لم يُعثر على المحاضر المطلوب في شعب المقرر: ${unmatchedInstructors.join('، ')}`
+      );
+    }
+    if (enabledCountAfter > 0 && generatedAfter.schedules.length === 0) {
+      warningParts.push(
+        'لا توجد توليفة خالية من التعارض بالقيود الحالية — راجع لوحة تحليل التعارض بالأسفل.'
+      );
+    } else if (enabledCountAfter > 0) {
+      noteParts.push(
+        `${generatedAfter.schedules.length}${
+          generatedAfter.schedules.length >= 300 ? '+' : ''
+        } جدول متوافق`
+      );
+    }
+
+    return {
+      note: noteParts.length > 0 ? noteParts.join(' · ') : undefined,
+      warning: warningParts.length > 0 ? warningParts.join(' · ') : undefined,
+    };
   };
 
   const handleApplyConflictSuggestion = (sug: ConflictSuggestion) => {
@@ -517,15 +929,27 @@ export default function App() {
     setCurrentScheduleIdx(0);
   };
 
-  const handleMergeScrapedSections = (items: ScrapedSectionInput[]) => {
-    const result = mergeScrapedSectionsIntoBank(items, courseBank, courses, true);
+  const handleMergeScrapedSections = (
+    items: ScrapedSectionInput[],
+    options?: { addToSchedule?: boolean }
+  ) => {
+    const addToSchedule = Boolean(options?.addToSchedule);
+    const result = mergeScrapedSectionsIntoBank(
+      items,
+      courseBank,
+      courses,
+      addToSchedule
+    );
     setCourseBank(result.nextBank);
     setCourses(result.nextCourses);
-    setCurrentScheduleIdx(0);
+    if (result.addedToScheduleCount > 0 || result.updatedSectionsCount > 0) {
+      setCurrentScheduleIdx(0);
+    }
     return {
       addedSectionsCount: result.addedSectionsCount,
       updatedSectionsCount: result.updatedSectionsCount,
       addedCoursesCount: result.addedCoursesCount,
+      addedToScheduleCount: result.addedToScheduleCount,
     };
   };
 
@@ -613,6 +1037,14 @@ export default function App() {
     if (typeof obj.preventSameDayExams === 'boolean') {
       setPreventSameDayExams(obj.preventSameDayExams);
     }
+    if (typeof obj.mergeIdenticalSections === 'boolean') {
+      setMergeIdenticalSections(obj.mergeIdenticalSections);
+    }
+    if (Array.isArray(obj.favoriteSchedules)) {
+      setFavoriteSchedules(obj.favoriteSchedules);
+    }
+    setScheduleFilter('all');
+    setFavoriteIdx(0);
     setCurrentScheduleIdx(0);
     return true;
   };
@@ -629,6 +1061,8 @@ export default function App() {
       sortBy,
       excludeClosed,
       preventSameDayExams,
+      mergeIdenticalSections,
+      favoriteSchedules,
       currentScheduleIdx: safeIdx,
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], {
@@ -651,6 +1085,10 @@ export default function App() {
     setSortBy('early');
     setExcludeClosed(false);
     setPreventSameDayExams(true);
+    setMergeIdenticalSections(true);
+    setFavoriteSchedules([]);
+    setScheduleFilter('all');
+    setFavoriteIdx(0);
     setCurrentScheduleIdx(0);
     setConfirmingReset(false);
   };
@@ -732,12 +1170,7 @@ export default function App() {
 
   const handleWelcomeStartFromBank = () => {
     dismissWelcome();
-    setOpenBankSignal((n) => n + 1);
-    setTimeout(() => {
-      document
-        .getElementById('courses-sidebar-card')
-        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 80);
+    setIsCatalogModalOpen(true);
   };
 
   const handleWelcomeStartFromBanner = () => {
@@ -907,10 +1340,9 @@ export default function App() {
           sortBy={sortBy}
           excludeClosed={excludeClosed}
           preventSameDayExams={preventSameDayExams}
+          mergeIdenticalSections={mergeIdenticalSections}
           onToggleCourseEnabled={handleToggleCourseEnabled}
-          onToggleCourseExpanded={handleToggleCourseExpanded}
           onRemoveCourse={handleRemoveCourse}
-          onAddCourseFromBank={handleAddCourseFromBank}
           onTogglePinCrn={handleTogglePinCrn}
           onToggleExcludeCrn={handleToggleExcludeCrn}
           onToggleOffDay={handleToggleOffDay}
@@ -940,9 +1372,14 @@ export default function App() {
             setPreventSameDayExams((v) => !v);
             setCurrentScheduleIdx(0);
           }}
+          onToggleMergeIdenticalSections={() => {
+            setMergeIdenticalSections((v) => !v);
+            setCurrentScheduleIdx(0);
+          }}
           onOpenBannerImport={() => setIsBannerModalOpen(true)}
+          onOpenCatalog={() => setIsCatalogModalOpen(true)}
           onUpdateSectionFinal={handleUpdateSectionFinal}
-          openBankSignal={openBankSignal}
+          onSetPreferredInstructor={handleSetPreferredInstructor}
         />
 
         {/* Schedule & AI Main Area (appears first on mobile) */}
@@ -957,133 +1394,9 @@ export default function App() {
               excludeClosed,
               preventSameDayExams,
             }}
+            coursesContext={aiCoursesContext}
             onApplyPreferences={handleApplyAiPreferences}
           />
-
-          {/* Navigator Bar */}
-          <div className="no-print rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3.5 sm:px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-2.5 text-sm">
-              <span className="font-bold text-slate-900 dark:text-slate-100 tabular-nums">
-                {schedules.length > 0
-                  ? `تم إيجاد ${schedules.length}${truncated ? '+' : ''} جدول متوافق`
-                  : '0 جداول متوافقة'}
-              </span>
-              {schedules.length > 0 && (
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    const num = Number(jumpInput);
-                    if (Number.isFinite(num)) {
-                      const clamped = Math.min(
-                        Math.max(1, Math.round(num)),
-                        schedules.length
-                      );
-                      setCurrentScheduleIdx(clamped - 1);
-                      setJumpInput(String(clamped));
-                    }
-                  }}
-                  className="inline-flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400 tabular-nums"
-                >
-                  <span>عرض</span>
-                  <input
-                    type="number"
-                    min={1}
-                    max={schedules.length}
-                    value={jumpInput}
-                    onChange={(e) => setJumpInput(e.target.value)}
-                    onBlur={() => {
-                      const num = Number(jumpInput);
-                      if (Number.isFinite(num) && num >= 1) {
-                        const clamped = Math.min(
-                          Math.max(1, Math.round(num)),
-                          schedules.length
-                        );
-                        setCurrentScheduleIdx(clamped - 1);
-                        setJumpInput(String(clamped));
-                      } else {
-                        setJumpInput(String(safeIdx + 1));
-                      }
-                    }}
-                    aria-label="رقم الجدول المعروض"
-                    className="w-14 h-7 px-1.5 text-center rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-mono text-xs font-semibold text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
-                  />
-                  <span>من {schedules.length}</span>
-                </form>
-              )}
-            </div>
-
-            {schedules.length > 0 && currentSchedule && (
-              <div className="flex flex-wrap items-center gap-2">
-                <div className="flex items-center gap-1">
-                  <button
-                    type="button"
-                    disabled={safeIdx <= 0}
-                    onClick={() => setCurrentScheduleIdx((i) => Math.max(0, i - 1))}
-                    aria-label="الجدول السابق"
-                    title="السابق (سهم يمين)"
-                    className="h-9 w-9 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 flex items-center justify-center cursor-pointer disabled:cursor-not-allowed"
-                  >
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                  <button
-                    type="button"
-                    disabled={safeIdx >= schedules.length - 1}
-                    onClick={() =>
-                      setCurrentScheduleIdx((i) =>
-                        Math.min(schedules.length - 1, i + 1)
-                      )
-                    }
-                    aria-label="الجدول التالي"
-                    title="التالي (سهم يسار)"
-                    className="h-9 w-9 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 flex items-center justify-center cursor-pointer disabled:cursor-not-allowed"
-                  >
-                    <ChevronLeft className="w-4 h-4" />
-                  </button>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => void handleCopyAllCrns()}
-                  className="h-9 px-3.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
-                >
-                  {copiedAllCrns ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-emerald-600" />
-                      <span>تم نسخ الأرقام المرجعية</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5" />
-                      <span>نسخ أرقام الشعب</span>
-                    </>
-                  )}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => void handleSaveScheduleImage()}
-                  disabled={imageExportState === 'exporting'}
-                  className="h-9 px-3.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer disabled:cursor-wait"
-                >
-                  {imageExportState === 'saved' ? (
-                    <>
-                      <Check className="w-3.5 h-3.5" />
-                      <span>تم حفظ الصورة</span>
-                    </>
-                  ) : (
-                    <>
-                      <ImageDown className="w-3.5 h-3.5" />
-                      <span>
-                        {imageExportState === 'exporting'
-                          ? 'جاري تجهيز الصورة...'
-                          : 'حفظ كصورة'}
-                      </span>
-                    </>
-                  )}
-                </button>
-              </div>
-            )}
-          </div>
 
           {lastExcludedToast && (
             <div className="no-print rounded-xl border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/70 dark:bg-indigo-950/40 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-indigo-950 dark:text-indigo-200">
@@ -1112,7 +1425,7 @@ export default function App() {
             </div>
           )}
 
-          {/* Schedule Content / Onboarding Guide / Conflict Explainer */}
+          {/* Schedule Content / Onboarding Guide / Conflict Explainer / Favorites */}
           {courses.length === 0 ? (
             <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-8 space-y-6">
               <div className="max-w-2xl mx-auto text-center space-y-2.5">
@@ -1178,14 +1491,7 @@ export default function App() {
               <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
                 <button
                   type="button"
-                  onClick={() => {
-                    setOpenBankSignal((n) => n + 1);
-                    setTimeout(() => {
-                      document
-                        .getElementById('courses-sidebar-card')
-                        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    }, 50);
-                  }}
+                  onClick={() => setIsCatalogModalOpen(true)}
                   className="h-10 px-4 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
@@ -1209,7 +1515,7 @@ export default function App() {
                 </button>
               </div>
             </div>
-          ) : enabledCount === 0 ? (
+          ) : enabledCount === 0 && scheduleFilter === 'all' ? (
             <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-center space-y-3">
               <div className="w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 flex items-center justify-center mx-auto">
                 <BookOpen className="w-5 h-5" />
@@ -1220,31 +1526,81 @@ export default function App() {
               <p className="text-xs text-slate-500 dark:text-slate-400">
                 لديك {courses.length} مقررات في القائمة لكنها معطّلة حالياً.
               </p>
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCourses((prev) =>
+                      prev.map((c) => ({ ...c, enabled: true }))
+                    );
+                    setCurrentScheduleIdx(0);
+                  }}
+                  className="h-9 px-4 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer"
+                >
+                  تفعيل جميع المقررات
+                </button>
+                {resolvedFavorites.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setScheduleFilter('favorites')}
+                    className="h-9 px-4 rounded-lg border border-amber-300 dark:border-amber-700/70 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-200 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-500" />
+                    <span>عرض المفضلة ({resolvedFavorites.length})</span>
+                  </button>
+                )}
+              </div>
+            </div>
+          ) : scheduleFilter === 'favorites' && resolvedFavorites.length === 0 ? (
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-center space-y-3">
+              <div className="w-11 h-11 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 text-amber-500 flex items-center justify-center mx-auto">
+                <Star className="w-5 h-5" />
+              </div>
+              <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">
+                لا توجد جداول مفضلة بعد
+              </h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto leading-relaxed">
+                اضغط على زر «تفضيل» بجانب أي جدول يعجبك لحفظه هنا والرجوع إليه أو
+                المقارنة بين اختياراتك بسهولة.
+              </p>
               <button
                 type="button"
-                onClick={() => {
-                  setCourses((prev) =>
-                    prev.map((c) => ({ ...c, enabled: true }))
-                  );
-                  setCurrentScheduleIdx(0);
-                }}
+                onClick={() => setScheduleFilter('all')}
                 className="h-9 px-4 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer"
               >
-                تفعيل جميع المقررات
+                استعراض كل الجداول ({schedules.length}
+                {truncated ? '+' : ''})
               </button>
             </div>
-          ) : schedules.length === 0 ? (
-            <ConflictExplainerPanel
-              courses={courses}
-              constraints={{
-                offDays,
-                minTime,
-                maxTime,
-                excludeClosed,
-                preventSameDayExams,
-              }}
-              onApplySuggestion={handleApplyConflictSuggestion}
-            />
+          ) : scheduleFilter === 'all' && schedules.length === 0 ? (
+            <div className="space-y-3">
+              {resolvedFavorites.length > 0 && (
+                <div className="no-print rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">
+                  <span className="font-semibold text-slate-700 dark:text-slate-300">
+                    لا توجد نتائج بالقيود الحالية، لكن لديك جداول محفوظة في المفضلة:
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setScheduleFilter('favorites')}
+                    className="h-8 px-3 rounded-lg border border-amber-300 dark:border-amber-700/70 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-200 font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                  >
+                    <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-500" />
+                    <span>المفضلة ({resolvedFavorites.length})</span>
+                  </button>
+                </div>
+              )}
+              <ConflictExplainerPanel
+                courses={courses}
+                constraints={{
+                  offDays,
+                  minTime,
+                  maxTime,
+                  excludeClosed,
+                  preventSameDayExams,
+                }}
+                onApplySuggestion={handleApplyConflictSuggestion}
+              />
+            </div>
           ) : currentSchedule ? (
             <>
               <WeeklyTimetable
@@ -1257,10 +1613,260 @@ export default function App() {
                   excludeClosed,
                   preventSameDayExams,
                 }}
-                onUpdateSectionFinal={handleUpdateSectionFinal}
                 onBulkAssignFinalsWeek={handleBulkAssignFinalsWeek}
                 onQuickExcludeCrn={handleQuickExcludeCrn}
-                onSelectAlternativeSection={handleSelectAlternativeSection}
+                onSelectAlternativeSection={(courseKey, targetCrn) => {
+                  if (scheduleFilter === 'favorites') setScheduleFilter('all');
+                  handleSelectAlternativeSection(courseKey, targetCrn);
+                }}
+                onTogglePinCrn={handleTogglePinCrn}
+                onToggleCourseEnabled={handleToggleCourseEnabled}
+                onSetPreferredInstructor={handleSetPreferredInstructor}
+                navigatorSlot={
+                  <div className="no-print md:sticky md:top-16 z-20 rounded-t-xl border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xs md:shadow-xs px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      {/* Prev / Next arrows directly attached to the timetable */}
+                      <div className="flex items-center gap-1">
+                        <button
+                          type="button"
+                          disabled={safeIdx <= 0}
+                          onClick={() =>
+                            setActiveScheduleIdx((i) => Math.max(0, i - 1))
+                          }
+                          aria-label="الجدول السابق"
+                          title="السابق (سهم يمين)"
+                          className="h-9 w-9 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 flex items-center justify-center cursor-pointer disabled:cursor-not-allowed"
+                        >
+                          <ChevronRight className="w-4 h-4" />
+                        </button>
+                        <button
+                          type="button"
+                          disabled={safeIdx >= displayedSchedules.length - 1}
+                          onClick={() =>
+                            setActiveScheduleIdx((i) =>
+                              Math.min(displayedSchedules.length - 1, i + 1)
+                            )
+                          }
+                          aria-label="الجدول التالي"
+                          title="التالي (سهم يسار)"
+                          className="h-9 w-9 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 flex items-center justify-center cursor-pointer disabled:cursor-not-allowed"
+                        >
+                          <ChevronLeft className="w-4 h-4" />
+                        </button>
+                      </div>
+
+                      {/* Page counter & quick jump */}
+                      <form
+                        onSubmit={(e) => {
+                          e.preventDefault();
+                          const num = Number(jumpInput);
+                          if (Number.isFinite(num)) {
+                            const clamped = Math.min(
+                              Math.max(1, Math.round(num)),
+                              displayedSchedules.length
+                            );
+                            setActiveScheduleIdx(clamped - 1);
+                            setJumpInput(String(clamped));
+                          }
+                        }}
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 dark:text-slate-300 tabular-nums"
+                      >
+                        <input
+                          type="number"
+                          min={1}
+                          max={displayedSchedules.length}
+                          value={jumpInput}
+                          onChange={(e) => setJumpInput(e.target.value)}
+                          onBlur={() => {
+                            const num = Number(jumpInput);
+                            if (Number.isFinite(num) && num >= 1) {
+                              const clamped = Math.min(
+                                Math.max(1, Math.round(num)),
+                                displayedSchedules.length
+                              );
+                              setActiveScheduleIdx(clamped - 1);
+                              setJumpInput(String(clamped));
+                            } else {
+                              setJumpInput(String(safeIdx + 1));
+                            }
+                          }}
+                          aria-label="رقم الجدول المعروض"
+                          className="w-12 h-8 px-1 text-center rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-mono text-xs font-bold text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+                        />
+                        <span>
+                          من {displayedSchedules.length}
+                          {scheduleFilter === 'all' && truncated ? '+' : ''}
+                        </span>
+                      </form>
+
+                      {/* Favorite / Star button */}
+                      <button
+                        type="button"
+                        aria-pressed={isCurrentFavorite}
+                        onClick={() => handleToggleFavoriteSchedule(currentSchedule)}
+                        title={
+                          isCurrentFavorite
+                            ? 'إزالة هذا الجدول من المفضلة'
+                            : 'إضافة هذا الجدول للمفضلة'
+                        }
+                        className={`h-9 px-3 rounded-lg border text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer ${
+                          isCurrentFavorite
+                            ? 'border-amber-300 dark:border-amber-700/80 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-200 hover:bg-amber-100/80 dark:hover:bg-amber-900/40'
+                            : 'border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200'
+                        }`}
+                      >
+                        <Star
+                          className={`w-3.5 h-3.5 ${
+                            isCurrentFavorite
+                              ? 'fill-amber-400 text-amber-500'
+                              : ''
+                          }`}
+                        />
+                        <span>{isCurrentFavorite ? 'مفضل' : 'تفضيل'}</span>
+                      </button>
+
+                      {/* All / Favorites Segmented Switch */}
+                      <div className="flex items-center gap-0.5 p-1 rounded-lg bg-slate-100 dark:bg-slate-800/80 tabular-nums">
+                        <button
+                          type="button"
+                          onClick={() => setScheduleFilter('all')}
+                          className={`px-2.5 py-1 rounded-md text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                            scheduleFilter === 'all'
+                              ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs'
+                              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                          }`}
+                        >
+                          الكل ({schedules.length}
+                          {truncated ? '+' : ''})
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setScheduleFilter('favorites')}
+                          className={`px-2.5 py-1 rounded-md text-xs font-semibold inline-flex items-center gap-1 whitespace-nowrap transition-colors cursor-pointer ${
+                            scheduleFilter === 'favorites'
+                              ? 'bg-white dark:bg-slate-900 text-amber-700 dark:text-amber-300 shadow-xs'
+                              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                          }`}
+                        >
+                          <Star
+                            className={`w-3 h-3 ${
+                              resolvedFavorites.length > 0
+                                ? 'fill-amber-400 text-amber-500'
+                                : ''
+                            }`}
+                          />
+                          <span>المفضلة ({resolvedFavorites.length})</span>
+                        </button>
+                      </div>
+
+                      {scheduleFilter === 'favorites' && !isCurrentCompatible && (
+                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 dark:text-amber-400 whitespace-nowrap">
+                          <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                          <span>خارج القيود الحالية</span>
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => void handleCopyAllCrns()}
+                        className="h-9 px-3 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                      >
+                        {copiedAllCrns ? (
+                          <>
+                            <Check className="w-3.5 h-3.5 text-emerald-600" />
+                            <span>تم النسخ</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="w-3.5 h-3.5" />
+                            <span>نسخ أرقام الشعب</span>
+                          </>
+                        )}
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => void handleSaveScheduleImage()}
+                        disabled={imageExportState === 'exporting'}
+                        className="h-9 px-3 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer disabled:cursor-wait"
+                      >
+                        {imageExportState === 'saved' ? (
+                          <>
+                            <Check className="w-3.5 h-3.5" />
+                            <span>تم الحفظ</span>
+                          </>
+                        ) : (
+                          <>
+                            <ImageDown className="w-3.5 h-3.5" />
+                            <span>
+                              {imageExportState === 'exporting'
+                                ? 'جاري التجهيز...'
+                                : 'حفظ كصورة'}
+                            </span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </div>
+                }
+                mobileBottomNavSlot={
+                  <div className="no-print md:hidden border-t border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-950/90 rounded-b-xl px-3 py-2 flex items-center justify-between gap-2">
+                    <button
+                      type="button"
+                      disabled={safeIdx <= 0}
+                      onClick={() =>
+                        setActiveScheduleIdx((i) => Math.max(0, i - 1))
+                      }
+                      className="h-9 px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 disabled:opacity-40 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer disabled:cursor-not-allowed"
+                    >
+                      <ChevronRight className="w-4 h-4" />
+                      <span>السابق</span>
+                    </button>
+
+                    <div className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-300 tabular-nums">
+                      <span>
+                        {safeIdx + 1} / {displayedSchedules.length}
+                      </span>
+                      <button
+                        type="button"
+                        aria-pressed={isCurrentFavorite}
+                        onClick={() =>
+                          handleToggleFavoriteSchedule(currentSchedule)
+                        }
+                        className={`h-8 px-2.5 rounded-lg border inline-flex items-center gap-1 cursor-pointer ${
+                          isCurrentFavorite
+                            ? 'border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300'
+                            : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300'
+                        }`}
+                      >
+                        <Star
+                          className={`w-3.5 h-3.5 ${
+                            isCurrentFavorite
+                              ? 'fill-amber-400 text-amber-500'
+                              : ''
+                          }`}
+                        />
+                        <span>{isCurrentFavorite ? 'مفضل' : 'تفضيل'}</span>
+                      </button>
+                    </div>
+
+                    <button
+                      type="button"
+                      disabled={safeIdx >= displayedSchedules.length - 1}
+                      onClick={() =>
+                        setActiveScheduleIdx((i) =>
+                          Math.min(displayedSchedules.length - 1, i + 1)
+                        )
+                      }
+                      className="h-9 px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 disabled:opacity-40 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer disabled:cursor-not-allowed"
+                    >
+                      <span>التالي</span>
+                      <ChevronLeft className="w-4 h-4" />
+                    </button>
+                  </div>
+                }
               />
 
               {/* Selected CRNs Summary Strip (collapsible, always visible in print) */}
@@ -1279,7 +1885,11 @@ export default function App() {
                     {!isSummaryExpanded && (
                       <span className="no-print text-[11px] font-mono tabular-nums text-indigo-600 dark:text-indigo-400 truncate">
                         {currentSchedule.items
-                          .map((i) => i.section.crn)
+                          .map((i) =>
+                            i.altCrns && i.altCrns.length > 0
+                              ? `${i.section.crn} (+${i.altCrns.length})`
+                              : i.section.crn
+                          )
                           .join(' · ')}
                       </span>
                     )}
@@ -1308,83 +1918,120 @@ export default function App() {
                     return (
                       <div
                         key={`${item.courseCode}-${item.courseTitle}-${item.section.crn}`}
-                        className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 px-3 py-2.5 text-xs"
+                        className="flex flex-col justify-between gap-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 px-3 py-2.5 text-xs"
                       >
-                        <div className="flex items-start gap-2 min-w-0">
-                          <span
-                            className={`w-1.5 h-9 rounded-sm shrink-0 mt-0.5 ${colors.badge}`}
-                            aria-hidden="true"
-                          />
-                          <div className="min-w-0 space-y-0.5">
-                            <div className="font-semibold text-slate-900 dark:text-slate-100 truncate">
-                              {item.courseTitle}
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-start gap-2 min-w-0">
+                            <span
+                              className={`w-1.5 h-9 rounded-sm shrink-0 mt-0.5 ${colors.badge}`}
+                              aria-hidden="true"
+                            />
+                            <div className="min-w-0 space-y-0.5">
+                              <div className="font-semibold text-slate-900 dark:text-slate-100 truncate">
+                                {item.courseTitle}
+                              </div>
+                              {item.section.instructor?.trim() && (
+                                <div className="flex items-center gap-1 text-xs font-bold text-slate-800 dark:text-slate-200">
+                                  <User className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                                  <span className="truncate">
+                                    {item.section.instructor.trim()}
+                                  </span>
+                                </div>
+                              )}
+                              <div className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
+                                رمز {item.courseCode}
+                                {seat ? (
+                                  <span
+                                    className={
+                                      seat.remaining === 0
+                                        ? ' text-rose-600 dark:text-rose-400 font-semibold'
+                                        : seat.remaining <= 5
+                                        ? ' text-amber-600 dark:text-amber-400 font-semibold'
+                                        : ''
+                                    }
+                                  >
+                                    {' '}
+                                    · {seat.remaining}/{seat.capacity} مقعد
+                                  </span>
+                                ) : item.section.isClosed ? (
+                                  ' · مغلقة'
+                                ) : (
+                                  ' · مفتوحة'
+                                )}
+                              </div>
+                              {final && (
+                                <div className="text-xs font-medium text-slate-700 dark:text-slate-300 tabular-nums pt-0.5">
+                                  فاينل: {dayLabel(final.day)}
+                                  {final.date
+                                    ? ` · ${formatReadableDate(final.date)}`
+                                    : ''}{' '}
+                                  · {formatMinutes(final.startMin)}–
+                                  {formatMinutes(final.endMin)}
+                                </div>
+                              )}
                             </div>
-                          <div className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
-                            رمز {item.courseCode}
-                            {seat ? (
-                              <span
-                                className={
-                                  seat.remaining === 0
-                                    ? ' text-rose-600 dark:text-rose-400 font-semibold'
-                                    : seat.remaining <= 5
-                                    ? ' text-amber-600 dark:text-amber-400 font-semibold'
-                                    : ''
-                                }
+                          </div>
+                          <div className="flex items-center gap-1 shrink-0">
+                            <button
+                              type="button"
+                              onClick={() => void handleCopySingleCrn(item.section.crn)}
+                              title="نسخ الرقم المرجعي"
+                              className="h-7 px-2 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 font-mono tabular-nums font-bold text-indigo-600 dark:text-indigo-400 inline-flex items-center gap-1 cursor-pointer"
+                            >
+                              <span>{item.section.crn}</span>
+                              {item.altCrns && item.altCrns.length > 0 && (
+                                <span className="font-sans text-[10.5px] font-semibold text-slate-500 dark:text-slate-400">
+                                  +{item.altCrns.length}{' '}
+                                  {item.altCrns.length === 1 ? 'بديل' : 'بدائل'}
+                                </span>
+                              )}
+                              {copiedItemCrn === item.section.crn ? (
+                                <Check className="w-3 h-3 text-emerald-600" />
+                              ) : (
+                                <Copy className="w-3 h-3 opacity-60" />
+                              )}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                handleQuickExcludeCrn(
+                                  getCourseKey({
+                                    code: item.courseCode,
+                                    title: item.courseTitle,
+                                  }),
+                                  item.section.crn,
+                                  item.courseTitle
+                                )
+                              }
+                              title="امتلأت الشعبة — استبعاد وعرض خطة بديلة"
+                              className="no-print h-7 px-2 rounded-md border border-rose-200 dark:border-rose-800/70 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer"
+                            >
+                              <Ban className="w-3 h-3" />
+                              <span>امتلأت (بديل)</span>
+                            </button>
+                          </div>
+                        </div>
+                        {item.altCrns && item.altCrns.length > 0 && (
+                          <div className="pt-1.5 border-t border-slate-200/70 dark:border-slate-800/70 flex flex-wrap items-center gap-1.5 text-[11px]">
+                            <span className="text-slate-500 dark:text-slate-400 font-medium">
+                              بدائل مطابقة بالوقت:
+                            </span>
+                            {item.altCrns.map((altCrn) => (
+                              <button
+                                key={altCrn}
+                                type="button"
+                                onClick={() => void handleCopySingleCrn(altCrn)}
+                                title={`نسخ الرقم المرجعي البديل ${altCrn}`}
+                                className="px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-indigo-400 font-mono tabular-nums text-slate-700 dark:text-slate-300 inline-flex items-center gap-1 cursor-pointer"
                               >
-                                {' '}
-                                · {seat.remaining}/{seat.capacity} مقعد
-                              </span>
-                            ) : item.section.isClosed ? (
-                              ' · مغلقة'
-                            ) : (
-                              ' · مفتوحة'
-                            )}
+                                <span>{altCrn}</span>
+                                {copiedItemCrn === altCrn && (
+                                  <Check className="w-2.5 h-2.5 text-emerald-600" />
+                                )}
+                              </button>
+                            ))}
                           </div>
-                          {final && (
-                            <div className="text-xs font-medium text-slate-700 dark:text-slate-300 tabular-nums pt-0.5">
-                              فاينل: {dayLabel(final.day)}
-                              {final.date
-                                ? ` · ${formatReadableDate(final.date)}`
-                                : ''}{' '}
-                              · {formatMinutes(final.startMin)}–
-                              {formatMinutes(final.endMin)}
-                            </div>
-                          )}
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-1 shrink-0">
-                          <button
-                            type="button"
-                            onClick={() => void handleCopySingleCrn(item.section.crn)}
-                            title="نسخ الرقم المرجعي"
-                            className="h-7 px-2 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 font-mono tabular-nums font-bold text-indigo-600 dark:text-indigo-400 inline-flex items-center gap-1 cursor-pointer"
-                          >
-                            <span>{item.section.crn}</span>
-                            {copiedItemCrn === item.section.crn ? (
-                              <Check className="w-3 h-3 text-emerald-600" />
-                            ) : (
-                              <Copy className="w-3 h-3 opacity-60" />
-                            )}
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              handleQuickExcludeCrn(
-                                getCourseKey({
-                                  code: item.courseCode,
-                                  title: item.courseTitle,
-                                }),
-                                item.section.crn,
-                                item.courseTitle
-                              )
-                            }
-                            title="امتلأت الشعبة — استبعاد وعرض خطة بديلة"
-                            className="no-print h-7 px-2 rounded-md border border-rose-200 dark:border-rose-800/70 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer"
-                          >
-                            <Ban className="w-3 h-3" />
-                            <span>امتلأت (بديل)</span>
-                          </button>
-                        </div>
+                        )}
                       </div>
                     );
                   })}
@@ -1402,6 +2049,16 @@ export default function App() {
         onMergeSections={handleMergeScrapedSections}
         onImportFullBackup={handleImportFullBackup}
         onExportBackup={handleExportJson}
+      />
+
+      {/* Spacious Course Catalog Modal */}
+      <CourseCatalogModal
+        isOpen={isCatalogModalOpen}
+        onClose={() => setIsCatalogModalOpen(false)}
+        courseBank={courseBank}
+        activeCourses={courses}
+        onAddCourse={handleAddCourseFromBank}
+        onRemoveCourse={handleRemoveCourse}
       />
     </div>
   );

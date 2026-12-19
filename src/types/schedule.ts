@@ -44,6 +44,7 @@ export interface Course extends BankCourse {
   expanded: boolean;
   pinnedCrn: string | null;
   excludedCrns: string[];
+  preferredInstructor?: string | null;
 }
 
 export interface GeneratedScheduleItem {
@@ -51,6 +52,7 @@ export interface GeneratedScheduleItem {
   courseTitle: string;
   color: CourseColor;
   section: Section;
+  altCrns?: string[];
 }
 
 export interface GeneratedSchedule {
@@ -81,6 +83,11 @@ export interface ScrapedSectionInput {
   meetings: (ScrapedMeetingInput | string)[];
 }
 
+export interface AIInstructorPreference {
+  courseKey: string;
+  instructor: string;
+}
+
 export interface AIPreferencesResult {
   offDays: DayCode[];
   minTime: string;
@@ -94,6 +101,11 @@ export interface AIPreferencesResult {
     preferCompact?: boolean;
     preferFewerDays?: boolean;
   };
+  instructorPreferences?: AIInstructorPreference[];
+  clearAllInstructorFilters?: boolean;
+  enableCourseKeys?: string[];
+  disableCourseKeys?: string[];
+  autoFillTotalCourses?: number;
   explanation: string;
 }
 

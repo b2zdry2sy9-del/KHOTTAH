@@ -17,10 +17,14 @@ import { dayLabel, formatMinutes } from '../utils/scheduleEngine';
 interface BannerImportModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onMergeSections: (items: ScrapedSectionInput[]) => {
+  onMergeSections: (
+    items: ScrapedSectionInput[],
+    options?: { addToSchedule?: boolean }
+  ) => {
     addedSectionsCount: number;
     updatedSectionsCount: number;
     addedCoursesCount: number;
+    addedToScheduleCount?: number;
   };
   onImportFullBackup?: (jsonData: unknown) => boolean;
   onExportBackup?: () => void;
@@ -34,6 +38,7 @@ export const BannerImportModal: React.FC<BannerImportModalProps> = ({
   onExportBackup,
 }) => {
   const [activeTab, setActiveTab] = useState<'vision' | 'json'>('vision');
+  const [addToSchedule, setAddToSchedule] = useState(false);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -106,13 +111,17 @@ export const BannerImportModal: React.FC<BannerImportModalProps> = ({
         );
       }
 
-      const mergeResult = onMergeSections(sections);
+      const mergeResult = onMergeSections(sections, { addToSchedule });
       setExtractedPreview(sections);
       const parts: string[] = [];
       if (mergeResult.addedSectionsCount > 0) {
-        parts.push(
-          `إضافة ${mergeResult.addedSectionsCount} شعبة جديدة (${mergeResult.addedCoursesCount} مقرر جديد)`
-        );
+        const destLabel =
+          mergeResult.addedCoursesCount > 0
+            ? addToSchedule
+              ? ` (${mergeResult.addedCoursesCount} مقرر جديد أُضيف للمخزن والجدول)`
+              : ` (${mergeResult.addedCoursesCount} مقرر جديد حُفظ في المخزن فقط)`
+            : '';
+        parts.push(`إضافة ${mergeResult.addedSectionsCount} شعبة جديدة${destLabel}`);
       }
       if (mergeResult.updatedSectionsCount > 0) {
         parts.push(
@@ -150,12 +159,18 @@ export const BannerImportModal: React.FC<BannerImportModalProps> = ({
     try {
       const parsed = JSON.parse(trimmed);
       if (Array.isArray(parsed)) {
-        const mergeResult = onMergeSections(parsed as ScrapedSectionInput[]);
+        const mergeResult = onMergeSections(parsed as ScrapedSectionInput[], {
+          addToSchedule,
+        });
         const parts: string[] = [];
         if (mergeResult.addedSectionsCount > 0) {
-          parts.push(
-            `إضافة ${mergeResult.addedSectionsCount} شعبة (${mergeResult.addedCoursesCount} مقرر جديد)`
-          );
+          const destLabel =
+            mergeResult.addedCoursesCount > 0
+              ? addToSchedule
+                ? ` (${mergeResult.addedCoursesCount} مقرر جديد أُضيف للمخزن والجدول)`
+                : ` (${mergeResult.addedCoursesCount} مقرر جديد حُفظ في المخزن فقط)`
+              : '';
+          parts.push(`إضافة ${mergeResult.addedSectionsCount} شعبة${destLabel}`);
         }
         if (mergeResult.updatedSectionsCount > 0) {
           parts.push(
@@ -321,6 +336,25 @@ export const BannerImportModal: React.FC<BannerImportModalProps> = ({
                 )}
               </div>
 
+              <label className="flex items-start gap-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 p-3 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={addToSchedule}
+                  onChange={(e) => setAddToSchedule(e.target.checked)}
+                  className="mt-0.5 w-4 h-4 accent-indigo-600 rounded shrink-0 cursor-pointer"
+                />
+                <div className="space-y-0.5">
+                  <div className="text-xs font-semibold text-slate-900 dark:text-slate-100">
+                    إضافة المقررات الجديدة إلى الجدول مباشرة
+                  </div>
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                    عند تركه غير مفعّل تُحفظ المقررات الجديدة في المخزن فقط (لتختار منها
+                    لاحقاً عبر «إضافة مقرر»)، مع تحديث شعب المقررات المضافة في جدولك
+                    تلقائياً.
+                  </div>
+                </div>
+              </label>
+
               <button
                 type="button"
                 disabled={!selectedFile || loading}
@@ -390,6 +424,23 @@ export const BannerImportModal: React.FC<BannerImportModalProps> = ({
                 placeholder='[{"crn": "23322", "course": "1358", "title": "فقه الأسرة 1", "meetings": [{"type": "CLASS", "day": "M", "startMin": 560, "endMin": 610}]}]'
                 className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-3 font-mono text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500"
               />
+              <label className="flex items-start gap-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 p-3 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={addToSchedule}
+                  onChange={(e) => setAddToSchedule(e.target.checked)}
+                  className="mt-0.5 w-4 h-4 accent-indigo-600 rounded shrink-0 cursor-pointer"
+                />
+                <div className="space-y-0.5">
+                  <div className="text-xs font-semibold text-slate-900 dark:text-slate-100">
+                    إضافة المقررات الجديدة إلى الجدول مباشرة
+                  </div>
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                    عند تركه غير مفعّل تُحفظ المقررات الجديدة في المخزن فقط، مع تحديث شعب
+                    المقررات المضافة في جدولك تلقائياً.
+                  </div>
+                </div>
+              </label>
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"

@@ -2,6 +2,16 @@ import React, { useState } from 'react';
 import { Sparkles, Loader2, X, CheckCircle2, AlertCircle } from 'lucide-react';
 import type { AIPreferencesResult, SortBy } from '../types/schedule';
 
+export interface AiCourseContextItem {
+  key: string;
+  code: string;
+  title: string;
+  inSidebar: boolean;
+  enabled: boolean;
+  preferredInstructor?: string | null;
+  instructors: string[];
+}
+
 interface AiAssistantBarProps {
   currentState: {
     offDays: string[];
@@ -11,10 +21,14 @@ interface AiAssistantBarProps {
     excludeClosed: boolean;
     preventSameDayExams: boolean;
   };
-  onApplyPreferences: (result: AIPreferencesResult) => void;
+  coursesContext: AiCourseContextItem[];
+  onApplyPreferences: (
+    result: AIPreferencesResult
+  ) => { note?: string; warning?: string } | void;
 }
 
 const EXAMPLE_PROMPTS = [
+  'أبي د. محمد النفيسة في فقه الأسرة 1 وركب الباقي عليه',
   'أبي الخميس أوف ودوامي يبدأ بعد 9 وأخلص بدري',
   'أقل أيام دوام ممكنة وبدون فراغات بين المحاضرات',
   'فعّل الشعب المغلقة وعادي اختبارين بنفس اليوم',
@@ -22,13 +36,14 @@ const EXAMPLE_PROMPTS = [
 
 export const AiAssistantBar: React.FC<AiAssistantBarProps> = ({
   currentState,
+  coursesContext,
   onApplyPreferences,
 }) => {
   const [prompt, setPrompt] = useState('');
   const [loading, setLoading] = useState(false);
   const [showExamples, setShowExamples] = useState(true);
   const [feedback, setFeedback] = useState<{
-    type: 'success' | 'error';
+    type: 'success' | 'warning' | 'error';
     message: string;
   } | null>(null);
 
@@ -50,6 +65,7 @@ export const AiAssistantBar: React.FC<AiAssistantBarProps> = ({
         body: JSON.stringify({
           prompt: query,
           currentState,
+          coursesContext,
         }),
       });
 
@@ -59,15 +75,32 @@ export const AiAssistantBar: React.FC<AiAssistantBarProps> = ({
       }
 
       const result = data as AIPreferencesResult;
-      onApplyPreferences(result);
-      setFeedback({
-        type: 'success',
-        message: result.explanation || 'تم تحديث قيود الجدول وتوليد النتائج بناءً على طلبك.',
-      });
+      const outcome = onApplyPreferences(result);
+      const baseMsg =
+        result.explanation ||
+        'تم تحديث قيود الجدول وتوليد النتائج بناءً على طلبك.';
+
+      if (outcome && outcome.warning) {
+        setFeedback({
+          type: 'warning',
+          message: outcome.note
+            ? `${baseMsg} (${outcome.note}) — ${outcome.warning}`
+            : `${baseMsg} — ${outcome.warning}`,
+        });
+      } else {
+        setFeedback({
+          type: 'success',
+          message:
+            outcome && outcome.note ? `${baseMsg} (${outcome.note})` : baseMsg,
+        });
+      }
     } catch (err) {
       setFeedback({
         type: 'error',
-        message: err instanceof Error ? err.message : 'حدث خطأ أثناء الاتصال بالمساعد الذكي.',
+        message:
+          err instanceof Error
+            ? err.message
+            : 'حدث خطأ أثناء الاتصال بالمساعد الذكي.',
       });
     } finally {
       setLoading(false);
@@ -97,7 +130,7 @@ export const AiAssistantBar: React.FC<AiAssistantBarProps> = ({
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
               disabled={loading}
-              placeholder="اكتب رغبتك في الجدول (مثلاً: أبي الخميس أوف ودوامي يبدأ بعد 9 وأخلص بدري)..."
+              placeholder="اكتب رغبتك (مثلاً: أبي د. محمد النفيسة في فقه الأسرة 1 والخميس أوف وركب الباقي عليه)..."
               className="w-full h-10 sm:h-11 pr-10 pl-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition-colors"
             />
           </div>
@@ -140,7 +173,7 @@ export const AiAssistantBar: React.FC<AiAssistantBarProps> = ({
             </div>
           ) : (
             <span className="text-slate-400 dark:text-slate-500">
-              المساعد الذكي جاهز لتحليل قيودك باللهجة العامية
+              المساعد الذكي جاهز لتحليل قيودك واختيار المحاضرين باللهجة العامية
             </span>
           )}
           <button
@@ -158,12 +191,16 @@ export const AiAssistantBar: React.FC<AiAssistantBarProps> = ({
             className={`flex items-start justify-between gap-3 rounded-lg border p-3 text-sm ${
               feedback.type === 'success'
                 ? 'border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/80 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200'
+                : feedback.type === 'warning'
+                ? 'border-amber-200 dark:border-amber-800/70 bg-amber-50/80 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200'
                 : 'border-rose-200 dark:border-rose-800/70 bg-rose-50/80 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200'
             }`}
           >
             <div className="flex items-start gap-2">
               {feedback.type === 'success' ? (
                 <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+              ) : feedback.type === 'warning' ? (
+                <AlertCircle className="w-4 h-4 mt-0.5 shrink-0 text-amber-600 dark:text-amber-400" />
               ) : (
                 <AlertCircle className="w-4 h-4 mt-0.5 shrink-0 text-rose-600 dark:text-rose-400" />
               )}

@@ -1,16 +1,19 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import {
   ChevronDown,
   ChevronUp,
+  ChevronLeft,
+  ChevronRight,
   Pin,
   PinOff,
   EyeOff,
   Eye,
   Trash2,
   Plus,
-  Search,
   Lock,
   CalendarDays,
+  User,
+  X,
 } from 'lucide-react';
 import type {
   BankCourse,
@@ -28,6 +31,7 @@ import {
   formatReadableDate,
   getCourseKey,
   getCourseSeatSummary,
+  instructorMatches,
   parseSeatInfo,
   resolveColorClasses,
 } from '../utils/scheduleEngine';
@@ -41,10 +45,9 @@ interface CourseSidebarProps {
   sortBy: SortBy;
   excludeClosed: boolean;
   preventSameDayExams: boolean;
+  mergeIdenticalSections: boolean;
   onToggleCourseEnabled: (code: string) => void;
-  onToggleCourseExpanded: (code: string) => void;
   onRemoveCourse: (code: string) => void;
-  onAddCourseFromBank: (bankCourse: BankCourse) => void;
   onTogglePinCrn: (courseCode: string, crn: string) => void;
   onToggleExcludeCrn: (courseCode: string, crn: string) => void;
   onToggleOffDay: (day: DayCode) => void;
@@ -53,13 +56,18 @@ interface CourseSidebarProps {
   onChangeSortBy: (val: SortBy) => void;
   onToggleExcludeClosed: () => void;
   onTogglePreventSameDayExams: () => void;
+  onToggleMergeIdenticalSections: () => void;
   onOpenBannerImport: () => void;
+  onOpenCatalog: () => void;
   onUpdateSectionFinal: (
     courseCode: string,
     crn: string,
     finalExam: FinalExam | null
   ) => void;
-  openBankSignal?: number;
+  onSetPreferredInstructor?: (
+    courseKey: string,
+    instructor: string | null
+  ) => void;
 }
 
 const TIME_OPTIONS = Array.from({ length: 16 }, (_, idx) => {
@@ -76,10 +84,9 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
   sortBy,
   excludeClosed,
   preventSameDayExams,
+  mergeIdenticalSections,
   onToggleCourseEnabled,
-  onToggleCourseExpanded,
   onRemoveCourse,
-  onAddCourseFromBank,
   onTogglePinCrn,
   onToggleExcludeCrn,
   onToggleOffDay,
@@ -88,30 +95,26 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
   onChangeSortBy,
   onToggleExcludeClosed,
   onTogglePreventSameDayExams,
+  onToggleMergeIdenticalSections,
   onOpenBannerImport,
+  onOpenCatalog,
   onUpdateSectionFinal,
-  openBankSignal = 0,
+  onSetPreferredInstructor,
 }) => {
-  const [bankSearch, setBankSearch] = useState('');
-  const [showBankPicker, setShowBankPicker] = useState(false);
   const [constraintsOpenMobile, setConstraintsOpenMobile] = useState(true);
+  const [selectedCourseKey, setSelectedCourseKey] = useState<string | null>(
+    null
+  );
+  const [onlyOpenByCourse, setOnlyOpenByCourse] = useState<
+    Record<string, boolean>
+  >({});
   const [editingFinalKey, setEditingFinalKey] = useState<string | null>(null);
   const [draftDate, setDraftDate] = useState('');
   const [draftDay, setDraftDay] = useState('U');
 
-  useEffect(() => {
-    if (openBankSignal > 0) {
-      setShowBankPicker(true);
-    }
-  }, [openBankSignal]);
-
-  const addedKeys = new Set(courses.map((c) => getCourseKey(c)));
-  const availableFromBank = courseBank.filter(
-    (b) =>
-      !addedKeys.has(getCourseKey(b)) &&
-      (b.title.includes(bankSearch.trim()) ||
-        b.code.toLowerCase().includes(bankSearch.trim().toLowerCase()))
-  );
+  const selectedCourse = selectedCourseKey
+    ? courses.find((c) => getCourseKey(c) === selectedCourseKey) ?? null
+    : null;
 
   return (
     <aside className="no-print order-2 lg:order-1 w-full lg:w-[368px] shrink-0 space-y-4">
@@ -245,208 +248,200 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
               type="checkbox"
               checked={preventSameDayExams}
               onChange={onTogglePreventSameDayExams}
-              className="w-4 h-4 accent-indigo-600 rounded cursor-pointer"
+              className="w-4 h-4 accent-indigo-600 rounded shrink-0 cursor-pointer"
+            />
+          </label>
+          <label className="flex items-center justify-between gap-2 cursor-pointer text-xs text-slate-700 dark:text-slate-300 leading-snug">
+            <span>دمج الشعب المتطابقة في الوقت (عدم تكرار نفس الجدول)</span>
+            <input
+              type="checkbox"
+              checked={mergeIdenticalSections}
+              onChange={onToggleMergeIdenticalSections}
+              className="w-4 h-4 accent-indigo-600 rounded shrink-0 cursor-pointer"
             />
           </label>
         </div>
         </div>
       </div>
 
-      {/* Courses List Card */}
+      {/* Courses List / Focused Single-Course Sections Card */}
       <div
         id="courses-sidebar-card"
-        className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3 scroll-mt-20"
+        className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden scroll-mt-20"
       >
-        <div className="flex items-center justify-between gap-2">
-          <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
-            المقررات ({courses.filter((c) => c.enabled).length} مفعّل)
-          </h2>
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => setShowBankPicker((v) => !v)}
-              className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
-            >
-              <Plus className="w-3.5 h-3.5" />
-              <span>إضافة مقرر</span>
-            </button>
-            <button
-              type="button"
-              onClick={onOpenBannerImport}
-              className="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold whitespace-nowrap cursor-pointer"
-            >
-              استيراد بانر
-            </button>
-          </div>
-        </div>
+        {selectedCourse ? (
+          (() => {
+            const cKey = getCourseKey(selectedCourse);
+            const colors = resolveColorClasses(selectedCourse.color);
+            const openCount = selectedCourse.sections.filter(
+              (s) => !s.isClosed
+            ).length;
+            const courseInstructors = Array.from(
+              new Set(
+                selectedCourse.sections
+                  .map((s) => s.instructor?.trim() || '')
+                  .filter(Boolean)
+              )
+            );
+            const onlyOpen = Boolean(onlyOpenByCourse[cKey]);
+            const visibleSections = onlyOpen
+              ? selectedCourse.sections.filter((s) => !s.isClosed)
+              : selectedCourse.sections;
 
-        {/* Course Bank Picker */}
-        {showBankPicker && (
-          <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3 space-y-2.5">
-            <div className="relative">
-              <Search className="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={bankSearch}
-                onChange={(e) => setBankSearch(e.target.value)}
-                placeholder="ابحث باسم المقرر أو الرمز..."
-                className="w-full h-9 pr-8 pl-2.5 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs text-slate-900 dark:text-slate-100 focus:outline-none"
-              />
-            </div>
-            <div className="max-h-44 overflow-y-auto divide-y divide-slate-200 dark:divide-slate-800">
-              {availableFromBank.length === 0 ? (
-                <div className="py-3 text-center text-xs text-slate-500">
-                  كل مقررات المخزن مضافة حالياً أو لا توجد نتائج.
-                </div>
-              ) : (
-                availableFromBank.map((b) => {
-                  const bankSeats = getCourseSeatSummary(b.sections);
-                  return (
+            return (
+              <div>
+                {/* Focused Single-Course Header */}
+                <div className="p-3.5 bg-slate-50 dark:bg-slate-950/70 border-b border-slate-200 dark:border-slate-800 space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
                     <button
-                      key={getCourseKey(b)}
                       type="button"
                       onClick={() => {
-                        onAddCourseFromBank(b);
+                        setSelectedCourseKey(null);
+                        setEditingFinalKey(null);
                       }}
-                      className="w-full py-2 px-1 text-right flex items-center justify-between gap-2 hover:bg-slate-100 dark:hover:bg-slate-900 rounded text-xs cursor-pointer"
+                      className="h-8 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold text-slate-800 dark:text-slate-100 inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
                     >
-                      <span className="font-semibold text-slate-800 dark:text-slate-200 truncate">
-                        {b.title}
-                      </span>
-                      <span className="font-mono tabular-nums text-slate-500 shrink-0">
-                        {b.code} · {b.sections.length} شعبة
-                        {bankSeats.hasSeatData
-                          ? ` · ${bankSeats.remainingTotal} مقعد`
-                          : ''}
-                      </span>
+                      <ChevronRight className="w-4 h-4" />
+                      <span>العودة للمقررات</span>
                     </button>
-                  );
-                })
-              )}
-            </div>
-          </div>
-        )}
 
-        {/* Active Courses */}
-        {courses.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/40 px-3 py-4 text-center text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-            لم تُضف أي مقررات بعد. اضغط على{' '}
-            <button
-              type="button"
-              onClick={() => setShowBankPicker(true)}
-              className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
-            >
-              إضافة مقرر
-            </button>{' '}
-            أو{' '}
-            <button
-              type="button"
-              onClick={onOpenBannerImport}
-              className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
-            >
-              استيراد بانر
-            </button>{' '}
-            للبدء.
-          </div>
-        ) : (
-          <div className="space-y-2 max-h-[540px] overflow-y-auto pl-0.5">
-          {courses.map((course) => {
-            const cKey = getCourseKey(course);
-            const colors = resolveColorClasses(course.color);
-            const openCount = course.sections.filter((s) => !s.isClosed).length;
-            const seatSummary = getCourseSeatSummary(course.sections);
-            return (
-              <div
-                key={cKey}
-                className={`rounded-lg border transition-colors ${
-                  course.enabled
-                    ? 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60'
-                    : 'border-slate-200/60 dark:border-slate-800/50 bg-slate-50/30 dark:bg-slate-950/20 opacity-65'
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2 p-2.5">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <input
-                      type="checkbox"
-                      checked={course.enabled}
-                      onChange={() => onToggleCourseEnabled(cKey)}
-                      aria-label={`تفعيل ${course.title}`}
-                      className="w-4 h-4 accent-indigo-600 rounded shrink-0 cursor-pointer"
-                    />
+                    <label className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 cursor-pointer whitespace-nowrap">
+                      <input
+                        type="checkbox"
+                        checked={selectedCourse.enabled}
+                        onChange={() => onToggleCourseEnabled(cKey)}
+                        className="w-4 h-4 accent-indigo-600 rounded cursor-pointer"
+                      />
+                      <span>مفعّل</span>
+                    </label>
+                  </div>
+
+                  <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0 space-y-0.5">
-                      <div className="text-xs font-bold text-slate-900 dark:text-slate-100 truncate">
-                        {course.title}
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span
+                          className={`w-2.5 h-2.5 rounded-sm shrink-0 ${colors.badge}`}
+                          aria-hidden="true"
+                        />
+                        <h2 className="text-sm font-extrabold text-slate-900 dark:text-white truncate">
+                          شعب: {selectedCourse.title}
+                        </h2>
                       </div>
-                      <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
-                        <span className="font-mono">{course.code}</span>
+                      <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11.5px] text-slate-500 dark:text-slate-400 tabular-nums">
+                        <span className="font-mono font-semibold text-slate-700 dark:text-slate-300">
+                          {selectedCourse.code}
+                        </span>
                         <span aria-hidden="true">·</span>
                         <span>
-                          {openCount}/{course.sections.length} شعبة
+                          {openCount} مفتوحة من {selectedCourse.sections.length}{' '}
+                          شعبة
                         </span>
-                        {seatSummary.hasSeatData && (
-                          <>
-                            <span aria-hidden="true">·</span>
-                            <span
-                              className={
-                                seatSummary.remainingTotal === 0
-                                  ? 'text-rose-600 dark:text-rose-400 font-semibold'
-                                  : seatSummary.remainingTotal <= 10
-                                  ? 'text-amber-600 dark:text-amber-400 font-semibold'
-                                  : 'text-emerald-600 dark:text-emerald-400 font-semibold'
-                              }
-                            >
-                              {seatSummary.remainingTotal} مقعد
-                            </span>
-                          </>
-                        )}
                       </div>
-                      {course.pinnedCrn && (
-                        <div className="text-[10.5px] text-indigo-600 dark:text-indigo-400 font-semibold tabular-nums">
-                          مثبتة: شعبة {course.pinnedCrn}
-                        </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onRemoveCourse(cKey);
+                        setSelectedCourseKey(null);
+                      }}
+                      title="حذف المقرر من الجدول"
+                      aria-label={`حذف ${selectedCourse.title}`}
+                      className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 shrink-0 cursor-pointer"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
+
+                  {(courseInstructors.length > 1 ||
+                    openCount < selectedCourse.sections.length ||
+                    selectedCourse.preferredInstructor) && (
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                      {courseInstructors.length > 1 &&
+                      onSetPreferredInstructor ? (
+                        <select
+                          value={selectedCourse.preferredInstructor || ''}
+                          onChange={(e) =>
+                            onSetPreferredInstructor(
+                              cKey,
+                              e.target.value || null
+                            )
+                          }
+                          aria-label={`تصفية محاضر مقرر ${selectedCourse.title}`}
+                          className="flex-1 min-w-0 h-8 px-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+                        >
+                          <option value="">
+                            جميع المحاضرين ({courseInstructors.length})
+                          </option>
+                          {courseInstructors.map((inst) => (
+                            <option key={inst} value={inst}>
+                              {inst}
+                            </option>
+                          ))}
+                        </select>
+                      ) : selectedCourse.preferredInstructor &&
+                        onSetPreferredInstructor ? (
+                        <button
+                          type="button"
+                          onClick={() => onSetPreferredInstructor(cKey, null)}
+                          className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 inline-flex items-center gap-1 cursor-pointer"
+                        >
+                          <span>
+                            إلغاء حصر: {selectedCourse.preferredInstructor}
+                          </span>
+                          <X className="w-3.5 h-3.5" />
+                        </button>
+                      ) : (
+                        <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                          عرض {visibleSections.length} شعبة
+                        </span>
+                      )}
+
+                      {openCount < selectedCourse.sections.length && (
+                        <label className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap cursor-pointer">
+                          <input
+                            type="checkbox"
+                            checked={onlyOpen}
+                            onChange={(e) =>
+                              setOnlyOpenByCourse((prev) => ({
+                                ...prev,
+                                [cKey]: e.target.checked,
+                              }))
+                            }
+                            className="w-3.5 h-3.5 accent-indigo-600 rounded cursor-pointer"
+                          />
+                          <span>المفتوحة فقط</span>
+                        </label>
                       )}
                     </div>
-                  </div>
-
-                  <div className="flex items-center gap-1 shrink-0">
-                    <span
-                      className={`w-2.5 h-2.5 rounded-sm ${colors.badge}`}
-                      aria-hidden="true"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => onToggleCourseExpanded(cKey)}
-                      aria-label="عرض الشعب"
-                      className="p-1.5 rounded-md text-slate-500 hover:bg-slate-200/60 dark:hover:bg-slate-800 cursor-pointer"
-                    >
-                      {course.expanded ? (
-                        <ChevronUp className="w-4 h-4" />
-                      ) : (
-                        <ChevronDown className="w-4 h-4" />
-                      )}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onRemoveCourse(cKey)}
-                      aria-label={`حذف ${course.title}`}
-                      className="p-1.5 rounded-md text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-slate-200/60 dark:hover:bg-slate-800 cursor-pointer"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
+                  )}
                 </div>
 
-                {course.expanded && (
-                  <div className="border-t border-slate-200 dark:border-slate-800 divide-y divide-slate-200/70 dark:divide-slate-800/70 max-h-64 overflow-y-auto px-2.5">
-                    {course.sections.map((sec) => {
-                      const isPinned = course.pinnedCrn === sec.crn;
-                      const isExcluded = course.excludedCrns.includes(sec.crn);
+                {/* Focused Sections List */}
+                <div className="divide-y divide-slate-200 dark:divide-slate-800 max-h-[60vh] overflow-y-auto px-4">
+                  {visibleSections.length === 0 ? (
+                    <div className="py-8 text-center text-xs text-slate-500 dark:text-slate-400">
+                      لا توجد شعب مفتوحة حالياً لهذا المقرر.
+                    </div>
+                  ) : (
+                    visibleSections.map((sec) => {
+                      const isPinned = selectedCourse.pinnedCrn === sec.crn;
+                      const isExcluded = selectedCourse.excludedCrns.includes(
+                        sec.crn
+                      );
+                      const mismatchInstructor = Boolean(
+                        selectedCourse.preferredInstructor &&
+                          !instructorMatches(
+                            sec.instructor,
+                            selectedCourse.preferredInstructor
+                          )
+                      );
                       const seat = parseSeatInfo(sec.status, sec.isClosed);
                       return (
                         <div
                           key={sec.crn}
-                          className={`py-2.5 text-xs space-y-1.5 ${
-                            isExcluded ? 'opacity-45' : ''
+                          className={`py-3 text-xs space-y-1.5 ${
+                            isExcluded || mismatchInstructor ? 'opacity-45' : ''
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2">
@@ -472,11 +467,15 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
                               <button
                                 type="button"
                                 onClick={() => onTogglePinCrn(cKey, sec.crn)}
-                                title={isPinned ? 'إلغاء تثبيت الشعبة' : 'تثبيت هذه الشعبة'}
-                                className={`p-1 rounded cursor-pointer ${
+                                title={
+                                  isPinned
+                                    ? 'إلغاء تثبيت الشعبة'
+                                    : 'تثبيت هذه الشعبة'
+                                }
+                                className={`p-1.5 rounded-md cursor-pointer ${
                                   isPinned
                                     ? 'bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300'
-                                    : 'text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
+                                    : 'text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-700 dark:hover:text-slate-200'
                                 }`}
                               >
                                 {isPinned ? (
@@ -487,12 +486,18 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
                               </button>
                               <button
                                 type="button"
-                                onClick={() => onToggleExcludeCrn(cKey, sec.crn)}
-                                title={isExcluded ? 'إلغاء الاستبعاد' : 'استبعاد الشعبة'}
-                                className={`p-1 rounded cursor-pointer ${
+                                onClick={() =>
+                                  onToggleExcludeCrn(cKey, sec.crn)
+                                }
+                                title={
+                                  isExcluded
+                                    ? 'إلغاء الاستبعاد'
+                                    : 'استبعاد الشعبة'
+                                }
+                                className={`p-1.5 rounded-md cursor-pointer ${
                                   isExcluded
                                     ? 'bg-rose-100 dark:bg-rose-900/60 text-rose-700 dark:text-rose-300'
-                                    : 'text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
+                                    : 'text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-700 dark:hover:text-slate-200'
                                 }`}
                               >
                                 {isExcluded ? (
@@ -504,6 +509,12 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
                             </div>
                           </div>
 
+                          {sec.instructor?.trim() && (
+                            <div className="flex items-center gap-1.5 text-[13px] font-bold text-slate-900 dark:text-slate-100 leading-snug">
+                              <User className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                              <span>{sec.instructor.trim()}</span>
+                            </div>
+                          )}
                           <div className="text-xs font-medium text-slate-800 dark:text-slate-200 tabular-nums leading-relaxed">
                             {formatCompactMeetings(sec.meetings)}
                           </div>
@@ -513,7 +524,9 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
                                 <>
                                   فاينل: {dayLabel(sec.finals[0].day)}
                                   {sec.finals[0].date
-                                    ? ` · ${formatReadableDate(sec.finals[0].date)}`
+                                    ? ` · ${formatReadableDate(
+                                        sec.finals[0].date
+                                      )}`
                                     : ''}{' '}
                                   · {formatMinutes(sec.finals[0].startMin)}–
                                   {formatMinutes(sec.finals[0].endMin)}
@@ -534,17 +547,19 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
                                   setDraftDay(sec.finals[0]?.day || 'U');
                                 }
                               }}
-                              className="inline-flex items-center gap-1 text-indigo-600 dark:text-indigo-400 hover:underline font-sans cursor-pointer"
+                              className="inline-flex items-center gap-1 text-indigo-600 dark:text-indigo-400 hover:underline font-sans cursor-pointer shrink-0"
                             >
                               <CalendarDays className="w-3 h-3" />
                               <span>
-                                {sec.finals[0]?.date ? 'تعديل التاريخ' : 'إضافة تاريخ'}
+                                {sec.finals[0]?.date
+                                  ? 'تعديل التاريخ'
+                                  : 'إضافة تاريخ'}
                               </span>
                             </button>
                           </div>
 
                           {editingFinalKey === `${cKey}:${sec.crn}` && (
-                            <div className="mt-1.5 p-2 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 space-y-2">
+                            <div className="mt-1.5 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 space-y-2">
                               <div className="grid grid-cols-2 gap-1.5">
                                 <input
                                   type="date"
@@ -556,13 +571,13 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
                                     if (derived) setDraftDay(derived);
                                   }}
                                   aria-label="تاريخ الاختبار النهائي"
-                                  className="h-7 px-1.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-[11px] font-mono tabular-nums text-slate-900 dark:text-slate-100"
+                                  className="h-8 px-2 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-[11px] font-mono tabular-nums text-slate-900 dark:text-slate-100"
                                 />
                                 <select
                                   value={draftDay}
                                   onChange={(e) => setDraftDay(e.target.value)}
                                   aria-label="يوم الاختبار النهائي"
-                                  className="h-7 px-1.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-[11px] text-slate-900 dark:text-slate-100"
+                                  className="h-8 px-2 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-[11px] text-slate-900 dark:text-slate-100"
                                 >
                                   {WEEK_DAYS.map((d) => (
                                     <option key={d.code} value={d.code}>
@@ -575,7 +590,7 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => setEditingFinalKey(null)}
-                                  className="px-2 py-1 rounded text-[10px] text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                                  className="px-2.5 py-1 rounded text-[11px] text-slate-500 hover:bg-slate-200/70 dark:hover:bg-slate-800 cursor-pointer"
                                 >
                                   إلغاء
                                 </button>
@@ -591,7 +606,7 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
                                     });
                                     setEditingFinalKey(null);
                                   }}
-                                  className="px-2.5 py-1 rounded bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-semibold cursor-pointer"
+                                  className="px-3 py-1 rounded bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold cursor-pointer"
                                 >
                                   حفظ
                                 </button>
@@ -600,12 +615,162 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
                           )}
                         </div>
                       );
-                    })}
-                  </div>
-                )}
+                    })
+                  )}
+                </div>
               </div>
             );
-          })}
+          })()
+        ) : (
+          <div className="p-4 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
+                المقررات ({courses.filter((c) => c.enabled).length} مفعّل)
+              </h2>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={onOpenCatalog}
+                  className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>تصفح المقررات ({courseBank.length})</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={onOpenBannerImport}
+                  className="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold whitespace-nowrap cursor-pointer"
+                >
+                  استيراد بانر
+                </button>
+              </div>
+            </div>
+
+            {courses.length === 0 ? (
+              <div className="rounded-lg border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/40 px-3 py-5 text-center text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                لم تُضف أي مقررات بعد. اضغط على{' '}
+                <button
+                  type="button"
+                  onClick={onOpenCatalog}
+                  className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+                >
+                  تصفح المقررات ({courseBank.length})
+                </button>{' '}
+                أو{' '}
+                <button
+                  type="button"
+                  onClick={onOpenBannerImport}
+                  className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+                >
+                  استيراد بانر
+                </button>{' '}
+                للبدء.
+              </div>
+            ) : (
+              <div className="divide-y divide-slate-200 dark:divide-slate-800 border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden">
+                {courses.map((course) => {
+                  const cKey = getCourseKey(course);
+                  const colors = resolveColorClasses(course.color);
+                  const openCount = course.sections.filter(
+                    (s) => !s.isClosed
+                  ).length;
+                  const seatSummary = getCourseSeatSummary(course.sections);
+
+                  return (
+                    <div
+                      key={cKey}
+                      className={`p-3 flex items-center justify-between gap-2 transition-colors ${
+                        course.enabled
+                          ? 'bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/50'
+                          : 'bg-slate-50/60 dark:bg-slate-950/40 opacity-60'
+                      }`}
+                    >
+                      <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                        <input
+                          type="checkbox"
+                          checked={course.enabled}
+                          onChange={() => onToggleCourseEnabled(cKey)}
+                          aria-label={`تفعيل ${course.title}`}
+                          className="w-4 h-4 mt-0.5 accent-indigo-600 rounded shrink-0 cursor-pointer"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setSelectedCourseKey(cKey)}
+                          className="min-w-0 flex-1 text-right space-y-1 cursor-pointer group"
+                        >
+                          <div className="flex items-center gap-1.5 min-w-0">
+                            <span
+                              className={`w-2.5 h-2.5 rounded-sm shrink-0 ${colors.badge}`}
+                              aria-hidden="true"
+                            />
+                            <span className="text-xs font-bold text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 truncate transition-colors">
+                              {course.title}
+                            </span>
+                          </div>
+                          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
+                            <span className="font-mono font-semibold text-slate-700 dark:text-slate-300">
+                              {course.code}
+                            </span>
+                            <span aria-hidden="true">·</span>
+                            <span>
+                              {openCount}/{course.sections.length} شعبة
+                            </span>
+                            {seatSummary.hasSeatData && (
+                              <>
+                                <span aria-hidden="true">·</span>
+                                <span
+                                  className={
+                                    seatSummary.remainingTotal === 0
+                                      ? 'text-rose-600 dark:text-rose-400 font-semibold'
+                                      : seatSummary.remainingTotal <= 10
+                                      ? 'text-amber-600 dark:text-amber-400 font-semibold'
+                                      : 'text-emerald-600 dark:text-emerald-400 font-semibold'
+                                  }
+                                >
+                                  {seatSummary.remainingTotal} مقعد
+                                </span>
+                              </>
+                            )}
+                          </div>
+                          {course.pinnedCrn && (
+                            <div className="text-[11px] text-indigo-600 dark:text-indigo-400 font-semibold tabular-nums">
+                              مثبتة: شعبة {course.pinnedCrn}
+                            </div>
+                          )}
+                          {course.preferredInstructor && (
+                            <div className="flex items-center gap-1 text-[11px] text-indigo-700 dark:text-indigo-300 font-semibold">
+                              <User className="w-3 h-3 shrink-0" />
+                              <span className="truncate">
+                                {course.preferredInstructor}
+                              </span>
+                            </div>
+                          )}
+                        </button>
+                      </div>
+
+                      <div className="flex items-center gap-1 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => setSelectedCourseKey(cKey)}
+                          className="h-8 px-2 rounded-md border border-slate-200 dark:border-slate-700 hover:border-indigo-400 dark:hover:border-indigo-500 bg-slate-50 dark:bg-slate-950 text-[11px] font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center gap-0.5 whitespace-nowrap cursor-pointer"
+                        >
+                          <span>الشعب</span>
+                          <ChevronLeft className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onRemoveCourse(cKey)}
+                          aria-label={`حذف ${course.title}`}
+                          className="p-1.5 rounded-md text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
           </div>
         )}
       </div>

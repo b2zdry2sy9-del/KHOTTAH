@@ -311,7 +311,7 @@ export async function exportScheduleToPng(
     }
 
     const instructorClean = item.section.instructor?.trim();
-    mCtx.font = `500 12px ${FONT_AR}`;
+    mCtx.font = `700 13.5px ${FONT_AR}`;
     const instructorLine = instructorClean
       ? truncateLine(mCtx, instructorClean, COL_INFO_W - 24)
       : 'المحاضر غير محدد';
@@ -339,12 +339,17 @@ export async function exportScheduleToPng(
       )}`;
     }
 
+    const altCrnsText =
+      item.altCrns && item.altCrns.length > 0
+        ? `بدائل: ${item.altCrns.join('، ')}`
+        : '';
+
     const maxLinesHeight = Math.max(
       courseTitleLines.length * 20 + 22,
       meetingsLines.length * 20 + 8,
-      54
+      altCrnsText ? 68 : 54
     );
-    const rowHeight = Math.max(68, maxLinesHeight + 22);
+    const rowHeight = Math.max(altCrnsText ? 82 : 68, maxLinesHeight + 22);
 
     return {
       item,
@@ -648,7 +653,11 @@ export async function exportScheduleToPng(
       if (blockH >= 64) {
         ctx.fillStyle = hex.subText;
         ctx.font = `600 11.5px ${FONT_AR}`;
-        const metaText = `${item.courseCode} · CRN ${item.section.crn}`;
+        const altSuffix =
+          item.altCrns && item.altCrns.length > 0
+            ? ` (+${item.altCrns.length})`
+            : '';
+        const metaText = `${item.courseCode} · CRN ${item.section.crn}${altSuffix}`;
         ctx.fillText(truncateLine(ctx, metaText, textMaxW), textRightX, blockY + 35);
 
         ctx.fillStyle = hex.text;
@@ -806,7 +815,8 @@ export async function exportScheduleToPng(
     const badgeW = 114;
     const badgeH = 28;
     const badgeX = colStarts.crnRight - 14 - badgeW;
-    const badgeY = rowMidY - 22;
+    const hasAlts = Boolean(item.altCrns && item.altCrns.length > 0);
+    const badgeY = hasAlts ? rowMidY - 28 : rowMidY - 22;
     ctx.fillStyle = '#EEF2FF';
     ctx.strokeStyle = '#C7D2FE';
     ctx.lineWidth = 1;
@@ -825,8 +835,19 @@ export async function exportScheduleToPng(
     ctx.fillText(
       `شعبة ${item.section.section || '-'}`,
       colStarts.crnRight - 16,
-      rowMidY + 18
+      hasAlts ? rowMidY + 11 : rowMidY + 18
     );
+
+    if (item.altCrns && item.altCrns.length > 0) {
+      ctx.fillStyle = '#4F46E5';
+      ctx.font = `600 11px ${FONT_AR}`;
+      const altsLine = truncateLine(
+        ctx,
+        `+${item.altCrns.length} ${item.altCrns.length === 1 ? 'بديل' : 'بدائل'}: ${item.altCrns.join('، ')}`,
+        COL_CRN_W - 24
+      );
+      ctx.fillText(altsLine, colStarts.crnRight - 16, rowMidY + 28);
+    }
 
     // 3. Seats & Instructor column
     ctx.textAlign = 'right';
@@ -841,9 +862,9 @@ export async function exportScheduleToPng(
     ctx.font = `700 12.5px ${FONT_AR}`;
     ctx.fillText(row.seatLabel, colStarts.infoRight - 14, rowMidY - 10);
 
-    ctx.fillStyle = '#475569';
-    ctx.font = `500 12px ${FONT_AR}`;
-    ctx.fillText(row.instructorLine, colStarts.infoRight - 14, rowMidY + 12);
+    ctx.fillStyle = item.section.instructor?.trim() ? '#0F172A' : '#64748B';
+    ctx.font = `700 13.5px ${FONT_AR}`;
+    ctx.fillText(row.instructorLine, colStarts.infoRight - 14, rowMidY + 13);
 
     // 4. Meetings column
     ctx.textAlign = 'right';

@@ -17,6 +17,65 @@ export function getCourseKey(course: { code: string; title: string }): string {
   return `${course.code}::${course.title}`;
 }
 
+export function normalizeArabicName(input: string): string {
+  return input
+    .replace(/[\u064B-\u065F\u0670]/g, '')
+    .replace(/[أإآ]/g, 'ا')
+    .replace(/ى/g, 'ي')
+    .replace(/ة/g, 'ه')
+    .replace(/(^|\s)(أ\.?\s*د\.?|د\.?|دكتور|الدكتور|استاذ|الاستاذ|أستاذ|الأستاذ|أ\.?)(?=\s|$)/g, ' ')
+    .replace(/[._\-/()]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function instructorMatches(
+  sectionInstructor: string | undefined,
+  targetInstructor: string | null | undefined
+): boolean {
+  if (!targetInstructor || !targetInstructor.trim()) return true;
+  const normSec = normalizeArabicName(sectionInstructor || '');
+  const normTarget = normalizeArabicName(targetInstructor);
+  if (!normSec || !normTarget) return false;
+  if (normSec === normTarget || normSec.includes(normTarget)) return true;
+  const tokens = normTarget.split(' ').filter((t) => t.length >= 2);
+  return tokens.length > 0 && tokens.every((t) => normSec.includes(t));
+}
+
+export function findMatchingInstructorName(
+  course: { sections: Section[] },
+  query: string
+): string | null {
+  const normQuery = normalizeArabicName(query);
+  if (!normQuery) return null;
+
+  const uniqueInstructors = Array.from(
+    new Set(
+      course.sections
+        .map((s) => s.instructor?.trim() || '')
+        .filter((name) => name.length > 0)
+    )
+  );
+
+  // 1. Exact normalized match
+  for (const inst of uniqueInstructors) {
+    if (normalizeArabicName(inst) === normQuery) return inst;
+  }
+  // 2. Substring match
+  for (const inst of uniqueInstructors) {
+    if (normalizeArabicName(inst).includes(normQuery)) return inst;
+  }
+  // 3. All-tokens match (e.g. "تميم السلوم" -> "تميم عثمان السلوم")
+  const tokens = normQuery.split(' ').filter((t) => t.length >= 2);
+  if (tokens.length > 0) {
+    for (const inst of uniqueInstructors) {
+      const normInst = normalizeArabicName(inst);
+      if (tokens.every((t) => normInst.includes(t))) return inst;
+    }
+  }
+  return null;
+}
+
 export const WEEK_DAYS: { code: DayCode; label: string; short: string }[] = [
   { code: 'U', label: 'الأحد', short: 'أحد' },
   { code: 'M', label: 'الاثنين', short: 'اثنين' },
@@ -241,6 +300,12 @@ export function getCompatibleAlternativeSections(
   return course.sections.filter((sec) => {
     if (sec.crn === currentCrn) return false;
     if (course.excludedCrns.includes(sec.crn)) return false;
+    if (
+      course.preferredInstructor &&
+      !instructorMatches(sec.instructor, course.preferredInstructor)
+    ) {
+      return false;
+    }
     if (options.excludeClosed && sec.isClosed) return false;
 
     for (const m of sec.meetings) {
@@ -361,6 +426,40 @@ export interface GenerateOptions {
   sortBy: SortBy;
   excludeClosed: boolean;
   preventSameDayExams: boolean;
+  mergeIdenticalSections?: boolean;
+}
+
+export function getSectionTimeSignature(section: Section): string {
+  const meetingsSig = [...section.meetings]
+    .sort((a, b) => {
+      if (a.day !== b.day) return a.day.localeCompare(b.day);
+      if (a.startMin !== b.startMin) return a.startMin - b.startMin;
+      return a.endMin - b.endMin;
+    })
+    .map((m) => `${m.day}:${m.startMin}-${m.endMin}`)
+    .join(',');
+
+  const finalsSig = [...section.finals]
+    .sort((a, b) => {
+      const da = a.date?.trim() || '';
+      const db = b.date?.trim() || '';
+      if (da !== db) return da.localeCompare(db);
+      if (a.day !== b.day) return a.day.localeCompare(b.day);
+      if (a.startMin !== b.startMin) return a.startMin - b.startMin;
+      return a.endMin - b.endMin;
+    })
+    .map((f) => `${f.date?.trim() || ''}:${f.day}:${f.startMin}-${f.endMin}`)
+    .join(',');
+
+  return `M[${meetingsSig}]|F[${finalsSig}]`;
+}
+
+function getSectionPreferenceScore(sec: Section, pinnedCrn: string | null): number {
+  if (pinnedCrn && sec.crn === pinnedCrn) return Number.MAX_SAFE_INTEGER;
+  const openBonus = sec.isClosed ? 0 : 100000;
+  const seat = parseSeatInfo(sec.status, sec.isClosed);
+  const remaining = seat ? seat.remaining : sec.isClosed ? 0 : 1;
+  return openBonus + remaining;
 }
 
 export function generateSchedules(
@@ -372,12 +471,25 @@ export function generateSchedules(
     return { schedules: [], truncated: false };
   }
 
-  const candidateLists: { course: Course; sections: Section[] }[] = [];
+  interface CandidateEntry {
+    section: Section;
+    altCrns: string[];
+  }
+
+  const candidateLists: { course: Course; candidates: CandidateEntry[] }[] = [];
+
+  const shouldMerge = options.mergeIdenticalSections ?? true;
 
   for (const course of enabledCourses) {
     const valid = course.sections.filter((sec) => {
       if (course.pinnedCrn && sec.crn !== course.pinnedCrn) return false;
       if (course.excludedCrns.includes(sec.crn)) return false;
+      if (
+        course.preferredInstructor &&
+        !instructorMatches(sec.instructor, course.preferredInstructor)
+      ) {
+        return false;
+      }
       if (options.excludeClosed && sec.isClosed) return false;
 
       for (const m of sec.meetings) {
@@ -391,28 +503,68 @@ export function generateSchedules(
       return { schedules: [], truncated: false };
     }
 
+    let groupedCandidates: CandidateEntry[];
+
+    if (shouldMerge) {
+      const signatureGroups = new Map<string, Section[]>();
+      for (const sec of valid) {
+        const sig = getSectionTimeSignature(sec);
+        const list = signatureGroups.get(sig);
+        if (list) {
+          list.push(sec);
+        } else {
+          signatureGroups.set(sig, [sec]);
+        }
+      }
+
+      groupedCandidates = Array.from(signatureGroups.values()).map((group) => {
+        if (group.length === 1) {
+          return { section: group[0], altCrns: [] };
+        }
+        // Pick the best representative section (pinned > open with most seats)
+        const ranked = [...group].sort(
+          (a, b) =>
+            getSectionPreferenceScore(b, course.pinnedCrn) -
+            getSectionPreferenceScore(a, course.pinnedCrn)
+        );
+        const [representative, ...others] = ranked;
+        return {
+          section: representative,
+          altCrns: others.map((s) => s.crn),
+        };
+      });
+    } else {
+      groupedCandidates = valid.map((sec) => ({ section: sec, altCrns: [] }));
+    }
+
     // Heuristic pre-sorting so backtracking discovers preferred schedules first
-    const sortedValid = [...valid].sort((a, b) => {
+    const sortedCandidates = [...groupedCandidates].sort((a, b) => {
       if (options.sortBy === 'early') {
-        const maxA = a.meetings.reduce((mx, m) => Math.max(mx, m.endMin), 0);
-        const maxB = b.meetings.reduce((mx, m) => Math.max(mx, m.endMin), 0);
+        const maxA = a.section.meetings.reduce((mx, m) => Math.max(mx, m.endMin), 0);
+        const maxB = b.section.meetings.reduce((mx, m) => Math.max(mx, m.endMin), 0);
         return maxA - maxB;
       }
       if (options.sortBy === 'late') {
-        const minA = a.meetings.reduce((mn, m) => Math.min(mn, m.startMin), 9999);
-        const minB = b.meetings.reduce((mn, m) => Math.min(mn, m.startMin), 9999);
+        const minA = a.section.meetings.reduce(
+          (mn, m) => Math.min(mn, m.startMin),
+          9999
+        );
+        const minB = b.section.meetings.reduce(
+          (mn, m) => Math.min(mn, m.startMin),
+          9999
+        );
         return minB - minA;
       }
-      const daysA = new Set(a.meetings.map((m) => m.day)).size;
-      const daysB = new Set(b.meetings.map((m) => m.day)).size;
+      const daysA = new Set(a.section.meetings.map((m) => m.day)).size;
+      const daysB = new Set(b.section.meetings.map((m) => m.day)).size;
       return daysA - daysB;
     });
 
-    candidateLists.push({ course, sections: sortedValid });
+    candidateLists.push({ course, candidates: sortedCandidates });
   }
 
   // Order most constrained courses first for faster pruning
-  candidateLists.sort((a, b) => a.sections.length - b.sections.length);
+  candidateLists.sort((a, b) => a.candidates.length - b.candidates.length);
 
   const MAX_FOUND = 2500;
   const rawSolutions: GeneratedScheduleItem[][] = [];
@@ -430,8 +582,9 @@ export function generateSchedules(
       return;
     }
 
-    const { course, sections } = candidateLists[idx];
-    for (const sec of sections) {
+    const { course, candidates } = candidateLists[idx];
+    for (const candidate of candidates) {
+      const sec = candidate.section;
       let hasConflict = false;
       for (const prev of chosen) {
         if (meetingsConflict(sec.meetings, prev.section.meetings)) {
@@ -450,6 +603,7 @@ export function generateSchedules(
         courseTitle: course.title,
         color: course.color,
         section: sec,
+        altCrns: candidate.altCrns.length > 0 ? candidate.altCrns : undefined,
       });
       backtrack(idx + 1);
       chosen.pop();
@@ -502,6 +656,149 @@ export function generateSchedules(
     schedules: schedules.slice(0, 300),
     truncated,
   };
+}
+
+export function isScheduleCompatible(
+  schedule: GeneratedSchedule,
+  courses: Course[],
+  options: {
+    offDays: string[];
+    minTime: number;
+    maxTime: number;
+    excludeClosed: boolean;
+    preventSameDayExams: boolean;
+  }
+): boolean {
+  const enabledCourses = courses.filter((c) => c.enabled);
+  if (enabledCourses.length !== schedule.items.length) return false;
+
+  const courseByKey = new Map(enabledCourses.map((c) => [getCourseKey(c), c]));
+
+  for (let i = 0; i < schedule.items.length; i++) {
+    const item = schedule.items[i];
+    const key = getCourseKey({ code: item.courseCode, title: item.courseTitle });
+    const course = courseByKey.get(key);
+    if (!course) return false;
+
+    const liveSection =
+      course.sections.find((s) => s.crn === item.section.crn) ?? item.section;
+
+    if (course.pinnedCrn && liveSection.crn !== course.pinnedCrn) return false;
+    if (course.excludedCrns.includes(liveSection.crn)) return false;
+    if (
+      course.preferredInstructor &&
+      !instructorMatches(liveSection.instructor, course.preferredInstructor)
+    ) {
+      return false;
+    }
+    if (options.excludeClosed && liveSection.isClosed) return false;
+
+    for (const m of liveSection.meetings) {
+      if (options.offDays.includes(m.day)) return false;
+      if (m.startMin < options.minTime || m.endMin > options.maxTime) return false;
+    }
+
+    for (let j = i + 1; j < schedule.items.length; j++) {
+      const other = schedule.items[j];
+      if (meetingsConflict(liveSection.meetings, other.section.meetings)) {
+        return false;
+      }
+      if (
+        finalsConflict(
+          liveSection.finals,
+          other.section.finals,
+          options.preventSameDayExams
+        )
+      ) {
+        return false;
+      }
+    }
+  }
+
+  return true;
+}
+
+export function autoFitCoursesFromBank(
+  currentCourses: Course[],
+  courseBank: BankCourse[],
+  options: GenerateOptions,
+  targetTotalEnabled: number
+): { nextCourses: Course[]; addedTitles: string[] } {
+  const nextCourses: Course[] = currentCourses.map((c) => ({
+    ...c,
+    sections: [...c.sections],
+    excludedCrns: [...c.excludedCrns],
+  }));
+  const addedTitles: string[] = [];
+
+  const countEnabled = () => nextCourses.filter((c) => c.enabled).length;
+  if (countEnabled() >= targetTotalEnabled) {
+    return { nextCourses, addedTitles };
+  }
+
+  // Ensure current enabled courses are feasible before trying to add more
+  if (countEnabled() > 0 && generateSchedules(nextCourses, options).schedules.length === 0) {
+    return { nextCourses, addedTitles };
+  }
+
+  // 1. Try enabling disabled courses already in sidebar first
+  for (const c of nextCourses) {
+    if (countEnabled() >= targetTotalEnabled) break;
+    if (c.enabled) continue;
+    c.enabled = true;
+    const res = generateSchedules(nextCourses, {
+      ...options,
+      mergeIdenticalSections: true,
+    });
+    if (res.schedules.length > 0) {
+      addedTitles.push(c.title);
+    } else {
+      c.enabled = false;
+    }
+  }
+
+  if (countEnabled() >= targetTotalEnabled) {
+    return { nextCourses, addedTitles };
+  }
+
+  // 2. Try compatible courses from courseBank (prefer undergraduate 1xxx-5xxx over 6xxx/7xxx)
+  const existingKeys = new Set(nextCourses.map((c) => getCourseKey(c)));
+  const existingTitles = new Set(nextCourses.filter((c) => c.enabled).map((c) => c.title));
+
+  const rankedBank = [...courseBank]
+    .filter((b) => !existingKeys.has(getCourseKey(b)) && !existingTitles.has(b.title))
+    .sort((a, b) => {
+      const aGrad = /^[67]\d{3}/.test(a.code) ? 1 : 0;
+      const bGrad = /^[67]\d{3}/.test(b.code) ? 1 : 0;
+      if (aGrad !== bGrad) return aGrad - bGrad;
+      return b.sections.length - a.sections.length;
+    });
+
+  for (const bankCourse of rankedBank) {
+    if (countEnabled() >= targetTotalEnabled) break;
+    const candidate: Course = {
+      ...bankCourse,
+      sections: [...bankCourse.sections],
+      enabled: true,
+      expanded: false,
+      pinnedCrn: null,
+      excludedCrns: [],
+      preferredInstructor: null,
+    };
+    nextCourses.push(candidate);
+    const res = generateSchedules(nextCourses, {
+      ...options,
+      mergeIdenticalSections: true,
+    });
+    if (res.schedules.length > 0) {
+      addedTitles.push(candidate.title);
+      existingTitles.add(candidate.title);
+    } else {
+      nextCourses.pop();
+    }
+  }
+
+  return { nextCourses, addedTitles };
 }
 
 const ARABIC_DAY_TO_CODE: Record<string, string> = {
@@ -591,13 +888,14 @@ export function mergeScrapedSectionsIntoBank(
   scrapedItems: ScrapedSectionInput[],
   prevBank: BankCourse[],
   prevCourses: Course[],
-  autoEnableNewCourses = true
+  addNewCoursesToSchedule = false
 ): {
   nextBank: BankCourse[];
   nextCourses: Course[];
   addedSectionsCount: number;
   updatedSectionsCount: number;
   addedCoursesCount: number;
+  addedToScheduleCount: number;
 } {
   const nextBank: BankCourse[] = prevBank.map((c) => ({
     ...c,
@@ -612,8 +910,13 @@ export function mergeScrapedSectionsIntoBank(
   let addedSectionsCount = 0;
   let updatedSectionsCount = 0;
   let addedCoursesCount = 0;
+  let addedToScheduleCount = 0;
 
-  const normalizeTitle = (t: string) => t.replace(/\s+/g, ' ').trim();
+  const normalizeTitle = (t: string) =>
+    t
+      .replace(/\s*(نظري\s*-\s*محاضرة|عملي\s*-\s*تطبيق)\s*$/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
 
   const mergeSection = (existing: Section, incoming: Section): Section => ({
     crn: incoming.crn,
@@ -724,16 +1027,25 @@ export function mergeScrapedSectionsIntoBank(
 
     let activeCourse = nextCourses.find(matchesCourse);
     if (!activeCourse) {
-      activeCourse = {
-        ...bankCourse,
-        sections: [...bankCourse.sections],
-        enabled: autoEnableNewCourses,
-        expanded: false,
-        pinnedCrn: null,
-        excludedCrns: [],
-      };
-      nextCourses.push(activeCourse);
+      if (addNewCoursesToSchedule) {
+        activeCourse = {
+          ...bankCourse,
+          sections: [...bankCourse.sections],
+          enabled: true,
+          expanded: false,
+          pinnedCrn: null,
+          excludedCrns: [],
+        };
+        nextCourses.push(activeCourse);
+        addedToScheduleCount++;
+      }
     } else {
+      if (
+        title &&
+        (!activeCourse.title || activeCourse.title === activeCourse.code)
+      ) {
+        activeCourse.title = title;
+      }
       const existingIdx = activeCourse.sections.findIndex((s) => s.crn === crn);
       if (existingIdx >= 0) {
         activeCourse.sections[existingIdx] = mergeSection(
@@ -752,6 +1064,7 @@ export function mergeScrapedSectionsIntoBank(
     addedSectionsCount,
     updatedSectionsCount,
     addedCoursesCount,
+    addedToScheduleCount,
   };
 }
 

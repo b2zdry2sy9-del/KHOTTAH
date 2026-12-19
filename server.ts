@@ -117,7 +117,7 @@ async function createServer() {
   // 1. AI Schedule Assistant: Colloquial Arabic -> Structured Schedule Constraints
   app.post('/api/ai/parse-preferences', async (req: Request, res: Response) => {
     try {
-      const { prompt, currentState } = req.body as {
+      const { prompt, currentState, coursesContext } = req.body as {
         prompt?: string;
         currentState?: {
           offDays?: string[];
@@ -127,11 +127,32 @@ async function createServer() {
           excludeClosed?: boolean;
           preventSameDayExams?: boolean;
         };
+        coursesContext?: Array<{
+          key: string;
+          code: string;
+          title: string;
+          inSidebar: boolean;
+          enabled: boolean;
+          preferredInstructor?: string | null;
+          instructors: string[];
+        }>;
       };
 
       if (!prompt || !prompt.trim()) {
         return res.status(400).json({ error: 'يرجى كتابة رغبتك في الجدول أولاً.' });
       }
+
+      const compactCourses = Array.isArray(coursesContext)
+        ? coursesContext.map((c) => ({
+            key: c.key,
+            code: c.code,
+            title: c.title,
+            inSidebar: Boolean(c.inSidebar),
+            enabled: Boolean(c.enabled),
+            preferredInstructor: c.preferredInstructor ?? null,
+            instructors: Array.isArray(c.instructors) ? c.instructors : [],
+          }))
+        : [];
 
       const ai = getAiClient();
       const response = await ai.models.generateContent({
@@ -139,10 +160,13 @@ async function createServer() {
         contents: `طلب الطالب: "${prompt.trim()}"
 
 الإعدادات الحالية للجدول:
-${JSON.stringify(currentState ?? {}, null, 2)}`,
+${JSON.stringify(currentState ?? {}, null, 2)}
+
+المقررات والمحاضرون المتاحون (coursesContext):
+${JSON.stringify(compactCourses)}`,
         config: {
           systemInstruction: `أنت مساعد ذكي متخصص في بناء الجداول الجامعية للطلاب في نظام بانر (Banner).
-مهمتك تحليل طلب الطالب المكتوب باللهجة العامية السعودية/الخليجية أو العربية، وتحويله إلى إعدادات وقيود دقيقة بصيغة JSON.
+مهمتك تحليل طلب الطالب المكتوب باللهجة العامية السعودية/الخليجية أو العربية، وتحويله إلى إعدادات وقيود وتفضيلات مقررات ومحاضرين دقيقة بصيغة JSON.
 
 قواعد التحويل المهمة:
 1. رموز الأيام (offDays):
@@ -184,7 +208,23 @@ ${JSON.stringify(currentState ?? {}, null, 2)}`,
    - "أبدأ متأخر" / "ما أبي قومة بدري" -> sortBy = "late", preferLate = true
    - "بدون فراغات" / "محاضرات متتالية" / "بدون بريكات" / "مضغوط" -> sortBy = "compact", preferCompact = true
    - "أقل أيام" / "أكبر عدد أوفات" -> sortBy = "days", preferFewerDays = true
-6. explanation: اكتب رسالة قصيرة وواضحة بالعربية (جملة إلى جملتين) تلخص ما تم تطبيقه فعلياً على الجدول.`,
+6. اختيار المحاضرين وتفعيل المقررات (instructorPreferences و enableCourseKeys و disableCourseKeys و clearAllInstructorFilters):
+   - ابحث في coursesContext عن المقررات والمحاضرين بدقة:
+     * كل مقرر له حقل "key" فريد (مثل "1358::فقه الأسرة 1")، وقائمة "instructors" بأسماء المحاضرين الذين يدرسونه.
+     * إذا طلب الطالب محاضراً معيناً لمقرر معين (مثلاً "أبي د. محمد النفيسة يدرسني فقه الأسرة 1" أو "خل الدكتور فلان لمادة كذا")، أو ذكر اسم محاضر معروف لمقرر واحد فقط في coursesContext:
+       - ضع في instructorPreferences عنصراً يحتوي على "courseKey" المطابق تماماً لحقل "key" في coursesContext، و"instructor" بالاسم المطابق من قائمة "instructors" إن وجد (أو الاسم الذي كتبه الطالب).
+       - وأضف نفس الـ "key" إلى enableCourseKeys إذا كان المقرر غير موجود في القائمة (inSidebar=false) أو معطلاً (enabled=false) حتى يتم إضافته وتفعيله تلقائياً.
+     * إذا طلب الطالب إلغاء تخصيص المحاضر لمقرر معين (مثلاً "الغ تحديد المحاضر في فقه الأسرة 1")، ضعه في instructorPreferences مع instructor = "".
+     * إذا طلب الطالب إلغاء تخصيص جميع المحاضرين (مثلاً "بدون تحديد دكاترة" / "فك حصر المحاضرين"), ضع clearAllInstructorFilters = true.
+     * إذا طلب الطالب إضافة أو تفعيل مقرر معين من المخزن، أضف "key" إلى enableCourseKeys. وإذا طلب حذف/تعطيل مقرر، أضف "key" إلى disableCourseKeys.
+     * إذا لم يذكر محاضرين أو مقررات معينة، اترك هذه القوائم فارغة [].
+7. تركيب بقية المقررات المتوافقة تلقائياً (autoFillTotalCourses):
+   - هذا الحقل رقم صحيح (0 إذا لم يكن مطلوباً).
+   - متى تجعله > 0؟
+     * إذا طلب الطالب صراحة إضافة/اختيار مقررات جديدة من المخزن لتكملة جدوله (مثلاً "اختر لي 5 مواد متوافقة" أو "ركب لي 4 مقررات من المخزن") -> اجعل autoFillTotalCourses يساوي العدد المطلوب (أو 4 كحد افتراضي إذا لم يذكر رقماً).
+     * أو إذا قال "والباقي ركب المقررات المناسبة/الراكبة" وكان عدد المقررات المفعلة حالياً (enabled=true بعد حساب enableCourseKeys) أقل من 2 -> اجعل autoFillTotalCourses = 4.
+     * أما إذا كان لدى الطالب مسبقاً مقرران مفعلان أو أكثر (enabled >= 2) وقال فقط "والباقي حدد/ركب المقررات على ذلك" دون طلب إضافة مواد جديدة من المخزن، فاجعل autoFillTotalCourses = 0 لأن خوارزمية الجدول ستقوم تلقائياً بتركيب شعب بقية مقرراته المفعلة بدون تعارض مع المحاضر المختار!
+8. explanation: اكتب رسالة قصيرة وواضحة بالعربية (جملة إلى جملتين) تلخص ما تم تطبيقه فعلياً على الجدول والمحاضرين.`,
           responseMimeType: 'application/json',
           responseSchema: {
             type: Type.OBJECT,
@@ -222,6 +262,36 @@ ${JSON.stringify(currentState ?? {}, null, 2)}`,
                   preferCompact: { type: Type.BOOLEAN },
                   preferFewerDays: { type: Type.BOOLEAN },
                 },
+              },
+              instructorPreferences: {
+                type: Type.ARRAY,
+                items: {
+                  type: Type.OBJECT,
+                  properties: {
+                    courseKey: { type: Type.STRING },
+                    instructor: { type: Type.STRING },
+                  },
+                  required: ['courseKey', 'instructor'],
+                },
+                description: 'تحديد المحاضر المطلوب لكل مقرر عبر courseKey',
+              },
+              clearAllInstructorFilters: {
+                type: Type.BOOLEAN,
+                description: 'إلغاء حصر المحاضرين عن كل المقررات',
+              },
+              enableCourseKeys: {
+                type: Type.ARRAY,
+                items: { type: Type.STRING },
+                description: 'مفاتيح المقررات المطلوب إضافتها أو تفعيلها',
+              },
+              disableCourseKeys: {
+                type: Type.ARRAY,
+                items: { type: Type.STRING },
+                description: 'مفاتيح المقررات المطلوب تعطيلها',
+              },
+              autoFillTotalCourses: {
+                type: Type.INTEGER,
+                description: 'إجمالي المقررات المطلوب إكمالها تلقائياً من المخزن (0 إذا لا يلزم)',
               },
               explanation: {
                 type: Type.STRING,
