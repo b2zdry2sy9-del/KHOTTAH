@@ -4,8 +4,14 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-export default defineConfig(() => {
+export default defineConfig(({ command }) => {
+  const enableOwnerTools =
+    command === 'serve' || process.env.VITE_ENABLE_OWNER_TOOLS === 'true';
+
   return {
+    define: {
+      __ENABLE_OWNER_TOOLS__: JSON.stringify(enableOwnerTools),
+    },
     plugins: [
       react(),
       tailwindcss(),

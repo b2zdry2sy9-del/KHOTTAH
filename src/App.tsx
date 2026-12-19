@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
@@ -49,18 +49,37 @@ import {
   parseSeatInfo,
   resolveColorClasses,
 } from './utils/scheduleEngine';
-import {
-  AiAssistantBar,
-  type AiCourseContextItem,
-} from './components/AiAssistantBar';
+import type { AiCourseContextItem } from './components/AiAssistantBar';
 import { ConflictExplainerPanel } from './components/ConflictExplainerPanel';
-import { BannerImportModal } from './components/BannerImportModal';
 import { WeeklyTimetable } from './components/WeeklyTimetable';
 import { CourseSidebar } from './components/CourseSidebar';
 import { CourseCatalogModal } from './components/CourseCatalogModal';
 import { WelcomePage } from './components/WelcomePage';
-import { OwnerUnlockModal } from './components/OwnerUnlockModal';
 import { exportScheduleToPng } from './utils/exportScheduleImage';
+
+const LazyAiAssistantBar = __ENABLE_OWNER_TOOLS__
+  ? lazy(() =>
+      import('./components/AiAssistantBar').then((m) => ({
+        default: m.AiAssistantBar,
+      }))
+    )
+  : null;
+
+const LazyBannerImportModal = __ENABLE_OWNER_TOOLS__
+  ? lazy(() =>
+      import('./components/BannerImportModal').then((m) => ({
+        default: m.BannerImportModal,
+      }))
+    )
+  : null;
+
+const LazyOwnerUnlockModal = __ENABLE_OWNER_TOOLS__
+  ? lazy(() =>
+      import('./components/OwnerUnlockModal').then((m) => ({
+        default: m.OwnerUnlockModal,
+      }))
+    )
+  : null;
 
 const STORAGE_KEY = 'khutta_schedule_state_v10';
 
@@ -281,10 +300,11 @@ export default function App() {
   const [ownerToken, setOwnerToken] = useState<string | null>(null);
   const [isOwnerUnlockOpen, setIsOwnerUnlockOpen] = useState(false);
 
-  const isOwnerMode = Boolean(ownerToken);
+  const isOwnerMode = __ENABLE_OWNER_TOOLS__ && Boolean(ownerToken);
 
-  // Support ?owner=1 URL trigger and Ctrl/Cmd+Shift+K shortcut for Owner Mode
+  // Support ?owner=1 URL trigger and Ctrl/Cmd+Shift+K shortcut for Owner Mode (dev/full-stack only)
   useEffect(() => {
+    if (!__ENABLE_OWNER_TOOLS__) return;
     const params = new URLSearchParams(window.location.search);
     if (params.get('owner') === '1') {
       setIsOwnerUnlockOpen(true);
@@ -1250,13 +1270,19 @@ export default function App() {
           onStartFromBanner={handleWelcomeStartFromBanner}
           onStartWithDemo={handleWelcomeStartWithDemo}
           onEnterWorkspace={dismissWelcome}
-          onOpenOwnerUnlock={() => setIsOwnerUnlockOpen(true)}
+          onOpenOwnerUnlock={
+            __ENABLE_OWNER_TOOLS__ ? () => setIsOwnerUnlockOpen(true) : undefined
+          }
         />
-        <OwnerUnlockModal
-          isOpen={isOwnerUnlockOpen}
-          onClose={() => setIsOwnerUnlockOpen(false)}
-          onUnlocked={(token) => setOwnerToken(token)}
-        />
+        {__ENABLE_OWNER_TOOLS__ && isOwnerUnlockOpen && LazyOwnerUnlockModal && (
+          <Suspense fallback={null}>
+            <LazyOwnerUnlockModal
+              isOpen={isOwnerUnlockOpen}
+              onClose={() => setIsOwnerUnlockOpen(false)}
+              onUnlocked={(token) => setOwnerToken(token)}
+            />
+          </Suspense>
+        )}
       </>
     );
   }
@@ -1469,20 +1495,22 @@ export default function App() {
         {/* Schedule & AI Main Area (appears first on mobile) */}
         <div className="order-1 lg:order-2 flex-1 min-w-0 w-full space-y-4">
           {/* 1. AI Schedule Assistant Bar (Owner Mode Only) */}
-          {isOwnerMode && (
-            <AiAssistantBar
-              currentState={{
-                offDays,
-                minTime,
-                maxTime,
-                sortBy,
-                excludeClosed,
-                preventSameDayExams,
-              }}
-              coursesContext={aiCoursesContext}
-              ownerToken={ownerToken}
-              onApplyPreferences={handleApplyAiPreferences}
-            />
+          {__ENABLE_OWNER_TOOLS__ && isOwnerMode && LazyAiAssistantBar && (
+            <Suspense fallback={null}>
+              <LazyAiAssistantBar
+                currentState={{
+                  offDays,
+                  minTime,
+                  maxTime,
+                  sortBy,
+                  excludeClosed,
+                  preventSameDayExams,
+                }}
+                coursesContext={aiCoursesContext}
+                ownerToken={ownerToken}
+                onApplyPreferences={handleApplyAiPreferences}
+              />
+            </Suspense>
           )}
 
           {lastExcludedToast && (
@@ -2139,7 +2167,7 @@ export default function App() {
       <footer className="no-print border-t border-slate-200/80 dark:border-slate-800/80 bg-white/60 dark:bg-slate-900/40">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3 text-[11px] text-slate-400 dark:text-slate-500">
           <span>خُطّة · تُحفظ بيانات جدولك محلياً على جهازك</span>
-          {!isOwnerMode && (
+          {__ENABLE_OWNER_TOOLS__ && !isOwnerMode && (
             <button
               type="button"
               onClick={() => setIsOwnerUnlockOpen(true)}
@@ -2154,15 +2182,17 @@ export default function App() {
       </footer>
 
       {/* Banner Import Modal (Owner Mode Only) */}
-      {isOwnerMode && (
-        <BannerImportModal
-          isOpen={isBannerModalOpen}
-          onClose={() => setIsBannerModalOpen(false)}
-          onMergeSections={handleMergeScrapedSections}
-          onImportFullBackup={handleImportFullBackup}
-          onExportBackup={handleExportJson}
-          ownerToken={ownerToken}
-        />
+      {__ENABLE_OWNER_TOOLS__ && isOwnerMode && isBannerModalOpen && LazyBannerImportModal && (
+        <Suspense fallback={null}>
+          <LazyBannerImportModal
+            isOpen={isBannerModalOpen}
+            onClose={() => setIsBannerModalOpen(false)}
+            onMergeSections={handleMergeScrapedSections}
+            onImportFullBackup={handleImportFullBackup}
+            onExportBackup={handleExportJson}
+            ownerToken={ownerToken}
+          />
+        </Suspense>
       )}
 
       {/* Spacious Course Catalog Modal */}
@@ -2176,11 +2206,15 @@ export default function App() {
       />
 
       {/* Owner Passcode Modal */}
-      <OwnerUnlockModal
-        isOpen={isOwnerUnlockOpen}
-        onClose={() => setIsOwnerUnlockOpen(false)}
-        onUnlocked={(token) => setOwnerToken(token)}
-      />
+      {__ENABLE_OWNER_TOOLS__ && isOwnerUnlockOpen && LazyOwnerUnlockModal && (
+        <Suspense fallback={null}>
+          <LazyOwnerUnlockModal
+            isOpen={isOwnerUnlockOpen}
+            onClose={() => setIsOwnerUnlockOpen(false)}
+            onUnlocked={(token) => setOwnerToken(token)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

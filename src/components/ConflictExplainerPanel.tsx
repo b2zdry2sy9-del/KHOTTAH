@@ -5,7 +5,6 @@ import type {
   ConflictSuggestion,
   Course,
 } from '../types/schedule';
-import { parseJsonResponse } from '../utils/apiClient';
 
 interface ConflictExplainerPanelProps {
   courses: Course[];
@@ -86,11 +85,12 @@ export const ConflictExplainerPanel: React.FC<ConflictExplainerPanelProps> = ({
   }, [constraints, courses]);
 
   const handleAnalyze = async () => {
-    if (loading || !isOwnerMode || !ownerToken) return;
+    if (!__ENABLE_OWNER_TOOLS__ || loading || !isOwnerMode || !ownerToken) return;
     setLoading(true);
     setError(null);
 
     try {
+      const { parseJsonResponse } = await import('../utils/apiClient');
       const enabledCourses = courses
         .filter((c) => c.enabled)
         .map((c) => ({
@@ -149,7 +149,7 @@ export const ConflictExplainerPanel: React.FC<ConflictExplainerPanelProps> = ({
           </p>
         </div>
 
-        {isOwnerMode && (
+        {__ENABLE_OWNER_TOOLS__ && isOwnerMode && (
           <div className="pt-1">
             <button
               type="button"
