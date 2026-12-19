@@ -1,7 +1,6 @@
 import React from 'react';
 import {
   ArrowLeft,
-  CalendarRange,
   CheckCircle2,
   ImageDown,
   Lock,
@@ -14,6 +13,7 @@ import {
   UploadCloud,
   UserCheck,
 } from 'lucide-react';
+import { KhuttaLogo } from './KhuttaLogo';
 
 interface WelcomePageProps {
   courseBankCount: number;
@@ -51,9 +51,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             className="flex items-center gap-2.5 whitespace-nowrap shrink-0 cursor-pointer group"
           >
-            <span className="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center group-hover:bg-indigo-700 transition-colors">
-              <CalendarRange className="w-4 h-4" aria-hidden="true" />
-            </span>
+            <KhuttaLogo className="w-8 h-8 rounded-lg shadow-xs group-hover:scale-[1.03] transition-transform" />
             <span className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">
               خُطّة
             </span>
@@ -100,7 +98,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
             <button
               type="button"
               onClick={onEnterWorkspace}
-              className="h-9 px-4 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+              className="h-9 px-4 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors cursor-pointer"
             >
               <span>ابدأ بناء جدولك</span>
               <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
@@ -115,7 +113,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
           <div className="max-w-[1280px] mx-auto px-4 sm:px-8 py-12 sm:py-16 lg:py-20 grid lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
             {/* Right Column: Proposition & Primary Action */}
             <div className="lg:col-span-6 flex flex-col justify-center space-y-6 text-right">
-              <p className="text-xs sm:text-sm font-semibold text-indigo-600 dark:text-indigo-400">
+              <p className="text-xs sm:text-sm font-semibold text-teal-700 dark:text-teal-400">
                 مخطط الجداول الجامعية لنظام بانر
               </p>
 
@@ -136,7 +134,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
                 <button
                   type="button"
                   onClick={onStartFromBank}
-                  className="h-11 px-5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold inline-flex items-center gap-2 whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+                  className="h-11 px-5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold inline-flex items-center gap-2 whitespace-nowrap shrink-0 transition-colors cursor-pointer"
                 >
                   <Plus className="w-4 h-4" aria-hidden="true" />
                   <span>اختر مقرراتك من المخزن</span>
@@ -149,7 +147,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
                     className="h-11 px-4 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm font-semibold inline-flex items-center gap-2 whitespace-nowrap shrink-0 transition-colors cursor-pointer"
                   >
                     <UploadCloud
-                      className="w-4 h-4 text-indigo-600 dark:text-indigo-400"
+                      className="w-4 h-4 text-teal-700 dark:text-teal-400"
                       aria-hidden="true"
                     />
                     <span>استيراد من بانر</span>
@@ -159,7 +157,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
                 <button
                   type="button"
                   onClick={onStartWithDemo}
-                  className="h-11 px-3 rounded-lg text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+                  className="h-11 px-3 rounded-lg text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-teal-700 dark:hover:text-teal-400 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors cursor-pointer"
                 >
                   <Sparkles className="w-4 h-4" aria-hidden="true" />
                   <span>تجربة مثال جاهز</span>
@@ -310,7 +308,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
                 <div className="px-4 py-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 flex flex-wrap items-center justify-between gap-2 text-[11px]">
                   <div className="font-semibold text-slate-700 dark:text-slate-300 tabular-nums">
                     أرقام المرجع (CRN):{' '}
-                    <span className="font-mono font-bold text-indigo-600 dark:text-indigo-400">
+                    <span className="font-mono font-bold text-teal-700 dark:text-teal-400">
                       45123 · 45189 · 45210
                     </span>
                   </div>
@@ -343,7 +341,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
 
           <div className="grid md:grid-cols-3 gap-6 sm:gap-8 border-t border-slate-200 dark:border-slate-800 pt-8">
             <div className="space-y-2.5">
-              <div className="text-sm font-mono font-bold text-indigo-600 dark:text-indigo-400 tabular-nums">
+              <div className="text-sm font-mono font-bold text-teal-700 dark:text-teal-400 tabular-nums">
                 01.
               </div>
               <h3 className="text-base font-bold text-slate-900 dark:text-white">
@@ -359,7 +357,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
             </div>
 
             <div className="space-y-2.5">
-              <div className="text-sm font-mono font-bold text-indigo-600 dark:text-indigo-400 tabular-nums">
+              <div className="text-sm font-mono font-bold text-teal-700 dark:text-teal-400 tabular-nums">
                 02.
               </div>
               <h3 className="text-base font-bold text-slate-900 dark:text-white">
@@ -373,7 +371,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
             </div>
 
             <div className="space-y-2.5">
-              <div className="text-sm font-mono font-bold text-indigo-600 dark:text-indigo-400 tabular-nums">
+              <div className="text-sm font-mono font-bold text-teal-700 dark:text-teal-400 tabular-nums">
                 03.
               </div>
               <h3 className="text-base font-bold text-slate-900 dark:text-white">
@@ -411,7 +409,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
               <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/60 p-5 sm:p-6 space-y-2">
                 <div className="flex items-center gap-2.5 text-slate-900 dark:text-white">
                   <ShieldCheck
-                    className="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0"
+                    className="w-5 h-5 text-teal-700 dark:text-teal-400 shrink-0"
                     aria-hidden="true"
                   />
                   <h3 className="text-base font-bold">
@@ -428,7 +426,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
               <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/60 p-5 sm:p-6 space-y-2">
                 <div className="flex items-center gap-2.5 text-slate-900 dark:text-white">
                   <RefreshCw
-                    className="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0"
+                    className="w-5 h-5 text-teal-700 dark:text-teal-400 shrink-0"
                     aria-hidden="true"
                   />
                   <h3 className="text-base font-bold">
@@ -446,12 +444,12 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
                 <div className="flex items-center gap-2.5 text-slate-900 dark:text-white">
                   {isOwnerMode ? (
                     <Sparkles
-                      className="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0"
+                      className="w-5 h-5 text-teal-700 dark:text-teal-400 shrink-0"
                       aria-hidden="true"
                     />
                   ) : (
                     <UserCheck
-                      className="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0"
+                      className="w-5 h-5 text-teal-700 dark:text-teal-400 shrink-0"
                       aria-hidden="true"
                     />
                   )}
@@ -471,7 +469,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
               <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/60 p-5 sm:p-6 space-y-2">
                 <div className="flex items-center gap-2.5 text-slate-900 dark:text-white">
                   <ImageDown
-                    className="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0"
+                    className="w-5 h-5 text-teal-700 dark:text-teal-400 shrink-0"
                     aria-hidden="true"
                   />
                   <h3 className="text-base font-bold">
@@ -495,7 +493,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
         >
           <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2 max-w-xl">
-              <div className="flex items-center gap-2 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+              <div className="flex items-center gap-2 text-xs font-semibold text-teal-700 dark:text-teal-400">
                 <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>جاهز للبدء فوراً بدون تسجيل دخول</span>
               </div>
@@ -512,7 +510,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
               <button
                 type="button"
                 onClick={onStartFromBank}
-                className="h-11 px-5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold inline-flex items-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
+                className="h-11 px-5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold inline-flex items-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
               >
                 <Plus className="w-4 h-4" aria-hidden="true" />
                 <span>اختيار من المخزن ({courseBankCount})</span>
@@ -523,7 +521,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
                   onClick={onStartFromBanner}
                   className="h-11 px-4 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm font-semibold inline-flex items-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
                 >
-                  <UploadCloud className="w-4 h-4 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
+                  <UploadCloud className="w-4 h-4 text-teal-700 dark:text-teal-400" aria-hidden="true" />
                   <span>استيراد من بانر</span>
                 </button>
               )}
@@ -553,7 +551,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
             <button
               type="button"
               onClick={onEnterWorkspace}
-              className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline whitespace-nowrap cursor-pointer"
+              className="font-semibold text-teal-700 dark:text-teal-400 hover:underline whitespace-nowrap cursor-pointer"
             >
               الانتقال إلى مخطط الجداول
             </button>

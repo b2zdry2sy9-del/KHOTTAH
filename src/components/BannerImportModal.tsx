@@ -250,7 +250,7 @@ export const BannerImportModal: React.FC<BannerImportModalProps> = ({
               }}
               className={`px-3.5 py-2 rounded-md text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer ${
                 activeTab === 'vision'
-                  ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs'
+                  ? 'bg-white dark:bg-slate-900 text-teal-700 dark:text-teal-400 shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
             >
@@ -265,7 +265,7 @@ export const BannerImportModal: React.FC<BannerImportModalProps> = ({
               }}
               className={`px-3.5 py-2 rounded-md text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer ${
                 activeTab === 'json'
-                  ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs'
+                  ? 'bg-white dark:bg-slate-900 text-teal-700 dark:text-teal-400 shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
             >
@@ -292,7 +292,7 @@ export const BannerImportModal: React.FC<BannerImportModalProps> = ({
                   const dropped = e.dataTransfer.files?.[0] ?? null;
                   handleFileChange(dropped);
                 }}
-                className="rounded-xl border border-dashed border-slate-300 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-400 bg-slate-50 dark:bg-slate-950 p-6 text-center cursor-pointer transition-colors"
+                className="rounded-xl border border-dashed border-slate-300 dark:border-slate-700 hover:border-teal-600 dark:hover:border-teal-400 bg-slate-50 dark:bg-slate-950 p-6 text-center cursor-pointer transition-colors"
               >
                 <input
                   ref={fileInputRef}
@@ -310,7 +310,7 @@ export const BannerImportModal: React.FC<BannerImportModalProps> = ({
                         className="max-h-48 mx-auto rounded-lg border border-slate-200 dark:border-slate-800 object-contain"
                       />
                     ) : (
-                      <div className="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mx-auto">
+                      <div className="w-12 h-12 rounded-xl bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-400 flex items-center justify-center mx-auto">
                         <FileText className="w-6 h-6" />
                       </div>
                     )}
@@ -347,7 +347,7 @@ export const BannerImportModal: React.FC<BannerImportModalProps> = ({
                   type="checkbox"
                   checked={addToSchedule}
                   onChange={(e) => setAddToSchedule(e.target.checked)}
-                  className="mt-0.5 w-4 h-4 accent-indigo-600 rounded shrink-0 cursor-pointer"
+                  className="mt-0.5 w-4 h-4 accent-teal-700 rounded shrink-0 cursor-pointer"
                 />
                 <div className="space-y-0.5">
                   <div className="text-xs font-semibold text-slate-900 dark:text-slate-100">
@@ -365,7 +365,7 @@ export const BannerImportModal: React.FC<BannerImportModalProps> = ({
                 type="button"
                 disabled={!selectedFile || loading}
                 onClick={() => void handleExtractFromVision()}
-                className="w-full h-11 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 dark:disabled:bg-slate-800 disabled:text-slate-500 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:cursor-not-allowed"
+                className="w-full h-11 rounded-lg bg-teal-700 hover:bg-teal-800 disabled:bg-slate-300 dark:disabled:bg-slate-800 disabled:text-slate-500 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:cursor-not-allowed"
               >
                 {loading ? (
                   <>
@@ -428,14 +428,14 @@ export const BannerImportModal: React.FC<BannerImportModalProps> = ({
                 value={jsonText}
                 onChange={(e) => setJsonText(e.target.value)}
                 placeholder='[{"crn": "23322", "course": "1358", "title": "فقه الأسرة 1", "meetings": [{"type": "CLASS", "day": "M", "startMin": 560, "endMin": 610}]}]'
-                className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-3 font-mono text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500"
+                className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-3 font-mono text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-600"
               />
               <label className="flex items-start gap-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 p-3 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={addToSchedule}
                   onChange={(e) => setAddToSchedule(e.target.checked)}
-                  className="mt-0.5 w-4 h-4 accent-indigo-600 rounded shrink-0 cursor-pointer"
+                  className="mt-0.5 w-4 h-4 accent-teal-700 rounded shrink-0 cursor-pointer"
                 />
                 <div className="space-y-0.5">
                   <div className="text-xs font-semibold text-slate-900 dark:text-slate-100">
@@ -451,7 +451,7 @@ export const BannerImportModal: React.FC<BannerImportModalProps> = ({
                 <button
                   type="button"
                   onClick={handleImportJson}
-                  className="flex-1 h-11 px-4 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer"
+                  className="flex-1 h-11 px-4 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer"
                 >
                   استيراد ودمج البيانات
                 </button>

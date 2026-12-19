@@ -126,7 +126,7 @@ export const AiAssistantBar: React.FC<AiAssistantBarProps> = ({
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
           <div className="relative flex-1">
             <Sparkles
-              className="w-4 h-4 text-indigo-600 dark:text-indigo-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              className="w-4 h-4 text-teal-700 dark:text-teal-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
               aria-hidden="true"
             />
             <input
@@ -135,13 +135,13 @@ export const AiAssistantBar: React.FC<AiAssistantBarProps> = ({
               onChange={(e) => setPrompt(e.target.value)}
               disabled={loading}
               placeholder="اكتب رغبتك (مثلاً: أبي د. محمد النفيسة في فقه الأسرة 1 والخميس أوف وركب الباقي عليه)..."
-              className="w-full h-10 sm:h-11 pr-10 pl-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition-colors"
+              className="w-full h-10 sm:h-11 pr-10 pl-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-600 transition-colors"
             />
           </div>
           <button
             type="submit"
             disabled={loading || !prompt.trim()}
-            className="h-10 sm:h-11 px-4 sm:px-5 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 dark:disabled:bg-slate-800 disabled:text-slate-500 text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 transition-colors cursor-pointer disabled:cursor-not-allowed"
+            className="h-10 sm:h-11 px-4 sm:px-5 rounded-lg bg-teal-700 hover:bg-teal-800 disabled:bg-slate-300 dark:disabled:bg-slate-800 disabled:text-slate-500 text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 transition-colors cursor-pointer disabled:cursor-not-allowed"
           >
             {loading ? (
               <>

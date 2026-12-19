@@ -152,7 +152,7 @@ export const CourseCatalogModal: React.FC<CourseCatalogModalProps> = ({
         {/* Header */}
         <div className="px-4 sm:px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-3 min-w-0">
-            <span className="w-9 h-9 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+            <span className="w-9 h-9 rounded-lg bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800/60 text-teal-700 dark:text-teal-400 flex items-center justify-center shrink-0">
               <BookOpen className="w-4.5 h-4.5" />
             </span>
             <div className="min-w-0">
@@ -172,7 +172,7 @@ export const CourseCatalogModal: React.FC<CourseCatalogModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="h-9 px-3.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold whitespace-nowrap cursor-pointer"
+              className="h-9 px-3.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold whitespace-nowrap cursor-pointer"
             >
               تم ({addedKeySet.size} مضاف)
             </button>
@@ -241,8 +241,8 @@ export const CourseCatalogModal: React.FC<CourseCatalogModalProps> = ({
                       }
                       className={`h-9 px-3.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                         isAdded
-                          ? 'border border-indigo-300 dark:border-indigo-700 bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 hover:bg-rose-50 dark:hover:bg-rose-950/40 hover:text-rose-700 dark:hover:text-rose-300 hover:border-rose-300 dark:hover:border-rose-700'
-                          : 'bg-indigo-600 hover:bg-indigo-700 text-white'
+                          ? 'border border-teal-300 dark:border-teal-700 bg-white dark:bg-slate-900 text-teal-700 dark:text-teal-300 hover:bg-rose-50 dark:hover:bg-rose-950/40 hover:text-rose-700 dark:hover:text-rose-300 hover:border-rose-300 dark:hover:border-rose-700'
+                          : 'bg-teal-700 hover:bg-teal-800 text-white'
                       }`}
                     >
                       {isAdded ? (
@@ -283,7 +283,7 @@ export const CourseCatalogModal: React.FC<CourseCatalogModalProps> = ({
                             setSelectedInstructor(e.target.value)
                           }
                           aria-label="تصفية حسب المحاضر"
-                          className="h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+                          className="h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500/30"
                         >
                           <option value="">
                             جميع المحاضرين ({instructors.length})
@@ -304,7 +304,7 @@ export const CourseCatalogModal: React.FC<CourseCatalogModalProps> = ({
                             onChange={(e) =>
                               setSelectedOnlyOpen(e.target.checked)
                             }
-                            className="w-4 h-4 accent-indigo-600 rounded cursor-pointer"
+                            className="w-4 h-4 accent-teal-700 rounded cursor-pointer"
                           />
                           <span>المفتوحة فقط</span>
                         </label>
@@ -362,7 +362,7 @@ export const CourseCatalogModal: React.FC<CourseCatalogModalProps> = ({
 
                             {sec.instructor?.trim() && (
                               <div className="flex items-center gap-1.5 text-[13px] font-bold text-slate-900 dark:text-slate-100">
-                                <User className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                                <User className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400 shrink-0" />
                                 <span>{sec.instructor.trim()}</span>
                               </div>
                             )}
@@ -408,7 +408,7 @@ export const CourseCatalogModal: React.FC<CourseCatalogModalProps> = ({
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="ابحث باسم المقرر، الرمز، اسم المحاضر، أو الرقم المرجعي (CRN)..."
-                    className="w-full h-10 pr-10 pl-9 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500"
+                    className="w-full h-10 pr-10 pl-9 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-600"
                   />
                   {search && (
                     <button
@@ -427,7 +427,7 @@ export const CourseCatalogModal: React.FC<CourseCatalogModalProps> = ({
                     type="checkbox"
                     checked={onlyOpenSeats}
                     onChange={(e) => setOnlyOpenSeats(e.target.checked)}
-                    className="w-4 h-4 accent-indigo-600 rounded cursor-pointer"
+                    className="w-4 h-4 accent-teal-700 rounded cursor-pointer"
                   />
                   <span>ذات شعب مفتوحة فقط</span>
                 </label>
@@ -502,7 +502,7 @@ export const CourseCatalogModal: React.FC<CourseCatalogModalProps> = ({
                         key={cKey}
                         className={`rounded-xl border transition-colors flex flex-col justify-between ${
                           isAdded
-                            ? 'border-indigo-300 dark:border-indigo-700/80 bg-indigo-50/35 dark:bg-indigo-950/25'
+                            ? 'border-teal-300 dark:border-teal-700/80 bg-teal-50/35 dark:bg-teal-950/25'
                             : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950/40 hover:border-slate-300 dark:hover:border-slate-700'
                         }`}
                       >
@@ -547,7 +547,7 @@ export const CourseCatalogModal: React.FC<CourseCatalogModalProps> = ({
 
                             {instructors.length > 0 && (
                               <div className="flex items-start gap-1.5 text-xs text-slate-700 dark:text-slate-300 pt-0.5">
-                                <User className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" />
+                                <User className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400 shrink-0 mt-0.5" />
                                 <span className="line-clamp-1 font-medium">
                                   {instructors.slice(0, 3).join(' · ')}
                                   {instructors.length > 3
@@ -567,8 +567,8 @@ export const CourseCatalogModal: React.FC<CourseCatalogModalProps> = ({
                             }
                             className={`h-9 px-3 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                               isAdded
-                                ? 'border border-indigo-300 dark:border-indigo-700 bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 hover:bg-rose-50 dark:hover:bg-rose-950/40 hover:text-rose-700 dark:hover:text-rose-300 hover:border-rose-300 dark:hover:border-rose-700'
-                                : 'bg-indigo-600 hover:bg-indigo-700 text-white'
+                                ? 'border border-teal-300 dark:border-teal-700 bg-white dark:bg-slate-900 text-teal-700 dark:text-teal-300 hover:bg-rose-50 dark:hover:bg-rose-950/40 hover:text-rose-700 dark:hover:text-rose-300 hover:border-rose-300 dark:hover:border-rose-700'
+                                : 'bg-teal-700 hover:bg-teal-800 text-white'
                             }`}
                           >
                             {isAdded ? (
@@ -593,7 +593,7 @@ export const CourseCatalogModal: React.FC<CourseCatalogModalProps> = ({
                               setSelectedInstructor('');
                               setSelectedOnlyOpen(false);
                             }}
-                            className="text-indigo-600 dark:text-indigo-400 hover:underline font-semibold inline-flex items-center gap-1 cursor-pointer"
+                            className="text-teal-700 dark:text-teal-400 hover:underline font-semibold inline-flex items-center gap-1 cursor-pointer"
                           >
                             <span>
                               عرض الشعب ({course.sections.length})

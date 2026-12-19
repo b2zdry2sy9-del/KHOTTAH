@@ -178,7 +178,7 @@ export const ConflictExplainerPanel: React.FC<ConflictExplainerPanelProps> = ({
               type="button"
               onClick={() => void handleAnalyze()}
               disabled={loading}
-              className="h-11 px-5 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 dark:disabled:bg-slate-800 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              className="h-11 px-5 rounded-lg bg-teal-700 hover:bg-teal-800 disabled:bg-slate-300 dark:disabled:bg-slate-800 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
               {loading ? (
                 <>
@@ -238,8 +238,8 @@ export const ConflictExplainerPanel: React.FC<ConflictExplainerPanelProps> = ({
 
       {analysis && (
         <div className="mt-6 pt-6 border-t border-slate-200 dark:border-slate-800 space-y-5 text-right">
-          <div className="rounded-lg border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50/60 dark:bg-indigo-950/30 p-4">
-            <p className="text-sm font-semibold text-indigo-950 dark:text-indigo-200 leading-relaxed">
+          <div className="rounded-lg border border-teal-200 dark:border-teal-900/60 bg-teal-50/60 dark:bg-teal-950/30 p-4">
+            <p className="text-sm font-semibold text-teal-950 dark:text-teal-200 leading-relaxed">
               {analysis.summary}
             </p>
           </div>

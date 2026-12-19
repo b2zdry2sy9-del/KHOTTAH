@@ -342,7 +342,7 @@ export const WeeklyTimetable: React.FC<WeeklyTimetableProps> = ({
                   {selectedItem.courseTitle}
                 </h3>
                 {isSelectedPinned && (
-                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-teal-700 dark:text-teal-400">
                     <Pin className="w-3.5 h-3.5" />
                     <span>مثبتة</span>
                   </span>
@@ -396,7 +396,7 @@ export const WeeklyTimetable: React.FC<WeeklyTimetableProps> = ({
               </div>
 
               <div className="inline-flex items-center gap-1.5 text-sm font-bold text-slate-900 dark:text-slate-100">
-                <User className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                <User className="w-4 h-4 text-teal-700 dark:text-teal-400 shrink-0" />
                 <span>
                   {selectedItem.section.instructor?.trim() ||
                     'المحاضر غير محدد'}
@@ -426,7 +426,7 @@ export const WeeklyTimetable: React.FC<WeeklyTimetableProps> = ({
                     {selectedItem.section.finals[0] ? (
                       <>
                         الاختبار النهائي:{' '}
-                        <span className="font-semibold text-indigo-700 dark:text-indigo-300">
+                        <span className="font-semibold text-teal-700 dark:text-teal-300">
                           {dayLabel(selectedItem.section.finals[0].day)}
                           {selectedItem.section.finals[0].date
                             ? ` · ${formatReadableDate(
@@ -446,7 +446,7 @@ export const WeeklyTimetable: React.FC<WeeklyTimetableProps> = ({
                 <button
                   type="button"
                   onClick={() => void handleCopyCrn(selectedItem.section.crn)}
-                  className="h-9 px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-indigo-400 dark:hover:border-indigo-500 text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+                  className="h-9 px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-teal-500 dark:hover:border-teal-500 text-xs font-mono font-bold text-teal-700 dark:text-teal-400 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   {copiedCrn === selectedItem.section.crn ? (
                     <>
@@ -485,9 +485,9 @@ export const WeeklyTimetable: React.FC<WeeklyTimetableProps> = ({
                           type="button"
                           onClick={() => void handleCopyCrn(altCrn)}
                           title={`نسخ الرقم المرجعي البديل ${altCrn}`}
-                          className="min-h-8 px-2.5 py-1 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-indigo-400 dark:hover:border-indigo-500 text-xs font-mono tabular-nums inline-flex items-center gap-1.5 cursor-pointer"
+                          className="min-h-8 px-2.5 py-1 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-teal-500 dark:hover:border-teal-500 text-xs font-mono tabular-nums inline-flex items-center gap-1.5 cursor-pointer"
                         >
-                          <span className="font-bold text-indigo-600 dark:text-indigo-400">
+                          <span className="font-bold text-teal-700 dark:text-teal-400">
                             {altCrn}
                           </span>
                           {sec?.instructor?.trim() && (
@@ -537,7 +537,7 @@ export const WeeklyTimetable: React.FC<WeeklyTimetableProps> = ({
                   }
                   className={`h-9 px-3 rounded-lg border text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer ${
                     isSelectedPinned
-                      ? 'border-indigo-300 dark:border-indigo-700 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100/80 dark:hover:bg-indigo-900/50'
+                      ? 'border-teal-300 dark:border-teal-700 bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 hover:bg-teal-100/80 dark:hover:bg-teal-900/50'
                       : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200'
                   }`}
                 >
@@ -548,7 +548,7 @@ export const WeeklyTimetable: React.FC<WeeklyTimetableProps> = ({
                     </>
                   ) : (
                     <>
-                      <Pin className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+                      <Pin className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" />
                       <span>تثبيت الشعبة في كل الجداول</span>
                     </>
                   )}
@@ -590,11 +590,11 @@ export const WeeklyTimetable: React.FC<WeeklyTimetableProps> = ({
                   }
                   className={`h-9 px-3 rounded-lg border text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer ${
                     isSelectedInstructorLocked
-                      ? 'border-indigo-300 dark:border-indigo-700 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100/80 dark:hover:bg-indigo-900/50'
+                      ? 'border-teal-300 dark:border-teal-700 bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 hover:bg-teal-100/80 dark:hover:bg-teal-900/50'
                       : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200'
                   }`}
                 >
-                  <UserCheck className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+                  <UserCheck className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" />
                   <span>
                     {isSelectedInstructorLocked
                       ? 'إلغاء حصر المحاضر'
@@ -628,7 +628,7 @@ export const WeeklyTimetable: React.FC<WeeklyTimetableProps> = ({
               <div className="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5 font-bold text-slate-900 dark:text-slate-100">
-                    <ArrowLeftRight className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+                    <ArrowLeftRight className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" />
                     <span>
                       الشعب البديلة المتوافقة مع هذا الجدول (
                       {compatibleAlternatives.length})
@@ -641,7 +641,7 @@ export const WeeklyTimetable: React.FC<WeeklyTimetableProps> = ({
                         setViewMode('week');
                         setInspectorMode('preview');
                       }}
-                      className="h-8 px-2.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800/80 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 text-[11.5px] font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                      className="h-8 px-2.5 rounded-lg bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800/80 hover:bg-teal-100 dark:hover:bg-teal-900/60 text-teal-700 dark:text-teal-300 text-[11.5px] font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
                     >
                       <Eye className="w-3.5 h-3.5" />
                       <span>معاينة الأوقات على الجدول</span>
@@ -672,11 +672,11 @@ export const WeeklyTimetable: React.FC<WeeklyTimetableProps> = ({
                               alt.crn
                             )
                           }
-                          className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/60 hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/30 p-3 text-right space-y-1.5 transition-colors cursor-pointer"
+                          className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/60 hover:border-teal-500 dark:hover:border-teal-500 hover:bg-teal-50/40 dark:hover:bg-teal-950/30 p-3 text-right space-y-1.5 transition-colors cursor-pointer"
                         >
                           <div className="flex items-center justify-between gap-2">
                             <div className="flex items-center gap-1.5 tabular-nums">
-                              <span className="font-mono font-bold text-indigo-600 dark:text-indigo-400">
+                              <span className="font-mono font-bold text-teal-700 dark:text-teal-400">
                                 {alt.crn}
                               </span>
                               {alt.isClosed ? (
@@ -695,13 +695,13 @@ export const WeeklyTimetable: React.FC<WeeklyTimetableProps> = ({
                                 </span>
                               ) : null}
                             </div>
-                            <span className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">
+                            <span className="text-[11px] font-semibold text-teal-700 dark:text-teal-400">
                               تبديل
                             </span>
                           </div>
 
                           <div className="flex items-center gap-1.5 text-[13px] font-bold text-slate-900 dark:text-slate-100 leading-snug">
-                            <User className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                            <User className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400 shrink-0" />
                             <span className="truncate">
                               {alt.instructor?.trim() || 'المحاضر غير محدد'}
                             </span>
@@ -801,15 +801,15 @@ export const WeeklyTimetable: React.FC<WeeklyTimetableProps> = ({
       {viewMode === 'week' ? (
         <div>
           {inspectorMode === 'preview' && selectedItem && (
-            <div className="no-print px-3 sm:px-4 py-2.5 border-b border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/75 dark:bg-indigo-950/45 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="no-print px-3 sm:px-4 py-2.5 border-b border-teal-200 dark:border-teal-800/70 bg-teal-50/75 dark:bg-teal-950/45 flex flex-wrap items-center justify-between gap-2 text-xs">
               <div className="flex items-center gap-2 min-w-0">
-                <Eye className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
-                <span className="font-bold text-indigo-950 dark:text-indigo-100 truncate">
+                <Eye className="w-4 h-4 text-teal-700 dark:text-teal-400 shrink-0" />
+                <span className="font-bold text-teal-950 dark:text-teal-100 truncate">
                   معاينة الأوقات المتاحة لمقرر {selectedItem.courseTitle} (
                   {compatibleAlternatives.length}{' '}
                   {compatibleAlternatives.length === 1 ? 'بديل' : 'بدائل'})
                 </span>
-                <span className="hidden sm:inline text-indigo-700/85 dark:text-indigo-300/85">
+                <span className="hidden sm:inline text-teal-700/85 dark:text-teal-300/85">
                   · اضغط على أي مربع متقطع للتبديل الفوري
                 </span>
               </div>
@@ -817,7 +817,7 @@ export const WeeklyTimetable: React.FC<WeeklyTimetableProps> = ({
                 <button
                   type="button"
                   onClick={() => setInspectorMode('modal')}
-                  className="h-7 px-2.5 rounded-md border border-indigo-200 dark:border-indigo-700 bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 font-semibold hover:bg-indigo-50 dark:hover:bg-slate-800 cursor-pointer"
+                  className="h-7 px-2.5 rounded-md border border-teal-200 dark:border-teal-700 bg-white dark:bg-slate-900 text-teal-700 dark:text-teal-300 font-semibold hover:bg-teal-50 dark:hover:bg-slate-800 cursor-pointer"
                 >
                   عودة للتفاصيل
                 </button>
@@ -825,7 +825,7 @@ export const WeeklyTimetable: React.FC<WeeklyTimetableProps> = ({
                   type="button"
                   onClick={() => setSelectedCourseKey(null)}
                   aria-label="إنهاء المعاينة"
-                  className="p-1 rounded-md text-indigo-600 dark:text-indigo-300 hover:bg-indigo-100/70 dark:hover:bg-indigo-900/50 cursor-pointer"
+                  className="p-1 rounded-md text-teal-700 dark:text-teal-300 hover:bg-teal-100/70 dark:hover:bg-teal-900/50 cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -1004,7 +1004,7 @@ export const WeeklyTimetable: React.FC<WeeklyTimetableProps> = ({
                             top: `${topPx + 1}px`,
                             height: `${heightPx - 2}px`,
                           }}
-                          className="absolute inset-x-0.5 sm:inset-x-1 z-20 rounded-md sm:rounded-lg border-2 border-dashed border-indigo-500 dark:border-indigo-400 bg-indigo-50/90 dark:bg-indigo-950/80 hover:bg-indigo-100 dark:hover:bg-indigo-900/80 text-indigo-950 dark:text-indigo-100 px-1 py-1 sm:px-2 sm:py-1.5 text-right overflow-hidden flex flex-col justify-between transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                          className="absolute inset-x-0.5 sm:inset-x-1 z-20 rounded-md sm:rounded-lg border-2 border-dashed border-teal-600 dark:border-teal-400 bg-teal-50/90 dark:bg-teal-950/80 hover:bg-teal-100 dark:hover:bg-teal-900/80 text-teal-950 dark:text-teal-100 px-1 py-1 sm:px-2 sm:py-1.5 text-right overflow-hidden flex flex-col justify-between transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
                         >
                           <div className="flex items-start justify-between gap-1 min-w-0">
                             <span className="text-[10px] sm:text-[11px] font-bold truncate">
@@ -1016,7 +1016,7 @@ export const WeeklyTimetable: React.FC<WeeklyTimetableProps> = ({
                             </span>
                           </div>
                           {primaryAlt.instructor?.trim() && (
-                            <div className="hidden sm:block text-[11px] font-semibold text-indigo-900 dark:text-indigo-200 truncate">
+                            <div className="hidden sm:block text-[11px] font-semibold text-teal-900 dark:text-teal-200 truncate">
                               {primaryAlt.instructor.trim()}
                             </div>
                           )}
@@ -1086,9 +1086,9 @@ export const WeeklyTimetable: React.FC<WeeklyTimetableProps> = ({
                             colors.bg
                           } ${colors.border} ${
                             colors.text
-                          } px-1 py-1 sm:px-2 sm:py-1.5 text-right overflow-hidden flex flex-col justify-between transition-all hover:scale-[1.01] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
+                          } px-1 py-1 sm:px-2 sm:py-1.5 text-right overflow-hidden flex flex-col justify-between transition-all hover:scale-[1.01] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${
                             isSelected
-                              ? 'ring-2 ring-indigo-600 dark:ring-indigo-400 z-10'
+                              ? 'ring-2 ring-teal-700 dark:ring-teal-400 z-10'
                               : ''
                           } ${dimmedByPreview ? 'opacity-50' : ''}`}
                         >
@@ -1220,7 +1220,7 @@ export const WeeklyTimetable: React.FC<WeeklyTimetableProps> = ({
                                   {courseByKey.get(itemKey)?.pinnedCrn ===
                                     item.section.crn && (
                                     <Pin
-                                      className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0"
+                                      className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400 shrink-0"
                                       aria-label="شعبة مثبتة"
                                     />
                                   )}
@@ -1230,7 +1230,7 @@ export const WeeklyTimetable: React.FC<WeeklyTimetableProps> = ({
                                 </div>
                                 {item.section.instructor?.trim() && (
                                   <div className="flex items-center gap-1.5 text-xs sm:text-[13px] font-bold text-slate-800 dark:text-slate-100">
-                                    <User className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                                    <User className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400 shrink-0" />
                                     <span className="truncate">
                                       {item.section.instructor.trim()}
                                     </span>
@@ -1292,7 +1292,7 @@ export const WeeklyTimetable: React.FC<WeeklyTimetableProps> = ({
                                 onClick={() =>
                                   void handleCopyCrn(item.section.crn)
                                 }
-                                className="h-8 px-2 rounded-md border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 font-mono tabular-nums font-semibold text-indigo-600 dark:text-indigo-400 inline-flex items-center gap-1 cursor-pointer"
+                                className="h-8 px-2 rounded-md border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 font-mono tabular-nums font-semibold text-teal-700 dark:text-teal-400 inline-flex items-center gap-1 cursor-pointer"
                               >
                                 <span>{item.section.crn}</span>
                                 {item.altCrns && item.altCrns.length > 0 && (
@@ -1361,7 +1361,7 @@ export const WeeklyTimetable: React.FC<WeeklyTimetableProps> = ({
                       onBulkAssignFinalsWeek(finalsWeekStart);
                     }
                   }}
-                  className="h-8 px-2.5 rounded-md bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 dark:disabled:bg-slate-800 disabled:text-slate-500 text-white text-xs font-semibold inline-flex items-center gap-1 whitespace-nowrap transition-colors cursor-pointer disabled:cursor-not-allowed"
+                  className="h-8 px-2.5 rounded-md bg-teal-700 hover:bg-teal-800 disabled:bg-slate-300 dark:disabled:bg-slate-800 disabled:text-slate-500 text-white text-xs font-semibold inline-flex items-center gap-1 whitespace-nowrap transition-colors cursor-pointer disabled:cursor-not-allowed"
                 >
                   <CalendarPlus className="w-3.5 h-3.5" />
                   <span>تعبئة</span>
@@ -1405,7 +1405,7 @@ export const WeeklyTimetable: React.FC<WeeklyTimetableProps> = ({
                   {nextExamEntry && (
                     <span className="text-slate-600 dark:text-slate-300">
                       · الأقرب:{' '}
-                      <strong className="text-indigo-700 dark:text-indigo-300">
+                      <strong className="text-teal-700 dark:text-teal-300">
                         {nextExamEntry.item.courseTitle}
                       </strong>{' '}
                       ({formatDaysRemaining(nextExamEntry.days)})
@@ -1449,7 +1449,7 @@ export const WeeklyTimetable: React.FC<WeeklyTimetableProps> = ({
                     isRepeatedDay
                       ? 'ring-2 ring-amber-500/80 dark:ring-amber-400/80'
                       : isNextUpcoming
-                      ? 'ring-2 ring-indigo-500/70 dark:ring-indigo-400/70'
+                      ? 'ring-2 ring-teal-600/70 dark:ring-teal-400/70'
                       : ''
                   }`}
                 >
@@ -1481,7 +1481,7 @@ export const WeeklyTimetable: React.FC<WeeklyTimetableProps> = ({
                           </span>
                         )}
                         {isNextUpcoming && (
-                          <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-indigo-600 text-white text-[10px] font-bold">
+                          <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-teal-700 text-white text-[10px] font-bold">
                             الأقرب
                           </span>
                         )}

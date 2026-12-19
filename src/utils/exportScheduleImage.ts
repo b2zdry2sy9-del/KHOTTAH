@@ -440,27 +440,50 @@ export async function exportScheduleToPng(
   let cursorY = PADDING;
 
   // 2. Top Header
-  // Brand icon square (top right)
+  // Brand icon square (top right) matching KhuttaLogo & favicon
   const brandBoxSize = 52;
   const brandBoxX = RIGHT_EDGE - brandBoxSize;
   const brandBoxY = cursorY + 8;
-  ctx.fillStyle = '#4F46E5';
-  drawRoundedRect(ctx, brandBoxX, brandBoxY, brandBoxSize, brandBoxSize, 12);
+  ctx.save();
+  ctx.translate(brandBoxX, brandBoxY);
+  ctx.scale(brandBoxSize / 64, brandBoxSize / 64);
+
+  const brandGrad = ctx.createLinearGradient(6, 4, 58, 60);
+  brandGrad.addColorStop(0, '#0D9488');
+  brandGrad.addColorStop(1, '#0F766E');
+  ctx.fillStyle = brandGrad;
+  drawRoundedRect(ctx, 2, 2, 60, 60, 16);
   ctx.fill();
 
-  // Minimal calendar vector inside brand square
-  ctx.strokeStyle = '#FFFFFF';
-  ctx.lineWidth = 2.4;
-  drawRoundedRect(ctx, brandBoxX + 13, brandBoxY + 15, 26, 23, 4);
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.94)';
+  ctx.lineWidth = 3.2;
+  ctx.lineCap = 'round';
+  drawRoundedRect(ctx, 13, 14, 38, 36, 7);
   ctx.stroke();
   ctx.beginPath();
-  ctx.moveTo(brandBoxX + 13, brandBoxY + 23);
-  ctx.lineTo(brandBoxX + 39, brandBoxY + 23);
-  ctx.moveTo(brandBoxX + 20, brandBoxY + 11);
-  ctx.lineTo(brandBoxX + 20, brandBoxY + 17);
-  ctx.moveTo(brandBoxX + 32, brandBoxY + 11);
-  ctx.lineTo(brandBoxX + 32, brandBoxY + 17);
+  ctx.moveTo(13, 24);
+  ctx.lineTo(51, 24);
+  ctx.moveTo(23, 10);
+  ctx.lineTo(23, 17);
+  ctx.moveTo(41, 10);
+  ctx.lineTo(41, 17);
   ctx.stroke();
+
+  // Conflict-free slot blocks inside emblem (white + warm gold)
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+  drawRoundedRect(ctx, 19, 30, 10, 6, 2);
+  ctx.fill();
+
+  ctx.fillStyle = '#FBBF24';
+  drawRoundedRect(ctx, 34, 30, 11, 6, 2);
+  ctx.fill();
+  drawRoundedRect(ctx, 19, 39, 17, 5.5, 2);
+  ctx.fill();
+
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+  drawRoundedRect(ctx, 39, 39, 6, 5.5, 2);
+  ctx.fill();
+  ctx.restore();
 
   // Brand Title & Subtitle
   const titleX = brandBoxX - 16;
@@ -845,15 +868,15 @@ export async function exportScheduleToPng(
     const badgeX = colStarts.crnRight - 14 - badgeW;
     const hasAlts = Boolean(item.altCrns && item.altCrns.length > 0);
     const badgeY = hasAlts ? rowMidY - 28 : rowMidY - 22;
-    ctx.fillStyle = '#EEF2FF';
-    ctx.strokeStyle = '#C7D2FE';
+    ctx.fillStyle = '#F0FDFA';
+    ctx.strokeStyle = '#99F6E4';
     ctx.lineWidth = 1;
     drawRoundedRect(ctx, badgeX, badgeY, badgeW, badgeH, 6);
     ctx.fill();
     ctx.stroke();
 
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#3730A3';
+    ctx.fillStyle = '#115E59';
     ctx.font = `700 14px ${FONT_MONO}`;
     ctx.fillText(item.section.crn, badgeX + badgeW / 2, badgeY + badgeH / 2 + 1);
 
@@ -867,7 +890,7 @@ export async function exportScheduleToPng(
     );
 
     if (item.altCrns && item.altCrns.length > 0) {
-      ctx.fillStyle = '#4F46E5';
+      ctx.fillStyle = '#0F766E';
       ctx.font = `600 11px ${FONT_AR}`;
       const altsLine = truncateLine(
         ctx,
@@ -916,7 +939,7 @@ export async function exportScheduleToPng(
       ctx.font = `700 13px ${FONT_AR}`;
       ctx.fillText(row.finalLine1, colStarts.finalRight - 14, rowMidY - 10);
 
-      ctx.fillStyle = row.isFinalClash ? '#B45309' : '#4338CA';
+      ctx.fillStyle = row.isFinalClash ? '#B45309' : '#0F766E';
       ctx.font = `700 12.5px ${FONT_AR}`;
       ctx.fillText(row.finalLine2, colStarts.finalRight - 14, rowMidY + 12);
     } else {

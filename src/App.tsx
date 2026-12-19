@@ -57,6 +57,7 @@ import { WeeklyTimetable } from './components/WeeklyTimetable';
 import { CourseSidebar } from './components/CourseSidebar';
 import { CourseCatalogModal } from './components/CourseCatalogModal';
 import { WelcomePage } from './components/WelcomePage';
+import { KhuttaLogo } from './components/KhuttaLogo';
 import { exportScheduleToPng } from './utils/exportScheduleImage';
 
 const LazyAiAssistantBar = __ENABLE_OWNER_TOOLS__
@@ -1364,9 +1365,7 @@ export default function App() {
               title="العودة إلى صفحة المقدمة"
               className="flex items-center gap-2.5 whitespace-nowrap shrink-0 group cursor-pointer text-right"
             >
-              <span className="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center shadow-xs group-hover:bg-indigo-700 transition-colors">
-                <CalendarRange className="w-4 h-4" aria-hidden="true" />
-              </span>
+              <KhuttaLogo className="w-8 h-8 rounded-lg shadow-xs group-hover:scale-[1.03] transition-transform" />
               <span className="flex items-baseline gap-2">
                 <span className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">
                   خُطّة
@@ -1385,7 +1384,7 @@ export default function App() {
                     onClick={() => setIsBannerModalOpen(true)}
                     className="h-9 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
                   >
-                    <UploadCloud className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+                    <UploadCloud className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" />
                     <span>استيراد من بانر</span>
                   </button>
                   <button
@@ -1425,7 +1424,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setIsBannerModalOpen(true)}
-                  className="md:hidden h-9 px-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                  className="md:hidden h-9 px-2.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
                 >
                   <UploadCloud className="w-4 h-4" />
                   <span>استيراد</span>
@@ -1590,7 +1589,7 @@ export default function App() {
           )}
 
           {lastExcludedToast && (
-            <div className="no-print rounded-xl border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/70 dark:bg-indigo-950/40 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-indigo-950 dark:text-indigo-200">
+            <div className="no-print rounded-xl border border-teal-200 dark:border-teal-800/70 bg-teal-50/70 dark:bg-teal-950/40 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-teal-950 dark:text-teal-200">
               <span>
                 تم استبعاد الشعبة{' '}
                 <strong className="font-mono">{lastExcludedToast.crn}</strong> (
@@ -1600,7 +1599,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={handleUndoQuickExclude}
-                  className="px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-700 text-indigo-700 dark:text-indigo-300 font-semibold inline-flex items-center gap-1 hover:bg-indigo-100/60 dark:hover:bg-slate-800 cursor-pointer"
+                  className="px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-teal-200 dark:border-teal-700 text-teal-700 dark:text-teal-300 font-semibold inline-flex items-center gap-1 hover:bg-teal-100/60 dark:hover:bg-slate-800 cursor-pointer"
                 >
                   <Undo2 className="w-3.5 h-3.5" />
                   <span>تراجع</span>
@@ -1620,9 +1619,7 @@ export default function App() {
           {courses.length === 0 ? (
             <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-8 space-y-6">
               <div className="max-w-2xl mx-auto text-center space-y-2.5">
-                <div className="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mx-auto">
-                  <CalendarRange className="w-6 h-6" aria-hidden="true" />
-                </div>
+                <KhuttaLogo className="w-12 h-12 rounded-xl shadow-xs mx-auto" />
                 <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-slate-100">
                   أهلاً بك في خُطّة — خطّط جدولك في 3 خطوات
                 </h2>
@@ -1635,7 +1632,7 @@ export default function App() {
               <div className="grid gap-3 sm:grid-cols-3 text-right">
                 <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4 space-y-1.5">
                   <div className="flex items-center gap-2">
-                    <span className="w-6 h-6 rounded-md bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0 tabular-nums">
+                    <span className="w-6 h-6 rounded-md bg-teal-700 text-white text-xs font-bold flex items-center justify-center shrink-0 tabular-nums">
                       1
                     </span>
                     <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100">
@@ -1651,7 +1648,7 @@ export default function App() {
 
                 <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4 space-y-1.5">
                   <div className="flex items-center gap-2">
-                    <span className="w-6 h-6 rounded-md bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0 tabular-nums">
+                    <span className="w-6 h-6 rounded-md bg-teal-700 text-white text-xs font-bold flex items-center justify-center shrink-0 tabular-nums">
                       2
                     </span>
                     <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100">
@@ -1667,7 +1664,7 @@ export default function App() {
 
                 <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4 space-y-1.5">
                   <div className="flex items-center gap-2">
-                    <span className="w-6 h-6 rounded-md bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0 tabular-nums">
+                    <span className="w-6 h-6 rounded-md bg-teal-700 text-white text-xs font-bold flex items-center justify-center shrink-0 tabular-nums">
                       3
                     </span>
                     <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100">
@@ -1685,7 +1682,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setIsCatalogModalOpen(true)}
-                  className="h-10 px-4 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
+                  className="h-10 px-4 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
                   <span>اختر مقرراتك من المخزن ({courseBank.length})</span>
@@ -1696,14 +1693,14 @@ export default function App() {
                     onClick={() => setIsBannerModalOpen(true)}
                     className="h-10 px-4 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
                   >
-                    <UploadCloud className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                    <UploadCloud className="w-4 h-4 text-teal-700 dark:text-teal-400" />
                     <span>استيراد من بانر (صورة / PDF / JSON)</span>
                   </button>
                 )}
                 <button
                   type="button"
                   onClick={handleLoadDemoSample}
-                  className="h-10 px-3.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
+                  className="h-10 px-3.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-teal-700 dark:hover:text-teal-400 hover:bg-slate-100 dark:hover:bg-slate-800 inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>تجربة مثال جاهز</span>
@@ -1730,7 +1727,7 @@ export default function App() {
                     );
                     setCurrentScheduleIdx(0);
                   }}
-                  className="h-9 px-4 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer"
+                  className="h-9 px-4 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold cursor-pointer"
                 >
                   تفعيل جميع المقررات
                 </button>
@@ -1770,7 +1767,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setScheduleFilter('all')}
-                  className="h-8 px-3 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer"
+                  className="h-8 px-3 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold cursor-pointer"
                 >
                   العودة إلى كل الجداول
                 </button>
@@ -1789,7 +1786,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setScheduleFilter('all')}
-                  className="h-9 px-4 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer"
+                  className="h-9 px-4 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold cursor-pointer"
                 >
                   استعراض كل الجداول ({schedules.length}
                   {truncated ? '+' : ''})
@@ -1919,7 +1916,7 @@ export default function App() {
                             }
                           }}
                           aria-label="رقم الجدول المعروض"
-                          className="w-12 h-8 px-1 text-center rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-mono text-xs font-bold text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+                          className="w-12 h-8 px-1 text-center rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-mono text-xs font-bold text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500/30"
                         />
                         <span>
                           من {displayedSchedules.length}
@@ -2018,7 +2015,7 @@ export default function App() {
                         type="button"
                         onClick={() => void handleSaveScheduleImage()}
                         disabled={imageExportState === 'exporting'}
-                        className="h-9 px-3 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer disabled:cursor-wait"
+                        className="h-9 px-3 rounded-lg bg-teal-700 hover:bg-teal-800 disabled:opacity-60 text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer disabled:cursor-wait"
                       >
                         {imageExportState === 'saved' ? (
                           <>
@@ -2147,7 +2144,7 @@ export default function App() {
                       {currentSchedule.items.length} شعب)
                     </span>
                     {!isSummaryExpanded && (
-                      <span className="no-print text-[11px] font-mono tabular-nums text-indigo-600 dark:text-indigo-400 truncate">
+                      <span className="no-print text-[11px] font-mono tabular-nums text-teal-700 dark:text-teal-400 truncate">
                         {currentSchedule.items
                           .map((i) =>
                             i.altCrns && i.altCrns.length > 0
@@ -2196,7 +2193,7 @@ export default function App() {
                               </div>
                               {item.section.instructor?.trim() && (
                                 <div className="flex items-center gap-1 text-xs font-bold text-slate-800 dark:text-slate-200">
-                                  <User className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                                  <User className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400 shrink-0" />
                                   <span className="truncate">
                                     {item.section.instructor.trim()}
                                   </span>
@@ -2240,7 +2237,7 @@ export default function App() {
                               type="button"
                               onClick={() => void handleCopySingleCrn(item.section.crn)}
                               title="نسخ الرقم المرجعي"
-                              className="h-7 px-2 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 font-mono tabular-nums font-bold text-indigo-600 dark:text-indigo-400 inline-flex items-center gap-1 cursor-pointer"
+                              className="h-7 px-2 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 font-mono tabular-nums font-bold text-teal-700 dark:text-teal-400 inline-flex items-center gap-1 cursor-pointer"
                             >
                               <span>{item.section.crn}</span>
                               {item.altCrns && item.altCrns.length > 0 && (
@@ -2286,7 +2283,7 @@ export default function App() {
                                 type="button"
                                 onClick={() => void handleCopySingleCrn(altCrn)}
                                 title={`نسخ الرقم المرجعي البديل ${altCrn}`}
-                                className="px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-indigo-400 font-mono tabular-nums text-slate-700 dark:text-slate-300 inline-flex items-center gap-1 cursor-pointer"
+                                className="px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-teal-400 font-mono tabular-nums text-slate-700 dark:text-slate-300 inline-flex items-center gap-1 cursor-pointer"
                               >
                                 <span>{altCrn}</span>
                                 {copiedItemCrn === altCrn && (

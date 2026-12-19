@@ -131,7 +131,7 @@ export const OwnerUnlockModal: React.FC<OwnerUnlockModalProps> = ({
       <div className="w-full max-w-md rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl overflow-hidden">
         <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
-            <span className="w-9 h-9 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+            <span className="w-9 h-9 rounded-lg bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800/60 text-teal-700 dark:text-teal-400 flex items-center justify-center shrink-0">
               {needsSetup ? (
                 <ShieldCheck className="w-4.5 h-4.5" />
               ) : (
@@ -197,7 +197,7 @@ export const OwnerUnlockModal: React.FC<OwnerUnlockModalProps> = ({
                     onChange={(e) => setPasscode(e.target.value)}
                     disabled={submitting}
                     placeholder={needsSetup ? '4 أحرف أو أرقام على الأقل' : 'أدخل الرمز السري'}
-                    className="w-full h-10 pr-9 pl-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+                    className="w-full h-10 pr-9 pl-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500/30"
                   />
                 </div>
               </div>
@@ -217,7 +217,7 @@ export const OwnerUnlockModal: React.FC<OwnerUnlockModalProps> = ({
                     onChange={(e) => setConfirmPasscode(e.target.value)}
                     disabled={submitting}
                     placeholder="أعد كتابة الرمز السري"
-                    className="w-full h-10 px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+                    className="w-full h-10 px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500/30"
                   />
                 </div>
               )}
@@ -239,7 +239,7 @@ export const OwnerUnlockModal: React.FC<OwnerUnlockModalProps> = ({
                 <button
                   type="submit"
                   disabled={submitting || !passcode.trim()}
-                  className="h-9 px-4 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 dark:disabled:bg-slate-800 text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer disabled:cursor-not-allowed"
+                  className="h-9 px-4 rounded-lg bg-teal-700 hover:bg-teal-800 disabled:bg-slate-300 dark:disabled:bg-slate-800 text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer disabled:cursor-not-allowed"
                 >
                   {submitting ? (
                     <>
