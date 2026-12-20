@@ -59,6 +59,7 @@ import { CourseCatalogModal } from './components/CourseCatalogModal';
 import { WelcomePage } from './components/WelcomePage';
 import { KhuttaLogo } from './components/KhuttaLogo';
 import { ExportScheduleModal } from './components/ExportScheduleModal';
+import { AiConnectModal } from './components/AiConnectModal';
 
 const LazyAiAssistantBar = __ENABLE_OWNER_TOOLS__
   ? lazy(() =>
@@ -297,6 +298,7 @@ export default function App() {
   const [isSummaryExpanded, setIsSummaryExpanded] = useState(false);
   const [confirmingReset, setConfirmingReset] = useState(false);
   const [isExportModalOpen, setIsExportModalOpen] = useState(false);
+  const [isAiConnectModalOpen, setIsAiConnectModalOpen] = useState(false);
   const [jumpInput, setJumpInput] = useState('1');
   const [lastExcludedToast, setLastExcludedToast] = useState<{
     courseKey: string;
@@ -502,7 +504,8 @@ export default function App() {
       displayedSchedules.length <= 1 ||
       isBannerModalOpen ||
       isCatalogModalOpen ||
-      isExportModalOpen
+      isExportModalOpen ||
+      isAiConnectModalOpen
     ) {
       return;
     }
@@ -526,6 +529,7 @@ export default function App() {
     isBannerModalOpen,
     isCatalogModalOpen,
     isExportModalOpen,
+    isAiConnectModalOpen,
     scheduleFilter,
   ]);
 
@@ -1259,6 +1263,178 @@ export default function App() {
     }
   };
 
+  const applyCrnsToSchedule = (
+    rawCrns: string[],
+    urlOverrides?: {
+      offDays?: DayCode[];
+      minTime?: number;
+      maxTime?: number;
+      sortBy?: SortBy;
+      excludeClosed?: boolean;
+      preventSameDayExams?: boolean;
+    }
+  ): { matchedCount: number; unknownCrns: string[] } => {
+    const cleanCrns = Array.from(
+      new Set(
+        rawCrns
+          .map((c) => c.trim())
+          .filter((c) => /^[a-zA-Z0-9_-]{1,20}$/.test(c))
+      )
+    ).slice(0, 20);
+
+    const matchedEntries: { bank: BankCourse; crn: string; isClosed: boolean }[] = [];
+    const matchedCourseKeys = new Set<string>();
+    const unknownCrns: string[] = [];
+
+    for (const crn of cleanCrns) {
+      let foundBank: BankCourse | null = null;
+      let foundIsClosed = false;
+      for (const bank of courseBank) {
+        const sec = bank.sections.find((s) => s.crn === crn);
+        if (sec) {
+          foundBank = bank;
+          foundIsClosed = sec.isClosed;
+          break;
+        }
+      }
+      if (!foundBank) {
+        unknownCrns.push(crn);
+        continue;
+      }
+      const key = getCourseKey(foundBank);
+      if (matchedCourseKeys.has(key)) continue;
+      matchedCourseKeys.add(key);
+      matchedEntries.push({ bank: foundBank, crn, isClosed: foundIsClosed });
+    }
+
+    if (matchedEntries.length === 0) {
+      return { matchedCount: 0, unknownCrns };
+    }
+
+    const nextCourses: Course[] = ensureDistinctCourseColors(
+      matchedEntries.map(({ bank, crn }) => ({
+        ...bank,
+        enabled: true,
+        expanded: false,
+        pinnedCrn: crn,
+        excludedCrns: [],
+        preferredInstructor: null,
+      }))
+    );
+
+    // Ensure constraints accommodate the selected sections so they display immediately
+    let neededMin = urlOverrides?.minTime ?? Number(minTime);
+    let neededMax = urlOverrides?.maxTime ?? Number(maxTime);
+    const usedDays = new Set<string>();
+    const examDatesSeen = new Set<string>();
+    let hasSameDayExams = false;
+    let hasClosed = false;
+
+    for (const { bank, crn, isClosed } of matchedEntries) {
+      if (isClosed) hasClosed = true;
+      const sec = bank.sections.find((s) => s.crn === crn);
+      if (!sec) continue;
+      for (const m of sec.meetings) {
+        usedDays.add(m.day);
+        if (m.startMin < neededMin) neededMin = Math.max(420, Math.floor(m.startMin / 60) * 60);
+        if (m.endMin > neededMax) neededMax = Math.min(1380, Math.ceil(m.endMin / 60) * 60);
+      }
+      for (const f of sec.finals) {
+        const dKey = f.date?.trim() || f.day;
+        if (dKey) {
+          if (examDatesSeen.has(dKey)) hasSameDayExams = true;
+          examDatesSeen.add(dKey);
+        }
+      }
+    }
+
+    const candidateOffDays = urlOverrides?.offDays ?? offDays;
+    const nextOffDays = candidateOffDays.filter((d) => !usedDays.has(d));
+
+    setCourses(nextCourses);
+    setOffDays(nextOffDays);
+    setMinTime(String(Math.max(420, Math.min(1320, neededMin))));
+    setMaxTime(String(Math.max(480, Math.min(1380, Math.max(neededMax, neededMin + 60)))));
+    if (urlOverrides?.sortBy) setSortBy(urlOverrides.sortBy);
+    if (hasClosed) {
+      setExcludeClosed(false);
+    } else if (typeof urlOverrides?.excludeClosed === 'boolean') {
+      setExcludeClosed(urlOverrides.excludeClosed);
+    }
+    if (hasSameDayExams) {
+      setPreventSameDayExams(false);
+    } else if (typeof urlOverrides?.preventSameDayExams === 'boolean') {
+      setPreventSameDayExams(urlOverrides.preventSameDayExams);
+    }
+    setScheduleFilter('all');
+    setCurrentScheduleIdx(0);
+    setHasSeenWelcome(true);
+    setIsRevisitingWelcome(false);
+
+    return { matchedCount: matchedEntries.length, unknownCrns };
+  };
+
+  // Support deep links generated by Claude / ChatGPT MCP connector (?crns=10125,10491,...)
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const crnsParam = params.get('crns');
+    if (!crnsParam) return;
+
+    const rawCrns = crnsParam
+      .split(',')
+      .map((s) => s.trim())
+      .filter((s) => /^[a-zA-Z0-9_-]{1,20}$/.test(s));
+
+    if (rawCrns.length === 0) return;
+
+    const validDayCodes: DayCode[] = ['U', 'M', 'T', 'W', 'R'];
+    const validSorts: SortBy[] = ['early', 'late', 'compact', 'days'];
+
+    const offParam = params.get('off');
+    const parsedOff = offParam
+      ? offParam
+          .split(',')
+          .map((d) => d.trim().toUpperCase())
+          .filter((d): d is DayCode => validDayCodes.includes(d as DayCode))
+      : undefined;
+
+    const minParam = Number(params.get('min'));
+    const maxParam = Number(params.get('max'));
+    const sortParam = params.get('sort') as SortBy | null;
+    const closedParam = params.get('closed');
+    const examsParam = params.get('exams');
+
+    const result = applyCrnsToSchedule(rawCrns, {
+      offDays: parsedOff,
+      minTime: Number.isFinite(minParam) && minParam >= 420 && minParam <= 1320 ? minParam : undefined,
+      maxTime: Number.isFinite(maxParam) && maxParam >= 480 && maxParam <= 1380 ? maxParam : undefined,
+      sortBy: sortParam && validSorts.includes(sortParam) ? sortParam : undefined,
+      excludeClosed: closedParam === '0' ? true : closedParam === '1' ? false : undefined,
+      preventSameDayExams:
+        examsParam === 'allow' ? false : examsParam === 'prevent' ? true : undefined,
+    });
+
+    if (result.matchedCount > 0) {
+      setActionNotice(
+        result.unknownCrns.length > 0
+          ? `تم فتح الجدول المقترح (${result.matchedCount} شعب). لم يُعثر على: ${result.unknownCrns.slice(0, 3).join('، ')}`
+          : `تم فتح الجدول المقترح بنجاح (${result.matchedCount} شعب).`
+      );
+      setTimeout(() => setActionNotice(null), 5500);
+    } else {
+      setActionNotice('لم يتم العثور على شعب مطابقة في الرابط المفتوح.');
+      setTimeout(() => setActionNotice(null), 4500);
+    }
+
+    ['crns', 'off', 'min', 'max', 'sort', 'closed', 'exams'].forEach((k) =>
+      params.delete(k)
+    );
+    const nextSearch = params.toString();
+    const nextUrl = `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ''}${window.location.hash}`;
+    window.history.replaceState({}, '', nextUrl);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const totalSectionsCount = useMemo(
     () => courseBank.reduce((sum, c) => sum + c.sections.length, 0),
     [courseBank]
@@ -1444,6 +1620,14 @@ export default function App() {
                 مسح الجدول
               </button>
             )}
+            <button
+              type="button"
+              onClick={() => setIsAiConnectModalOpen(true)}
+              className="h-9 px-2.5 sm:px-3 rounded-lg border border-teal-200 dark:border-teal-800/80 bg-teal-50 dark:bg-teal-950/50 hover:bg-teal-100 dark:hover:bg-teal-900/50 text-teal-800 dark:text-teal-200 text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-teal-700 dark:text-teal-300" />
+              <span className="hidden sm:inline">الذكاء الاصطناعي</span>
+            </button>
             <button
               type="button"
               onClick={() => setDarkMode((v) => !v)}
@@ -2335,6 +2519,21 @@ export default function App() {
           appDarkMode={darkMode}
         />
       )}
+
+      {/* Claude & ChatGPT MCP Connector / Share Modal */}
+      <AiConnectModal
+        isOpen={isAiConnectModalOpen}
+        onClose={() => setIsAiConnectModalOpen(false)}
+        courseBank={courseBank}
+        activeCourses={courses}
+        offDays={offDays}
+        minTime={minTime}
+        maxTime={maxTime}
+        sortBy={sortBy}
+        excludeClosed={excludeClosed}
+        preventSameDayExams={preventSameDayExams}
+        onApplyCrns={(crns) => applyCrnsToSchedule(crns)}
+      />
 
       {/* Owner Passcode Modal */}
       {__ENABLE_OWNER_TOOLS__ && isOwnerUnlockOpen && LazyOwnerUnlockModal && (

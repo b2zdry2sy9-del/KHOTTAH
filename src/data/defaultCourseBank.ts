@@ -1,4 +1,4 @@
-import type { BankCourse, Course } from '../types/schedule';
+import type { BankCourse, Course } from '../types/schedule.ts';
 
 export const DEFAULT_COURSE_BANK: BankCourse[] = [
   {

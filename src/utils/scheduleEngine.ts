@@ -11,7 +11,7 @@ import type {
   ScrapedSectionInput,
   Section,
   SortBy,
-} from '../types/schedule';
+} from '../types/schedule.ts';
 
 export function getCourseKey(course: { code: string; title: string }): string {
   return `${course.code}::${course.title}`;

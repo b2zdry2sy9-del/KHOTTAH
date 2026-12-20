@@ -6,6 +6,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI, Type } from '@google/genai';
+import { registerMcpRoutes } from './server/mcp.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -248,6 +249,9 @@ async function createServer() {
   const app = express();
   app.set('trust proxy', 1);
   app.use(express.json({ limit: '25mb' }));
+
+  // Public stateless MCP Streamable HTTP endpoint for Claude & ChatGPT connectors
+  registerMcpRoutes(app);
 
   // Owner Auth Status & Unlock Endpoints
   app.get('/api/owner/status', (req: Request, res: Response) => {
