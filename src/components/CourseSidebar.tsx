@@ -41,6 +41,11 @@ import {
   parseSeatInfo,
   resolveColorClasses,
 } from '../utils/scheduleEngine';
+import {
+  buildLiveInstructorContext,
+  predictSectionInstructors,
+} from '../utils/instructorPrediction';
+import { PredictedInstructorBadge } from './PredictedInstructorBadge';
 
 interface CourseSidebarProps {
   courseBank: BankCourse[];
@@ -134,6 +139,11 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
       // ignore clipboard errors gracefully
     }
   };
+
+  const liveInstructorCtx = React.useMemo(
+    () => buildLiveInstructorContext(courseBank),
+    [courseBank]
+  );
 
   const selectedCourse = selectedCourseKey
     ? courses.find((c) => getCourseKey(c) === selectedCourseKey) ?? null
@@ -314,6 +324,9 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
               )
             );
             const onlyOpen = Boolean(onlyOpenByCourse[cKey]);
+            const originalIndexByCrn = new Map(
+              selectedCourse.sections.map((s, i) => [s.crn, i])
+            );
             const visibleSections = onlyOpen
               ? selectedCourse.sections.filter((s) => !s.isClosed)
               : selectedCourse.sections;
@@ -640,11 +653,26 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
 
                           {/* Card Body: Structured Clear Detail Rows */}
                           <div className="space-y-2.5">
-                            <div className="flex items-start gap-2.5 text-sm font-bold text-slate-900 dark:text-slate-100 leading-snug">
-                              <User className="w-4 h-4 text-teal-700 dark:text-teal-400 shrink-0 mt-0.5" />
-                              <span>
-                                {sec.instructor?.trim() || 'المحاضر غير محدد'}
-                              </span>
+                            <div className="space-y-2">
+                              <div className="flex items-start gap-2.5 text-sm font-bold text-slate-900 dark:text-slate-100 leading-snug">
+                                <User className="w-4 h-4 text-teal-700 dark:text-teal-400 shrink-0 mt-0.5" />
+                                <span>
+                                  {sec.instructor?.trim() || 'المحاضر غير محدد'}
+                                </span>
+                              </div>
+                              {!sec.instructor?.trim() && (() => {
+                                const preds = predictSectionInstructors(
+                                  selectedCourse.code,
+                                  selectedCourse.title,
+                                  sec,
+                                  liveInstructorCtx,
+                                  originalIndexByCrn.get(sec.crn),
+                                  3
+                                );
+                                return preds.length > 0 ? (
+                                  <PredictedInstructorBadge predictions={preds} />
+                                ) : null;
+                              })()}
                             </div>
 
                             <div className="flex items-start gap-2.5 text-[13.5px] font-medium text-slate-700 dark:text-slate-200 tabular-nums leading-relaxed">

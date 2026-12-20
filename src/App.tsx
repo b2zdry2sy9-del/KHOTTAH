@@ -2047,6 +2047,7 @@ export default function App() {
               <WeeklyTimetable
                 schedule={currentSchedule}
                 courses={courses}
+                courseBank={courseBank}
                 offDays={offDays}
                 constraints={{
                   minTime: Number(minTime),

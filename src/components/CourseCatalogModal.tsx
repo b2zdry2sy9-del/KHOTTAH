@@ -22,6 +22,11 @@ import {
   parseSeatInfo,
   resolveColorClasses,
 } from '../utils/scheduleEngine';
+import {
+  buildLiveInstructorContext,
+  predictSectionInstructors,
+} from '../utils/instructorPrediction';
+import { PredictedInstructorBadge } from './PredictedInstructorBadge';
 
 interface CourseCatalogModalProps {
   isOpen: boolean;
@@ -48,6 +53,11 @@ export const CourseCatalogModal: React.FC<CourseCatalogModalProps> = ({
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const [selectedInstructor, setSelectedInstructor] = useState('');
   const [selectedOnlyOpen, setSelectedOnlyOpen] = useState(false);
+
+  const liveInstructorCtx = useMemo(
+    () => buildLiveInstructorContext(courseBank),
+    [courseBank]
+  );
 
   const selectedCourse = useMemo(
     () =>
@@ -360,11 +370,31 @@ export const CourseCatalogModal: React.FC<CourseCatalogModalProps> = ({
                               )}
                             </div>
 
-                            {sec.instructor?.trim() && (
+                            {sec.instructor?.trim() ? (
                               <div className="flex items-center gap-1.5 text-[13px] font-bold text-slate-900 dark:text-slate-100">
                                 <User className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400 shrink-0" />
                                 <span>{sec.instructor.trim()}</span>
                               </div>
+                            ) : (
+                              (() => {
+                                const origIdx = selectedCourse.sections.findIndex(
+                                  (s) => s.crn === sec.crn
+                                );
+                                const preds = predictSectionInstructors(
+                                  selectedCourse.code,
+                                  selectedCourse.title,
+                                  sec,
+                                  liveInstructorCtx,
+                                  origIdx >= 0 ? origIdx : undefined,
+                                  3
+                                );
+                                return preds.length > 0 ? (
+                                  <PredictedInstructorBadge
+                                    predictions={preds}
+                                    compact
+                                  />
+                                ) : null;
+                              })()
                             )}
 
                             <div className="text-xs font-medium text-slate-700 dark:text-slate-200 tabular-nums leading-relaxed">

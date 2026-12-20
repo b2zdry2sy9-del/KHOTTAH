@@ -23,6 +23,7 @@ import {
   type CalendarReminderPreset,
 } from '../utils/exportFinalsCalendar';
 import type {
+  BankCourse,
   Course,
   GeneratedSchedule,
 } from '../types/schedule';
@@ -42,10 +43,16 @@ import {
   parseSeatInfo,
   resolveColorClasses,
 } from '../utils/scheduleEngine';
+import {
+  buildLiveInstructorContext,
+  predictSectionInstructors,
+} from '../utils/instructorPrediction';
+import { PredictedInstructorBadge } from './PredictedInstructorBadge';
 
 interface WeeklyTimetableProps {
   schedule: GeneratedSchedule;
   courses: Course[];
+  courseBank?: BankCourse[];
   offDays: string[];
   constraints: {
     minTime: number;
@@ -110,6 +117,7 @@ function parseIsoDateMs(dateStr?: string): number | null {
 export const WeeklyTimetable: React.FC<WeeklyTimetableProps> = ({
   schedule,
   courses,
+  courseBank,
   offDays,
   constraints,
   onBulkAssignFinalsWeek,
@@ -227,6 +235,11 @@ export const WeeklyTimetable: React.FC<WeeklyTimetableProps> = ({
     }
     return map;
   }, [courses]);
+
+  const liveInstructorCtx = useMemo(
+    () => buildLiveInstructorContext(courseBank ?? courses),
+    [courseBank, courses]
+  );
 
   // Resolve currently selected schedule item dynamically so swapping updates in place
   const selectedItem = useMemo(() => {
@@ -474,12 +487,30 @@ export const WeeklyTimetable: React.FC<WeeklyTimetableProps> = ({
                 })()}
               </div>
 
-              <div className="inline-flex items-center gap-1.5 text-sm font-bold text-slate-900 dark:text-slate-100">
-                <User className="w-4 h-4 text-teal-700 dark:text-teal-400 shrink-0" />
-                <span>
-                  {selectedItem.section.instructor?.trim() ||
-                    'المحاضر غير محدد'}
-                </span>
+              <div className="space-y-2 w-full">
+                <div className="inline-flex items-center gap-1.5 text-sm font-bold text-slate-900 dark:text-slate-100">
+                  <User className="w-4 h-4 text-teal-700 dark:text-teal-400 shrink-0" />
+                  <span>
+                    {selectedItem.section.instructor?.trim() ||
+                      'المحاضر غير محدد'}
+                  </span>
+                </div>
+                {!selectedItem.section.instructor?.trim() && (() => {
+                  const origIdx = selectedCourseObj?.sections.findIndex(
+                    (s) => s.crn === selectedItem.section.crn
+                  );
+                  const preds = predictSectionInstructors(
+                    selectedItem.courseCode,
+                    selectedItem.courseTitle,
+                    selectedItem.section,
+                    liveInstructorCtx,
+                    origIdx !== undefined && origIdx >= 0 ? origIdx : undefined,
+                    3
+                  );
+                  return preds.length > 0 ? (
+                    <PredictedInstructorBadge predictions={preds} />
+                  ) : null;
+                })()}
               </div>
             </div>
 
@@ -814,6 +845,22 @@ export const WeeklyTimetable: React.FC<WeeklyTimetableProps> = ({
                               </span>
                             )}
                           </div>
+                          {!alt.instructor?.trim() && (() => {
+                            const origIdx = selectedCourseObj?.sections.findIndex(
+                              (s) => s.crn === alt.crn
+                            );
+                            const preds = predictSectionInstructors(
+                              selectedItem.courseCode,
+                              selectedItem.courseTitle,
+                              alt,
+                              liveInstructorCtx,
+                              origIdx !== undefined && origIdx >= 0 ? origIdx : undefined,
+                              3
+                            );
+                            return preds.length > 0 ? (
+                              <PredictedInstructorBadge predictions={preds} compact nonInteractive />
+                            ) : null;
+                          })()}
 
                           <div className="text-xs font-semibold text-slate-800 dark:text-slate-100 tabular-nums leading-snug">
                             {formatCompactMeetings(alt.meetings)}
@@ -1363,7 +1410,7 @@ export const WeeklyTimetable: React.FC<WeeklyTimetableProps> = ({
 
             return (
               <div className="space-y-2">
-                <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 px-3.5 py-2.5">
+                <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 px-3.5 py-2.5">
                   <div className="space-y-0.5 min-w-0">
                     <div className="flex flex-wrap items-center gap-2 text-sm font-extrabold text-slate-900 dark:text-slate-100 tabular-nums">
                       <span>
@@ -1395,46 +1442,63 @@ export const WeeklyTimetable: React.FC<WeeklyTimetableProps> = ({
                     </button>
 
                     {isCalendarMenuOpen && (
-                      <div className="absolute left-0 top-full mt-2 w-72 z-30 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-xl p-3 space-y-3">
-                        <div className="space-y-1">
-                          <div className="flex items-center gap-1.5 text-xs font-extrabold text-slate-900 dark:text-white">
-                            <Bell className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" />
-                            <span>تنبيه قبل كل اختبار</span>
+                      <>
+                        <div
+                          onClick={() => setIsCalendarMenuOpen(false)}
+                          aria-hidden="true"
+                          className="fixed inset-0 z-40 bg-slate-950/40 backdrop-blur-[1px] sm:hidden"
+                        />
+                        <div className="fixed inset-x-3 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 max-h-[80vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-2xl p-4 space-y-3 sm:absolute sm:inset-x-auto sm:bottom-auto sm:left-0 sm:top-full sm:mt-2 sm:w-72 sm:max-w-[calc(100vw-2rem)] sm:max-h-none sm:overflow-visible sm:z-30 sm:rounded-xl sm:shadow-xl sm:p-3">
+                          <div className="space-y-1">
+                            <div className="flex items-center justify-between gap-2">
+                              <div className="flex items-center gap-1.5 text-sm sm:text-xs font-extrabold text-slate-900 dark:text-white">
+                                <Bell className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-teal-700 dark:text-teal-400" />
+                                <span>تنبيه قبل كل اختبار</span>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => setIsCalendarMenuOpen(false)}
+                                aria-label="إغلاق"
+                                className="sm:hidden p-1 -m-1 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                              >
+                                <X className="w-4 h-4" />
+                              </button>
+                            </div>
+                            <p className="text-xs sm:text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                              ينزل ملف متوافق مع تقويم الآيفون وجوجل وأوتلوك بتوقيت الرياض.
+                            </p>
                           </div>
-                          <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-                            ينزل ملف متوافق مع تقويم الآيفون وجوجل وأوتلوك بتوقيت الرياض.
-                          </p>
-                        </div>
 
-                        <div className="space-y-1">
-                          {CALENDAR_REMINDER_OPTIONS.map((opt) => (
-                            <button
-                              key={opt.id}
-                              type="button"
-                              onClick={() => setCalendarReminder(opt.id)}
-                              className={`w-full text-right px-2.5 py-2 rounded-lg text-xs font-semibold flex items-center justify-between gap-2 transition-colors cursor-pointer ${
-                                calendarReminder === opt.id
-                                  ? 'bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-200 border border-teal-200 dark:border-teal-800'
-                                  : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent'
-                              }`}
-                            >
-                              <span>{opt.label}</span>
-                              {calendarReminder === opt.id && (
-                                <Check className="w-3.5 h-3.5 shrink-0 text-teal-700 dark:text-teal-400" />
-                              )}
-                            </button>
-                          ))}
-                        </div>
+                          <div className="space-y-1.5 sm:space-y-1">
+                            {CALENDAR_REMINDER_OPTIONS.map((opt) => (
+                              <button
+                                key={opt.id}
+                                type="button"
+                                onClick={() => setCalendarReminder(opt.id)}
+                                className={`w-full text-right px-3 py-2.5 sm:px-2.5 sm:py-2 rounded-lg text-xs font-semibold flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                                  calendarReminder === opt.id
+                                    ? 'bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-200 border border-teal-200 dark:border-teal-800'
+                                    : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent'
+                                }`}
+                              >
+                                <span>{opt.label}</span>
+                                {calendarReminder === opt.id && (
+                                  <Check className="w-3.5 h-3.5 shrink-0 text-teal-700 dark:text-teal-400" />
+                                )}
+                              </button>
+                            ))}
+                          </div>
 
-                        <button
-                          type="button"
-                          onClick={handleExportAllFinals}
-                          className="w-full h-9 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-                        >
-                          <CalendarPlus className="w-3.5 h-3.5" />
-                          <span>تنزيل ملف التقويم ({totalScheduled})</span>
-                        </button>
-                      </div>
+                          <button
+                            type="button"
+                            onClick={handleExportAllFinals}
+                            className="w-full h-10 sm:h-9 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                          >
+                            <CalendarPlus className="w-3.5 h-3.5" />
+                            <span>تنزيل ملف التقويم ({totalScheduled})</span>
+                          </button>
+                        </div>
+                      </>
                     )}
                   </div>
                 </div>
