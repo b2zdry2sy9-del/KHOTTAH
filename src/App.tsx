@@ -22,6 +22,7 @@ import {
   AlertTriangle,
   User,
   Lock,
+  Link2,
 } from 'lucide-react';
 import { DEFAULT_COURSE_BANK, INITIAL_COURSES } from './data/defaultCourseBank';
 import type {
@@ -1501,6 +1502,11 @@ export default function App() {
           onStartFromBanner={handleWelcomeStartFromBanner}
           onStartWithDemo={handleWelcomeStartWithDemo}
           onEnterWorkspace={dismissWelcome}
+          onOpenAiConnect={() => {
+            setHasSeenWelcome(true);
+            setIsRevisitingWelcome(false);
+            setIsAiConnectModalOpen(true);
+          }}
           onOpenOwnerUnlock={
             __ENABLE_OWNER_TOOLS__ ? () => setIsOwnerUnlockOpen(true) : undefined
           }
@@ -1623,10 +1629,12 @@ export default function App() {
             <button
               type="button"
               onClick={() => setIsAiConnectModalOpen(true)}
+              title="ربط بكلود أو شات جي بي تي"
+              aria-label="ربط الذكاء الاصطناعي"
               className="h-9 px-2.5 sm:px-3 rounded-lg border border-teal-200 dark:border-teal-800/80 bg-teal-50 dark:bg-teal-950/50 hover:bg-teal-100 dark:hover:bg-teal-900/50 text-teal-800 dark:text-teal-200 text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
             >
-              <Sparkles className="w-3.5 h-3.5 text-teal-700 dark:text-teal-300" />
-              <span className="hidden sm:inline">الذكاء الاصطناعي</span>
+              <Link2 className="w-3.5 h-3.5 text-teal-700 dark:text-teal-300" />
+              <span className="hidden sm:inline">ربط الذكاء الاصطناعي</span>
             </button>
             <button
               type="button"

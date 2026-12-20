@@ -15,7 +15,13 @@ import {
   Eye,
   User,
   UserCheck,
+  Bell,
 } from 'lucide-react';
+import {
+  CALENDAR_REMINDER_OPTIONS,
+  downloadFinalsCalendarIcs,
+  type CalendarReminderPreset,
+} from '../utils/exportFinalsCalendar';
 import type {
   Course,
   GeneratedSchedule,
@@ -124,6 +130,78 @@ export const WeeklyTimetable: React.FC<WeeklyTimetableProps> = ({
   const [inspectorMode, setInspectorMode] = useState<'modal' | 'preview'>(
     'modal'
   );
+  const [isCalendarMenuOpen, setIsCalendarMenuOpen] = useState(false);
+  const [calendarReminder, setCalendarReminder] =
+    useState<CalendarReminderPreset>(() => {
+      try {
+        const saved = localStorage.getItem('khutta_calendar_reminder_v1');
+        if (
+          saved === 'day_and_hours' ||
+          saved === 'day' ||
+          saved === 'hours' ||
+          saved === 'none'
+        ) {
+          return saved;
+        }
+      } catch {
+        // ignore storage errors
+      }
+      return 'day_and_hours';
+    });
+  const [calendarExportNotice, setCalendarExportNotice] = useState<string | null>(
+    null
+  );
+  const calendarMenuRef = React.useRef<HTMLDivElement | null>(null);
+
+  React.useEffect(() => {
+    try {
+      localStorage.setItem('khutta_calendar_reminder_v1', calendarReminder);
+    } catch {
+      // ignore storage errors
+    }
+  }, [calendarReminder]);
+
+  React.useEffect(() => {
+    if (!isCalendarMenuOpen) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (
+        calendarMenuRef.current &&
+        !calendarMenuRef.current.contains(e.target as Node)
+      ) {
+        setIsCalendarMenuOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsCalendarMenuOpen(false);
+    };
+    window.addEventListener('mousedown', onPointerDown);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('mousedown', onPointerDown);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [isCalendarMenuOpen]);
+
+  const handleExportAllFinals = () => {
+    const res = downloadFinalsCalendarIcs(
+      sortedFinalItems,
+      calendarReminder,
+      'khutta-finals.ics'
+    );
+    setIsCalendarMenuOpen(false);
+    if (res.count === 0) {
+      setCalendarExportNotice('لا توجد اختبارات نهائية بتواريخ محددة لتصديرها.');
+    } else if (res.skipped > 0) {
+      setCalendarExportNotice(
+        `تم تنزيل ${res.count} اختبارات للتقويم (${res.skipped} بدون تاريخ محدد).`
+      );
+    } else {
+      setCalendarExportNotice(
+        `تم تنزيل ملف التقويم (${res.count} اختبارات) — افتحه لإضافتها لتقويم جوالك.`
+      );
+    }
+    setTimeout(() => setCalendarExportNotice(null), 5000);
+  };
 
   // Close modal / preview on Escape
   React.useEffect(() => {
@@ -425,19 +503,43 @@ export const WeeklyTimetable: React.FC<WeeklyTimetableProps> = ({
                   </div>
                   <div className="text-xs font-medium text-slate-600 dark:text-slate-300">
                     {selectedItem.section.finals[0] ? (
-                      <>
-                        الاختبار النهائي:{' '}
-                        <span className="font-semibold text-teal-700 dark:text-teal-300">
-                          {dayLabel(selectedItem.section.finals[0].day)}
-                          {selectedItem.section.finals[0].date
-                            ? ` · ${formatReadableDate(
-                                selectedItem.section.finals[0].date
-                              )}`
-                            : ''}{' '}
-                          · {formatMinutes(selectedItem.section.finals[0].startMin)}
-                          –{formatMinutes(selectedItem.section.finals[0].endMin)}
+                      <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
+                        <span>
+                          الاختبار النهائي:{' '}
+                          <span className="font-semibold text-teal-700 dark:text-teal-300">
+                            {dayLabel(selectedItem.section.finals[0].day)}
+                            {selectedItem.section.finals[0].date
+                              ? ` · ${formatReadableDate(
+                                  selectedItem.section.finals[0].date
+                                )}`
+                              : ''}{' '}
+                            ·{' '}
+                            {formatMinutes(
+                              selectedItem.section.finals[0].startMin
+                            )}
+                            –
+                            {formatMinutes(
+                              selectedItem.section.finals[0].endMin
+                            )}
+                          </span>
                         </span>
-                      </>
+                        {selectedItem.section.finals[0].date && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              downloadFinalsCalendarIcs(
+                                [selectedItem],
+                                calendarReminder,
+                                `khutta-final-${selectedItem.courseCode}.ics`
+                              );
+                            }}
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-teal-200 dark:border-teal-800 bg-teal-50 dark:bg-teal-950/50 hover:bg-teal-100 dark:hover:bg-teal-900/60 text-[11px] font-semibold text-teal-800 dark:text-teal-200 cursor-pointer"
+                          >
+                            <CalendarPlus className="w-3 h-3" />
+                            <span>إضافة للتقويم</span>
+                          </button>
+                        )}
+                      </span>
                     ) : (
                       'الاختبار النهائي: غير محدد'
                     )}
@@ -1251,35 +1353,108 @@ export const WeeklyTimetable: React.FC<WeeklyTimetableProps> = ({
             </div>
           )}
 
-          {/* Finals Header & Subtle Disclaimer */}
+          {/* Finals Header & Calendar Export */}
           {(() => {
             const totalScheduled = sortedFinalItems.filter(
-              (item) => item.section.finals.length > 0
+              (item) =>
+                item.section.finals.length > 0 &&
+                Boolean(item.section.finals[0]?.date?.trim())
             ).length;
 
             return (
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 px-3.5 py-2.5">
-                <div className="space-y-0.5 min-w-0">
-                  <div className="flex flex-wrap items-center gap-2 text-sm font-extrabold text-slate-900 dark:text-slate-100 tabular-nums">
-                    <span>
-                      الاختبارات النهائية ({totalScheduled}/
-                      {sortedFinalItems.length})
-                    </span>
-                    {nextExamEntry && (
-                      <span className="text-[11.5px] font-semibold text-teal-700 dark:text-teal-300">
-                        · الأقرب: {nextExamEntry.item.courseTitle} (
-                        {formatDaysRemaining(nextExamEntry.days)})
+              <div className="space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 px-3.5 py-2.5">
+                  <div className="space-y-0.5 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2 text-sm font-extrabold text-slate-900 dark:text-slate-100 tabular-nums">
+                      <span>
+                        الاختبارات النهائية ({totalScheduled}/
+                        {sortedFinalItems.length})
                       </span>
+                      {nextExamEntry && (
+                        <span className="text-[11.5px] font-semibold text-teal-700 dark:text-teal-300">
+                          · الأقرب: {nextExamEntry.item.courseTitle} (
+                          {formatDaysRemaining(nextExamEntry.days)})
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                      قد تكون مواعيد الاختبارات غير دقيقة — يُرجى مطابقتها مع نظام
+                      بانر.
+                    </p>
+                  </div>
+
+                  <div className="relative shrink-0" ref={calendarMenuRef}>
+                    <button
+                      type="button"
+                      disabled={totalScheduled === 0}
+                      onClick={() => setIsCalendarMenuOpen((v) => !v)}
+                      className="h-9 px-3 rounded-lg bg-teal-700 hover:bg-teal-800 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
+                    >
+                      <CalendarPlus className="w-3.5 h-3.5" />
+                      <span>تصدير للتقويم</span>
+                    </button>
+
+                    {isCalendarMenuOpen && (
+                      <div className="absolute left-0 top-full mt-2 w-72 z-30 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-xl p-3 space-y-3">
+                        <div className="space-y-1">
+                          <div className="flex items-center gap-1.5 text-xs font-extrabold text-slate-900 dark:text-white">
+                            <Bell className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" />
+                            <span>تنبيه قبل كل اختبار</span>
+                          </div>
+                          <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                            ينزل ملف متوافق مع تقويم الآيفون وجوجل وأوتلوك بتوقيت الرياض.
+                          </p>
+                        </div>
+
+                        <div className="space-y-1">
+                          {CALENDAR_REMINDER_OPTIONS.map((opt) => (
+                            <button
+                              key={opt.id}
+                              type="button"
+                              onClick={() => setCalendarReminder(opt.id)}
+                              className={`w-full text-right px-2.5 py-2 rounded-lg text-xs font-semibold flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                                calendarReminder === opt.id
+                                  ? 'bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-200 border border-teal-200 dark:border-teal-800'
+                                  : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent'
+                              }`}
+                            >
+                              <span>{opt.label}</span>
+                              {calendarReminder === opt.id && (
+                                <Check className="w-3.5 h-3.5 shrink-0 text-teal-700 dark:text-teal-400" />
+                              )}
+                            </button>
+                          ))}
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={handleExportAllFinals}
+                          className="w-full h-9 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                        >
+                          <CalendarPlus className="w-3.5 h-3.5" />
+                          <span>تنزيل ملف التقويم ({totalScheduled})</span>
+                        </button>
+                      </div>
                     )}
                   </div>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                    قد تكون مواعيد الاختبارات غير دقيقة — يُرجى مطابقتها مع نظام
-                    بانر.
-                  </p>
                 </div>
-                <span className="hidden sm:inline text-[11px] text-slate-400 dark:text-slate-500 shrink-0">
-                  اضغط على المقرر للتفاصيل والبدائل
-                </span>
+
+                {calendarExportNotice && (
+                  <div className="flex items-center justify-between gap-2 rounded-lg border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/90 dark:bg-emerald-950/40 px-3 py-2 text-xs font-semibold text-emerald-900 dark:text-emerald-200">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Check className="w-3.5 h-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                      <span>{calendarExportNotice}</span>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setCalendarExportNotice(null)}
+                      aria-label="إغلاق الإشعار"
+                      className="p-0.5 rounded hover:bg-emerald-200/60 dark:hover:bg-emerald-900/60 cursor-pointer"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                )}
               </div>
             );
           })()}

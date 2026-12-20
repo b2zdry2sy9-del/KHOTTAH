@@ -14,6 +14,9 @@ import {
   CalendarDays,
   User,
   X,
+  Clock,
+  Copy,
+  Check,
 } from 'lucide-react';
 import type {
   BankCourse,
@@ -29,6 +32,7 @@ import {
   dayCodeFromDate,
   dayLabel,
   formatCompactMeetings,
+  formatHijriDate,
   formatMinutes,
   formatReadableDate,
   getCourseKey,
@@ -117,6 +121,19 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
   const [editingFinalKey, setEditingFinalKey] = useState<string | null>(null);
   const [draftDate, setDraftDate] = useState('');
   const [draftDay, setDraftDay] = useState('U');
+  const [copiedSectionCrn, setCopiedSectionCrn] = useState<string | null>(null);
+
+  const handleCopySectionCrn = async (crn: string) => {
+    try {
+      await navigator.clipboard.writeText(crn);
+      setCopiedSectionCrn(crn);
+      setTimeout(() => {
+        setCopiedSectionCrn((prev) => (prev === crn ? null : prev));
+      }, 1500);
+    } catch {
+      // ignore clipboard errors gracefully
+    }
+  };
 
   const selectedCourse = selectedCourseKey
     ? courses.find((c) => getCourseKey(c) === selectedCourseKey) ?? null
@@ -456,14 +473,14 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
                   )}
                 </div>
 
-                {/* Focused Sections List */}
-                <div className="divide-y divide-slate-200 dark:divide-slate-800 max-h-[60vh] overflow-y-auto px-4">
+                {/* Focused Sections List — Distinct Spaced Cards */}
+                <div className="max-h-[62vh] overflow-y-auto p-3 space-y-3 bg-slate-200/60 dark:bg-slate-950/90">
                   {visibleSections.length === 0 ? (
-                    <div className="py-8 text-center text-xs text-slate-500 dark:text-slate-400">
+                    <div className="py-10 text-center text-xs text-slate-500 dark:text-slate-400">
                       لا توجد شعب مفتوحة حالياً لهذا المقرر.
                     </div>
                   ) : (
-                    visibleSections.map((sec) => {
+                    visibleSections.map((sec, secIdx) => {
                       const isPinned = selectedCourse.pinnedCrn === sec.crn;
                       const isExcluded = selectedCourse.excludedCrns.includes(
                         sec.crn
@@ -476,33 +493,100 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
                           )
                       );
                       const seat = parseSeatInfo(sec.status, sec.isClosed);
+                      const firstFinal = sec.finals[0];
+                      const hijriDate = firstFinal?.date
+                        ? formatHijriDate(firstFinal.date)
+                        : '';
+
+                      const cardTone = isPinned
+                        ? 'border-amber-400 dark:border-amber-500 bg-amber-50/85 dark:bg-amber-950/35 shadow-xs'
+                        : isExcluded
+                        ? 'border-dashed border-rose-300 dark:border-rose-800 bg-rose-50/30 dark:bg-rose-950/15 opacity-70'
+                        : mismatchInstructor
+                        ? 'border-slate-300/80 dark:border-slate-800 bg-white/60 dark:bg-slate-900/50 opacity-55'
+                        : sec.isClosed
+                        ? 'border-rose-300/85 dark:border-rose-800/75 bg-rose-50/55 dark:bg-rose-950/25'
+                        : 'border-teal-200/95 dark:border-teal-800/80 bg-teal-50/35 dark:bg-[#0D1A1E] hover:border-teal-400 dark:hover:border-teal-500 shadow-2xs';
+
+                      const dividerTone = isPinned
+                        ? 'border-amber-200/80 dark:border-amber-800/60'
+                        : sec.isClosed
+                        ? 'border-rose-200/70 dark:border-rose-900/60'
+                        : 'border-teal-100 dark:border-teal-900/70';
+
                       return (
                         <div
                           key={sec.crn}
-                          className={`py-3 text-xs space-y-1.5 ${
-                            isExcluded || mismatchInstructor ? 'opacity-45' : ''
-                          }`}
+                          className={`rounded-xl border p-4 text-sm space-y-3 transition-colors ${cardTone}`}
                         >
-                          <div className="flex items-center justify-between gap-2">
-                            <div className="flex items-center gap-1.5 font-mono tabular-nums font-bold text-slate-900 dark:text-slate-100">
-                              <span>{sec.crn}</span>
-                              {sec.isClosed ? (
-                                <span className="inline-flex items-center gap-0.5 text-[11px] text-rose-600 dark:text-rose-400 font-sans">
-                                  <Lock className="w-3 h-3" /> مغلقة
+                          {/* Card Header: Section number + CRN copy + Seat status + Actions */}
+                          <div className={`flex items-start justify-between gap-2 pb-3 border-b ${dividerTone}`}>
+                            <div className="space-y-1.5 min-w-0">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <span className={`text-xs font-bold tabular-nums ${
+                                  isPinned
+                                    ? 'text-amber-700 dark:text-amber-300'
+                                    : sec.isClosed
+                                    ? 'text-rose-600 dark:text-rose-400'
+                                    : 'text-teal-700 dark:text-teal-400'
+                                }`}>
+                                  #{secIdx + 1}
                                 </span>
-                              ) : seat ? (
-                                <span
-                                  className={`font-sans text-[11px] font-semibold ${
-                                    seat.remaining <= 5
-                                      ? 'text-amber-600 dark:text-amber-400'
-                                      : 'text-emerald-600 dark:text-emerald-400'
-                                  }`}
+                                <button
+                                  type="button"
+                                  onClick={() => void handleCopySectionCrn(sec.crn)}
+                                  title="نسخ الرقم المرجعي للشعبة"
+                                  className="inline-flex items-center gap-1.5 font-mono tabular-nums font-extrabold text-[15px] text-slate-900 dark:text-white hover:text-teal-700 dark:hover:text-teal-300 transition-colors cursor-pointer"
                                 >
-                                  · {seat.remaining}/{seat.capacity} مقعد
-                                </span>
-                              ) : null}
+                                  <span>{sec.crn}</span>
+                                  {copiedSectionCrn === sec.crn ? (
+                                    <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                                  ) : (
+                                    <Copy className="w-3.5 h-3.5 text-slate-400" />
+                                  )}
+                                </button>
+                                {sec.section?.trim() && (
+                                  <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">
+                                    · شعبة {sec.section.trim()}
+                                  </span>
+                                )}
+                              </div>
+
+                              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-semibold tabular-nums">
+                                {sec.isClosed ? (
+                                  <span className="inline-flex items-center gap-1 text-rose-600 dark:text-rose-400">
+                                    <Lock className="w-3.5 h-3.5" />
+                                    <span>مغلقة</span>
+                                  </span>
+                                ) : seat ? (
+                                  <span
+                                    className={
+                                      seat.remaining <= 5
+                                        ? 'text-amber-600 dark:text-amber-400'
+                                        : 'text-emerald-700 dark:text-emerald-400'
+                                    }
+                                  >
+                                    متاح {seat.remaining} من {seat.capacity} مقعد
+                                  </span>
+                                ) : (
+                                  <span className="text-emerald-700 dark:text-emerald-400">
+                                    مفتوحة
+                                  </span>
+                                )}
+                                {isPinned && (
+                                  <span className="text-amber-700 dark:text-amber-300 font-bold">
+                                    · مثبتة
+                                  </span>
+                                )}
+                                {isExcluded && (
+                                  <span className="text-rose-600 dark:text-rose-400 font-bold">
+                                    · مستبعدة
+                                  </span>
+                                )}
+                              </div>
                             </div>
-                            <div className="flex items-center gap-1">
+
+                            <div className="flex items-center gap-1.5 shrink-0">
                               <button
                                 type="button"
                                 onClick={() => onTogglePinCrn(cKey, sec.crn)}
@@ -511,16 +595,22 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
                                     ? 'إلغاء تثبيت الشعبة'
                                     : 'تثبيت هذه الشعبة'
                                 }
-                                className={`p-1.5 rounded-md cursor-pointer ${
+                                className={`h-9 px-2.5 rounded-lg border text-xs font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer ${
                                   isPinned
-                                    ? 'bg-teal-100 dark:bg-teal-900/60 text-teal-700 dark:text-teal-300'
-                                    : 'text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-700 dark:hover:text-slate-200'
+                                    ? 'border-amber-500 bg-amber-500 text-white hover:bg-amber-600'
+                                    : 'border-teal-200 dark:border-teal-800 bg-white dark:bg-slate-900 text-teal-800 dark:text-teal-200 hover:border-teal-500 hover:bg-teal-50 dark:hover:bg-teal-950/60'
                                 }`}
                               >
                                 {isPinned ? (
-                                  <PinOff className="w-3.5 h-3.5" />
+                                  <>
+                                    <PinOff className="w-3.5 h-3.5" />
+                                    <span>إلغاء</span>
+                                  </>
                                 ) : (
-                                  <Pin className="w-3.5 h-3.5" />
+                                  <>
+                                    <Pin className="w-3.5 h-3.5" />
+                                    <span>تثبيت</span>
+                                  </>
                                 )}
                               </button>
                               <button
@@ -533,70 +623,88 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
                                     ? 'إلغاء الاستبعاد'
                                     : 'استبعاد الشعبة'
                                 }
-                                className={`p-1.5 rounded-md cursor-pointer ${
+                                className={`h-9 w-9 rounded-lg border inline-flex items-center justify-center transition-colors cursor-pointer ${
                                   isExcluded
-                                    ? 'bg-rose-100 dark:bg-rose-900/60 text-rose-700 dark:text-rose-300'
-                                    : 'text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-700 dark:hover:text-slate-200'
+                                    ? 'border-rose-300 dark:border-rose-700 bg-rose-100 dark:bg-rose-900/60 text-rose-700 dark:text-rose-300'
+                                    : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:border-rose-300 hover:text-rose-600 dark:hover:text-rose-400'
                                 }`}
                               >
                                 {isExcluded ? (
-                                  <Eye className="w-3.5 h-3.5" />
+                                  <Eye className="w-4 h-4" />
                                 ) : (
-                                  <EyeOff className="w-3.5 h-3.5" />
+                                  <EyeOff className="w-4 h-4" />
                                 )}
                               </button>
                             </div>
                           </div>
 
-                          {sec.instructor?.trim() && (
-                            <div className="flex items-center gap-1.5 text-[13px] font-bold text-slate-900 dark:text-slate-100 leading-snug">
-                              <User className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400 shrink-0" />
-                              <span>{sec.instructor.trim()}</span>
+                          {/* Card Body: Structured Clear Detail Rows */}
+                          <div className="space-y-2.5">
+                            <div className="flex items-start gap-2.5 text-sm font-bold text-slate-900 dark:text-slate-100 leading-snug">
+                              <User className="w-4 h-4 text-teal-700 dark:text-teal-400 shrink-0 mt-0.5" />
+                              <span>
+                                {sec.instructor?.trim() || 'المحاضر غير محدد'}
+                              </span>
                             </div>
-                          )}
-                          <div className="text-xs font-medium text-slate-800 dark:text-slate-200 tabular-nums leading-relaxed">
-                            {formatCompactMeetings(sec.meetings)}
-                          </div>
-                          <div className="flex items-center justify-between gap-2 text-[11.5px] font-medium text-slate-700 dark:text-slate-300 tabular-nums pt-0.5">
-                            <span>
-                              {sec.finals.length > 0 ? (
-                                <>
-                                  فاينل: {dayLabel(sec.finals[0].day)}
-                                  {sec.finals[0].date
-                                    ? ` · ${formatReadableDate(
-                                        sec.finals[0].date
-                                      )}`
-                                    : ''}{' '}
-                                  · {formatMinutes(sec.finals[0].startMin)}–
-                                  {formatMinutes(sec.finals[0].endMin)}
-                                </>
-                              ) : (
-                                'فاينل: غير محدد'
+
+                            <div className="flex items-start gap-2.5 text-[13.5px] font-medium text-slate-700 dark:text-slate-200 tabular-nums leading-relaxed">
+                              <Clock className="w-4 h-4 text-slate-500 dark:text-slate-400 shrink-0 mt-1" />
+                              <span>
+                                {sec.meetings.length > 0
+                                  ? formatCompactMeetings(sec.meetings)
+                                  : 'بدون وقت محاضرة محدد'}
+                              </span>
+                            </div>
+
+                            <div className="flex items-start justify-between gap-2 text-[13px] font-medium text-slate-700 dark:text-slate-300 tabular-nums">
+                              <div className="flex items-start gap-2.5 min-w-0">
+                                <CalendarDays className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+                                <div className="space-y-0.5 min-w-0">
+                                  <div>
+                                    {firstFinal ? (
+                                      <>
+                                        {dayLabel(firstFinal.day)}
+                                        {firstFinal.date
+                                          ? ` · ${formatReadableDate(
+                                              firstFinal.date
+                                            )}`
+                                          : ''}{' '}
+                                        · {formatMinutes(firstFinal.startMin)}–
+                                        {formatMinutes(firstFinal.endMin)}
+                                      </>
+                                    ) : (
+                                      'الاختبار النهائي: غير محدد'
+                                    )}
+                                  </div>
+                                  {hijriDate && (
+                                    <div className="text-xs text-slate-500 dark:text-slate-400">
+                                      {hijriDate}
+                                    </div>
+                                  )}
+                                </div>
+                              </div>
+
+                              {isOwnerMode && (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    const key = `${cKey}:${sec.crn}`;
+                                    if (editingFinalKey === key) {
+                                      setEditingFinalKey(null);
+                                    } else {
+                                      setEditingFinalKey(key);
+                                      setDraftDate(sec.finals[0]?.date || '');
+                                      setDraftDay(sec.finals[0]?.day || 'U');
+                                    }
+                                  }}
+                                  className="inline-flex items-center gap-1 text-teal-700 dark:text-teal-400 hover:underline font-sans cursor-pointer shrink-0"
+                                >
+                                  <span>
+                                    {sec.finals[0]?.date ? 'تعديل' : 'إضافة'}
+                                  </span>
+                                </button>
                               )}
-                            </span>
-                            {isOwnerMode && (
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  const key = `${cKey}:${sec.crn}`;
-                                  if (editingFinalKey === key) {
-                                    setEditingFinalKey(null);
-                                  } else {
-                                    setEditingFinalKey(key);
-                                    setDraftDate(sec.finals[0]?.date || '');
-                                    setDraftDay(sec.finals[0]?.day || 'U');
-                                  }
-                                }}
-                                className="inline-flex items-center gap-1 text-teal-700 dark:text-teal-400 hover:underline font-sans cursor-pointer shrink-0"
-                              >
-                                <CalendarDays className="w-3 h-3" />
-                                <span>
-                                  {sec.finals[0]?.date
-                                    ? 'تعديل التاريخ'
-                                    : 'إضافة تاريخ'}
-                                </span>
-                              </button>
-                            )}
+                            </div>
                           </div>
 
                           {isOwnerMode &&
