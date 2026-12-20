@@ -5086,38 +5086,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         ]
       },
       {
-        "crn": "23618",
-        "section": "",
-        "instructor": "",
-        "status": "40 من 40 هو عدد المقاعد المتبقي.",
-        "isClosed": false,
-        "meetings": [
-          {
-            "day": "R",
-            "startMin": 505,
-            "endMin": 555
-          },
-          {
-            "day": "W",
-            "startMin": 560,
-            "endMin": 610
-          },
-          {
-            "day": "R",
-            "startMin": 560,
-            "endMin": 610
-          }
-        ],
-        "finals": [
-          {
-            "day": "T",
-            "date": "2027-06-08",
-            "startMin": 630,
-            "endMin": 750
-          }
-        ]
-      },
-      {
         "crn": "23482",
         "section": "",
         "instructor": "دسوقي يوسف دسوقي نصر",
@@ -5615,7 +5583,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "11023",
         "section": "",
         "instructor": "Saad Abdullah Saad BinMutrib",
-        "status": "29 من 45 هو عدد المقاعد المتبقي.",
+        "status": "30 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -6326,7 +6294,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23356",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالحكيم بن مزروع المزروع",
         "status": "12 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -6353,7 +6321,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23453",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالحكيم بن مزروع المزروع",
         "status": "22 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -6407,7 +6375,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23637",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالحكيم بن مزروع المزروع",
         "status": "23 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -6515,7 +6483,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23589",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالرحمن محمد عبدالله العوض",
         "status": "23 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -6542,7 +6510,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23829",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالرحمن محمد عبدالله العوض",
         "status": "23 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -6569,7 +6537,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23830",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالرحمن محمد عبدالله العوض",
         "status": "22 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -6608,7 +6576,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23313",
         "section": "",
-        "instructor": "",
+        "instructor": "بدر بن محمد الحمدان",
         "status": "38 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -6635,7 +6603,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23252",
         "section": "",
-        "instructor": "ابراهيم عبدالله اللحيدان",
+        "instructor": "بدر بن محمد الحمدان",
         "status": "38 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -6689,7 +6657,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23286",
         "section": "",
-        "instructor": "",
+        "instructor": "عيسى بن سليمان العيسى",
         "status": "38 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -6716,7 +6684,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23714",
         "section": "",
-        "instructor": "",
+        "instructor": "عيسى بن سليمان العيسى",
         "status": "33 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -6743,7 +6711,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23587",
         "section": "",
-        "instructor": "",
+        "instructor": "عيسى بن سليمان العيسى",
         "status": "39 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -6878,7 +6846,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23861",
         "section": "",
-        "instructor": "",
+        "instructor": "عيسى بن سليمان العيسى",
         "status": "28 من 35 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -8126,7 +8094,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23623",
         "section": "",
-        "instructor": "",
+        "instructor": "احمد عبدالعزيز سليمان الشبيب",
         "status": "45 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -8158,7 +8126,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23614",
         "section": "",
-        "instructor": "",
+        "instructor": "احمد عبدالعزيز سليمان الشبيب",
         "status": "40 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -8286,7 +8254,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23909",
         "section": "",
-        "instructor": "",
+        "instructor": "فهاد عبدالرحمن الملحم",
         "status": "45 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -8458,7 +8426,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23228",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالرحمن صالح السحيباني",
         "status": "48 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -8485,7 +8453,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23448",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالرحمن صالح السحيباني",
         "status": "34 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -9037,7 +9005,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23911",
         "section": "",
-        "instructor": "",
+        "instructor": "حسن بن علي السفياني",
         "status": "45 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -9064,7 +9032,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23912",
         "section": "",
-        "instructor": "",
+        "instructor": "حسن بن علي السفياني",
         "status": "40 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -10539,7 +10507,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23659",
         "section": "",
-        "instructor": "",
+        "instructor": "فراس خالد عبدالعزيز الغنام",
         "status": "55 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -10598,7 +10566,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23751",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالرحمن صالح السحيباني",
         "status": "13 من 13 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -18072,7 +18040,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "11092",
         "section": "",
         "instructor": "",
-        "status": "34 من 50 هو عدد المقاعد المتبقي.",
+        "status": "35 من 50 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -19386,11 +19354,24 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "status": "75 من 75 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
-          { "day": "U", "startMin": 1230, "endMin": 1280 },
-          { "day": "U", "startMin": 1285, "endMin": 1335 }
+          {
+            "day": "U",
+            "startMin": 1230,
+            "endMin": 1280
+          },
+          {
+            "day": "U",
+            "startMin": 1285,
+            "endMin": 1335
+          }
         ],
         "finals": [
-          { "day": "M", "date": "2027-05-31", "startMin": 750, "endMin": 840 }
+          {
+            "day": "M",
+            "date": "2027-05-31",
+            "startMin": 750,
+            "endMin": 840
+          }
         ]
       },
       {
@@ -19400,11 +19381,24 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "status": "75 من 75 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
-          { "day": "U", "startMin": 1230, "endMin": 1280 },
-          { "day": "U", "startMin": 1285, "endMin": 1335 }
+          {
+            "day": "U",
+            "startMin": 1230,
+            "endMin": 1280
+          },
+          {
+            "day": "U",
+            "startMin": 1285,
+            "endMin": 1335
+          }
         ],
         "finals": [
-          { "day": "M", "date": "2027-05-31", "startMin": 750, "endMin": 840 }
+          {
+            "day": "M",
+            "date": "2027-05-31",
+            "startMin": 750,
+            "endMin": 840
+          }
         ]
       },
       {
@@ -19414,11 +19408,24 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "status": "75 من 75 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
-          { "day": "U", "startMin": 1230, "endMin": 1280 },
-          { "day": "U", "startMin": 1285, "endMin": 1335 }
+          {
+            "day": "U",
+            "startMin": 1230,
+            "endMin": 1280
+          },
+          {
+            "day": "U",
+            "startMin": 1285,
+            "endMin": 1335
+          }
         ],
         "finals": [
-          { "day": "M", "date": "2027-05-31", "startMin": 750, "endMin": 840 }
+          {
+            "day": "M",
+            "date": "2027-05-31",
+            "startMin": 750,
+            "endMin": 840
+          }
         ]
       },
       {
@@ -19428,11 +19435,24 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "status": "75 من 75 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
-          { "day": "U", "startMin": 1230, "endMin": 1280 },
-          { "day": "U", "startMin": 1285, "endMin": 1335 }
+          {
+            "day": "U",
+            "startMin": 1230,
+            "endMin": 1280
+          },
+          {
+            "day": "U",
+            "startMin": 1285,
+            "endMin": 1335
+          }
         ],
         "finals": [
-          { "day": "M", "date": "2027-05-31", "startMin": 750, "endMin": 840 }
+          {
+            "day": "M",
+            "date": "2027-05-31",
+            "startMin": 750,
+            "endMin": 840
+          }
         ]
       },
       {
@@ -19442,11 +19462,24 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "status": "75 من 75 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
-          { "day": "M", "startMin": 1230, "endMin": 1280 },
-          { "day": "M", "startMin": 1285, "endMin": 1335 }
+          {
+            "day": "M",
+            "startMin": 1230,
+            "endMin": 1280
+          },
+          {
+            "day": "M",
+            "startMin": 1285,
+            "endMin": 1335
+          }
         ],
         "finals": [
-          { "day": "M", "date": "2027-05-31", "startMin": 750, "endMin": 840 }
+          {
+            "day": "M",
+            "date": "2027-05-31",
+            "startMin": 750,
+            "endMin": 840
+          }
         ]
       },
       {
@@ -19456,11 +19489,24 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "status": "75 من 75 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
-          { "day": "M", "startMin": 1230, "endMin": 1280 },
-          { "day": "M", "startMin": 1285, "endMin": 1335 }
+          {
+            "day": "M",
+            "startMin": 1230,
+            "endMin": 1280
+          },
+          {
+            "day": "M",
+            "startMin": 1285,
+            "endMin": 1335
+          }
         ],
         "finals": [
-          { "day": "M", "date": "2027-05-31", "startMin": 750, "endMin": 840 }
+          {
+            "day": "M",
+            "date": "2027-05-31",
+            "startMin": 750,
+            "endMin": 840
+          }
         ]
       },
       {
@@ -19470,11 +19516,24 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "status": "75 من 75 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
-          { "day": "M", "startMin": 1230, "endMin": 1280 },
-          { "day": "M", "startMin": 1285, "endMin": 1335 }
+          {
+            "day": "M",
+            "startMin": 1230,
+            "endMin": 1280
+          },
+          {
+            "day": "M",
+            "startMin": 1285,
+            "endMin": 1335
+          }
         ],
         "finals": [
-          { "day": "M", "date": "2027-05-31", "startMin": 750, "endMin": 840 }
+          {
+            "day": "M",
+            "date": "2027-05-31",
+            "startMin": 750,
+            "endMin": 840
+          }
         ]
       },
       {
@@ -19484,11 +19543,24 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "status": "75 من 75 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
-          { "day": "M", "startMin": 1230, "endMin": 1280 },
-          { "day": "M", "startMin": 1285, "endMin": 1335 }
+          {
+            "day": "M",
+            "startMin": 1230,
+            "endMin": 1280
+          },
+          {
+            "day": "M",
+            "startMin": 1285,
+            "endMin": 1335
+          }
         ],
         "finals": [
-          { "day": "M", "date": "2027-05-31", "startMin": 750, "endMin": 840 }
+          {
+            "day": "M",
+            "date": "2027-05-31",
+            "startMin": 750,
+            "endMin": 840
+          }
         ]
       },
       {
@@ -19498,11 +19570,24 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "status": "75 من 75 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
-          { "day": "T", "startMin": 1230, "endMin": 1280 },
-          { "day": "T", "startMin": 1285, "endMin": 1335 }
+          {
+            "day": "T",
+            "startMin": 1230,
+            "endMin": 1280
+          },
+          {
+            "day": "T",
+            "startMin": 1285,
+            "endMin": 1335
+          }
         ],
         "finals": [
-          { "day": "M", "date": "2027-05-31", "startMin": 750, "endMin": 840 }
+          {
+            "day": "M",
+            "date": "2027-05-31",
+            "startMin": 750,
+            "endMin": 840
+          }
         ]
       },
       {
@@ -19512,11 +19597,24 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "status": "75 من 75 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
-          { "day": "T", "startMin": 1230, "endMin": 1280 },
-          { "day": "T", "startMin": 1285, "endMin": 1335 }
+          {
+            "day": "T",
+            "startMin": 1230,
+            "endMin": 1280
+          },
+          {
+            "day": "T",
+            "startMin": 1285,
+            "endMin": 1335
+          }
         ],
         "finals": [
-          { "day": "M", "date": "2027-05-31", "startMin": 750, "endMin": 840 }
+          {
+            "day": "M",
+            "date": "2027-05-31",
+            "startMin": 750,
+            "endMin": 840
+          }
         ]
       },
       {
@@ -19526,11 +19624,24 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "status": "75 من 75 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
-          { "day": "T", "startMin": 1230, "endMin": 1280 },
-          { "day": "T", "startMin": 1285, "endMin": 1335 }
+          {
+            "day": "T",
+            "startMin": 1230,
+            "endMin": 1280
+          },
+          {
+            "day": "T",
+            "startMin": 1285,
+            "endMin": 1335
+          }
         ],
         "finals": [
-          { "day": "M", "date": "2027-05-31", "startMin": 750, "endMin": 840 }
+          {
+            "day": "M",
+            "date": "2027-05-31",
+            "startMin": 750,
+            "endMin": 840
+          }
         ]
       },
       {
@@ -19540,11 +19651,24 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "status": "75 من 75 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
-          { "day": "T", "startMin": 1230, "endMin": 1280 },
-          { "day": "T", "startMin": 1285, "endMin": 1335 }
+          {
+            "day": "T",
+            "startMin": 1230,
+            "endMin": 1280
+          },
+          {
+            "day": "T",
+            "startMin": 1285,
+            "endMin": 1335
+          }
         ],
         "finals": [
-          { "day": "M", "date": "2027-05-31", "startMin": 750, "endMin": 840 }
+          {
+            "day": "M",
+            "date": "2027-05-31",
+            "startMin": 750,
+            "endMin": 840
+          }
         ]
       },
       {
@@ -19554,11 +19678,24 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "status": "75 من 75 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
-          { "day": "W", "startMin": 1230, "endMin": 1280 },
-          { "day": "W", "startMin": 1285, "endMin": 1335 }
+          {
+            "day": "W",
+            "startMin": 1230,
+            "endMin": 1280
+          },
+          {
+            "day": "W",
+            "startMin": 1285,
+            "endMin": 1335
+          }
         ],
         "finals": [
-          { "day": "M", "date": "2027-05-31", "startMin": 750, "endMin": 840 }
+          {
+            "day": "M",
+            "date": "2027-05-31",
+            "startMin": 750,
+            "endMin": 840
+          }
         ]
       },
       {
@@ -19568,11 +19705,24 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "status": "75 من 75 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
-          { "day": "W", "startMin": 1230, "endMin": 1280 },
-          { "day": "W", "startMin": 1285, "endMin": 1335 }
+          {
+            "day": "W",
+            "startMin": 1230,
+            "endMin": 1280
+          },
+          {
+            "day": "W",
+            "startMin": 1285,
+            "endMin": 1335
+          }
         ],
         "finals": [
-          { "day": "M", "date": "2027-05-31", "startMin": 750, "endMin": 840 }
+          {
+            "day": "M",
+            "date": "2027-05-31",
+            "startMin": 750,
+            "endMin": 840
+          }
         ]
       },
       {
@@ -19582,11 +19732,24 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "status": "75 من 75 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
-          { "day": "W", "startMin": 1230, "endMin": 1280 },
-          { "day": "W", "startMin": 1285, "endMin": 1335 }
+          {
+            "day": "W",
+            "startMin": 1230,
+            "endMin": 1280
+          },
+          {
+            "day": "W",
+            "startMin": 1285,
+            "endMin": 1335
+          }
         ],
         "finals": [
-          { "day": "M", "date": "2027-05-31", "startMin": 750, "endMin": 840 }
+          {
+            "day": "M",
+            "date": "2027-05-31",
+            "startMin": 750,
+            "endMin": 840
+          }
         ]
       },
       {
@@ -19596,11 +19759,24 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "status": "75 من 75 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
-          { "day": "W", "startMin": 1230, "endMin": 1280 },
-          { "day": "W", "startMin": 1285, "endMin": 1335 }
+          {
+            "day": "W",
+            "startMin": 1230,
+            "endMin": 1280
+          },
+          {
+            "day": "W",
+            "startMin": 1285,
+            "endMin": 1335
+          }
         ],
         "finals": [
-          { "day": "M", "date": "2027-05-31", "startMin": 750, "endMin": 840 }
+          {
+            "day": "M",
+            "date": "2027-05-31",
+            "startMin": 750,
+            "endMin": 840
+          }
         ]
       },
       {
@@ -19610,11 +19786,24 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "status": "75 من 75 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
-          { "day": "U", "startMin": 1230, "endMin": 1280 },
-          { "day": "U", "startMin": 1285, "endMin": 1335 }
+          {
+            "day": "U",
+            "startMin": 1230,
+            "endMin": 1280
+          },
+          {
+            "day": "U",
+            "startMin": 1285,
+            "endMin": 1335
+          }
         ],
         "finals": [
-          { "day": "M", "date": "2027-05-31", "startMin": 750, "endMin": 840 }
+          {
+            "day": "M",
+            "date": "2027-05-31",
+            "startMin": 750,
+            "endMin": 840
+          }
         ]
       },
       {
@@ -19624,11 +19813,24 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "status": "75 من 75 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
-          { "day": "M", "startMin": 1230, "endMin": 1280 },
-          { "day": "M", "startMin": 1285, "endMin": 1335 }
+          {
+            "day": "M",
+            "startMin": 1230,
+            "endMin": 1280
+          },
+          {
+            "day": "M",
+            "startMin": 1285,
+            "endMin": 1335
+          }
         ],
         "finals": [
-          { "day": "M", "date": "2027-05-31", "startMin": 750, "endMin": 840 }
+          {
+            "day": "M",
+            "date": "2027-05-31",
+            "startMin": 750,
+            "endMin": 840
+          }
         ]
       },
       {
@@ -19638,11 +19840,24 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "status": "75 من 75 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
-          { "day": "T", "startMin": 1230, "endMin": 1280 },
-          { "day": "T", "startMin": 1285, "endMin": 1335 }
+          {
+            "day": "T",
+            "startMin": 1230,
+            "endMin": 1280
+          },
+          {
+            "day": "T",
+            "startMin": 1285,
+            "endMin": 1335
+          }
         ],
         "finals": [
-          { "day": "M", "date": "2027-05-31", "startMin": 750, "endMin": 840 }
+          {
+            "day": "M",
+            "date": "2027-05-31",
+            "startMin": 750,
+            "endMin": 840
+          }
         ]
       },
       {
@@ -19652,11 +19867,24 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "status": "75 من 75 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
-          { "day": "W", "startMin": 1230, "endMin": 1280 },
-          { "day": "W", "startMin": 1285, "endMin": 1335 }
+          {
+            "day": "W",
+            "startMin": 1230,
+            "endMin": 1280
+          },
+          {
+            "day": "W",
+            "startMin": 1285,
+            "endMin": 1335
+          }
         ],
         "finals": [
-          { "day": "M", "date": "2027-05-31", "startMin": 750, "endMin": 840 }
+          {
+            "day": "M",
+            "date": "2027-05-31",
+            "startMin": 750,
+            "endMin": 840
+          }
         ]
       }
     ],
@@ -19679,7 +19907,12 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [],
         "finals": [
-          { "day": "T", "date": "2027-06-01", "startMin": 570, "endMin": 660 }
+          {
+            "day": "T",
+            "date": "2027-06-01",
+            "startMin": 570,
+            "endMin": 660
+          }
         ]
       },
       {
@@ -19690,7 +19923,12 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [],
         "finals": [
-          { "day": "T", "date": "2027-06-01", "startMin": 570, "endMin": 660 }
+          {
+            "day": "T",
+            "date": "2027-06-01",
+            "startMin": 570,
+            "endMin": 660
+          }
         ]
       },
       {
@@ -19701,7 +19939,12 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [],
         "finals": [
-          { "day": "T", "date": "2027-06-01", "startMin": 570, "endMin": 660 }
+          {
+            "day": "T",
+            "date": "2027-06-01",
+            "startMin": 570,
+            "endMin": 660
+          }
         ]
       },
       {
@@ -19712,7 +19955,12 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [],
         "finals": [
-          { "day": "T", "date": "2027-06-01", "startMin": 570, "endMin": 660 }
+          {
+            "day": "T",
+            "date": "2027-06-01",
+            "startMin": 570,
+            "endMin": 660
+          }
         ]
       },
       {
@@ -19723,7 +19971,12 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [],
         "finals": [
-          { "day": "T", "date": "2027-06-01", "startMin": 570, "endMin": 660 }
+          {
+            "day": "T",
+            "date": "2027-06-01",
+            "startMin": 570,
+            "endMin": 660
+          }
         ]
       },
       {
@@ -19734,7 +19987,12 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [],
         "finals": [
-          { "day": "T", "date": "2027-06-01", "startMin": 570, "endMin": 660 }
+          {
+            "day": "T",
+            "date": "2027-06-01",
+            "startMin": 570,
+            "endMin": 660
+          }
         ]
       },
       {
@@ -19745,7 +20003,12 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [],
         "finals": [
-          { "day": "T", "date": "2027-06-01", "startMin": 570, "endMin": 660 }
+          {
+            "day": "T",
+            "date": "2027-06-01",
+            "startMin": 570,
+            "endMin": 660
+          }
         ]
       },
       {
@@ -19756,7 +20019,12 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [],
         "finals": [
-          { "day": "T", "date": "2027-06-01", "startMin": 570, "endMin": 660 }
+          {
+            "day": "T",
+            "date": "2027-06-01",
+            "startMin": 570,
+            "endMin": 660
+          }
         ]
       },
       {
@@ -19767,7 +20035,12 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [],
         "finals": [
-          { "day": "T", "date": "2027-06-01", "startMin": 570, "endMin": 660 }
+          {
+            "day": "T",
+            "date": "2027-06-01",
+            "startMin": 570,
+            "endMin": 660
+          }
         ]
       },
       {
@@ -19778,7 +20051,12 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [],
         "finals": [
-          { "day": "T", "date": "2027-06-01", "startMin": 570, "endMin": 660 }
+          {
+            "day": "T",
+            "date": "2027-06-01",
+            "startMin": 570,
+            "endMin": 660
+          }
         ]
       },
       {
@@ -19789,7 +20067,12 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [],
         "finals": [
-          { "day": "T", "date": "2027-06-01", "startMin": 570, "endMin": 660 }
+          {
+            "day": "T",
+            "date": "2027-06-01",
+            "startMin": 570,
+            "endMin": 660
+          }
         ]
       },
       {
@@ -19800,7 +20083,12 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [],
         "finals": [
-          { "day": "T", "date": "2027-06-01", "startMin": 570, "endMin": 660 }
+          {
+            "day": "T",
+            "date": "2027-06-01",
+            "startMin": 570,
+            "endMin": 660
+          }
         ]
       },
       {
@@ -19811,7 +20099,12 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [],
         "finals": [
-          { "day": "T", "date": "2027-06-01", "startMin": 570, "endMin": 660 }
+          {
+            "day": "T",
+            "date": "2027-06-01",
+            "startMin": 570,
+            "endMin": 660
+          }
         ]
       },
       {
@@ -19822,7 +20115,12 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [],
         "finals": [
-          { "day": "T", "date": "2027-06-01", "startMin": 570, "endMin": 660 }
+          {
+            "day": "T",
+            "date": "2027-06-01",
+            "startMin": 570,
+            "endMin": 660
+          }
         ]
       },
       {
@@ -19833,7 +20131,12 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [],
         "finals": [
-          { "day": "T", "date": "2027-06-01", "startMin": 570, "endMin": 660 }
+          {
+            "day": "T",
+            "date": "2027-06-01",
+            "startMin": 570,
+            "endMin": 660
+          }
         ]
       },
       {
@@ -19844,7 +20147,12 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [],
         "finals": [
-          { "day": "T", "date": "2027-06-01", "startMin": 570, "endMin": 660 }
+          {
+            "day": "T",
+            "date": "2027-06-01",
+            "startMin": 570,
+            "endMin": 660
+          }
         ]
       }
     ],

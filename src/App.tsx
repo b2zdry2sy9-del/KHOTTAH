@@ -116,15 +116,25 @@ function syncWithDefaultBank<T extends BankCourse>(list: T[], appendMissingCours
 
     const builtInSecByCrn = new Map(builtIn.sections.map((s) => [s.crn, s]));
     const existingCrns = new Set<string>();
+    const isRemovedBuiltInCrn = (sec: { crn: string; instructor?: string }) =>
+      key === '1456::الاجتهاد' &&
+      sec.crn === '23618' &&
+      !sec.instructor?.trim() &&
+      !builtInSecByCrn.has(sec.crn);
+    const activeSourceSections = course.sections.filter((sec) => !isRemovedBuiltInCrn(sec));
+    const removedAnySection = activeSourceSections.length !== course.sections.length;
 
-    const updatedSections = course.sections.map((sec) => {
+    const updatedSections = activeSourceSections.map((sec) => {
       existingCrns.add(sec.crn);
       const defSec = builtInSecByCrn.get(sec.crn);
       if (!defSec) return sec;
       const isReplacedBuiltInInstructor =
-        sec.crn === '23657' &&
-        sec.instructor?.trim() === 'تميم عثمان السلوم' &&
-        defSec.instructor === 'عبدالله احمد السلمان';
+        (sec.crn === '23657' &&
+          sec.instructor?.trim() === 'تميم عثمان السلوم' &&
+          defSec.instructor === 'عبدالله احمد السلمان') ||
+        (sec.crn === '23252' &&
+          sec.instructor?.trim() === 'ابراهيم عبدالله اللحيدان' &&
+          defSec.instructor === 'بدر بن محمد الحمدان');
       const nextInstructor =
         isReplacedBuiltInInstructor || !sec.instructor?.trim()
           ? defSec.instructor
@@ -133,13 +143,22 @@ function syncWithDefaultBank<T extends BankCourse>(list: T[], appendMissingCours
 
       const secSeat = parseSeatInfo(sec.status, sec.isClosed);
       const defSeat = parseSeatInfo(defSec.status, defSec.isClosed);
-      const shouldUpdateStatus = Boolean(
-        secSeat &&
-          defSeat &&
-          secSeat.capacity === defSeat.capacity &&
-          secSeat.remaining === secSeat.capacity &&
-          defSeat.remaining < defSeat.capacity
-      );
+      const outdatedStatusByCrn: Record<string, string> = {
+        '11023': '29 من 45 هو عدد المقاعد المتبقي.',
+        '11092': '34 من 50 هو عدد المقاعد المتبقي.',
+      };
+      const isOutdatedBuiltInStatus =
+        outdatedStatusByCrn[sec.crn] === sec.status?.trim() &&
+        defSec.status !== sec.status;
+      const shouldUpdateStatus =
+        isOutdatedBuiltInStatus ||
+        Boolean(
+          secSeat &&
+            defSeat &&
+            secSeat.capacity === defSeat.capacity &&
+            secSeat.remaining === secSeat.capacity &&
+            defSeat.remaining < defSeat.capacity
+        );
       const nextStatus = shouldUpdateStatus ? defSec.status : sec.status;
       const nextClosed = shouldUpdateStatus ? defSec.isClosed : sec.isClosed;
 
@@ -181,9 +200,24 @@ function syncWithDefaultBank<T extends BankCourse>(list: T[], appendMissingCours
     });
 
     const missingSections = builtIn.sections.filter((s) => !existingCrns.has(s.crn));
-    return missingSections.length > 0 || updatedSections.some((s, i) => s !== course.sections[i])
-      ? { ...course, sections: [...updatedSections, ...missingSections] }
-      : course;
+    const sectionsChanged =
+      removedAnySection ||
+      missingSections.length > 0 ||
+      updatedSections.some((s, i) => s !== activeSourceSections[i]);
+    if (!sectionsChanged) return course;
+
+    const courseWithPinned = course as T & { pinnedCrn?: string; excludedCrns?: string[] };
+    if (removedAnySection && (courseWithPinned.pinnedCrn === '23618' || courseWithPinned.excludedCrns?.includes('23618'))) {
+      return {
+        ...course,
+        sections: [...updatedSections, ...missingSections],
+        ...(courseWithPinned.pinnedCrn === '23618' ? { pinnedCrn: undefined } : {}),
+        ...(Array.isArray(courseWithPinned.excludedCrns)
+          ? { excludedCrns: courseWithPinned.excludedCrns.filter((crn) => crn !== '23618') }
+          : {}),
+      };
+    }
+    return { ...course, sections: [...updatedSections, ...missingSections] };
   });
 
   if (appendMissingCourses) {
