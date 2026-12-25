@@ -16,6 +16,8 @@ import {
   type ExportTheme,
 } from '../utils/exportScheduleImage';
 
+import { getAppTheme, type AppThemeId } from '../themes';
+
 interface ExportScheduleModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -24,6 +26,7 @@ interface ExportScheduleModalProps {
   totalSchedules: number;
   offDays: string[];
   appDarkMode: boolean;
+  accentTheme: AppThemeId;
 }
 
 const EXPORT_PREFS_KEY = 'khutta_export_prefs_v1';
@@ -109,7 +112,9 @@ export const ExportScheduleModal: React.FC<ExportScheduleModalProps> = ({
   totalSchedules,
   offDays,
   appDarkMode,
+  accentTheme,
 }) => {
+  const activeAccent = getAppTheme(accentTheme);
   const initialPrefs = loadExportPrefs(appDarkMode);
   const [format, setFormat] = useState<ExportFormat>(initialPrefs.format);
   const [theme, setTheme] = useState<ExportTheme>(initialPrefs.theme);
@@ -161,6 +166,7 @@ export const ExportScheduleModal: React.FC<ExportScheduleModalProps> = ({
             totalSchedules,
             offDays,
             theme,
+            accentTheme,
             format,
             showFinalsOnWallpaper: showFinals,
             showCrnsOnWallpaper: showCrns,
@@ -183,6 +189,7 @@ export const ExportScheduleModal: React.FC<ExportScheduleModalProps> = ({
     totalSchedules,
     offDays,
     theme,
+    accentTheme,
     format,
     showFinals,
     showCrns,
@@ -200,6 +207,7 @@ export const ExportScheduleModal: React.FC<ExportScheduleModalProps> = ({
         totalSchedules,
         offDays,
         theme,
+        accentTheme,
         format,
         showFinalsOnWallpaper: showFinals,
         showCrnsOnWallpaper: showCrns,
@@ -326,10 +334,14 @@ export const ExportScheduleModal: React.FC<ExportScheduleModalProps> = ({
                         </span>
                         <div className="min-w-0">
                           <div className="text-xs font-extrabold text-slate-900 dark:text-slate-100">
-                            {opt.label}
+                            {opt.id === 'emerald'
+                              ? activeAccent.exportLabel
+                              : opt.label}
                           </div>
                           <div className="text-[11px] text-slate-500 dark:text-slate-400">
-                            {opt.desc}
+                            {opt.id === 'emerald'
+                              ? 'متناسق مع ثيم الموقع المختار'
+                              : opt.desc}
                           </div>
                         </div>
                       </div>

@@ -2,6 +2,105 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
+  :root {
+    --khutta-logo-start: #0d9488;
+    --khutta-logo-end: #0f766e;
+    --color-slate-50: #f4f9f8;
+    --color-slate-100: #e8f2f0;
+    --color-slate-200: #d4e4e1;
+    --color-slate-800: #1c2d2c;
+    --color-slate-900: #101b1b;
+    --color-slate-950: #0a1212;
+  }
+
+  :root[data-theme='navy'] {
+    --khutta-logo-start: #2563eb;
+    --khutta-logo-end: #1e40af;
+    --color-slate-50: #f3f7fc;
+    --color-slate-100: #e7eff8;
+    --color-slate-200: #d3dfef;
+    --color-slate-800: #1b273d;
+    --color-slate-900: #0f1728;
+    --color-slate-950: #090f1b;
+    --color-teal-50: #eff6ff;
+    --color-teal-100: #dbeafe;
+    --color-teal-200: #bfdbfe;
+    --color-teal-300: #93c5fd;
+    --color-teal-400: #60a5fa;
+    --color-teal-500: #3b82f6;
+    --color-teal-600: #2563eb;
+    --color-teal-700: #1d4ed8;
+    --color-teal-800: #1e40af;
+    --color-teal-900: #1e3a8a;
+    --color-teal-950: #172554;
+  }
+
+  :root[data-theme='violet'] {
+    --khutta-logo-start: #7c3aed;
+    --khutta-logo-end: #5b21b6;
+    --color-slate-50: #f7f5fc;
+    --color-slate-100: #eeeaf7;
+    --color-slate-200: #ddd6ec;
+    --color-slate-800: #26203a;
+    --color-slate-900: #161224;
+    --color-slate-950: #0e0b18;
+    --color-teal-50: #f5f3ff;
+    --color-teal-100: #ede9fe;
+    --color-teal-200: #ddd6fe;
+    --color-teal-300: #c4b5fd;
+    --color-teal-400: #a78bfa;
+    --color-teal-500: #8b5cf6;
+    --color-teal-600: #7c3aed;
+    --color-teal-700: #6d28d9;
+    --color-teal-800: #5b21b6;
+    --color-teal-900: #4c1d95;
+    --color-teal-950: #2e1065;
+  }
+
+  :root[data-theme='burgundy'] {
+    --khutta-logo-start: #be123c;
+    --khutta-logo-end: #881337;
+    --color-slate-50: #faf5f6;
+    --color-slate-100: #f2eaec;
+    --color-slate-200: #e5d7db;
+    --color-slate-800: #311e25;
+    --color-slate-900: #1d1216;
+    --color-slate-950: #130b0e;
+    --color-teal-50: #fff1f2;
+    --color-teal-100: #ffe4e6;
+    --color-teal-200: #fecdd3;
+    --color-teal-300: #fda4af;
+    --color-teal-400: #fb7185;
+    --color-teal-500: #f43f5e;
+    --color-teal-600: #e11d48;
+    --color-teal-700: #be123c;
+    --color-teal-800: #9f1239;
+    --color-teal-900: #881337;
+    --color-teal-950: #4c0519;
+  }
+
+  :root[data-theme='stone'] {
+    --khutta-logo-start: #57534e;
+    --khutta-logo-end: #292524;
+    --color-slate-50: #f8f7f5;
+    --color-slate-100: #efedea;
+    --color-slate-200: #e0ddd8;
+    --color-slate-800: #2b2724;
+    --color-slate-900: #1a1816;
+    --color-slate-950: #110f0e;
+    --color-teal-50: #f5f5f4;
+    --color-teal-100: #e7e5e4;
+    --color-teal-200: #d6d3d1;
+    --color-teal-300: #a8a29e;
+    --color-teal-400: #78716c;
+    --color-teal-500: #57534e;
+    --color-teal-600: #44403c;
+    --color-teal-700: #3a3633;
+    --color-teal-800: #292524;
+    --color-teal-900: #1c1917;
+    --color-teal-950: #141210;
+  }
+
   html {
     font-family: "Cairo", system-ui, -apple-system, sans-serif;
   }

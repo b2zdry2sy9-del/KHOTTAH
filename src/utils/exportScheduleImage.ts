@@ -11,6 +11,9 @@ import {
   resolveColorClasses,
 } from './scheduleEngine';
 
+import type { AppThemeId } from '../themes';
+import { getAppTheme } from '../themes';
+
 export type ExportTheme = 'light' | 'dark' | 'emerald';
 export type ExportFormat = 'landscape' | 'wallpaper';
 
@@ -229,7 +232,11 @@ const DARK_HEX_PALETTE: Record<string, HexColorSet> = {
   },
 };
 
-function getThemeTokens(theme: ExportTheme): ThemeTokens {
+function getThemeTokens(
+  theme: ExportTheme,
+  accentTheme: AppThemeId = 'teal'
+): ThemeTokens {
+  const accent = getAppTheme(accentTheme).exportPalette;
   if (theme === 'dark') {
     return {
       canvasBg: '#0B1120',
@@ -245,12 +252,12 @@ function getThemeTokens(theme: ExportTheme): ThemeTokens {
       bodyText: '#E2E8F0',
       mutedText: '#94A3B8',
       timeText: '#CBD5E1',
-      crnBg: '#0B3534',
-      crnBorder: '#0F766E',
-      crnText: '#5EEAD4',
-      accentPrimary: '#2DD4BF',
+      crnBg: accent.darkCrnBg,
+      crnBorder: accent.darkCrnBorder,
+      crnText: accent.darkCrnText,
+      accentPrimary: accent.darkAccent,
       accentGold: '#FBBF24',
-      accentSoftText: '#5EEAD4',
+      accentSoftText: accent.darkCrnText,
       statBg: '#162033',
       statBorder: '#334155',
       warnBg: '#3B2306',
@@ -266,27 +273,27 @@ function getThemeTokens(theme: ExportTheme): ThemeTokens {
   }
   if (theme === 'emerald') {
     return {
-      canvasBg: '#ECF7F5',
-      canvasBgEnd: '#F8FCFB',
+      canvasBg: accent.canvasBg,
+      canvasBgEnd: accent.canvasBgEnd,
       cardBg: '#FFFFFF',
-      headerRowBg: '#E6F5F3',
-      altRowBg: '#F4FBFA',
-      offDayBg: '#EDF4F3',
-      borderStrong: '#5FAEA5',
-      borderSoft: '#CBE8E4',
-      dashLine: '#E8F4F2',
-      titleText: '#0B3532',
-      bodyText: '#134E4A',
-      mutedText: '#3E6F6B',
-      timeText: '#115E59',
-      crnBg: '#E6F7F5',
-      crnBorder: '#5EEAD4',
-      crnText: '#0F766E',
-      accentPrimary: '#0F766E',
-      accentGold: '#D97706',
-      accentSoftText: '#0F766E',
+      headerRowBg: accent.headerRowBg,
+      altRowBg: accent.altRowBg,
+      offDayBg: accent.offDayBg,
+      borderStrong: accent.borderStrong,
+      borderSoft: accent.borderSoft,
+      dashLine: accent.dashLine,
+      titleText: accent.titleText,
+      bodyText: accent.bodyText,
+      mutedText: accent.mutedText,
+      timeText: accent.timeText,
+      crnBg: accent.crnBg,
+      crnBorder: accent.crnBorder,
+      crnText: accent.crnText,
+      accentPrimary: accent.accentPrimary,
+      accentGold: accent.accentGold,
+      accentSoftText: accent.accentSoftText,
       statBg: '#FFFFFF',
-      statBorder: '#99D5CD',
+      statBorder: accent.statBorder,
       warnBg: '#FFFBEB',
       warnBorder: '#F59E0B',
       warnText: '#92400E',
@@ -294,7 +301,7 @@ function getThemeTokens(theme: ExportTheme): ThemeTokens {
       seatFull: '#BE123C',
       seatLow: '#B45309',
       seatOk: '#047857',
-      seatNone: '#3E6F6B',
+      seatNone: accent.mutedText,
       palette: LIGHT_HEX_PALETTE,
     };
   }
@@ -312,12 +319,12 @@ function getThemeTokens(theme: ExportTheme): ThemeTokens {
     bodyText: '#1E293B',
     mutedText: '#475569',
     timeText: '#334155',
-    crnBg: '#F0FDFA',
-    crnBorder: '#99F6E4',
-    crnText: '#115E59',
-    accentPrimary: '#0F766E',
+    crnBg: accent.lightCrnBg,
+    crnBorder: accent.lightCrnBorder,
+    crnText: accent.lightCrnText,
+    accentPrimary: accent.accentPrimary,
     accentGold: '#FBBF24',
-    accentSoftText: '#0F766E',
+    accentSoftText: accent.accentPrimary,
     statBg: '#F8FAFC',
     statBorder: '#CBD5E1',
     warnBg: '#FFFBEB',
@@ -527,6 +534,7 @@ export interface ExportScheduleImageOptions {
   totalSchedules: number;
   offDays: string[];
   theme?: ExportTheme;
+  accentTheme?: AppThemeId;
   format?: ExportFormat;
   showFinalsOnWallpaper?: boolean;
   showCrnsOnWallpaper?: boolean;
@@ -539,9 +547,15 @@ function renderLandscapeCanvas(
   options: ExportScheduleImageOptions,
   targetCanvas?: HTMLCanvasElement
 ): HTMLCanvasElement {
-  const { schedule, scheduleNumber, totalSchedules, offDays, theme = 'light' } =
-    options;
-  const tokens = getThemeTokens(theme);
+  const {
+    schedule,
+    scheduleNumber,
+    totalSchedules,
+    offDays,
+    theme = 'light',
+    accentTheme = 'teal',
+  } = options;
+  const tokens = getThemeTokens(theme, accentTheme);
 
   const WIDTH = 1400;
   const PADDING = 40;
@@ -1262,10 +1276,11 @@ function renderWallpaperCanvas(
     schedule,
     offDays,
     theme = 'dark',
+    accentTheme = 'teal',
     showFinalsOnWallpaper = true,
     showCrnsOnWallpaper = false,
   } = options;
-  const tokens = getThemeTokens(theme);
+  const tokens = getThemeTokens(theme, accentTheme);
 
   // Modern phone lock-screen resolution (iPhone 14/15/16 class 1170 x 2532)
   const WIDTH = 1170;

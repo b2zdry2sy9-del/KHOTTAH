@@ -9,23 +9,26 @@ import {
   ImageDown,
   Link2,
   Lock,
-  Moon,
   Plus,
   RefreshCw,
   ShieldCheck,
   Smartphone,
   Sparkles,
-  Sun,
   UploadCloud,
 } from 'lucide-react';
 import { KhuttaLogo } from './KhuttaLogo';
+import { PWAInstallButton } from './PWAInstallButton';
+import { ThemeSwitcher } from './ThemeSwitcher';
+import { getAppTheme, type AppThemeId } from '../themes';
 
 interface WelcomePageProps {
   courseBankCount: number;
   totalSectionsCount: number;
   darkMode: boolean;
+  accentTheme: AppThemeId;
   isOwnerMode?: boolean;
   onToggleDarkMode: () => void;
+  onChangeAccentTheme: (theme: AppThemeId) => void;
   onStartFromBank: () => void;
   onStartFromBanner: () => void;
   onStartWithDemo: () => void;
@@ -345,9 +348,9 @@ const WALLPAPER_THEMES: Record<
     accentText: 'text-teal-300',
   },
   emerald: {
-    label: 'زمردي',
+    label: 'ثيمك',
     swatch: 'bg-teal-700 border-amber-300',
-    bg: 'bg-[#ECF7F5]',
+    bg: 'bg-teal-50',
     clock: 'text-teal-950',
     subtext: 'text-teal-800/80',
     surface: 'bg-white',
@@ -361,8 +364,10 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
   courseBankCount,
   totalSectionsCount,
   darkMode,
+  accentTheme,
   isOwnerMode = false,
   onToggleDarkMode,
+  onChangeAccentTheme,
   onStartFromBank,
   onStartFromBanner,
   onStartWithDemo,
@@ -370,6 +375,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
   onOpenAiConnect,
   onOpenOwnerUnlock,
 }) => {
+  const activeThemeLabel = getAppTheme(accentTheme).label;
   const [previewTab, setPreviewTab] = useState<PreviewTab>('week');
   const [demoPlan, setDemoPlan] = useState<DemoPlan>('early');
   const [selectedBlockId, setSelectedBlockId] = useState<string>('u1');
@@ -408,7 +414,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
     <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
       {/* Top Bar — 3-Zone Contract */}
       <header className="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-slate-950/95 backdrop-blur-xs">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-8">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3 sm:gap-8">
           {/* Zone 1: Single-line Brand Wordmark */}
           <button
             type="button"
@@ -443,22 +449,20 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
             </a>
           </nav>
 
-          {/* Zone 3: Theme Toggle + Single Primary Action */}
-          <div className="flex items-center gap-2.5 shrink-0">
-            <button
-              type="button"
-              onClick={onToggleDarkMode}
-              aria-label={
-                darkMode ? 'التبديل إلى الوضع الفاتح' : 'التبديل إلى الوضع الداكن'
-              }
-              className="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-900 text-slate-600 dark:text-slate-300 flex items-center justify-center transition-colors cursor-pointer"
-            >
-              {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            </button>
+          {/* Zone 3: Theme Switcher + Install App + Single Primary Action */}
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+            <PWAInstallButton compact />
+            <ThemeSwitcher
+              accentTheme={accentTheme}
+              onChangeAccentTheme={onChangeAccentTheme}
+              darkMode={darkMode}
+              onToggleDarkMode={onToggleDarkMode}
+              compact
+            />
             <button
               type="button"
               onClick={onEnterWorkspace}
-              className="h-9 px-4 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+              className="h-9 px-3 sm:px-4 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors cursor-pointer"
             >
               <span>ابدأ بناء جدولك</span>
               <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
@@ -662,7 +666,11 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
                               className={`w-3 h-3 rounded-full border ${WALLPAPER_THEMES[themeKey].swatch}`}
                               aria-hidden="true"
                             />
-                            <span>{WALLPAPER_THEMES[themeKey].label}</span>
+                            <span>
+                              {themeKey === 'emerald'
+                                ? activeThemeLabel
+                                : WALLPAPER_THEMES[themeKey].label}
+                            </span>
                           </button>
                         )
                       )}

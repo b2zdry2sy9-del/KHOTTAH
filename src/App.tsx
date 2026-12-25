@@ -5,8 +5,6 @@ import {
   Copy,
   Check,
   Download,
-  Moon,
-  Sun,
   RotateCcw,
   UploadCloud,
   BookOpen,
@@ -61,6 +59,15 @@ import { WelcomePage } from './components/WelcomePage';
 import { KhuttaLogo } from './components/KhuttaLogo';
 import { ExportScheduleModal } from './components/ExportScheduleModal';
 import { AiConnectModal } from './components/AiConnectModal';
+import { PWAInstallButton } from './components/PWAInstallButton';
+import { OfflineIndicator } from './components/OfflineIndicator';
+import { ThemeSwitcher } from './components/ThemeSwitcher';
+import {
+  APP_THEME_STORAGE_KEY,
+  applyAppTheme,
+  loadSavedAppTheme,
+  type AppThemeId,
+} from './themes';
 
 const LazyAiAssistantBar = __ENABLE_OWNER_TOOLS__
   ? lazy(() =>
@@ -322,6 +329,9 @@ export default function App() {
     initial.currentScheduleIdx
   );
   const [darkMode, setDarkMode] = useState<boolean>(Boolean(initial.darkMode));
+  const [accentTheme, setAccentTheme] = useState<AppThemeId>(() =>
+    loadSavedAppTheme()
+  );
   const [hasSeenWelcome, setHasSeenWelcome] = useState<boolean>(
     Boolean(initial.hasSeenWelcome)
   );
@@ -379,6 +389,16 @@ export default function App() {
   useEffect(() => {
     document.documentElement.classList.toggle('dark', darkMode);
   }, [darkMode]);
+
+  // Sync accent theme on <html> and persist locally
+  useEffect(() => {
+    applyAppTheme(accentTheme);
+    try {
+      localStorage.setItem(APP_THEME_STORAGE_KEY, accentTheme);
+    } catch {
+      // ignore storage errors
+    }
+  }, [accentTheme]);
 
   // Persist state
   useEffect(() => {
@@ -1530,8 +1550,10 @@ export default function App() {
           courseBankCount={courseBank.length}
           totalSectionsCount={totalSectionsCount}
           darkMode={darkMode}
+          accentTheme={accentTheme}
           isOwnerMode={isOwnerMode}
           onToggleDarkMode={() => setDarkMode((v) => !v)}
+          onChangeAccentTheme={setAccentTheme}
           onStartFromBank={handleWelcomeStartFromBank}
           onStartFromBanner={handleWelcomeStartFromBanner}
           onStartWithDemo={handleWelcomeStartWithDemo}
@@ -1554,6 +1576,7 @@ export default function App() {
             />
           </Suspense>
         )}
+        <OfflineIndicator />
       </>
     );
   }
@@ -1660,6 +1683,7 @@ export default function App() {
                 مسح الجدول
               </button>
             )}
+            <PWAInstallButton compact />
             <button
               type="button"
               onClick={() => setIsAiConnectModalOpen(true)}
@@ -1670,24 +1694,13 @@ export default function App() {
               <Link2 className="w-3.5 h-3.5 text-teal-700 dark:text-teal-300" />
               <span className="hidden sm:inline">ربط الذكاء الاصطناعي</span>
             </button>
-            <button
-              type="button"
-              onClick={() => setDarkMode((v) => !v)}
-              aria-label={darkMode ? 'تفعيل الوضع النهاري' : 'تفعيل الوضع الليلي'}
-              className="h-9 px-2.5 sm:px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
-            >
-              {darkMode ? (
-                <>
-                  <Sun className="w-4 h-4 text-amber-400" />
-                  <span className="hidden sm:inline">نهاري</span>
-                </>
-              ) : (
-                <>
-                  <Moon className="w-4 h-4 text-slate-600" />
-                  <span className="hidden sm:inline">ليلي</span>
-                </>
-              )}
-            </button>
+            <ThemeSwitcher
+              accentTheme={accentTheme}
+              onChangeAccentTheme={setAccentTheme}
+              darkMode={darkMode}
+              onToggleDarkMode={() => setDarkMode((v) => !v)}
+              compact
+            />
           </div>
         </div>
         {confirmingReset && (
@@ -2560,6 +2573,7 @@ export default function App() {
           totalSchedules={displayedSchedules.length}
           offDays={offDays}
           appDarkMode={darkMode}
+          accentTheme={accentTheme}
         />
       )}
 
@@ -2588,6 +2602,7 @@ export default function App() {
           />
         </Suspense>
       )}
+      <OfflineIndicator />
     </div>
   );
 }

@@ -23,8 +23,8 @@ export const KhuttaLogo: React.FC<KhuttaLogoProps> = ({
           y2="60"
           gradientUnits="userSpaceOnUse"
         >
-          <stop offset="0%" stopColor="#0D9488" />
-          <stop offset="100%" stopColor="#0F766E" />
+          <stop offset="0%" stopColor="var(--khutta-logo-start, #0D9488)" />
+          <stop offset="100%" stopColor="var(--khutta-logo-end, #0F766E)" />
         </linearGradient>
       </defs>
       <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#khutta-logo-grad)" />
