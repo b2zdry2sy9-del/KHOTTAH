@@ -24,6 +24,7 @@ import {
 } from '../utils/exportFinalsCalendar';
 import type {
   BankCourse,
+  BlockedTimeSlot,
   Course,
   GeneratedSchedule,
 } from '../types/schedule';
@@ -54,6 +55,7 @@ interface WeeklyTimetableProps {
   courses: Course[];
   courseBank?: BankCourse[];
   offDays: string[];
+  blockedTimes?: BlockedTimeSlot[];
   constraints: {
     minTime: number;
     maxTime: number;
@@ -119,6 +121,7 @@ export const WeeklyTimetable: React.FC<WeeklyTimetableProps> = ({
   courses,
   courseBank,
   offDays,
+  blockedTimes = [],
   constraints,
   onBulkAssignFinalsWeek,
   onQuickExcludeCrn,
@@ -290,9 +293,10 @@ export const WeeklyTimetable: React.FC<WeeklyTimetableProps> = ({
         maxTime: constraints.maxTime,
         excludeClosed: constraints.excludeClosed,
         preventSameDayExams: constraints.preventSameDayExams,
+        blockedTimes,
       }
     );
-  }, [selectedItem, courses, schedule, offDays, constraints]);
+  }, [selectedItem, courses, schedule, offDays, constraints, blockedTimes]);
 
   const handleCopyCrn = async (crn: string) => {
     try {
@@ -304,21 +308,35 @@ export const WeeklyTimetable: React.FC<WeeklyTimetableProps> = ({
     }
   };
 
-  // Compute grid hours dynamically around classes (and ghost preview alternatives)
+  // Compute grid hours dynamically around classes, enabled blocked slots, and ghost preview alternatives
+  const enabledBlockedTimes = useMemo(
+    () => blockedTimes.filter((b) => b.enabled && b.endMin > b.startMin),
+    [blockedTimes]
+  );
+
   const ghostRange = useMemo(() => {
-    if (inspectorMode !== 'preview' || !selectedItem) {
-      return { minStart: schedule.earliestStart, maxEnd: schedule.latestEnd };
-    }
     let minStart = schedule.earliestStart;
     let maxEnd = schedule.latestEnd;
-    for (const alt of compatibleAlternatives) {
-      for (const m of alt.meetings) {
-        if (m.startMin < minStart) minStart = m.startMin;
-        if (m.endMin > maxEnd) maxEnd = m.endMin;
+    for (const block of enabledBlockedTimes) {
+      if (block.startMin < minStart) minStart = block.startMin;
+      if (block.endMin > maxEnd) maxEnd = block.endMin;
+    }
+    if (inspectorMode === 'preview' && selectedItem) {
+      for (const alt of compatibleAlternatives) {
+        for (const m of alt.meetings) {
+          if (m.startMin < minStart) minStart = m.startMin;
+          if (m.endMin > maxEnd) maxEnd = m.endMin;
+        }
       }
     }
     return { minStart, maxEnd };
-  }, [inspectorMode, selectedItem, compatibleAlternatives, schedule]);
+  }, [
+    inspectorMode,
+    selectedItem,
+    compatibleAlternatives,
+    schedule,
+    enabledBlockedTimes,
+  ]);
 
   const startHour = Math.max(
     7,
@@ -1092,6 +1110,50 @@ export const WeeklyTimetable: React.FC<WeeklyTimetableProps> = ({
                         className="absolute inset-x-0 border-b border-slate-100 dark:border-slate-800/70 pointer-events-none"
                       />
                     ))}
+
+                    {/* Personal blocked / busy time slots */}
+                    {enabledBlockedTimes
+                      .filter((block) => block.days.includes(day.code))
+                      .map((block) => {
+                        const clampedStart = Math.max(
+                          block.startMin,
+                          gridStartMin
+                        );
+                        const clampedEnd = Math.min(block.endMin, gridEndMin);
+                        if (clampedEnd <= clampedStart) return null;
+                        const topPx =
+                          ((clampedStart - gridStartMin) / 60) * pxPerHour;
+                        const heightPx = Math.max(
+                          28,
+                          ((clampedEnd - clampedStart) / 60) * pxPerHour
+                        );
+                        const isCompact = heightPx < 48;
+
+                        return (
+                          <div
+                            key={`blocked-${block.id}-${day.code}`}
+                            style={{
+                              top: `${topPx + 1}px`,
+                              height: `${heightPx - 2}px`,
+                            }}
+                            title={`${block.label} • ${formatMinutes(block.startMin)} - ${formatMinutes(block.endMin)}`}
+                            className="absolute inset-x-0.5 sm:inset-x-1 z-[5] pointer-events-none rounded-md sm:rounded-lg border border-dashed border-amber-400/90 dark:border-amber-600/70 bg-amber-50/80 dark:bg-amber-950/35 text-amber-900 dark:text-amber-200 px-1.5 py-1 overflow-hidden flex flex-col justify-center"
+                          >
+                            <div className="flex items-center gap-1 min-w-0">
+                              <Clock className="w-3 h-3 shrink-0 text-amber-600 dark:text-amber-400" />
+                              <span className="text-[10px] sm:text-[11px] font-bold truncate leading-tight">
+                                {block.label}
+                              </span>
+                            </div>
+                            {!isCompact && (
+                              <span className="hidden sm:block text-[10px] font-medium text-amber-800/90 dark:text-amber-300/90 tabular-nums mt-0.5 truncate">
+                                {formatShortTime(block.startMin)} -{' '}
+                                {formatShortTime(block.endMin)}
+                              </span>
+                            )}
+                          </div>
+                        );
+                      })}
 
                     {/* Ghost preview alternative slots */}
                     {ghostSlotGroups.map((slot) => {

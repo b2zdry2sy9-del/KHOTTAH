@@ -2,6 +2,15 @@ export type DayCode = 'U' | 'M' | 'T' | 'W' | 'R' | 'S';
 
 export type SortBy = 'early' | 'late' | 'compact' | 'days';
 
+export interface BlockedTimeSlot {
+  id: string;
+  label: string;
+  days: DayCode[];
+  startMin: number;
+  endMin: number;
+  enabled: boolean;
+}
+
 export interface Meeting {
   day: string;
   startMin: number;

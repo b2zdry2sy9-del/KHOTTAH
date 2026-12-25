@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
@@ -21,11 +21,14 @@ import {
   User,
   Lock,
   Link2,
+  Users,
+  HelpCircle,
 } from 'lucide-react';
 import { DEFAULT_COURSE_BANK, INITIAL_COURSES } from './data/defaultCourseBank';
 import type {
   AIPreferencesResult,
   BankCourse,
+  BlockedTimeSlot,
   ConflictSuggestion,
   Course,
   CourseColor,
@@ -55,6 +58,7 @@ import { ConflictExplainerPanel } from './components/ConflictExplainerPanel';
 import { WeeklyTimetable } from './components/WeeklyTimetable';
 import { CourseSidebar } from './components/CourseSidebar';
 import { CourseCatalogModal } from './components/CourseCatalogModal';
+import { InstructorScheduleModal } from './components/InstructorScheduleModal';
 import { WelcomePage } from './components/WelcomePage';
 import { KhuttaLogo } from './components/KhuttaLogo';
 import { ExportScheduleModal } from './components/ExportScheduleModal';
@@ -62,6 +66,11 @@ import { AiConnectModal } from './components/AiConnectModal';
 import { PWAInstallButton } from './components/PWAInstallButton';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { ThemeSwitcher } from './components/ThemeSwitcher';
+import { VersionBadge } from './components/VersionBadge';
+import {
+  OnboardingTour,
+  ONBOARDING_TOUR_STORAGE_KEY,
+} from './components/OnboardingTour';
 import {
   APP_THEME_STORAGE_KEY,
   applyAppTheme,
@@ -99,6 +108,7 @@ interface PersistedState {
   courseBank: BankCourse[];
   courses: Course[];
   offDays: DayCode[];
+  blockedTimes?: BlockedTimeSlot[];
   minTime: string;
   maxTime: string;
   sortBy: SortBy;
@@ -252,6 +262,9 @@ function loadInitialState(): PersistedState {
           courseBank: syncedBank,
           courses: syncedCourses,
           offDays: Array.isArray(parsed.offDays) ? parsed.offDays : [],
+          blockedTimes: Array.isArray(parsed.blockedTimes)
+            ? parsed.blockedTimes
+            : [],
           minTime: parsed.minTime || '420',
           maxTime: parsed.maxTime || '780',
           sortBy: parsed.sortBy || 'early',
@@ -287,6 +300,7 @@ function loadInitialState(): PersistedState {
     courseBank: DEFAULT_COURSE_BANK,
     courses: INITIAL_COURSES,
     offDays: [],
+    blockedTimes: [],
     minTime: '420',
     maxTime: '780',
     sortBy: 'early',
@@ -306,6 +320,9 @@ export default function App() {
   const [courseBank, setCourseBank] = useState<BankCourse[]>(initial.courseBank);
   const [courses, setCourses] = useState<Course[]>(initial.courses);
   const [offDays, setOffDays] = useState<DayCode[]>(initial.offDays);
+  const [blockedTimes, setBlockedTimes] = useState<BlockedTimeSlot[]>(
+    initial.blockedTimes ?? []
+  );
   const [minTime, setMinTime] = useState<string>(initial.minTime);
   const [maxTime, setMaxTime] = useState<string>(initial.maxTime);
   const [sortBy, setSortBy] = useState<SortBy>(initial.sortBy);
@@ -338,6 +355,9 @@ export default function App() {
   const [isRevisitingWelcome, setIsRevisitingWelcome] = useState(false);
   const [isBannerModalOpen, setIsBannerModalOpen] = useState(false);
   const [isCatalogModalOpen, setIsCatalogModalOpen] = useState(false);
+  const [isInstructorModalOpen, setIsInstructorModalOpen] = useState(false);
+  const [isOnboardingOpen, setIsOnboardingOpen] = useState(false);
+  const hasAutoLaunchedTourRef = useRef(false);
   const [copiedAllCrns, setCopiedAllCrns] = useState(false);
   const [copiedItemCrn, setCopiedItemCrn] = useState<string | null>(null);
   const [isSummaryExpanded, setIsSummaryExpanded] = useState(false);
@@ -390,6 +410,54 @@ export default function App() {
     document.documentElement.classList.toggle('dark', darkMode);
   }, [darkMode]);
 
+  // Launch interactive onboarding tour once on first workspace visit (when no modal is open)
+  useEffect(() => {
+    if (hasAutoLaunchedTourRef.current) return;
+    if (!hasSeenWelcome || isRevisitingWelcome) return;
+    if (
+      isBannerModalOpen ||
+      isCatalogModalOpen ||
+      isInstructorModalOpen ||
+      isExportModalOpen ||
+      isAiConnectModalOpen ||
+      isOnboardingOpen
+    ) {
+      return;
+    }
+    try {
+      if (localStorage.getItem(ONBOARDING_TOUR_STORAGE_KEY) === '1') {
+        hasAutoLaunchedTourRef.current = true;
+        return;
+      }
+    } catch {
+      hasAutoLaunchedTourRef.current = true;
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      hasAutoLaunchedTourRef.current = true;
+      setIsOnboardingOpen(true);
+    }, 450);
+    return () => window.clearTimeout(timer);
+  }, [
+    hasSeenWelcome,
+    isRevisitingWelcome,
+    isBannerModalOpen,
+    isCatalogModalOpen,
+    isInstructorModalOpen,
+    isExportModalOpen,
+    isAiConnectModalOpen,
+    isOnboardingOpen,
+  ]);
+
+  const handleCompleteOnboarding = () => {
+    setIsOnboardingOpen(false);
+    try {
+      localStorage.setItem(ONBOARDING_TOUR_STORAGE_KEY, '1');
+    } catch {
+      // ignore storage errors
+    }
+  };
+
   // Sync accent theme on <html> and persist locally
   useEffect(() => {
     applyAppTheme(accentTheme);
@@ -407,6 +475,7 @@ export default function App() {
         courseBank,
         courses,
         offDays,
+        blockedTimes,
         minTime,
         maxTime,
         sortBy,
@@ -426,6 +495,7 @@ export default function App() {
     courseBank,
     courses,
     offDays,
+    blockedTimes,
     minTime,
     maxTime,
     sortBy,
@@ -442,6 +512,7 @@ export default function App() {
     () =>
       generateSchedules(courses, {
         offDays,
+        blockedTimes,
         minTime: Number(minTime),
         maxTime: Number(maxTime),
         sortBy,
@@ -452,6 +523,7 @@ export default function App() {
     [
       courses,
       offDays,
+      blockedTimes,
       minTime,
       maxTime,
       sortBy,
@@ -518,6 +590,7 @@ export default function App() {
     if (scheduleFilter === 'all') return true;
     return isScheduleCompatible(currentSchedule, courses, {
       offDays,
+      blockedTimes,
       minTime: Number(minTime),
       maxTime: Number(maxTime),
       excludeClosed,
@@ -528,6 +601,7 @@ export default function App() {
     scheduleFilter,
     courses,
     offDays,
+    blockedTimes,
     minTime,
     maxTime,
     excludeClosed,
@@ -559,8 +633,10 @@ export default function App() {
       displayedSchedules.length <= 1 ||
       isBannerModalOpen ||
       isCatalogModalOpen ||
+      isInstructorModalOpen ||
       isExportModalOpen ||
-      isAiConnectModalOpen
+      isAiConnectModalOpen ||
+      isOnboardingOpen
     ) {
       return;
     }
@@ -583,8 +659,10 @@ export default function App() {
     displayedSchedules.length,
     isBannerModalOpen,
     isCatalogModalOpen,
+    isInstructorModalOpen,
     isExportModalOpen,
     isAiConnectModalOpen,
+    isOnboardingOpen,
     scheduleFilter,
   ]);
 
@@ -634,6 +712,63 @@ export default function App() {
         },
       ]);
     });
+    setCurrentScheduleIdx(0);
+  };
+
+  const handlePinCourseSection = (bankCourse: BankCourse, crn: string) => {
+    const targetKey = getCourseKey(bankCourse);
+    setCourses((prev) => {
+      const exists = prev.some((c) => getCourseKey(c) === targetKey);
+      if (exists) {
+        return prev.map((c) =>
+          getCourseKey(c) === targetKey
+            ? {
+                ...c,
+                enabled: true,
+                pinnedCrn: crn,
+                excludedCrns: c.excludedCrns.filter((x) => x !== crn),
+              }
+            : c
+        );
+      }
+      return ensureDistinctCourseColors([
+        ...prev,
+        {
+          ...bankCourse,
+          enabled: true,
+          expanded: false,
+          pinnedCrn: crn,
+          excludedCrns: [],
+        },
+      ]);
+    });
+    setScheduleFilter('all');
+    setCurrentScheduleIdx(0);
+    setActionNotice(`تم تثبيت شعبة ${crn} لمقرر ${bankCourse.title}`);
+    setTimeout(() => {
+      setActionNotice((prev) =>
+        prev === `تم تثبيت شعبة ${crn} لمقرر ${bankCourse.title}` ? null : prev
+      );
+    }, 3200);
+  };
+
+  const handleAddBlockedTime = (slot: Omit<BlockedTimeSlot, 'id'>) => {
+    const id = `blk-${Date.now().toString(36)}-${Math.random()
+      .toString(36)
+      .slice(2, 7)}`;
+    setBlockedTimes((prev) => [...prev, { ...slot, id }]);
+    setCurrentScheduleIdx(0);
+  };
+
+  const handleToggleBlockedTime = (id: string) => {
+    setBlockedTimes((prev) =>
+      prev.map((b) => (b.id === id ? { ...b, enabled: !b.enabled } : b))
+    );
+    setCurrentScheduleIdx(0);
+  };
+
+  const handleRemoveBlockedTime = (id: string) => {
+    setBlockedTimes((prev) => prev.filter((b) => b.id !== id));
     setCurrentScheduleIdx(0);
   };
 
@@ -762,6 +897,7 @@ export default function App() {
     );
     const { schedules: nextSchedules } = generateSchedules(nextCourses, {
       offDays,
+      blockedTimes,
       minTime: Number(minTime),
       maxTime: Number(maxTime),
       sortBy,
@@ -999,6 +1135,7 @@ export default function App() {
 
     const nextOptions = {
       offDays: nextOffDays,
+      blockedTimes,
       minTime: Number(nextMinTime),
       maxTime: Number(nextMaxTime),
       sortBy: nextSortBy,
@@ -1234,6 +1371,7 @@ export default function App() {
     setCourseBank(obj.courseBank);
     setCourses(obj.courses);
     if (Array.isArray(obj.offDays)) setOffDays(obj.offDays);
+    if (Array.isArray(obj.blockedTimes)) setBlockedTimes(obj.blockedTimes);
     if (obj.minTime) setMinTime(String(obj.minTime));
     if (obj.maxTime) setMaxTime(String(obj.maxTime));
     if (obj.sortBy) setSortBy(obj.sortBy);
@@ -1260,6 +1398,7 @@ export default function App() {
       courseBank,
       courses,
       offDays,
+      blockedTimes,
       minTime,
       maxTime,
       sortBy,
@@ -1284,6 +1423,7 @@ export default function App() {
     setCourseBank(DEFAULT_COURSE_BANK);
     setCourses(INITIAL_COURSES);
     setOffDays([]);
+    setBlockedTimes([]);
     setMinTime('420');
     setMaxTime('780');
     setSortBy('early');
@@ -1629,12 +1769,29 @@ export default function App() {
                 </>
               )}
               <button
+                id="instructors-nav-btn"
+                type="button"
+                onClick={() => setIsInstructorModalOpen(true)}
+                className="h-9 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
+              >
+                <Users className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" />
+                <span>جدول المحاضرين</span>
+              </button>
+              <button
                 type="button"
                 onClick={handleRequestReset}
                 className="h-9 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>مسح الجدول</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setIsOnboardingOpen(true)}
+                className="h-9 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
+              >
+                <HelpCircle className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" />
+                <span>دليل الاستخدام</span>
               </button>
               <button
                 type="button"
@@ -1782,6 +1939,11 @@ export default function App() {
           onUpdateSectionFinal={handleUpdateSectionFinal}
           onSetPreferredInstructor={handleSetPreferredInstructor}
           onChangeCourseColor={handleChangeCourseColor}
+          blockedTimes={blockedTimes}
+          onAddBlockedTime={handleAddBlockedTime}
+          onToggleBlockedTime={handleToggleBlockedTime}
+          onRemoveBlockedTime={handleRemoveBlockedTime}
+          onOpenInstructors={() => setIsInstructorModalOpen(true)}
           isOwnerMode={isOwnerMode}
         />
 
@@ -2062,6 +2224,7 @@ export default function App() {
                 courses={courses}
                 courseBank={courseBank}
                 offDays={offDays}
+                blockedTimes={blockedTimes}
                 constraints={{
                   minTime: Number(minTime),
                   maxTime: Number(maxTime),
@@ -2080,7 +2243,10 @@ export default function App() {
                 onToggleCourseEnabled={handleToggleCourseEnabled}
                 onSetPreferredInstructor={handleSetPreferredInstructor}
                 navigatorSlot={
-                  <div className="no-print sticky top-16 z-20 rounded-t-xl border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xs shadow-xs px-3 sm:px-4 py-2 sm:py-2.5 flex flex-wrap items-center justify-between gap-2">
+                  <div
+                    id="schedule-navigator-bar"
+                    className="no-print sticky top-16 z-20 rounded-t-xl border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xs shadow-xs px-3 sm:px-4 py-2 sm:py-2.5 flex flex-wrap items-center justify-between gap-2 scroll-mt-20"
+                  >
                     <div className="flex flex-wrap items-center gap-2">
                       {/* Prev / Next arrows directly attached to the timetable */}
                       <div className="flex items-center gap-1">
@@ -2244,6 +2410,7 @@ export default function App() {
                       </button>
 
                       <button
+                        id="export-schedule-btn"
                         type="button"
                         onClick={() => setIsExportModalOpen(true)}
                         className="h-9 px-3 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
@@ -2523,19 +2690,30 @@ export default function App() {
 
       {/* Quiet Workspace Footer */}
       <footer className="no-print border-t border-slate-200/80 dark:border-slate-800/80 bg-white/60 dark:bg-slate-900/40">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3 text-[11px] text-slate-400 dark:text-slate-500">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 text-[11px] text-slate-400 dark:text-slate-500">
           <span>خُطّة · منظم الجداول لطلاب كلية الشريعة · تُحفظ بيانات جدولك محلياً على جهازك</span>
-          {__ENABLE_OWNER_TOOLS__ && !isOwnerMode && (
+          <div className="flex items-center gap-2.5 shrink-0">
             <button
               type="button"
-              onClick={() => setIsOwnerUnlockOpen(true)}
-              title="فتح وضع المالك"
-              aria-label="فتح وضع المالك"
-              className="p-1 rounded text-slate-300 dark:text-slate-700 hover:text-slate-500 dark:hover:text-slate-400 transition-colors cursor-pointer"
+              onClick={() => setIsOnboardingOpen(true)}
+              className="inline-flex items-center gap-1 hover:text-teal-700 dark:hover:text-teal-400 transition-colors cursor-pointer"
             >
-              <Lock className="w-3.5 h-3.5" aria-hidden="true" />
+              <HelpCircle className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>دليل الاستخدام</span>
             </button>
-          )}
+            <VersionBadge />
+            {__ENABLE_OWNER_TOOLS__ && !isOwnerMode && (
+              <button
+                type="button"
+                onClick={() => setIsOwnerUnlockOpen(true)}
+                title="فتح وضع المالك"
+                aria-label="فتح وضع المالك"
+                className="p-1 rounded text-slate-300 dark:text-slate-700 hover:text-slate-500 dark:hover:text-slate-400 transition-colors cursor-pointer"
+              >
+                <Lock className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+            )}
+          </div>
         </div>
       </footer>
 
@@ -2561,6 +2739,17 @@ export default function App() {
         activeCourses={courses}
         onAddCourse={handleAddCourseFromBank}
         onRemoveCourse={handleRemoveCourse}
+      />
+
+      {/* Instructor Schedules Directory Modal */}
+      <InstructorScheduleModal
+        isOpen={isInstructorModalOpen}
+        onClose={() => setIsInstructorModalOpen(false)}
+        courseBank={courseBank}
+        activeCourses={courses}
+        onAddCourse={handleAddCourseFromBank}
+        onPinCourseSection={handlePinCourseSection}
+        onTogglePinCrn={handleTogglePinCrn}
       />
 
       {/* Export Schedule Image / Lock-Screen Wallpaper Modal */}
@@ -2602,6 +2791,12 @@ export default function App() {
           />
         </Suspense>
       )}
+      {/* Interactive Step-by-Step Onboarding Tour */}
+      <OnboardingTour
+        isOpen={isOnboardingOpen}
+        onComplete={handleCompleteOnboarding}
+      />
+
       <OfflineIndicator />
     </div>
   );

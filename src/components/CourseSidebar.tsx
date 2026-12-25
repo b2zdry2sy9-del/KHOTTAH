@@ -17,9 +17,11 @@ import {
   Clock,
   Copy,
   Check,
+  Users,
 } from 'lucide-react';
 import type {
   BankCourse,
+  BlockedTimeSlot,
   Course,
   CourseColor,
   DayCode,
@@ -46,6 +48,7 @@ import {
   predictSectionInstructors,
 } from '../utils/instructorPrediction';
 import { PredictedInstructorBadge } from './PredictedInstructorBadge';
+import { BlockedTimesPanel } from './BlockedTimesPanel';
 
 interface CourseSidebarProps {
   courseBank: BankCourse[];
@@ -80,6 +83,11 @@ interface CourseSidebarProps {
     instructor: string | null
   ) => void;
   onChangeCourseColor?: (courseKey: string, color: CourseColor) => void;
+  blockedTimes?: BlockedTimeSlot[];
+  onAddBlockedTime?: (slot: Omit<BlockedTimeSlot, 'id'>) => void;
+  onToggleBlockedTime?: (id: string) => void;
+  onRemoveBlockedTime?: (id: string) => void;
+  onOpenInstructors?: () => void;
   isOwnerMode?: boolean;
 }
 
@@ -114,6 +122,11 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
   onUpdateSectionFinal,
   onSetPreferredInstructor,
   onChangeCourseColor,
+  blockedTimes = [],
+  onAddBlockedTime,
+  onToggleBlockedTime,
+  onRemoveBlockedTime,
+  onOpenInstructors,
   isOwnerMode = false,
 }) => {
   const [constraintsOpenMobile, setConstraintsOpenMobile] = useState(true);
@@ -159,7 +172,10 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
   return (
     <aside className="no-print order-2 lg:order-1 w-full lg:w-[400px] xl:w-[430px] shrink-0 space-y-4">
       {/* Constraints & Preferences Card */}
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-4">
+      <div
+        id="constraints-sidebar-card"
+        className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-4 scroll-mt-20"
+      >
         <div className="flex items-center justify-between gap-2">
           <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
             القيود والتفضيلات
@@ -301,6 +317,15 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
             />
           </label>
         </div>
+
+        {onAddBlockedTime && onToggleBlockedTime && onRemoveBlockedTime && (
+          <BlockedTimesPanel
+            blockedTimes={blockedTimes}
+            onAddBlockedTime={onAddBlockedTime}
+            onToggleBlockedTime={onToggleBlockedTime}
+            onRemoveBlockedTime={onRemoveBlockedTime}
+          />
+        )}
         </div>
       </div>
 
@@ -805,7 +830,19 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
               <h2 className="text-sm lg:text-[15px] font-bold text-slate-900 dark:text-slate-100">
                 المقررات ({courses.filter((c) => c.enabled).length} مفعّل)
               </h2>
-              <div className="flex items-center gap-1.5">
+              <div className="flex flex-wrap items-center justify-end gap-1.5">
+                {onOpenInstructors && (
+                  <button
+                    id="instructors-sidebar-btn"
+                    type="button"
+                    onClick={onOpenInstructors}
+                    title="استعراض جدول المحاضرين"
+                    className="px-2 lg:px-2.5 py-1.5 lg:py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs lg:text-[13px] font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
+                  >
+                    <Users className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" />
+                    <span>المحاضرون</span>
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={onOpenCatalog}

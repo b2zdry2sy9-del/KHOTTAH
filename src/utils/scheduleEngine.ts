@@ -1,5 +1,6 @@
 import type {
   BankCourse,
+  BlockedTimeSlot,
   Course,
   CourseColor,
   DayCode,
@@ -425,6 +426,7 @@ export function getCompatibleAlternativeSections(
     maxTime: number;
     excludeClosed: boolean;
     preventSameDayExams: boolean;
+    blockedTimes?: BlockedTimeSlot[];
   }
 ): Section[] {
   const targetKey = getCourseKey(course);
@@ -450,6 +452,9 @@ export function getCompatibleAlternativeSections(
       if (m.startMin < options.minTime || m.endMin > options.maxTime) {
         return false;
       }
+    }
+    if (meetingsHitBlockedTimes(sec.meetings, options.blockedTimes)) {
+      return false;
     }
 
     for (const other of otherItems) {
@@ -556,6 +561,21 @@ function computeScheduleMetrics(items: GeneratedScheduleItem[]) {
   };
 }
 
+export function meetingsHitBlockedTimes(
+  meetings: Meeting[],
+  blockedTimes?: BlockedTimeSlot[]
+): boolean {
+  if (!blockedTimes || blockedTimes.length === 0) return false;
+  for (const b of blockedTimes) {
+    if (!b.enabled || b.days.length === 0 || b.endMin <= b.startMin) continue;
+    for (const m of meetings) {
+      if (!b.days.includes(m.day as DayCode)) continue;
+      if (m.startMin < b.endMin && b.startMin < m.endMin) return true;
+    }
+  }
+  return false;
+}
+
 export interface GenerateOptions {
   offDays: string[];
   minTime: number;
@@ -564,6 +584,7 @@ export interface GenerateOptions {
   excludeClosed: boolean;
   preventSameDayExams: boolean;
   mergeIdenticalSections?: boolean;
+  blockedTimes?: BlockedTimeSlot[];
 }
 
 export function getSectionTimeSignature(section: Section): string {
@@ -632,6 +653,9 @@ export function generateSchedules(
       for (const m of sec.meetings) {
         if (options.offDays.includes(m.day)) return false;
         if (m.startMin < options.minTime || m.endMin > options.maxTime) return false;
+      }
+      if (meetingsHitBlockedTimes(sec.meetings, options.blockedTimes)) {
+        return false;
       }
       return true;
     });
@@ -807,6 +831,7 @@ export function isScheduleCompatible(
     maxTime: number;
     excludeClosed: boolean;
     preventSameDayExams: boolean;
+    blockedTimes?: BlockedTimeSlot[];
   }
 ): boolean {
   const enabledCourses = courses.filter((c) => c.enabled);
@@ -838,6 +863,9 @@ export function isScheduleCompatible(
     for (const m of liveSection.meetings) {
       if (options.offDays.includes(m.day)) return false;
       if (m.startMin < options.minTime || m.endMin > options.maxTime) return false;
+    }
+    if (meetingsHitBlockedTimes(liveSection.meetings, options.blockedTimes)) {
+      return false;
     }
 
     resolvedSections.push(liveSection);

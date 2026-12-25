@@ -281,30 +281,30 @@ export const AiConnectModal: React.FC<AiConnectModalProps> = ({
         </div>
 
         {/* Tabs */}
-        <div className="px-5 pt-3.5 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
-          <div className="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800/80 gap-1 mb-3">
+        <div className="px-4 sm:px-5 pt-3.5 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+          <div className="grid grid-cols-2 sm:inline-flex w-full sm:w-auto p-1 rounded-xl bg-slate-100 dark:bg-slate-800/80 gap-1 mb-3">
             <button
               type="button"
               onClick={() => setTab('connect')}
-              className={`h-9 px-3.5 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap transition-all cursor-pointer ${
+              className={`min-h-9 px-2 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold inline-flex items-center justify-center gap-1.5 text-center leading-tight sm:whitespace-nowrap transition-all cursor-pointer ${
                 tab === 'connect'
                   ? 'bg-white dark:bg-slate-900 text-teal-800 dark:text-teal-300 shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
             >
-              <Link2 className="w-3.5 h-3.5" />
+              <Link2 className="w-3.5 h-3.5 shrink-0" />
               <span>ربط كلود وشات جي بي تي</span>
             </button>
             <button
               type="button"
               onClick={() => setTab('share')}
-              className={`h-9 px-3.5 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap transition-all cursor-pointer ${
+              className={`min-h-9 px-2 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold inline-flex items-center justify-center gap-1.5 text-center leading-tight sm:whitespace-nowrap transition-all cursor-pointer ${
                 tab === 'share'
                   ? 'bg-white dark:bg-slate-900 text-teal-800 dark:text-teal-300 shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
             >
-              <ClipboardPaste className="w-3.5 h-3.5" />
+              <ClipboardPaste className="w-3.5 h-3.5 shrink-0" />
               <span>مشاركة سريعة بدون إعداد</span>
             </button>
           </div>
@@ -474,8 +474,8 @@ export const AiConnectModal: React.FC<AiConnectModalProps> = ({
             <>
               {/* Zero-setup prompt sharing */}
               <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 p-4 space-y-3">
-                <div className="flex items-start justify-between gap-3 flex-wrap">
-                  <div>
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                  <div className="min-w-0">
                     <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
                       1. انسخ ملخص مقرراتك وقيودك
                     </h3>
@@ -486,7 +486,7 @@ export const AiConnectModal: React.FC<AiConnectModalProps> = ({
                   <button
                     type="button"
                     onClick={() => void handleCopy('prompt', fullCopyPrompt)}
-                    className="h-9 px-4 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer shrink-0"
+                    className="h-9 px-4 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer shrink-0 w-full sm:w-auto"
                   >
                     {copiedKey === 'prompt' ? (
                       <>
