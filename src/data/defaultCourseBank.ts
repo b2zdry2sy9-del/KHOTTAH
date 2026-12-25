@@ -20162,6 +20162,4683 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       "text": "text-teal-950 dark:text-teal-100",
       "badge": "bg-teal-600 dark:bg-teal-500"
     }
+  },
+  {
+    "code": "0110",
+    "title": "مبادئ الإحصاء",
+    "sections": [
+      {
+        "crn": "26323",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 660,
+            "endMin": 830
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-09",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      },
+      {
+        "crn": "26838",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 480,
+            "endMin": 650
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-09",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      },
+      {
+        "crn": "26939",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 900,
+            "endMin": 1070
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-09",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-rose-50 dark:bg-rose-950/60",
+      "border": "border-rose-500 dark:border-rose-400",
+      "text": "text-rose-950 dark:text-rose-100",
+      "badge": "bg-rose-600 dark:bg-rose-500"
+    }
+  },
+  {
+    "code": "0103",
+    "title": "مبادئ إدارة الأعمال",
+    "sections": [
+      {
+        "crn": "26967",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 660,
+            "endMin": 830
+          }
+        ],
+        "finals": [
+          {
+            "day": "M",
+            "date": "2027-06-07",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-sky-50 dark:bg-sky-950/60",
+      "border": "border-sky-500 dark:border-sky-400",
+      "text": "text-sky-950 dark:text-sky-100",
+      "badge": "bg-sky-600 dark:bg-sky-500"
+    }
+  },
+  {
+    "code": "0104",
+    "title": "مبادئ الإدارة",
+    "sections": [
+      {
+        "crn": "26330",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 480,
+            "endMin": 650
+          }
+        ],
+        "finals": [
+          {
+            "day": "M",
+            "date": "2027-06-07",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      },
+      {
+        "crn": "26840",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "26839",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 660,
+            "endMin": 830
+          }
+        ],
+        "finals": [
+          {
+            "day": "M",
+            "date": "2027-06-07",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      },
+      {
+        "crn": "26940",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 660,
+            "endMin": 830
+          }
+        ],
+        "finals": [
+          {
+            "day": "M",
+            "date": "2027-06-07",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-purple-50 dark:bg-purple-950/60",
+      "border": "border-purple-500 dark:border-purple-400",
+      "text": "text-purple-950 dark:text-purple-100",
+      "badge": "bg-purple-600 dark:bg-purple-500"
+    }
+  },
+  {
+    "code": "0105",
+    "title": "إدارة الجودة الشاملة",
+    "sections": [
+      {
+        "crn": "26856",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 660,
+            "endMin": 830
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-09",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      },
+      {
+        "crn": "26862",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 480,
+            "endMin": 650
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-09",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-teal-50 dark:bg-teal-950/60",
+      "border": "border-teal-500 dark:border-teal-400",
+      "text": "text-teal-950 dark:text-teal-100",
+      "badge": "bg-teal-600 dark:bg-teal-500"
+    }
+  },
+  {
+    "code": "0115",
+    "title": "إدارة الموارد البشرية",
+    "sections": [
+      {
+        "crn": "26845",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 480,
+            "endMin": 650
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-08",
+            "startMin": 630,
+            "endMin": 720
+          }
+        ]
+      },
+      {
+        "crn": "26852",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 660,
+            "endMin": 830
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-08",
+            "startMin": 630,
+            "endMin": 720
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-orange-50 dark:bg-orange-950/60",
+      "border": "border-orange-500 dark:border-orange-400",
+      "text": "text-orange-950 dark:text-orange-100",
+      "badge": "bg-orange-500 dark:bg-orange-500"
+    }
+  },
+  {
+    "code": "0205",
+    "title": "مبادئ الابتكار وريادة الأعمال",
+    "sections": [
+      {
+        "crn": "26847",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 660,
+            "endMin": 770
+          }
+        ],
+        "finals": [
+          {
+            "day": "M",
+            "date": "2027-06-07",
+            "startMin": 630,
+            "endMin": 720
+          }
+        ]
+      },
+      {
+        "crn": "26854",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 540,
+            "endMin": 650
+          }
+        ],
+        "finals": [
+          {
+            "day": "M",
+            "date": "2027-06-07",
+            "startMin": 630,
+            "endMin": 720
+          }
+        ]
+      },
+      {
+        "crn": "26964",
+        "section": "",
+        "instructor": "",
+        "status": "25 من 25 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 780,
+            "endMin": 890
+          }
+        ],
+        "finals": [
+          {
+            "day": "M",
+            "date": "2027-06-07",
+            "startMin": 630,
+            "endMin": 720
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-cyan-50 dark:bg-cyan-950/60",
+      "border": "border-cyan-500 dark:border-cyan-400",
+      "text": "text-cyan-950 dark:text-cyan-100",
+      "badge": "bg-cyan-600 dark:bg-cyan-500"
+    }
+  },
+  {
+    "code": "0208",
+    "title": "قانون الأعمال",
+    "sections": [
+      {
+        "crn": "26846",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 840,
+            "endMin": 1010
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-09",
+            "startMin": 630,
+            "endMin": 720
+          }
+        ]
+      },
+      {
+        "crn": "26853",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 660,
+            "endMin": 830
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-09",
+            "startMin": 630,
+            "endMin": 720
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-pink-50 dark:bg-pink-950/60",
+      "border": "border-pink-500 dark:border-pink-400",
+      "text": "text-pink-950 dark:text-pink-100",
+      "badge": "bg-pink-600 dark:bg-pink-500"
+    }
+  },
+  {
+    "code": "0290",
+    "title": "التدريب الميداني",
+    "sections": [
+      {
+        "crn": "26870",
+        "section": "",
+        "instructor": "",
+        "status": "9 من 9 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "26887",
+        "section": "",
+        "instructor": "",
+        "status": "9 من 9 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "26888",
+        "section": "",
+        "instructor": "",
+        "status": "9 من 9 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "26889",
+        "section": "",
+        "instructor": "",
+        "status": "9 من 9 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "26890",
+        "section": "",
+        "instructor": "",
+        "status": "9 من 9 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "26891",
+        "section": "",
+        "instructor": "",
+        "status": "9 من 9 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "26892",
+        "section": "",
+        "instructor": "",
+        "status": "9 من 9 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "26893",
+        "section": "",
+        "instructor": "",
+        "status": "9 من 9 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      }
+    ],
+    "color": {
+      "bg": "bg-lime-50 dark:bg-lime-950/60",
+      "border": "border-lime-600 dark:border-lime-400",
+      "text": "text-lime-950 dark:text-lime-100",
+      "badge": "bg-lime-600 dark:bg-lime-500"
+    }
+  },
+  {
+    "code": "0293",
+    "title": "تدريب ميداني",
+    "sections": [
+      {
+        "crn": "26894",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "27093",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "27785",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "27786",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "27787",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "27789",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      }
+    ],
+    "color": {
+      "bg": "bg-violet-50 dark:bg-violet-950/60",
+      "border": "border-violet-500 dark:border-violet-400",
+      "text": "text-violet-950 dark:text-violet-100",
+      "badge": "bg-violet-600 dark:bg-violet-500"
+    }
+  },
+  {
+    "code": "0294",
+    "title": "تدريب ميداني 2",
+    "sections": [
+      {
+        "crn": "26895",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "26972",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      }
+    ],
+    "color": {
+      "bg": "bg-indigo-50 dark:bg-indigo-950/60",
+      "border": "border-indigo-500 dark:border-indigo-400",
+      "text": "text-indigo-950 dark:text-indigo-100",
+      "badge": "bg-indigo-600 dark:bg-indigo-500"
+    }
+  },
+  {
+    "code": "0298",
+    "title": "مشروع التخرج",
+    "sections": [
+      {
+        "crn": "26869",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "26871",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "26872",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "26873",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "26874",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "26875",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "26876",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "26877",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "26878",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "26879",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "26880",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "26881",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "26882",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "26883",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "26884",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "26885",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "26886",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      }
+    ],
+    "color": {
+      "bg": "bg-emerald-50 dark:bg-emerald-950/60",
+      "border": "border-emerald-500 dark:border-emerald-400",
+      "text": "text-emerald-950 dark:text-emerald-100",
+      "badge": "bg-emerald-600 dark:bg-emerald-500"
+    }
+  },
+  {
+    "code": "0935",
+    "title": "الريادة في الأعمال",
+    "sections": [
+      {
+        "crn": "26859",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 840,
+            "endMin": 1010
+          }
+        ],
+        "finals": [
+          {
+            "day": "M",
+            "date": "2027-06-07",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      },
+      {
+        "crn": "26865",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 660,
+            "endMin": 830
+          }
+        ],
+        "finals": [
+          {
+            "day": "M",
+            "date": "2027-06-07",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-amber-50 dark:bg-amber-950/60",
+      "border": "border-amber-500 dark:border-amber-400",
+      "text": "text-amber-950 dark:text-amber-100",
+      "badge": "bg-amber-500 dark:bg-amber-500"
+    }
+  },
+  {
+    "code": "0941",
+    "title": "السلوك التنظيمي",
+    "sections": [
+      {
+        "crn": "26848",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 840,
+            "endMin": 1010
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-13",
+            "startMin": 630,
+            "endMin": 720
+          }
+        ]
+      },
+      {
+        "crn": "26855",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 480,
+            "endMin": 650
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-13",
+            "startMin": 630,
+            "endMin": 720
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-rose-50 dark:bg-rose-950/60",
+      "border": "border-rose-500 dark:border-rose-400",
+      "text": "text-rose-950 dark:text-rose-100",
+      "badge": "bg-rose-600 dark:bg-rose-500"
+    }
+  },
+  {
+    "code": "0942",
+    "title": "إدارة الأعمال الدولية",
+    "sections": [
+      {
+        "crn": "26860",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 480,
+            "endMin": 650
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-06",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      },
+      {
+        "crn": "26866",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 660,
+            "endMin": 770
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-06",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-sky-50 dark:bg-sky-950/60",
+      "border": "border-sky-500 dark:border-sky-400",
+      "text": "text-sky-950 dark:text-sky-100",
+      "badge": "bg-sky-600 dark:bg-sky-500"
+    }
+  },
+  {
+    "code": "0104",
+    "title": "مبادئ الأعمال المصرفية",
+    "sections": [
+      {
+        "crn": "26858",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 660,
+            "endMin": 830
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-08",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      },
+      {
+        "crn": "26864",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 840,
+            "endMin": 1010
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-08",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-purple-50 dark:bg-purple-950/60",
+      "border": "border-purple-500 dark:border-purple-400",
+      "text": "text-purple-950 dark:text-purple-100",
+      "badge": "bg-purple-600 dark:bg-purple-500"
+    }
+  },
+  {
+    "code": "0101",
+    "title": "أساسيات أمن المعلومات",
+    "sections": [
+      {
+        "crn": "27057",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 720,
+            "endMin": 950
+          }
+        ],
+        "finals": [
+          {
+            "day": "R",
+            "date": "2027-06-10",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      },
+      {
+        "crn": "26986",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 480,
+            "endMin": 710
+          }
+        ],
+        "finals": [
+          {
+            "day": "R",
+            "date": "2027-06-10",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-teal-50 dark:bg-teal-950/60",
+      "border": "border-teal-500 dark:border-teal-400",
+      "text": "text-teal-950 dark:text-teal-100",
+      "badge": "bg-teal-600 dark:bg-teal-500"
+    }
+  },
+  {
+    "code": "0102",
+    "title": "مكونات أنظمة تقنية المعلومات",
+    "sections": [
+      {
+        "crn": "27064",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 480,
+            "endMin": 710
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-16",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-orange-50 dark:bg-orange-950/60",
+      "border": "border-orange-500 dark:border-orange-400",
+      "text": "text-orange-950 dark:text-orange-100",
+      "badge": "bg-orange-500 dark:bg-orange-500"
+    }
+  },
+  {
+    "code": "0104",
+    "title": "أساسيات علم التشفير",
+    "sections": [
+      {
+        "crn": "27076",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 780,
+            "endMin": 1010
+          }
+        ],
+        "finals": [
+          {
+            "day": "M",
+            "date": "2027-06-14",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-cyan-50 dark:bg-cyan-950/60",
+      "border": "border-cyan-500 dark:border-cyan-400",
+      "text": "text-cyan-950 dark:text-cyan-100",
+      "badge": "bg-cyan-600 dark:bg-cyan-500"
+    }
+  },
+  {
+    "code": "0105",
+    "title": "مبادئ التصميم في الأمن السيبراني",
+    "sections": [
+      {
+        "crn": "27138",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 780,
+            "endMin": 950
+          }
+        ],
+        "finals": [
+          {
+            "day": "R",
+            "date": "2027-06-10",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-pink-50 dark:bg-pink-950/60",
+      "border": "border-pink-500 dark:border-pink-400",
+      "text": "text-pink-950 dark:text-pink-100",
+      "badge": "bg-pink-600 dark:bg-pink-500"
+    }
+  },
+  {
+    "code": "0201",
+    "title": "ادارة المخاطر",
+    "sections": [
+      {
+        "crn": "27083",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 480,
+            "endMin": 710
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-15",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-lime-50 dark:bg-lime-950/60",
+      "border": "border-lime-600 dark:border-lime-400",
+      "text": "text-lime-950 dark:text-lime-100",
+      "badge": "bg-lime-600 dark:bg-lime-500"
+    }
+  },
+  {
+    "code": "0202",
+    "title": "التهديدات السيبرانية",
+    "sections": [
+      {
+        "crn": "27084",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 720,
+            "endMin": 950
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-16",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-violet-50 dark:bg-violet-950/60",
+      "border": "border-violet-500 dark:border-violet-400",
+      "text": "text-violet-950 dark:text-violet-100",
+      "badge": "bg-violet-600 dark:bg-violet-500"
+    }
+  },
+  {
+    "code": "0208",
+    "title": "ادارة أمن المعلومات",
+    "sections": [
+      {
+        "crn": "27141",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 480,
+            "endMin": 710
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-08",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-indigo-50 dark:bg-indigo-950/60",
+      "border": "border-indigo-500 dark:border-indigo-400",
+      "text": "text-indigo-950 dark:text-indigo-100",
+      "badge": "bg-indigo-600 dark:bg-indigo-500"
+    }
+  },
+  {
+    "code": "0209",
+    "title": "أمن أنظمة التشغيل",
+    "sections": [
+      {
+        "crn": "27078",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 720,
+            "endMin": 950
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-08",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-emerald-50 dark:bg-emerald-950/60",
+      "border": "border-emerald-500 dark:border-emerald-400",
+      "text": "text-emerald-950 dark:text-emerald-100",
+      "badge": "bg-emerald-600 dark:bg-emerald-500"
+    }
+  },
+  {
+    "code": "0211",
+    "title": "الاختراق الأخلاقي",
+    "sections": [
+      {
+        "crn": "27085",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 780,
+            "endMin": 1010
+          }
+        ],
+        "finals": [
+          {
+            "day": "M",
+            "date": "2027-06-14",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-amber-50 dark:bg-amber-950/60",
+      "border": "border-amber-500 dark:border-amber-400",
+      "text": "text-amber-950 dark:text-amber-100",
+      "badge": "bg-amber-500 dark:bg-amber-500"
+    }
+  },
+  {
+    "code": "0291",
+    "title": "مشروع تخرج",
+    "sections": [
+      {
+        "crn": "27087",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "27088",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "27089",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "27090",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "27091",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      }
+    ],
+    "color": {
+      "bg": "bg-rose-50 dark:bg-rose-950/60",
+      "border": "border-rose-500 dark:border-rose-400",
+      "text": "text-rose-950 dark:text-rose-100",
+      "badge": "bg-rose-600 dark:bg-rose-500"
+    }
+  },
+  {
+    "code": "0201",
+    "title": "مبادئ التأمين وإدارة المخاطر",
+    "sections": [
+      {
+        "crn": "26843",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 660,
+            "endMin": 830
+          }
+        ],
+        "finals": [
+          {
+            "day": "M",
+            "date": "2027-06-14",
+            "startMin": 630,
+            "endMin": 720
+          }
+        ]
+      },
+      {
+        "crn": "26850",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 480,
+            "endMin": 650
+          }
+        ],
+        "finals": [
+          {
+            "day": "M",
+            "date": "2027-06-14",
+            "startMin": 630,
+            "endMin": 720
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-sky-50 dark:bg-sky-950/60",
+      "border": "border-sky-500 dark:border-sky-400",
+      "text": "text-sky-950 dark:text-sky-100",
+      "badge": "bg-sky-600 dark:bg-sky-500"
+    }
+  },
+  {
+    "code": "0100",
+    "title": "مبادئ المالية",
+    "sections": [
+      {
+        "crn": "26319",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 480,
+            "endMin": 650
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-08",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      },
+      {
+        "crn": "26837",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 660,
+            "endMin": 830
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-08",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-purple-50 dark:bg-purple-950/60",
+      "border": "border-purple-500 dark:border-purple-400",
+      "text": "text-purple-950 dark:text-purple-100",
+      "badge": "bg-purple-600 dark:bg-purple-500"
+    }
+  },
+  {
+    "code": "0102",
+    "title": "مبادئ التمويل والاستثمار",
+    "sections": [
+      {
+        "crn": "26861",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 480,
+            "endMin": 650
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-13",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      },
+      {
+        "crn": "26868",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 660,
+            "endMin": 830
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-13",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-teal-50 dark:bg-teal-950/60",
+      "border": "border-teal-500 dark:border-teal-400",
+      "text": "text-teal-950 dark:text-teal-100",
+      "badge": "bg-teal-600 dark:bg-teal-500"
+    }
+  },
+  {
+    "code": "0103",
+    "title": "حساب التفاضل والتكامل",
+    "sections": [
+      {
+        "crn": "27165",
+        "section": "",
+        "instructor": "",
+        "status": "15 من 15 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 480,
+            "endMin": 710
+          }
+        ],
+        "finals": [
+          {
+            "day": "M",
+            "date": "2027-06-07",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-orange-50 dark:bg-orange-950/60",
+      "border": "border-orange-500 dark:border-orange-400",
+      "text": "text-orange-950 dark:text-orange-100",
+      "badge": "bg-orange-500 dark:bg-orange-500"
+    }
+  },
+  {
+    "code": "0101",
+    "title": "فيزياء عامة",
+    "sections": [
+      {
+        "crn": "27166",
+        "section": "",
+        "instructor": "",
+        "status": "15 من 15 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 480,
+            "endMin": 770
+          }
+        ],
+        "finals": [
+          {
+            "day": "R",
+            "date": "2027-06-10",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-cyan-50 dark:bg-cyan-950/60",
+      "border": "border-cyan-500 dark:border-cyan-400",
+      "text": "text-cyan-950 dark:text-cyan-100",
+      "badge": "bg-cyan-600 dark:bg-cyan-500"
+    }
+  },
+  {
+    "code": "0101",
+    "title": "كيمياء غير عضوية",
+    "sections": [
+      {
+        "crn": "27167",
+        "section": "",
+        "instructor": "",
+        "status": "15 من 15 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 480,
+            "endMin": 710
+          },
+          {
+            "day": "U",
+            "startMin": 720,
+            "endMin": 770
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-09",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-pink-50 dark:bg-pink-950/60",
+      "border": "border-pink-500 dark:border-pink-400",
+      "text": "text-pink-950 dark:text-pink-100",
+      "badge": "bg-pink-600 dark:bg-pink-500"
+    }
+  },
+  {
+    "code": "0102",
+    "title": "كيمياء فيزيائية",
+    "sections": [
+      {
+        "crn": "27168",
+        "section": "",
+        "instructor": "",
+        "status": "15 من 15 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 480,
+            "endMin": 710
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-13",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-lime-50 dark:bg-lime-950/60",
+      "border": "border-lime-600 dark:border-lime-400",
+      "text": "text-lime-950 dark:text-lime-100",
+      "badge": "bg-lime-600 dark:bg-lime-500"
+    }
+  },
+  {
+    "code": "0103",
+    "title": "كيمياء تحليلية",
+    "sections": [
+      {
+        "crn": "27169",
+        "section": "",
+        "instructor": "",
+        "status": "15 من 15 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 480,
+            "endMin": 710
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-08",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-violet-50 dark:bg-violet-950/60",
+      "border": "border-violet-500 dark:border-violet-400",
+      "text": "text-violet-950 dark:text-violet-100",
+      "badge": "bg-violet-600 dark:bg-violet-500"
+    }
+  },
+  {
+    "code": "0201",
+    "title": "كيمياء عضوية",
+    "sections": [
+      {
+        "crn": "27171",
+        "section": "",
+        "instructor": "",
+        "status": "16 من 16 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 480,
+            "endMin": 770
+          }
+        ],
+        "finals": [
+          {
+            "day": "M",
+            "date": "2027-06-07",
+            "startMin": 630,
+            "endMin": 720
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-indigo-50 dark:bg-indigo-950/60",
+      "border": "border-indigo-500 dark:border-indigo-400",
+      "text": "text-indigo-950 dark:text-indigo-100",
+      "badge": "bg-indigo-600 dark:bg-indigo-500"
+    }
+  },
+  {
+    "code": "0202",
+    "title": "طرق التحليل الكهربائي",
+    "sections": [
+      {
+        "crn": "27172",
+        "section": "",
+        "instructor": "",
+        "status": "16 من 16 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 720,
+            "endMin": 950
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-08",
+            "startMin": 630,
+            "endMin": 720
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-emerald-50 dark:bg-emerald-950/60",
+      "border": "border-emerald-500 dark:border-emerald-400",
+      "text": "text-emerald-950 dark:text-emerald-100",
+      "badge": "bg-emerald-600 dark:bg-emerald-500"
+    }
+  },
+  {
+    "code": "0203",
+    "title": "طرق التحليل الطيفي",
+    "sections": [
+      {
+        "crn": "27173",
+        "section": "",
+        "instructor": "",
+        "status": "16 من 16 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 720,
+            "endMin": 950
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-09",
+            "startMin": 630,
+            "endMin": 720
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-amber-50 dark:bg-amber-950/60",
+      "border": "border-amber-500 dark:border-amber-400",
+      "text": "text-amber-950 dark:text-amber-100",
+      "badge": "bg-amber-500 dark:bg-amber-500"
+    }
+  },
+  {
+    "code": "0204",
+    "title": "كيمياء الحفز والسطوح والغرويات",
+    "sections": [
+      {
+        "crn": "27174",
+        "section": "",
+        "instructor": "",
+        "status": "16 من 16 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 720,
+            "endMin": 890
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-13",
+            "startMin": 630,
+            "endMin": 720
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-rose-50 dark:bg-rose-950/60",
+      "border": "border-rose-500 dark:border-rose-400",
+      "text": "text-rose-950 dark:text-rose-100",
+      "badge": "bg-rose-600 dark:bg-rose-500"
+    }
+  },
+  {
+    "code": "0405",
+    "title": "كيمياء معالجة المياه",
+    "sections": [
+      {
+        "crn": "27176",
+        "section": "",
+        "instructor": "",
+        "status": "16 من 16 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 780,
+            "endMin": 890
+          }
+        ],
+        "finals": [
+          {
+            "day": "R",
+            "date": "2027-06-10",
+            "startMin": 630,
+            "endMin": 720
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-sky-50 dark:bg-sky-950/60",
+      "border": "border-sky-500 dark:border-sky-400",
+      "text": "text-sky-950 dark:text-sky-100",
+      "badge": "bg-sky-600 dark:bg-sky-500"
+    }
+  },
+  {
+    "code": "0011",
+    "title": "اللغة الإنجليزية A2",
+    "sections": [
+      {
+        "crn": "25858",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 660,
+            "endMin": 830
+          },
+          {
+            "day": "W",
+            "startMin": 660,
+            "endMin": 830
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-06",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      },
+      {
+        "crn": "26298",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 480,
+            "endMin": 650
+          },
+          {
+            "day": "T",
+            "startMin": 660,
+            "endMin": 830
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-06",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      },
+      {
+        "crn": "26834",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 480,
+            "endMin": 650
+          },
+          {
+            "day": "U",
+            "startMin": 660,
+            "endMin": 830
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-06",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      },
+      {
+        "crn": "26932",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 480,
+            "endMin": 650
+          },
+          {
+            "day": "R",
+            "startMin": 660,
+            "endMin": 830
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-06",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      },
+      {
+        "crn": "27164",
+        "section": "",
+        "instructor": "",
+        "status": "15 من 15 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 720,
+            "endMin": 890
+          },
+          {
+            "day": "W",
+            "startMin": 720,
+            "endMin": 890
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-06",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      },
+      {
+        "crn": "27062",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 480,
+            "endMin": 650
+          },
+          {
+            "day": "T",
+            "startMin": 480,
+            "endMin": 650
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-06",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      },
+      {
+        "crn": "26983",
+        "section": "",
+        "instructor": "",
+        "status": "25 من 25 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 480,
+            "endMin": 650
+          },
+          {
+            "day": "T",
+            "startMin": 480,
+            "endMin": 650
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-06",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-purple-50 dark:bg-purple-950/60",
+      "border": "border-purple-500 dark:border-purple-400",
+      "text": "text-purple-950 dark:text-purple-100",
+      "badge": "bg-purple-600 dark:bg-purple-500"
+    }
+  },
+  {
+    "code": "0012",
+    "title": "اللغة الإنجليزية B1",
+    "sections": [
+      {
+        "crn": "26842",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 480,
+            "endMin": 650
+          },
+          {
+            "day": "R",
+            "startMin": 480,
+            "endMin": 650
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-06",
+            "startMin": 630,
+            "endMin": 720
+          }
+        ]
+      },
+      {
+        "crn": "26849",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 480,
+            "endMin": 650
+          },
+          {
+            "day": "M",
+            "startMin": 660,
+            "endMin": 830
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-06",
+            "startMin": 630,
+            "endMin": 720
+          }
+        ]
+      },
+      {
+        "crn": "26948",
+        "section": "",
+        "instructor": "",
+        "status": "25 من 25 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 660,
+            "endMin": 830
+          },
+          {
+            "day": "T",
+            "startMin": 660,
+            "endMin": 830
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-06",
+            "startMin": 630,
+            "endMin": 720
+          }
+        ]
+      },
+      {
+        "crn": "27170",
+        "section": "",
+        "instructor": "",
+        "status": "16 من 16 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 480,
+            "endMin": 650
+          },
+          {
+            "day": "W",
+            "startMin": 480,
+            "endMin": 650
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-06",
+            "startMin": 630,
+            "endMin": 720
+          }
+        ]
+      },
+      {
+        "crn": "26993",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 480,
+            "endMin": 650
+          },
+          {
+            "day": "W",
+            "startMin": 480,
+            "endMin": 650
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-06",
+            "startMin": 630,
+            "endMin": 720
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-teal-50 dark:bg-teal-950/60",
+      "border": "border-teal-500 dark:border-teal-400",
+      "text": "text-teal-950 dark:text-teal-100",
+      "badge": "bg-teal-600 dark:bg-teal-500"
+    }
+  },
+  {
+    "code": "0105",
+    "title": "الإنجليزية في سوق العمل",
+    "sections": [
+      {
+        "crn": "26857",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 480,
+            "endMin": 650
+          }
+        ],
+        "finals": [
+          {
+            "day": "R",
+            "date": "2027-06-10",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      },
+      {
+        "crn": "26863",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 480,
+            "endMin": 650
+          }
+        ],
+        "finals": [
+          {
+            "day": "R",
+            "date": "2027-06-10",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      },
+      {
+        "crn": "26930",
+        "section": "",
+        "instructor": "",
+        "status": "35 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 480,
+            "endMin": 650
+          }
+        ],
+        "finals": [
+          {
+            "day": "R",
+            "date": "2027-06-10",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      },
+      {
+        "crn": "27004",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 840,
+            "endMin": 1010
+          }
+        ],
+        "finals": [
+          {
+            "day": "R",
+            "date": "2027-06-10",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-orange-50 dark:bg-orange-950/60",
+      "border": "border-orange-500 dark:border-orange-400",
+      "text": "text-orange-950 dark:text-orange-100",
+      "badge": "bg-orange-500 dark:bg-orange-500"
+    }
+  },
+  {
+    "code": "0115",
+    "title": "محاسبة الزكاة والضريبة 2",
+    "sections": [
+      {
+        "crn": "26912",
+        "section": "",
+        "instructor": "",
+        "status": "35 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 660,
+            "endMin": 830
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-09",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-cyan-50 dark:bg-cyan-950/60",
+      "border": "border-cyan-500 dark:border-cyan-400",
+      "text": "text-cyan-950 dark:text-cyan-100",
+      "badge": "bg-cyan-600 dark:bg-cyan-500"
+    }
+  },
+  {
+    "code": "0201",
+    "title": "مبادئ التسويق",
+    "sections": [
+      {
+        "crn": "26308",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 660,
+            "endMin": 830
+          }
+        ],
+        "finals": [
+          {
+            "day": "R",
+            "date": "2027-06-10",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      },
+      {
+        "crn": "26836",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 840,
+            "endMin": 1010
+          }
+        ],
+        "finals": [
+          {
+            "day": "R",
+            "date": "2027-06-10",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-pink-50 dark:bg-pink-950/60",
+      "border": "border-pink-500 dark:border-pink-400",
+      "text": "text-pink-950 dark:text-pink-100",
+      "badge": "bg-pink-600 dark:bg-pink-500"
+    }
+  },
+  {
+    "code": "0103",
+    "title": "أساسيات الشبكات",
+    "sections": [
+      {
+        "crn": "27060",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 480,
+            "endMin": 710
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-13",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      },
+      {
+        "crn": "26988",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 480,
+            "endMin": 710
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-13",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-lime-50 dark:bg-lime-950/60",
+      "border": "border-lime-600 dark:border-lime-400",
+      "text": "text-lime-950 dark:text-lime-100",
+      "badge": "bg-lime-600 dark:bg-lime-500"
+    }
+  },
+  {
+    "code": "0104",
+    "title": "صيانة الحاسب الآلي",
+    "sections": [
+      {
+        "crn": "26999",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 780,
+            "endMin": 1010
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-08",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-violet-50 dark:bg-violet-950/60",
+      "border": "border-violet-500 dark:border-violet-400",
+      "text": "text-violet-950 dark:text-violet-100",
+      "badge": "bg-violet-600 dark:bg-violet-500"
+    }
+  },
+  {
+    "code": "0105",
+    "title": "التوجيه والتحويل 1",
+    "sections": [
+      {
+        "crn": "27002",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 480,
+            "endMin": 710
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-15",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-indigo-50 dark:bg-indigo-950/60",
+      "border": "border-indigo-500 dark:border-indigo-400",
+      "text": "text-indigo-950 dark:text-indigo-100",
+      "badge": "bg-indigo-600 dark:bg-indigo-500"
+    }
+  },
+  {
+    "code": "0207",
+    "title": "مراقبة وصيانة الشبكات",
+    "sections": [
+      {
+        "crn": "27007",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 480,
+            "endMin": 710
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-08",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-emerald-50 dark:bg-emerald-950/60",
+      "border": "border-emerald-500 dark:border-emerald-400",
+      "text": "text-emerald-950 dark:text-emerald-100",
+      "badge": "bg-emerald-600 dark:bg-emerald-500"
+    }
+  },
+  {
+    "code": "0210",
+    "title": "أنظمة تشغيل الشبكات",
+    "sections": [
+      {
+        "crn": "27001",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 480,
+            "endMin": 710
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-13",
+            "startMin": 805,
+            "endMin": 855
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-amber-50 dark:bg-amber-950/60",
+      "border": "border-amber-500 dark:border-amber-400",
+      "text": "text-amber-950 dark:text-amber-100",
+      "badge": "bg-amber-500 dark:bg-amber-500"
+    }
+  },
+  {
+    "code": "0212",
+    "title": "بروتوكولات الشبكات الواسعة",
+    "sections": [
+      {
+        "crn": "27006",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 480,
+            "endMin": 710
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-16",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-rose-50 dark:bg-rose-950/60",
+      "border": "border-rose-500 dark:border-rose-400",
+      "text": "text-rose-950 dark:text-rose-100",
+      "badge": "bg-rose-600 dark:bg-rose-500"
+    }
+  },
+  {
+    "code": "0213",
+    "title": "توصيل الشبكات المحلية",
+    "sections": [
+      {
+        "crn": "27009",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 780,
+            "endMin": 1010
+          }
+        ],
+        "finals": [
+          {
+            "day": "M",
+            "date": "2027-06-14",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-sky-50 dark:bg-sky-950/60",
+      "border": "border-sky-500 dark:border-sky-400",
+      "text": "text-sky-950 dark:text-sky-100",
+      "badge": "bg-sky-600 dark:bg-sky-500"
+    }
+  },
+  {
+    "code": "0216",
+    "title": "أمن شبكات الحاسب",
+    "sections": [
+      {
+        "crn": "27075",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 480,
+            "endMin": 710
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-15",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      },
+      {
+        "crn": "27010",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 780,
+            "endMin": 1010
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-15",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-purple-50 dark:bg-purple-950/60",
+      "border": "border-purple-500 dark:border-purple-400",
+      "text": "text-purple-950 dark:text-purple-100",
+      "badge": "bg-purple-600 dark:bg-purple-500"
+    }
+  },
+  {
+    "code": "0294",
+    "title": "تدريب ميداني",
+    "sections": [
+      {
+        "crn": "27029",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "27161",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      }
+    ],
+    "color": {
+      "bg": "bg-teal-50 dark:bg-teal-950/60",
+      "border": "border-teal-500 dark:border-teal-400",
+      "text": "text-teal-950 dark:text-teal-100",
+      "badge": "bg-teal-600 dark:bg-teal-500"
+    }
+  },
+  {
+    "code": "0295",
+    "title": "تدريب ميداني 2",
+    "sections": [
+      {
+        "crn": "27026",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "27162",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      }
+    ],
+    "color": {
+      "bg": "bg-orange-50 dark:bg-orange-950/60",
+      "border": "border-orange-500 dark:border-orange-400",
+      "text": "text-orange-950 dark:text-orange-100",
+      "badge": "bg-orange-500 dark:bg-orange-500"
+    }
+  },
+  {
+    "code": "0296",
+    "title": "مشروع تخرج",
+    "sections": [
+      {
+        "crn": "27015",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "27017",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "27018",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "27019",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "27020",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      }
+    ],
+    "color": {
+      "bg": "bg-cyan-50 dark:bg-cyan-950/60",
+      "border": "border-cyan-500 dark:border-cyan-400",
+      "text": "text-cyan-950 dark:text-cyan-100",
+      "badge": "bg-cyan-600 dark:bg-cyan-500"
+    }
+  },
+  {
+    "code": "0297",
+    "title": "تدريب ميداني",
+    "sections": [
+      {
+        "crn": "27790",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "27791",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "27792",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "27793",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      }
+    ],
+    "color": {
+      "bg": "bg-pink-50 dark:bg-pink-950/60",
+      "border": "border-pink-500 dark:border-pink-400",
+      "text": "text-pink-950 dark:text-pink-100",
+      "badge": "bg-pink-600 dark:bg-pink-500"
+    }
+  },
+  {
+    "code": "0299",
+    "title": "تدريب ميداني",
+    "sections": [
+      {
+        "crn": "27028",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      }
+    ],
+    "color": {
+      "bg": "bg-lime-50 dark:bg-lime-950/60",
+      "border": "border-lime-600 dark:border-lime-400",
+      "text": "text-lime-950 dark:text-lime-100",
+      "badge": "bg-lime-600 dark:bg-lime-500"
+    }
+  },
+  {
+    "code": "0106",
+    "title": "تطبيقات الحاسب المتقدمة",
+    "sections": [
+      {
+        "crn": "27152",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 720,
+            "endMin": 950
+          }
+        ],
+        "finals": []
+      }
+    ],
+    "color": {
+      "bg": "bg-violet-50 dark:bg-violet-950/60",
+      "border": "border-violet-500 dark:border-violet-400",
+      "text": "text-violet-950 dark:text-violet-100",
+      "badge": "bg-violet-600 dark:bg-violet-500"
+    }
+  },
+  {
+    "code": "0115",
+    "title": "أساسيات البرمجة",
+    "sections": [
+      {
+        "crn": "27059",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 720,
+            "endMin": 1010
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-15",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      },
+      {
+        "crn": "26987",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 720,
+            "endMin": 1010
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-15",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-indigo-50 dark:bg-indigo-950/60",
+      "border": "border-indigo-500 dark:border-indigo-400",
+      "text": "text-indigo-950 dark:text-indigo-100",
+      "badge": "bg-indigo-600 dark:bg-indigo-500"
+    }
+  },
+  {
+    "code": "0116",
+    "title": "تطبيقات الحاسب",
+    "sections": [
+      {
+        "crn": "26303",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 660,
+            "endMin": 830
+          }
+        ],
+        "finals": []
+      },
+      {
+        "crn": "26835",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 480,
+            "endMin": 650
+          }
+        ],
+        "finals": []
+      },
+      {
+        "crn": "26934",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 480,
+            "endMin": 650
+          }
+        ],
+        "finals": []
+      },
+      {
+        "crn": "27175",
+        "section": "",
+        "instructor": "",
+        "status": "16 من 16 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 660,
+            "endMin": 830
+          }
+        ],
+        "finals": []
+      },
+      {
+        "crn": "26985",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 720,
+            "endMin": 890
+          }
+        ],
+        "finals": []
+      }
+    ],
+    "color": {
+      "bg": "bg-emerald-50 dark:bg-emerald-950/60",
+      "border": "border-emerald-500 dark:border-emerald-400",
+      "text": "text-emerald-950 dark:text-emerald-100",
+      "badge": "bg-emerald-600 dark:bg-emerald-500"
+    }
+  },
+  {
+    "code": "0117",
+    "title": "رياضيات الحاسب",
+    "sections": [
+      {
+        "crn": "27066",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 720,
+            "endMin": 890
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-08",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      },
+      {
+        "crn": "26990",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 720,
+            "endMin": 890
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-08",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-amber-50 dark:bg-amber-950/60",
+      "border": "border-amber-500 dark:border-amber-400",
+      "text": "text-amber-950 dark:text-amber-100",
+      "badge": "bg-amber-500 dark:bg-amber-500"
+    }
+  },
+  {
+    "code": "0122",
+    "title": "البرمجة 1",
+    "sections": [
+      {
+        "crn": "27074",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 480,
+            "endMin": 710
+          }
+        ],
+        "finals": []
+      },
+      {
+        "crn": "26998",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 780,
+            "endMin": 1010
+          }
+        ],
+        "finals": []
+      }
+    ],
+    "color": {
+      "bg": "bg-rose-50 dark:bg-rose-950/60",
+      "border": "border-rose-500 dark:border-rose-400",
+      "text": "text-rose-950 dark:text-rose-100",
+      "badge": "bg-rose-600 dark:bg-rose-500"
+    }
+  },
+  {
+    "code": "0130",
+    "title": "مقدمة لقواعد البيانات",
+    "sections": [
+      {
+        "crn": "27150",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 720,
+            "endMin": 950
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-06",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-sky-50 dark:bg-sky-950/60",
+      "border": "border-sky-500 dark:border-sky-400",
+      "text": "text-sky-950 dark:text-sky-100",
+      "badge": "bg-sky-600 dark:bg-sky-500"
+    }
+  },
+  {
+    "code": "0132",
+    "title": "أساسيات قواعد البيانات",
+    "sections": [
+      {
+        "crn": "27025",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 720,
+            "endMin": 950
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-06",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-purple-50 dark:bg-purple-950/60",
+      "border": "border-purple-500 dark:border-purple-400",
+      "text": "text-purple-950 dark:text-purple-100",
+      "badge": "bg-purple-600 dark:bg-purple-500"
+    }
+  },
+  {
+    "code": "0133",
+    "title": "البرمجة بلغة البايثون",
+    "sections": [
+      {
+        "crn": "27086",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 480,
+            "endMin": 710
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-13",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      },
+      {
+        "crn": "27013",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 720,
+            "endMin": 950
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-13",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-teal-50 dark:bg-teal-950/60",
+      "border": "border-teal-500 dark:border-teal-400",
+      "text": "text-teal-950 dark:text-teal-100",
+      "badge": "bg-teal-600 dark:bg-teal-500"
+    }
+  },
+  {
+    "code": "0135",
+    "title": "تصميم وبرمجة الويب",
+    "sections": [
+      {
+        "crn": "27079",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 720,
+            "endMin": 950
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-13",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-orange-50 dark:bg-orange-950/60",
+      "border": "border-orange-500 dark:border-orange-400",
+      "text": "text-orange-950 dark:text-orange-100",
+      "badge": "bg-orange-500 dark:bg-orange-500"
+    }
+  },
+  {
+    "code": "0210",
+    "title": "برمجة انترنت",
+    "sections": [
+      {
+        "crn": "27154",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 480,
+            "endMin": 710
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-08",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-cyan-50 dark:bg-cyan-950/60",
+      "border": "border-cyan-500 dark:border-cyan-400",
+      "text": "text-cyan-950 dark:text-cyan-100",
+      "badge": "bg-cyan-600 dark:bg-cyan-500"
+    }
+  },
+  {
+    "code": "0211",
+    "title": "برمجة انترنت متقدم",
+    "sections": [
+      {
+        "crn": "27157",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 840,
+            "endMin": 1070
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-13",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-pink-50 dark:bg-pink-950/60",
+      "border": "border-pink-500 dark:border-pink-400",
+      "text": "text-pink-950 dark:text-pink-100",
+      "badge": "bg-pink-600 dark:bg-pink-500"
+    }
+  },
+  {
+    "code": "0220",
+    "title": "برمجة 2",
+    "sections": [
+      {
+        "crn": "27163",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 720,
+            "endMin": 950
+          }
+        ],
+        "finals": []
+      }
+    ],
+    "color": {
+      "bg": "bg-lime-50 dark:bg-lime-950/60",
+      "border": "border-lime-600 dark:border-lime-400",
+      "text": "text-lime-950 dark:text-lime-100",
+      "badge": "bg-lime-600 dark:bg-lime-500"
+    }
+  },
+  {
+    "code": "0221",
+    "title": "برمجة 3",
+    "sections": [
+      {
+        "crn": "27156",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 480,
+            "endMin": 710
+          }
+        ],
+        "finals": [
+          {
+            "day": "M",
+            "date": "2027-06-14",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-violet-50 dark:bg-violet-950/60",
+      "border": "border-violet-500 dark:border-violet-400",
+      "text": "text-violet-950 dark:text-violet-100",
+      "badge": "bg-violet-600 dark:bg-violet-500"
+    }
+  },
+  {
+    "code": "0230",
+    "title": "تصميم قواعد البيانات",
+    "sections": [
+      {
+        "crn": "27155",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 480,
+            "endMin": 710
+          }
+        ],
+        "finals": [
+          {
+            "day": "R",
+            "date": "2027-06-10",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-indigo-50 dark:bg-indigo-950/60",
+      "border": "border-indigo-500 dark:border-indigo-400",
+      "text": "text-indigo-950 dark:text-indigo-100",
+      "badge": "bg-indigo-600 dark:bg-indigo-500"
+    }
+  },
+  {
+    "code": "0231",
+    "title": "برمجة قواعد بيانات",
+    "sections": [
+      {
+        "crn": "27158",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 480,
+            "endMin": 710
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-13",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-emerald-50 dark:bg-emerald-950/60",
+      "border": "border-emerald-500 dark:border-emerald-400",
+      "text": "text-emerald-950 dark:text-emerald-100",
+      "badge": "bg-emerald-600 dark:bg-emerald-500"
+    }
+  },
+  {
+    "code": "0242",
+    "title": "إدارة نظم التشغيل",
+    "sections": [
+      {
+        "crn": "27160",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 480,
+            "endMin": 710
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-15",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-amber-50 dark:bg-amber-950/60",
+      "border": "border-amber-500 dark:border-amber-400",
+      "text": "text-amber-950 dark:text-amber-100",
+      "badge": "bg-amber-500 dark:bg-amber-500"
+    }
+  },
+  {
+    "code": "0262",
+    "title": "اتجاهات حديثة في تقنية المعلومات",
+    "sections": [
+      {
+        "crn": "26996",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 780,
+            "endMin": 950
+          }
+        ],
+        "finals": [
+          {
+            "day": "R",
+            "date": "2027-06-10",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-rose-50 dark:bg-rose-950/60",
+      "border": "border-rose-500 dark:border-rose-400",
+      "text": "text-rose-950 dark:text-rose-100",
+      "badge": "bg-rose-600 dark:bg-rose-500"
+    }
+  },
+  {
+    "code": "0291",
+    "title": "مشروع التخرج",
+    "sections": [
+      {
+        "crn": "27092",
+        "section": "",
+        "instructor": "",
+        "status": "3 من 3 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      }
+    ],
+    "color": {
+      "bg": "bg-sky-50 dark:bg-sky-950/60",
+      "border": "border-sky-500 dark:border-sky-400",
+      "text": "text-sky-950 dark:text-sky-100",
+      "badge": "bg-sky-600 dark:bg-sky-500"
+    }
+  },
+  {
+    "code": "0296",
+    "title": "تدريب ميداني",
+    "sections": [
+      {
+        "crn": "27159",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      }
+    ],
+    "color": {
+      "bg": "bg-purple-50 dark:bg-purple-950/60",
+      "border": "border-purple-500 dark:border-purple-400",
+      "text": "text-purple-950 dark:text-purple-100",
+      "badge": "bg-purple-600 dark:bg-purple-500"
+    }
+  },
+  {
+    "code": "0101",
+    "title": "مبادئ المحاسبة المالية",
+    "sections": [
+      {
+        "crn": "25988",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 480,
+            "endMin": 650
+          }
+        ],
+        "finals": [
+          {
+            "day": "R",
+            "date": "2027-06-10",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      },
+      {
+        "crn": "26844",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 660,
+            "endMin": 830
+          }
+        ],
+        "finals": [
+          {
+            "day": "R",
+            "date": "2027-06-10",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      },
+      {
+        "crn": "26851",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 840,
+            "endMin": 1010
+          }
+        ],
+        "finals": [
+          {
+            "day": "R",
+            "date": "2027-06-10",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      },
+      {
+        "crn": "26936",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 660,
+            "endMin": 830
+          }
+        ],
+        "finals": [
+          {
+            "day": "R",
+            "date": "2027-06-10",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-teal-50 dark:bg-teal-950/60",
+      "border": "border-teal-500 dark:border-teal-400",
+      "text": "text-teal-950 dark:text-teal-100",
+      "badge": "bg-teal-600 dark:bg-teal-500"
+    }
+  },
+  {
+    "code": "0104",
+    "title": "المحاسبة الحكومية",
+    "sections": [
+      {
+        "crn": "26969",
+        "section": "",
+        "instructor": "",
+        "status": "1 من 1 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 480,
+            "endMin": 650
+          }
+        ],
+        "finals": [
+          {
+            "day": "R",
+            "date": "2027-06-10",
+            "startMin": 630,
+            "endMin": 720
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-orange-50 dark:bg-orange-950/60",
+      "border": "border-orange-500 dark:border-orange-400",
+      "text": "text-orange-950 dark:text-orange-100",
+      "badge": "bg-orange-500 dark:bg-orange-500"
+    }
+  },
+  {
+    "code": "0106",
+    "title": "ضريبة القيمة المضافة",
+    "sections": [
+      {
+        "crn": "26938",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 660,
+            "endMin": 830
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-08",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-cyan-50 dark:bg-cyan-950/60",
+      "border": "border-cyan-500 dark:border-cyan-400",
+      "text": "text-cyan-950 dark:text-cyan-100",
+      "badge": "bg-cyan-600 dark:bg-cyan-500"
+    }
+  },
+  {
+    "code": "0107",
+    "title": "المحاسبة في المنشآت العامة والمنشآت غير الربحية",
+    "sections": [
+      {
+        "crn": "26963",
+        "section": "",
+        "instructor": "",
+        "status": "25 من 25 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 480,
+            "endMin": 650
+          }
+        ],
+        "finals": [
+          {
+            "day": "R",
+            "date": "2027-06-10",
+            "startMin": 630,
+            "endMin": 720
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-pink-50 dark:bg-pink-950/60",
+      "border": "border-pink-500 dark:border-pink-400",
+      "text": "text-pink-950 dark:text-pink-100",
+      "badge": "bg-pink-600 dark:bg-pink-500"
+    }
+  },
+  {
+    "code": "0109",
+    "title": "محاسبة الزكاة",
+    "sections": [
+      {
+        "crn": "26954",
+        "section": "",
+        "instructor": "",
+        "status": "25 من 25 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 480,
+            "endMin": 590
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-13",
+            "startMin": 630,
+            "endMin": 720
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-lime-50 dark:bg-lime-950/60",
+      "border": "border-lime-600 dark:border-lime-400",
+      "text": "text-lime-950 dark:text-lime-100",
+      "badge": "bg-lime-600 dark:bg-lime-500"
+    }
+  },
+  {
+    "code": "0213",
+    "title": "استخدام الحاسب في المحاسبة",
+    "sections": [
+      {
+        "crn": "26914",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 480,
+            "endMin": 650
+          }
+        ],
+        "finals": []
+      },
+      {
+        "crn": "26929",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 660,
+            "endMin": 830
+          }
+        ],
+        "finals": []
+      }
+    ],
+    "color": {
+      "bg": "bg-violet-50 dark:bg-violet-950/60",
+      "border": "border-violet-500 dark:border-violet-400",
+      "text": "text-violet-950 dark:text-violet-100",
+      "badge": "bg-violet-600 dark:bg-violet-500"
+    }
+  },
+  {
+    "code": "0215",
+    "title": "تحليل القوائم المالية",
+    "sections": [
+      {
+        "crn": "26913",
+        "section": "",
+        "instructor": "",
+        "status": "35 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 480,
+            "endMin": 710
+          }
+        ],
+        "finals": [
+          {
+            "day": "M",
+            "date": "2027-06-07",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-indigo-50 dark:bg-indigo-950/60",
+      "border": "border-indigo-500 dark:border-indigo-400",
+      "text": "text-indigo-950 dark:text-indigo-100",
+      "badge": "bg-indigo-600 dark:bg-indigo-500"
+    }
+  },
+  {
+    "code": "0216",
+    "title": "المراجعة الخارجية",
+    "sections": [
+      {
+        "crn": "26910",
+        "section": "",
+        "instructor": "",
+        "status": "35 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 480,
+            "endMin": 650
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-06",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-emerald-50 dark:bg-emerald-950/60",
+      "border": "border-emerald-500 dark:border-emerald-400",
+      "text": "text-emerald-950 dark:text-emerald-100",
+      "badge": "bg-emerald-600 dark:bg-emerald-500"
+    }
+  },
+  {
+    "code": "0217",
+    "title": "المحاسبة المتوسطة 1",
+    "sections": [
+      {
+        "crn": "26955",
+        "section": "",
+        "instructor": "",
+        "status": "25 من 25 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 480,
+            "endMin": 710
+          }
+        ],
+        "finals": [
+          {
+            "day": "M",
+            "date": "2027-06-14",
+            "startMin": 630,
+            "endMin": 720
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-amber-50 dark:bg-amber-950/60",
+      "border": "border-amber-500 dark:border-amber-400",
+      "text": "text-amber-950 dark:text-amber-100",
+      "badge": "bg-amber-500 dark:bg-amber-500"
+    }
+  },
+  {
+    "code": "0218",
+    "title": "المحاسبة المتوسطة 2",
+    "sections": [
+      {
+        "crn": "26911",
+        "section": "",
+        "instructor": "",
+        "status": "35 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 720,
+            "endMin": 890
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-08",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-rose-50 dark:bg-rose-950/60",
+      "border": "border-rose-500 dark:border-rose-400",
+      "text": "text-rose-950 dark:text-rose-100",
+      "badge": "bg-rose-600 dark:bg-rose-500"
+    }
+  },
+  {
+    "code": "0219",
+    "title": "مبادئ محاسبة التكاليف والإدارية",
+    "sections": [
+      {
+        "crn": "26961",
+        "section": "",
+        "instructor": "",
+        "status": "25 من 25 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 660,
+            "endMin": 830
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-08",
+            "startMin": 630,
+            "endMin": 720
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-sky-50 dark:bg-sky-950/60",
+      "border": "border-sky-500 dark:border-sky-400",
+      "text": "text-sky-950 dark:text-sky-100",
+      "badge": "bg-sky-600 dark:bg-sky-500"
+    }
+  },
+  {
+    "code": "0220",
+    "title": "المراجعة الداخلية",
+    "sections": [
+      {
+        "crn": "26958",
+        "section": "",
+        "instructor": "",
+        "status": "25 من 25 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 480,
+            "endMin": 650
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-09",
+            "startMin": 630,
+            "endMin": 720
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-purple-50 dark:bg-purple-950/60",
+      "border": "border-purple-500 dark:border-purple-400",
+      "text": "text-purple-950 dark:text-purple-100",
+      "badge": "bg-purple-600 dark:bg-purple-500"
+    }
+  },
+  {
+    "code": "0290",
+    "title": "مشروع تخرج",
+    "sections": [
+      {
+        "crn": "26915",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "26917",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "26918",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "26919",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "26921",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "26922",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "26923",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "26924",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "26925",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      }
+    ],
+    "color": {
+      "bg": "bg-teal-50 dark:bg-teal-950/60",
+      "border": "border-teal-500 dark:border-teal-400",
+      "text": "text-teal-950 dark:text-teal-100",
+      "badge": "bg-teal-600 dark:bg-teal-500"
+    }
+  },
+  {
+    "code": "0291",
+    "title": "تدريب ميداني",
+    "sections": [
+      {
+        "crn": "26916",
+        "section": "",
+        "instructor": "",
+        "status": "9 من 9 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "26926",
+        "section": "",
+        "instructor": "",
+        "status": "9 من 9 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "26927",
+        "section": "",
+        "instructor": "",
+        "status": "9 من 9 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      },
+      {
+        "crn": "26928",
+        "section": "",
+        "instructor": "",
+        "status": "9 من 9 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      }
+    ],
+    "color": {
+      "bg": "bg-orange-50 dark:bg-orange-950/60",
+      "border": "border-orange-500 dark:border-orange-400",
+      "text": "text-orange-950 dark:text-orange-100",
+      "badge": "bg-orange-500 dark:bg-orange-500"
+    }
+  },
+  {
+    "code": "0293",
+    "title": "تدريب ميداني 1",
+    "sections": [
+      {
+        "crn": "26971",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 4 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": []
+      }
+    ],
+    "color": {
+      "bg": "bg-cyan-50 dark:bg-cyan-950/60",
+      "border": "border-cyan-500 dark:border-cyan-400",
+      "text": "text-cyan-950 dark:text-cyan-100",
+      "badge": "bg-cyan-600 dark:bg-cyan-500"
+    }
+  },
+  {
+    "code": "0102",
+    "title": "المهارات المهنية",
+    "sections": [
+      {
+        "crn": "25992",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 840,
+            "endMin": 950
+          }
+        ],
+        "finals": []
+      },
+      {
+        "crn": "26335",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 840,
+            "endMin": 950
+          }
+        ],
+        "finals": []
+      },
+      {
+        "crn": "26841",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 840,
+            "endMin": 950
+          }
+        ],
+        "finals": []
+      },
+      {
+        "crn": "26908",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 840,
+            "endMin": 950
+          }
+        ],
+        "finals": []
+      },
+      {
+        "crn": "26909",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 840,
+            "endMin": 950
+          }
+        ],
+        "finals": []
+      },
+      {
+        "crn": "26944",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 840,
+            "endMin": 950
+          }
+        ],
+        "finals": []
+      },
+      {
+        "crn": "27011",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 720,
+            "endMin": 830
+          }
+        ],
+        "finals": []
+      }
+    ],
+    "color": {
+      "bg": "bg-pink-50 dark:bg-pink-950/60",
+      "border": "border-pink-500 dark:border-pink-400",
+      "text": "text-pink-950 dark:text-pink-100",
+      "badge": "bg-pink-600 dark:bg-pink-500"
+    }
+  },
+  {
+    "code": "0101",
+    "title": "إدارة الموارد البشرية",
+    "sections": [
+      {
+        "crn": "25984",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 480,
+            "endMin": 650
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-08",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-lime-50 dark:bg-lime-950/60",
+      "border": "border-lime-600 dark:border-lime-400",
+      "text": "text-lime-950 dark:text-lime-100",
+      "badge": "bg-lime-600 dark:bg-lime-500"
+    }
+  },
+  {
+    "code": "0102",
+    "title": "تخطيط وتوظيف الموارد البشرية",
+    "sections": [
+      {
+        "crn": "25995",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 480,
+            "endMin": 650
+          }
+        ],
+        "finals": [
+          {
+            "day": "M",
+            "date": "2027-06-07",
+            "startMin": 630,
+            "endMin": 720
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-violet-50 dark:bg-violet-950/60",
+      "border": "border-violet-500 dark:border-violet-400",
+      "text": "text-violet-950 dark:text-violet-100",
+      "badge": "bg-violet-600 dark:bg-violet-500"
+    }
+  },
+  {
+    "code": "0103",
+    "title": "الأنظمة القانونية للموارد البشرية",
+    "sections": [
+      {
+        "crn": "25987",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 480,
+            "endMin": 650
+          }
+        ],
+        "finals": [
+          {
+            "day": "M",
+            "date": "2027-06-07",
+            "startMin": 510,
+            "endMin": 600
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-indigo-50 dark:bg-indigo-950/60",
+      "border": "border-indigo-500 dark:border-indigo-400",
+      "text": "text-indigo-950 dark:text-indigo-100",
+      "badge": "bg-indigo-600 dark:bg-indigo-500"
+    }
+  },
+  {
+    "code": "0104",
+    "title": "إدارة الرواتب والتعويضات",
+    "sections": [
+      {
+        "crn": "25996",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 660,
+            "endMin": 830
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-09",
+            "startMin": 630,
+            "endMin": 720
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-emerald-50 dark:bg-emerald-950/60",
+      "border": "border-emerald-500 dark:border-emerald-400",
+      "text": "text-emerald-950 dark:text-emerald-100",
+      "badge": "bg-emerald-600 dark:bg-emerald-500"
+    }
+  },
+  {
+    "code": "0205",
+    "title": "تحليل وتصميم الوظائف",
+    "sections": [
+      {
+        "crn": "25994",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 480,
+            "endMin": 650
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-08",
+            "startMin": 630,
+            "endMin": 720
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-amber-50 dark:bg-amber-950/60",
+      "border": "border-amber-500 dark:border-amber-400",
+      "text": "text-amber-950 dark:text-amber-100",
+      "badge": "bg-amber-500 dark:bg-amber-500"
+    }
+  },
+  {
+    "code": "0211",
+    "title": "إدارة الأداء الوظيفي",
+    "sections": [
+      {
+        "crn": "25990",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 660,
+            "endMin": 770
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-06",
+            "startMin": 630,
+            "endMin": 720
+          }
+        ]
+      }
+    ],
+    "color": {
+      "bg": "bg-rose-50 dark:bg-rose-950/60",
+      "border": "border-rose-500 dark:border-rose-400",
+      "text": "text-rose-950 dark:text-rose-100",
+      "badge": "bg-rose-600 dark:bg-rose-500"
+    }
+  },
+  {
+    "code": "0212",
+    "title": "تطبيقات الحاسب الآلي في إدارة الموارد البشرية",
+    "sections": [
+      {
+        "crn": "25866",
+        "section": "",
+        "instructor": "",
+        "status": "20 من 20 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 660,
+            "endMin": 830
+          }
+        ],
+        "finals": []
+      }
+    ],
+    "color": {
+      "bg": "bg-sky-50 dark:bg-sky-950/60",
+      "border": "border-sky-500 dark:border-sky-400",
+      "text": "text-sky-950 dark:text-sky-100",
+      "badge": "bg-sky-600 dark:bg-sky-500"
+    }
   }
 ];
 
