@@ -2848,6 +2848,8 @@ export default function App() {
         onAddCourse={handleAddCourseFromBank}
         onPinCourseSection={handlePinCourseSection}
         onTogglePinCrn={handleTogglePinCrn}
+        darkMode={darkMode}
+        accentTheme={accentTheme}
       />
 
       {/* Export Schedule Image / Lock-Screen Wallpaper Modal */}

@@ -13,6 +13,8 @@ import {
   ChevronRight,
   Lock,
   Copy,
+  ImageDown,
+  Loader2,
 } from 'lucide-react';
 import type {
   BankCourse,
@@ -33,6 +35,16 @@ import {
   parseSeatInfo,
   resolveColorClasses,
 } from '../utils/scheduleEngine';
+import {
+  COLLEGE_LABEL_BY_ID,
+  COLLEGES,
+  DEPARTMENT_LABEL_BY_ID,
+  resolveCourseTaxonomy,
+  type CollegeId,
+  type DepartmentId,
+} from '../data/courseTaxonomy';
+import { exportInstructorScheduleToPng } from '../utils/exportInstructorImage';
+import type { AppThemeId } from '../themes';
 
 interface InstructorScheduleModalProps {
   isOpen: boolean;
@@ -42,6 +54,8 @@ interface InstructorScheduleModalProps {
   onAddCourse: (bankCourse: BankCourse) => void;
   onPinCourseSection: (bankCourse: BankCourse, crn: string) => void;
   onTogglePinCrn: (courseKey: string, crn: string) => void;
+  darkMode?: boolean;
+  accentTheme?: AppThemeId;
 }
 
 type PeriodFilter = 'all' | 'morning' | 'afternoon' | 'evening';
@@ -59,9 +73,41 @@ interface InstructorRecord {
   normName: string;
   entries: InstructorSectionEntry[];
   courseKeys: Set<string>;
+  colleges: Set<CollegeId>;
+  collegeCounts: Map<CollegeId, number>;
+  primaryCollege: CollegeId;
+  departments: Set<DepartmentId>;
   days: Set<DayCode>;
   periods: Set<Exclude<PeriodFilter, 'all'>>;
   openSectionsCount: number;
+}
+
+const INSTRUCTOR_COLLEGE_STORAGE_KEY = 'khutta_instructor_college_v1';
+type CollegeFilter = 'all' | CollegeId;
+
+const COLLEGE_ORDER: CollegeId[] = [
+  ...COLLEGES.map((c) => c.id),
+  'other',
+];
+
+function loadSavedInstructorCollege(): CollegeFilter {
+  try {
+    const saved = localStorage.getItem(INSTRUCTOR_COLLEGE_STORAGE_KEY);
+    if (
+      saved === 'all' ||
+      saved === 'sharia' ||
+      saved === 'usul_uddin' ||
+      saved === 'quran' ||
+      saved === 'arabic' ||
+      saved === 'applied' ||
+      saved === 'other'
+    ) {
+      return saved;
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return 'all';
 }
 
 interface PositionedBlock {
@@ -164,12 +210,28 @@ export const InstructorScheduleModal: React.FC<InstructorScheduleModalProps> = (
   onAddCourse,
   onPinCourseSection,
   onTogglePinCrn,
+  darkMode = false,
+  accentTheme = 'teal',
 }) => {
   const [search, setSearch] = useState('');
+  const [collegeFilter, setCollegeFilter] = useState<CollegeFilter>(() =>
+    loadSavedInstructorCollege()
+  );
   const [periodFilter, setPeriodFilter] = useState<PeriodFilter>('all');
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const [mobileShowDetail, setMobileShowDetail] = useState(false);
   const [copiedCrn, setCopiedCrn] = useState<string | null>(null);
+  const [isExporting, setIsExporting] = useState(false);
+  const [exportState, setExportState] = useState<'idle' | 'done' | 'error'>('idle');
+
+  const handleSelectCollege = (next: CollegeFilter) => {
+    setCollegeFilter(next);
+    try {
+      localStorage.setItem(INSTRUCTOR_COLLEGE_STORAGE_KEY, next);
+    } catch {
+      // ignore storage errors
+    }
+  };
 
   const activeByKey = useMemo(() => {
     const map = new Map<string, Course>();
@@ -184,6 +246,7 @@ export const InstructorScheduleModal: React.FC<InstructorScheduleModalProps> = (
 
     for (const course of courseBank) {
       const courseKey = getCourseKey(course);
+      const tax = resolveCourseTaxonomy(course);
       for (const section of course.sections) {
         const rawName = (section.instructor || '').trim();
         if (!rawName) continue;
@@ -198,12 +261,23 @@ export const InstructorScheduleModal: React.FC<InstructorScheduleModalProps> = (
             normName,
             entries: [],
             courseKeys: new Set(),
+            colleges: new Set(),
+            collegeCounts: new Map(),
+            primaryCollege: tax.college,
+            departments: new Set(),
             days: new Set(),
             periods: new Set(),
             openSectionsCount: 0,
           };
           map.set(normName, rec);
         }
+
+        rec.colleges.add(tax.college);
+        rec.collegeCounts.set(
+          tax.college,
+          (rec.collegeCounts.get(tax.college) || 0) + 1
+        );
+        rec.departments.add(tax.department);
 
         const entryPeriods = new Set<Exclude<PeriodFilter, 'all'>>();
         for (const m of section.meetings) {
@@ -235,6 +309,16 @@ export const InstructorScheduleModal: React.FC<InstructorScheduleModalProps> = (
 
     const list = Array.from(map.values());
     for (const rec of list) {
+      let bestCollege: CollegeId = rec.primaryCollege;
+      let bestCount = -1;
+      for (const [col, count] of rec.collegeCounts) {
+        if (count > bestCount) {
+          bestCount = count;
+          bestCollege = col;
+        }
+      }
+      rec.primaryCollege = bestCollege;
+
       rec.entries.sort((a, b) => {
         const codeCmp = a.course.code.localeCompare(b.course.code, 'ar');
         if (codeCmp !== 0) return codeCmp;
@@ -252,17 +336,73 @@ export const InstructorScheduleModal: React.FC<InstructorScheduleModalProps> = (
     });
   }, [courseBank]);
 
+  const collegeTabItems = useMemo(() => {
+    const counts: Record<CollegeId, number> = {
+      sharia: 0,
+      usul_uddin: 0,
+      quran: 0,
+      arabic: 0,
+      applied: 0,
+      other: 0,
+    };
+    for (const rec of instructors) {
+      counts[rec.primaryCollege]++;
+    }
+    const tabs: { id: CollegeFilter; label: string; count: number }[] = [
+      { id: 'all', label: 'الكل', count: instructors.length },
+    ];
+    for (const colId of COLLEGE_ORDER) {
+      if (counts[colId] > 0) {
+        tabs.push({
+          id: colId,
+          label: COLLEGE_LABEL_BY_ID[colId],
+          count: counts[colId],
+        });
+      }
+    }
+    return tabs;
+  }, [instructors]);
+
+  // If saved college filter has no instructors in the current bank, fall back to 'all'
+  useEffect(() => {
+    if (
+      collegeFilter !== 'all' &&
+      !collegeTabItems.some((t) => t.id === collegeFilter)
+    ) {
+      setCollegeFilter('all');
+    }
+  }, [collegeFilter, collegeTabItems]);
+
   const filteredInstructors = useMemo(() => {
     const rawQ = search.trim();
     const normQ = normalizeArabicName(rawQ);
     const lowerQ = rawQ.toLowerCase();
 
     return instructors.filter((rec) => {
+      if (collegeFilter !== 'all' && !rec.colleges.has(collegeFilter)) {
+        return false;
+      }
       if (periodFilter !== 'all' && !rec.periods.has(periodFilter)) {
         return false;
       }
       if (!rawQ) return true;
       if (normQ && rec.normName.includes(normQ)) return true;
+      if (
+        normQ &&
+        Array.from(rec.colleges).some((col) =>
+          normalizeArabicName(COLLEGE_LABEL_BY_ID[col]).includes(normQ)
+        )
+      ) {
+        return true;
+      }
+      if (
+        normQ &&
+        Array.from(rec.departments).some((dept) =>
+          normalizeArabicName(DEPARTMENT_LABEL_BY_ID[dept]).includes(normQ)
+        )
+      ) {
+        return true;
+      }
 
       return rec.entries.some((entry) => {
         if (entry.course.code.toLowerCase().includes(lowerQ)) return true;
@@ -273,7 +413,26 @@ export const InstructorScheduleModal: React.FC<InstructorScheduleModalProps> = (
         return false;
       });
     });
-  }, [instructors, search, periodFilter]);
+  }, [instructors, search, collegeFilter, periodFilter]);
+
+  const groupedInstructors = useMemo(() => {
+    const groups = new Map<CollegeId, InstructorRecord[]>();
+    for (const rec of filteredInstructors) {
+      const targetCollege =
+        collegeFilter !== 'all' ? collegeFilter : rec.primaryCollege;
+      let list = groups.get(targetCollege);
+      if (!list) {
+        list = [];
+        groups.set(targetCollege, list);
+      }
+      list.push(rec);
+    }
+    return COLLEGE_ORDER.filter((col) => groups.has(col)).map((col) => ({
+      collegeId: col,
+      label: COLLEGE_LABEL_BY_ID[col],
+      items: groups.get(col)!,
+    }));
+  }, [filteredInstructors, collegeFilter]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -389,10 +548,49 @@ export const InstructorScheduleModal: React.FC<InstructorScheduleModalProps> = (
     }
   };
 
+  const handleExportImage = async () => {
+    if (!selectedInstructor || isExporting) return;
+    setIsExporting(true);
+    setExportState('idle');
+    try {
+      const deptLabel =
+        selectedInstructor.departments.size > 0
+          ? Array.from(selectedInstructor.departments)
+              .map((d) => DEPARTMENT_LABEL_BY_ID[d])
+              .join('، ')
+          : undefined;
+      const periodLabel =
+        periodFilter !== 'all'
+          ? PERIOD_TABS.find((t) => t.id === periodFilter)?.label
+          : undefined;
+      await exportInstructorScheduleToPng({
+        instructorName: selectedInstructor.name,
+        collegeLabel: COLLEGE_LABEL_BY_ID[selectedInstructor.primaryCollege],
+        departmentLabel: deptLabel,
+        periodLabel,
+        totalCoursesCount: selectedInstructor.courseKeys.size,
+        totalSectionsCount: selectedInstructor.entries.length,
+        openSectionsCount: selectedInstructor.openSectionsCount,
+        teachingDaysCount: selectedInstructor.days.size,
+        entries: visibleEntries,
+        colorByCourseKey: courseColorMap,
+        darkMode,
+        accentTheme,
+      });
+      setExportState('done');
+      setTimeout(() => setExportState('idle'), 2200);
+    } catch {
+      setExportState('error');
+      setTimeout(() => setExportState('idle'), 2600);
+    } finally {
+      setIsExporting(false);
+    }
+  };
+
   if (!isOpen) return null;
 
   const totalHours = scheduleBounds.endHour - scheduleBounds.startHour;
-  const pxPerHour = 48;
+  const pxPerHour = 58;
   const gridHeight = totalHours * pxPerHour;
   const gridStartMin = scheduleBounds.startHour * 60;
   const gridEndMin = scheduleBounds.endHour * 60;
@@ -403,17 +601,14 @@ export const InstructorScheduleModal: React.FC<InstructorScheduleModalProps> = (
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center sm:p-4 bg-slate-950/60 backdrop-blur-xs"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
+      className="fixed inset-0 z-[100] flex bg-white dark:bg-slate-900"
       role="dialog"
       aria-modal="true"
       aria-labelledby="instructor-modal-title"
     >
-      <div className="w-full sm:max-w-5xl h-[92dvh] sm:h-[86vh] max-h-[820px] rounded-t-2xl sm:rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl flex flex-col overflow-hidden">
+      <div className="w-full h-dvh pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] bg-white dark:bg-slate-900 flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="px-4 sm:px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0">
+        <div className="px-4 sm:px-6 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="w-9 h-9 rounded-xl bg-teal-50 dark:bg-teal-950/60 border border-teal-200/80 dark:border-teal-800 flex items-center justify-center shrink-0">
               <Users className="w-4.5 h-4.5 text-teal-700 dark:text-teal-300" />
@@ -441,48 +636,72 @@ export const InstructorScheduleModal: React.FC<InstructorScheduleModalProps> = (
           </button>
         </div>
 
-        {/* Search & Period Filters */}
-        <div className="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 flex flex-col sm:flex-row sm:items-center gap-2.5 shrink-0">
-          <div className="relative flex-1">
-            <Search className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="ابحث باسم المحاضر، رمز أو اسم المقرر، أو رقم الشعبة..."
-              className="w-full h-10 pr-9 pl-8 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500/30"
-            />
-            {search && (
-              <button
-                type="button"
-                onClick={() => setSearch('')}
-                aria-label="مسح البحث"
-                className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
-              >
-                <X className="w-3.5 h-3.5" />
-              </button>
-            )}
+        {/* Search, College & Period Filters */}
+        <div className="px-4 sm:px-6 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 space-y-2.5 shrink-0">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
+            <div className="relative flex-1">
+              <Search className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="ابحث باسم المحاضر، الكلية أو القسم، رمز أو اسم المقرر، أو رقم الشعبة..."
+                className="w-full h-10 pr-9 pl-8 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500/30"
+              />
+              {search && (
+                <button
+                  type="button"
+                  onClick={() => setSearch('')}
+                  aria-label="مسح البحث"
+                  className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+
+            <div className="flex items-center gap-1 overflow-x-auto">
+              {PERIOD_TABS.map((tab) => {
+                const active = periodFilter === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setPeriodFilter(tab.id)}
+                    className={`h-9 px-3 rounded-lg text-xs font-semibold whitespace-nowrap border transition-colors cursor-pointer ${
+                      active
+                        ? 'bg-teal-700 text-white border-teal-700'
+                        : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
-          <div className="flex items-center gap-1 overflow-x-auto">
-            {PERIOD_TABS.map((tab) => {
-              const active = periodFilter === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setPeriodFilter(tab.id)}
-                  className={`h-9 px-3 rounded-lg text-xs font-semibold whitespace-nowrap border transition-colors cursor-pointer ${
-                    active
-                      ? 'bg-teal-700 text-white border-teal-700'
-                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
+          {collegeTabItems.length > 2 && (
+            <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-200/70 dark:bg-slate-800/80 overflow-x-auto max-w-full tabular-nums">
+              {collegeTabItems.map((tab) => {
+                const active = collegeFilter === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => handleSelectCollege(tab.id)}
+                    className={`px-3 py-1.5 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                      active
+                        ? 'bg-white dark:bg-slate-900 text-teal-800 dark:text-teal-300 shadow-xs'
+                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                    }`}
+                  >
+                    {tab.label} ({tab.count})
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
 
         {/* Master / Detail Body */}
@@ -500,13 +719,14 @@ export const InstructorScheduleModal: React.FC<InstructorScheduleModalProps> = (
             {filteredInstructors.length === 0 ? (
               <div className="flex-1 flex flex-col items-center justify-center p-6 text-center text-xs text-slate-500 dark:text-slate-400 space-y-2">
                 <Users className="w-7 h-7 text-slate-300 dark:text-slate-700" />
-                <p>لا يوجد محاضر يطابق البحث أو الفترة المحددة.</p>
-                {(search || periodFilter !== 'all') && (
+                <p>لا يوجد محاضر يطابق البحث أو الكلية أو الفترة المحددة.</p>
+                {(search || periodFilter !== 'all' || collegeFilter !== 'all') && (
                   <button
                     type="button"
                     onClick={() => {
                       setSearch('');
                       setPeriodFilter('all');
+                      handleSelectCollege('all');
                     }}
                     className="text-teal-700 dark:text-teal-400 font-semibold hover:underline cursor-pointer"
                   >
@@ -515,61 +735,75 @@ export const InstructorScheduleModal: React.FC<InstructorScheduleModalProps> = (
                 )}
               </div>
             ) : (
-              <div className="flex-1 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/80">
-                {filteredInstructors.map((inst) => {
-                  const isSelected = inst.key === selectedInstructor?.key;
-                  const daysList = WEEK_DAYS.filter((d) =>
-                    inst.days.has(d.code)
-                  )
-                    .map((d) => d.short)
-                    .join('، ');
-
-                  return (
-                    <button
-                      key={inst.key}
-                      type="button"
-                      onClick={() => {
-                        setSelectedKey(inst.key);
-                        setMobileShowDetail(true);
-                      }}
-                      className={`w-full px-4 py-3 text-right transition-colors cursor-pointer flex items-center justify-between gap-2 ${
-                        isSelected
-                          ? 'bg-teal-50/90 dark:bg-teal-950/50 border-r-[3px] border-teal-700 dark:border-teal-400'
-                          : 'hover:bg-slate-50 dark:hover:bg-slate-800/50'
-                      }`}
-                    >
-                      <div className="min-w-0 space-y-1">
-                        <div
-                          className={`text-sm font-bold truncate ${
-                            isSelected
-                              ? 'text-teal-950 dark:text-teal-100'
-                              : 'text-slate-900 dark:text-slate-100'
-                          }`}
-                        >
-                          {inst.name}
-                        </div>
-                        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11px] text-slate-500 dark:text-slate-400">
-                          <span className="tabular-nums">
-                            {inst.entries.length} شعب
-                          </span>
-                          <span className="tabular-nums">
-                            {inst.courseKeys.size} مقررات
-                          </span>
-                          {inst.openSectionsCount > 0 && (
-                            <span className="text-emerald-700 dark:text-emerald-400 font-medium tabular-nums">
-                              {inst.openSectionsCount} مفتوحة
-                            </span>
-                          )}
-                        </div>
-                        {daysList && (
-                          <div className="text-[11px] text-slate-400 dark:text-slate-500 truncate">
-                            {daysList}
-                          </div>
-                        )}
+              <div className="flex-1 overflow-y-auto">
+                {groupedInstructors.map((group) => (
+                  <div key={group.collegeId}>
+                    {collegeFilter === 'all' && (
+                      <div className="sticky top-0 z-10 px-4 py-1.5 bg-slate-100/95 dark:bg-slate-800/95 backdrop-blur-xs border-y border-slate-200/80 dark:border-slate-700/80 flex items-center justify-between gap-2 text-[11px] font-bold text-slate-700 dark:text-slate-200">
+                        <span className="truncate">{group.label}</span>
+                        <span className="tabular-nums text-slate-500 dark:text-slate-400 shrink-0">
+                          {group.items.length}
+                        </span>
                       </div>
-                    </button>
-                  );
-                })}
+                    )}
+                    <div className="divide-y divide-slate-100 dark:divide-slate-800/80">
+                      {group.items.map((inst) => {
+                        const isSelected = inst.key === selectedInstructor?.key;
+                        const daysList = WEEK_DAYS.filter((d) =>
+                          inst.days.has(d.code)
+                        )
+                          .map((d) => d.short)
+                          .join('، ');
+
+                        return (
+                          <button
+                            key={inst.key}
+                            type="button"
+                            onClick={() => {
+                              setSelectedKey(inst.key);
+                              setMobileShowDetail(true);
+                            }}
+                            className={`w-full px-4 py-3 text-right transition-colors cursor-pointer flex items-center justify-between gap-2 ${
+                              isSelected
+                                ? 'bg-teal-50/90 dark:bg-teal-950/50 border-r-[3px] border-teal-700 dark:border-teal-400'
+                                : 'hover:bg-slate-50 dark:hover:bg-slate-800/50'
+                            }`}
+                          >
+                            <div className="min-w-0 space-y-1">
+                              <div
+                                className={`text-sm font-bold truncate ${
+                                  isSelected
+                                    ? 'text-teal-950 dark:text-teal-100'
+                                    : 'text-slate-900 dark:text-slate-100'
+                                }`}
+                              >
+                                {inst.name}
+                              </div>
+                              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                                <span className="tabular-nums">
+                                  {inst.entries.length} شعب
+                                </span>
+                                <span className="tabular-nums">
+                                  {inst.courseKeys.size} مقررات
+                                </span>
+                                {inst.openSectionsCount > 0 && (
+                                  <span className="text-emerald-700 dark:text-emerald-400 font-medium tabular-nums">
+                                    {inst.openSectionsCount} مفتوحة
+                                  </span>
+                                )}
+                              </div>
+                              {daysList && (
+                                <div className="text-[11px] text-slate-400 dark:text-slate-500 truncate">
+                                  {daysList}
+                                </div>
+                              )}
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))}
               </div>
             )}
           </aside>
@@ -586,7 +820,7 @@ export const InstructorScheduleModal: React.FC<InstructorScheduleModalProps> = (
                 <p>اختر محاضراً من القائمة لعرض جدوله الأسبوعي وشعبه.</p>
               </div>
             ) : (
-              <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-5">
+              <div className="flex-1 overflow-y-auto p-2.5 sm:p-5 space-y-3.5 sm:space-y-5">
                 {/* Back button on mobile */}
                 <button
                   type="button"
@@ -603,6 +837,13 @@ export const InstructorScheduleModal: React.FC<InstructorScheduleModalProps> = (
                     <h3 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white truncate">
                       {selectedInstructor.name}
                     </h3>
+                    <div className="text-[11px] font-medium text-teal-800 dark:text-teal-300 truncate">
+                      {COLLEGE_LABEL_BY_ID[selectedInstructor.primaryCollege]}
+                      {selectedInstructor.departments.size > 0 &&
+                        ` · ${Array.from(selectedInstructor.departments)
+                          .map((d) => DEPARTMENT_LABEL_BY_ID[d])
+                          .join('، ')}`}
+                    </div>
                     <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600 dark:text-slate-400">
                       <span className="inline-flex items-center gap-1 tabular-nums">
                         <BookOpen className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" />
@@ -618,9 +859,36 @@ export const InstructorScheduleModal: React.FC<InstructorScheduleModalProps> = (
                       </span>
                     </div>
                   </div>
-                  <div className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/80 dark:border-emerald-800/70 rounded-lg px-2.5 py-1.5 self-start sm:self-center whitespace-nowrap tabular-nums">
-                    {selectedInstructor.openSectionsCount} شعبة مفتوحة من{' '}
-                    {selectedInstructor.entries.length}
+                  <div className="flex flex-wrap items-center gap-2 self-start sm:self-center shrink-0">
+                    <div className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/80 dark:border-emerald-800/70 rounded-lg px-2.5 py-1.5 whitespace-nowrap tabular-nums">
+                      {selectedInstructor.openSectionsCount} شعبة مفتوحة من{' '}
+                      {selectedInstructor.entries.length}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleExportImage}
+                      disabled={isExporting}
+                      className="h-8 px-3 rounded-lg bg-teal-700 hover:bg-teal-800 disabled:opacity-60 text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
+                    >
+                      {isExporting ? (
+                        <>
+                          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                          <span>جارٍ التجهيز...</span>
+                        </>
+                      ) : exportState === 'done' ? (
+                        <>
+                          <Check className="w-3.5 h-3.5" />
+                          <span>تم حفظ الصورة</span>
+                        </>
+                      ) : exportState === 'error' ? (
+                        <span>تعذر الحفظ</span>
+                      ) : (
+                        <>
+                          <ImageDown className="w-3.5 h-3.5" />
+                          <span>حفظ صورة</span>
+                        </>
+                      )}
+                    </button>
                   </div>
                 </div>
 
@@ -646,24 +914,25 @@ export const InstructorScheduleModal: React.FC<InstructorScheduleModalProps> = (
                       لا توجد محاضرات أسبوعية مجدولة ضمن الفترة المختارة.
                     </div>
                   ) : (
-                    <div className="overflow-x-auto">
-                      <div className="min-w-[540px]">
+                    <div className="w-full overflow-hidden">
+                      <div className="w-full">
                         {/* Day header */}
-                        <div className="grid grid-cols-[44px_repeat(5,minmax(0,1fr))] border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/50">
+                        <div className="grid grid-cols-[34px_repeat(5,minmax(0,1fr))] sm:grid-cols-[50px_repeat(5,minmax(0,1fr))] border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/50">
                           <div className="h-8" />
                           {WEEK_DAYS.map((day) => (
                             <div
                               key={day.code}
-                              className="h-8 border-r border-slate-200 dark:border-slate-800 flex items-center justify-center text-[11px] font-bold text-slate-700 dark:text-slate-200"
+                              className="h-8 border-r border-slate-200 dark:border-slate-800 flex items-center justify-center px-0.5 text-[10px] sm:text-[11px] font-bold text-slate-700 dark:text-slate-200 truncate"
                             >
-                              {day.label}
+                              <span className="sm:hidden">{day.short}</span>
+                              <span className="hidden sm:inline">{day.label}</span>
                             </div>
                           ))}
                         </div>
 
                         {/* Grid body */}
                         <div
-                          className="grid grid-cols-[44px_repeat(5,minmax(0,1fr))] relative"
+                          className="grid grid-cols-[34px_repeat(5,minmax(0,1fr))] sm:grid-cols-[50px_repeat(5,minmax(0,1fr))] relative"
                           style={{ height: `${gridHeight}px` }}
                         >
                           {/* Hour labels */}
@@ -672,7 +941,7 @@ export const InstructorScheduleModal: React.FC<InstructorScheduleModalProps> = (
                               <div
                                 key={h}
                                 style={{ top: `${i * pxPerHour}px` }}
-                                className="absolute inset-x-0 px-1 text-[10px] font-medium text-slate-500 dark:text-slate-400 text-center tabular-nums leading-none pt-1"
+                                className="absolute inset-x-0 px-0.5 sm:px-1 text-[9px] sm:text-[10px] font-medium text-slate-500 dark:text-slate-400 text-center tabular-nums leading-none pt-1 whitespace-nowrap"
                               >
                                 {formatCompactHour(h)}
                               </div>
@@ -730,11 +999,11 @@ export const InstructorScheduleModal: React.FC<InstructorScheduleModalProps> = (
                                       style={{
                                         top: `${topPx + 1}px`,
                                         height: `${heightPx - 2}px`,
-                                        right: `calc(${rightPct}% + 2px)`,
-                                        width: `calc(${widthPct}% - 4px)`,
+                                        right: `calc(${rightPct}% + 1px)`,
+                                        width: `calc(${widthPct}% - 2px)`,
                                       }}
                                       title={`${block.entry.course.title} • ${block.entry.section.crn} • ${formatMinutes(block.meeting.startMin)} - ${formatMinutes(block.meeting.endMin)}${isClosed ? ' (مغلقة)' : ''}`}
-                                      className={`absolute rounded-md border px-1.5 py-1 overflow-hidden flex flex-col justify-between ${
+                                      className={`absolute rounded-sm sm:rounded-md border px-0.5 sm:px-1.5 py-0.5 sm:py-1 overflow-hidden flex flex-col justify-between ${
                                         colorCls.bg
                                       } ${colorCls.border} ${colorCls.text} ${
                                         isClosed
@@ -742,24 +1011,29 @@ export const InstructorScheduleModal: React.FC<InstructorScheduleModalProps> = (
                                           : ''
                                       }`}
                                     >
-                                      <div className="text-[10px] font-bold leading-tight truncate">
+                                      <div className="text-[8.5px] sm:text-[10px] font-bold leading-[1.15] sm:leading-tight line-clamp-2 sm:line-clamp-none sm:truncate break-words">
                                         {block.entry.course.title}
                                       </div>
                                       {!isCompact && (
-                                        <div className="flex items-center justify-between gap-1 text-[9px] opacity-85 tabular-nums">
-                                          <span className="truncate">
-                                            {formatShortTime(
-                                              block.meeting.startMin
-                                            )}
-                                            -
-                                            {formatShortTime(
-                                              block.meeting.endMin
-                                            )}
-                                          </span>
-                                          <span className="font-mono shrink-0">
-                                            {block.entry.section.crn}
-                                          </span>
-                                        </div>
+                                        <>
+                                          <div className="sm:hidden text-[7.5px] opacity-85 tabular-nums leading-none truncate">
+                                            {formatShortTime(block.meeting.startMin)}
+                                          </div>
+                                          <div className="hidden sm:flex items-center justify-between gap-1 text-[9px] opacity-85 tabular-nums">
+                                            <span className="truncate">
+                                              {formatShortTime(
+                                                block.meeting.startMin
+                                              )}
+                                              -
+                                              {formatShortTime(
+                                                block.meeting.endMin
+                                              )}
+                                            </span>
+                                            <span className="font-mono shrink-0">
+                                              {block.entry.section.crn}
+                                            </span>
+                                          </div>
+                                        </>
                                       )}
                                     </div>
                                   );
