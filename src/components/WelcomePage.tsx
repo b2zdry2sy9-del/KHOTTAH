@@ -20,6 +20,7 @@ import { KhuttaLogo } from './KhuttaLogo';
 import { PWAInstallButton } from './PWAInstallButton';
 import { ThemeSwitcher } from './ThemeSwitcher';
 import { VersionBadge } from './VersionBadge';
+import { XAccountLink } from './XAccountLink';
 import { getAppTheme, type AppThemeId } from '../themes';
 
 interface WelcomePageProps {
@@ -1249,6 +1250,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
             <span>بياناتك محفوظة محلياً على متصفحك</span>
           </div>
           <div className="flex flex-wrap items-center gap-3">
+            <XAccountLink />
             <VersionBadge />
             <button
               type="button"

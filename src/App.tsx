@@ -61,6 +61,7 @@ import { CourseCatalogModal } from './components/CourseCatalogModal';
 import { InstructorScheduleModal } from './components/InstructorScheduleModal';
 import { WelcomePage } from './components/WelcomePage';
 import { KhuttaLogo } from './components/KhuttaLogo';
+import { XAccountLink } from './components/XAccountLink';
 import { ExportScheduleModal } from './components/ExportScheduleModal';
 import { AiConnectModal } from './components/AiConnectModal';
 import { PWAInstallButton } from './components/PWAInstallButton';
@@ -2799,6 +2800,7 @@ export default function App() {
               <HelpCircle className="w-3.5 h-3.5" aria-hidden="true" />
               <span>دليل الاستخدام</span>
             </button>
+            <XAccountLink />
             <VersionBadge />
             {__ENABLE_OWNER_TOOLS__ && !isOwnerMode && (
               <button
