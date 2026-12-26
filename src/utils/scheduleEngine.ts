@@ -1163,6 +1163,9 @@ export function mergeScrapedSectionsIntoBank(
       finals: finalExams,
     };
 
+    const incomingCollege = String(item.college || '').trim() || undefined;
+    const incomingDepartment = String(item.department || '').trim() || undefined;
+
     const matchesCourse = (c: { code: string; title: string; sections: Section[] }) =>
       c.code === code &&
       (title === code ||
@@ -1177,6 +1180,8 @@ export function mergeScrapedSectionsIntoBank(
         title,
         sections: [sectionObj],
         color,
+        ...(incomingCollege ? { college: incomingCollege } : {}),
+        ...(incomingDepartment ? { department: incomingDepartment } : {}),
       };
       nextBank.push(bankCourse);
       addedCoursesCount++;
@@ -1184,6 +1189,12 @@ export function mergeScrapedSectionsIntoBank(
     } else {
       if (title && (!bankCourse.title || bankCourse.title === bankCourse.code)) {
         bankCourse.title = title;
+      }
+      if (!bankCourse.college && incomingCollege) {
+        bankCourse.college = incomingCollege;
+      }
+      if (!bankCourse.department && incomingDepartment) {
+        bankCourse.department = incomingDepartment;
       }
       const existingIdx = bankCourse.sections.findIndex((s) => s.crn === crn);
       if (existingIdx >= 0) {
@@ -1218,6 +1229,15 @@ export function mergeScrapedSectionsIntoBank(
         (!activeCourse.title || activeCourse.title === activeCourse.code)
       ) {
         activeCourse.title = title;
+      }
+      if (!activeCourse.college && (incomingCollege || bankCourse.college)) {
+        activeCourse.college = incomingCollege || bankCourse.college;
+      }
+      if (
+        !activeCourse.department &&
+        (incomingDepartment || bankCourse.department)
+      ) {
+        activeCourse.department = incomingDepartment || bankCourse.department;
       }
       const existingIdx = activeCourse.sections.findIndex((s) => s.crn === crn);
       if (existingIdx >= 0) {

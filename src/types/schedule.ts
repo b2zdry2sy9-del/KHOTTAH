@@ -46,6 +46,8 @@ export interface BankCourse {
   title: string;
   sections: Section[];
   color: CourseColor;
+  college?: string;
+  department?: string;
 }
 
 export interface Course extends BankCourse {
@@ -89,6 +91,8 @@ export interface ScrapedSectionInput {
   instructor?: string;
   status?: string;
   isClosed?: boolean;
+  college?: string;
+  department?: string;
   meetings: (ScrapedMeetingInput | string)[];
 }
 

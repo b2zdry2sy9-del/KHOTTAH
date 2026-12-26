@@ -27,6 +27,15 @@ import {
   predictSectionInstructors,
 } from '../utils/instructorPrediction';
 import { PredictedInstructorBadge } from './PredictedInstructorBadge';
+import {
+  CATALOG_COLLEGE_STORAGE_KEY,
+  COLLEGES,
+  getCourseCollegeLabel,
+  getCourseDepartmentLabel,
+  resolveCourseTaxonomy,
+  type CollegeId,
+  type DepartmentId,
+} from '../data/courseTaxonomy';
 
 interface CourseCatalogModalProps {
   isOpen: boolean;
@@ -37,7 +46,28 @@ interface CourseCatalogModalProps {
   onRemoveCourse: (courseKey: string) => void;
 }
 
-type CatalogFilter = 'all' | 'undergrad' | 'grad' | 'added';
+type CollegeFilter = 'all' | CollegeId | 'added';
+type LevelFilter = 'all' | 'undergrad' | 'grad';
+
+function loadSavedCollegeFilter(): CollegeFilter {
+  try {
+    const saved = localStorage.getItem(CATALOG_COLLEGE_STORAGE_KEY);
+    if (
+      saved === 'all' ||
+      saved === 'sharia' ||
+      saved === 'usul_uddin' ||
+      saved === 'quran' ||
+      saved === 'arabic' ||
+      saved === 'applied' ||
+      saved === 'added'
+    ) {
+      return saved;
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return 'all';
+}
 
 export const CourseCatalogModal: React.FC<CourseCatalogModalProps> = ({
   isOpen,
@@ -48,11 +78,35 @@ export const CourseCatalogModal: React.FC<CourseCatalogModalProps> = ({
   onRemoveCourse,
 }) => {
   const [search, setSearch] = useState('');
-  const [filter, setFilter] = useState<CatalogFilter>('all');
+  const [collegeFilter, setCollegeFilter] = useState<CollegeFilter>(() =>
+    loadSavedCollegeFilter()
+  );
+  const [departmentFilter, setDepartmentFilter] = useState<'all' | DepartmentId>(
+    'all'
+  );
+  const [levelFilter, setLevelFilter] = useState<LevelFilter>('all');
   const [onlyOpenSeats, setOnlyOpenSeats] = useState(false);
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const [selectedInstructor, setSelectedInstructor] = useState('');
   const [selectedOnlyOpen, setSelectedOnlyOpen] = useState(false);
+
+  const handleSelectCollege = (next: CollegeFilter) => {
+    setCollegeFilter(next);
+    setDepartmentFilter('all');
+    if (
+      next === 'applied' ||
+      next === 'usul_uddin' ||
+      next === 'quran' ||
+      next === 'arabic'
+    ) {
+      setLevelFilter('all');
+    }
+    try {
+      localStorage.setItem(CATALOG_COLLEGE_STORAGE_KEY, next);
+    } catch {
+      // ignore storage errors
+    }
+  };
 
   const liveInstructorCtx = useMemo(
     () => buildLiveInstructorContext(courseBank),
@@ -87,20 +141,80 @@ export const CourseCatalogModal: React.FC<CourseCatalogModalProps> = ({
     [activeCourses]
   );
 
-  const counts = useMemo(() => {
-    let undergrad = 0;
-    let grad = 0;
+  const taxonomyByKey = useMemo(() => {
+    const map = new Map<string, { college: CollegeId; department: DepartmentId }>();
     for (const c of courseBank) {
-      if (/^[67]\d{3}/.test(c.code)) grad++;
-      else undergrad++;
+      map.set(getCourseKey(c), resolveCourseTaxonomy(c));
     }
-    return {
+    return map;
+  }, [courseBank]);
+
+  const collegeCounts = useMemo(() => {
+    const counts: Record<'all' | CollegeId | 'added', number> = {
       all: courseBank.length,
-      undergrad,
-      grad,
+      sharia: 0,
+      usul_uddin: 0,
+      quran: 0,
+      arabic: 0,
+      applied: 0,
+      other: 0,
       added: addedKeySet.size,
     };
-  }, [courseBank, addedKeySet]);
+    for (const c of courseBank) {
+      const tax = taxonomyByKey.get(getCourseKey(c));
+      if (tax) counts[tax.college]++;
+    }
+    return counts;
+  }, [courseBank, taxonomyByKey, addedKeySet]);
+
+  const activeCollegeMeta = useMemo(
+    () =>
+      collegeFilter !== 'all' &&
+      collegeFilter !== 'added' &&
+      collegeFilter !== 'other'
+        ? COLLEGES.find((col) => col.id === collegeFilter) ?? null
+        : null,
+    [collegeFilter]
+  );
+
+  const departmentCounts = useMemo(() => {
+    const counts: Record<string, number> = { all: 0 };
+    if (!activeCollegeMeta) return counts;
+    for (const c of courseBank) {
+      const tax = taxonomyByKey.get(getCourseKey(c));
+      if (!tax || tax.college !== activeCollegeMeta.id) continue;
+      counts.all++;
+      counts[tax.department] = (counts[tax.department] || 0) + 1;
+    }
+    return counts;
+  }, [courseBank, taxonomyByKey, activeCollegeMeta]);
+
+  const hasGradInScope = useMemo(() => {
+    if (
+      collegeFilter === 'applied' ||
+      collegeFilter === 'usul_uddin' ||
+      collegeFilter === 'quran' ||
+      collegeFilter === 'arabic'
+    ) {
+      return false;
+    }
+    return courseBank.some((c) => {
+      const tax = taxonomyByKey.get(getCourseKey(c));
+      if (collegeFilter === 'added' && !addedKeySet.has(getCourseKey(c))) {
+        return false;
+      }
+      if (
+        (collegeFilter === 'sharia' || collegeFilter === 'other') &&
+        tax?.college !== collegeFilter
+      ) {
+        return false;
+      }
+      if (departmentFilter !== 'all' && tax?.department !== departmentFilter) {
+        return false;
+      }
+      return /^[67]\d{3}/.test(c.code);
+    });
+  }, [courseBank, collegeFilter, departmentFilter, taxonomyByKey, addedKeySet]);
 
   const filteredCourses = useMemo(() => {
     const rawQ = search.trim();
@@ -110,11 +224,20 @@ export const CourseCatalogModal: React.FC<CourseCatalogModalProps> = ({
     return courseBank
       .filter((b) => {
         const key = getCourseKey(b);
+        const tax = taxonomyByKey.get(key) ?? resolveCourseTaxonomy(b);
         const isGrad = /^[67]\d{3}/.test(b.code);
 
-        if (filter === 'undergrad' && isGrad) return false;
-        if (filter === 'grad' && !isGrad) return false;
-        if (filter === 'added' && !addedKeySet.has(key)) return false;
+        if (collegeFilter === 'added') {
+          if (!addedKeySet.has(key)) return false;
+        } else if (collegeFilter !== 'all') {
+          if (tax.college !== collegeFilter) return false;
+          if (departmentFilter !== 'all' && tax.department !== departmentFilter) {
+            return false;
+          }
+        }
+
+        if (levelFilter === 'undergrad' && isGrad) return false;
+        if (levelFilter === 'grad' && !isGrad) return false;
 
         if (onlyOpenSeats && !b.sections.some((s) => !s.isClosed)) {
           return false;
@@ -124,6 +247,11 @@ export const CourseCatalogModal: React.FC<CourseCatalogModalProps> = ({
 
         if (b.code.toLowerCase().includes(lowerQ)) return true;
         if (normalizeArabicName(b.title).includes(normQ)) return true;
+        if (
+          normalizeArabicName(getCourseDepartmentLabel(b)).includes(normQ)
+        ) {
+          return true;
+        }
         if (b.sections.some((s) => s.crn.includes(rawQ))) return true;
         if (
           b.sections.some((s) =>
@@ -137,13 +265,22 @@ export const CourseCatalogModal: React.FC<CourseCatalogModalProps> = ({
       .sort((a, b) => {
         const aAdded = addedKeySet.has(getCourseKey(a)) ? 0 : 1;
         const bAdded = addedKeySet.has(getCourseKey(b)) ? 0 : 1;
-        if (filter === 'all' && aAdded !== bAdded) return aAdded - bAdded;
+        if (collegeFilter === 'all' && aAdded !== bAdded) return aAdded - bAdded;
         const aGrad = /^[67]\d{3}/.test(a.code) ? 1 : 0;
         const bGrad = /^[67]\d{3}/.test(b.code) ? 1 : 0;
         if (aGrad !== bGrad) return aGrad - bGrad;
         return a.code.localeCompare(b.code);
       });
-  }, [courseBank, search, filter, onlyOpenSeats, addedKeySet]);
+  }, [
+    courseBank,
+    search,
+    collegeFilter,
+    departmentFilter,
+    levelFilter,
+    onlyOpenSeats,
+    addedKeySet,
+    taxonomyByKey,
+  ]);
 
   if (!isOpen) return null;
 
@@ -281,7 +418,9 @@ export const CourseCatalogModal: React.FC<CourseCatalogModalProps> = ({
                         </h3>
                       </div>
                       <div className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
-                        رمز <span className="font-mono font-semibold text-slate-700 dark:text-slate-300">{selectedCourse.code}</span> · {openCount} مفتوحة من {selectedCourse.sections.length} شعبة
+                        {getCourseCollegeLabel(selectedCourse)} ·{' '}
+                        {getCourseDepartmentLabel(selectedCourse)} · رمز{' '}
+                        <span className="font-mono font-semibold text-slate-700 dark:text-slate-300">{selectedCourse.code}</span> · {openCount} مفتوحة من {selectedCourse.sections.length} شعبة
                       </div>
                     </div>
 
@@ -437,7 +576,7 @@ export const CourseCatalogModal: React.FC<CourseCatalogModalProps> = ({
                     type="text"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    placeholder="ابحث باسم المقرر، الرمز، اسم المحاضر، أو الرقم المرجعي (CRN)..."
+                    placeholder="ابحث باسم المقرر، القسم، الرمز، المحاضر، أو رقم الشعبة..."
                     className="w-full h-10 pr-10 pl-9 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-600"
                   />
                   {search && (
@@ -463,26 +602,37 @@ export const CourseCatalogModal: React.FC<CourseCatalogModalProps> = ({
                 </label>
               </div>
 
+              {/* Level 1: College / Major selector */}
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-200/70 dark:bg-slate-800/80 overflow-x-auto max-w-full tabular-nums">
                   {(
                     [
-                      { id: 'all', label: `الكل (${counts.all})` },
+                      { id: 'all' as const, label: `الكل (${collegeCounts.all})` },
+                      ...COLLEGES.map((col) => ({
+                        id: col.id,
+                        label: `${col.label} (${collegeCounts[col.id]})`,
+                      })),
+                      ...(collegeCounts.other > 0
+                        ? [
+                            {
+                              id: 'other' as const,
+                              label: `تخصصات أخرى (${collegeCounts.other})`,
+                            },
+                          ]
+                        : []),
                       {
-                        id: 'undergrad',
-                        label: `البكالوريوس (${counts.undergrad})`,
+                        id: 'added' as const,
+                        label: `في جدولك (${collegeCounts.added})`,
                       },
-                      { id: 'grad', label: `الدراسات العليا (${counts.grad})` },
-                      { id: 'added', label: `في جدولك (${counts.added})` },
-                    ] as const
+                    ]
                   ).map((tab) => (
                     <button
                       key={tab.id}
                       type="button"
-                      onClick={() => setFilter(tab.id)}
+                      onClick={() => handleSelectCollege(tab.id)}
                       className={`px-3 py-1.5 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                        filter === tab.id
-                          ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs'
+                        collegeFilter === tab.id
+                          ? 'bg-white dark:bg-slate-900 text-teal-800 dark:text-teal-300 shadow-xs'
                           : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                       }`}
                     >
@@ -491,10 +641,85 @@ export const CourseCatalogModal: React.FC<CourseCatalogModalProps> = ({
                   ))}
                 </div>
 
-                <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
-                  عرض {filteredCourses.length} من {courseBank.length} مقرر
-                </span>
+                <div className="flex items-center gap-2">
+                  {hasGradInScope && (
+                    <div className="flex items-center gap-0.5 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-[11px]">
+                      {(
+                        [
+                          { id: 'all', label: 'الكل' },
+                          { id: 'undergrad', label: 'بكالوريوس' },
+                          { id: 'grad', label: 'دراسات عليا' },
+                        ] as const
+                      ).map((lv) => (
+                        <button
+                          key={lv.id}
+                          type="button"
+                          onClick={() => setLevelFilter(lv.id)}
+                          className={`px-2 py-1 rounded-md font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                            levelFilter === lv.id
+                              ? 'bg-teal-700 text-white'
+                              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                          }`}
+                        >
+                          {lv.label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums whitespace-nowrap">
+                    عرض {filteredCourses.length} من {courseBank.length} مقرر
+                  </span>
+                </div>
               </div>
+
+              {/* Level 2: Departments belonging to selected College */}
+              {activeCollegeMeta && (
+                <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+                  <button
+                    type="button"
+                    onClick={() => setDepartmentFilter('all')}
+                    className={`h-8 px-2.5 rounded-lg border text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer tabular-nums ${
+                      departmentFilter === 'all'
+                        ? 'border-teal-700 bg-teal-700 text-white'
+                        : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                    }`}
+                  >
+                    كل الأقسام ({departmentCounts.all || 0})
+                  </button>
+                  {activeCollegeMeta.departments
+                    .filter((dept) => (departmentCounts[dept.id] || 0) > 0)
+                    .map((dept) => {
+                      const active = departmentFilter === dept.id;
+                      return (
+                        <button
+                          key={dept.id}
+                          type="button"
+                          onClick={() => setDepartmentFilter(dept.id)}
+                          className={`h-8 px-2.5 rounded-lg border text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer tabular-nums ${
+                            active
+                              ? 'border-teal-700 bg-teal-700 text-white'
+                              : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                          }`}
+                        >
+                          {dept.label} ({departmentCounts[dept.id] || 0})
+                        </button>
+                      );
+                    })}
+                  {(departmentCounts.other || 0) > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setDepartmentFilter('other')}
+                      className={`h-8 px-2.5 rounded-lg border text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer tabular-nums ${
+                        departmentFilter === 'other'
+                          ? 'border-teal-700 bg-teal-700 text-white'
+                          : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                      }`}
+                    >
+                      أخرى ({departmentCounts.other})
+                    </button>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* Uniform 2-Column Courses Grid (No Inline Section Mixing) */}
@@ -551,6 +776,10 @@ export const CourseCatalogModal: React.FC<CourseCatalogModalProps> = ({
                             <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
                               <span className="font-mono font-semibold text-slate-700 dark:text-slate-300">
                                 {course.code}
+                              </span>
+                              <span aria-hidden="true">·</span>
+                              <span className="font-medium text-teal-800 dark:text-teal-300">
+                                {getCourseDepartmentLabel(course)}
                               </span>
                               <span aria-hidden="true">·</span>
                               <span>

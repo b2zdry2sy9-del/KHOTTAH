@@ -67,10 +67,16 @@ import { PWAInstallButton } from './components/PWAInstallButton';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { ThemeSwitcher } from './components/ThemeSwitcher';
 import { VersionBadge } from './components/VersionBadge';
+import { WhatsNewModal } from './components/WhatsNewModal';
 import {
   OnboardingTour,
   ONBOARDING_TOUR_STORAGE_KEY,
 } from './components/OnboardingTour';
+import {
+  APP_VERSION,
+  CHANGELOG_ENTRIES,
+  LAST_SEEN_VERSION_STORAGE_KEY,
+} from './version';
 import {
   APP_THEME_STORAGE_KEY,
   applyAppTheme,
@@ -151,7 +157,10 @@ function syncWithDefaultBank<T extends BankCourse>(list: T[], appendMissingCours
           defSec.instructor === 'عبدالله احمد السلمان') ||
         (sec.crn === '23252' &&
           sec.instructor?.trim() === 'ابراهيم عبدالله اللحيدان' &&
-          defSec.instructor === 'بدر بن محمد الحمدان');
+          defSec.instructor === 'بدر بن محمد الحمدان') ||
+        (['23274', '23525', '23251', '23230'].includes(sec.crn) &&
+          sec.instructor?.trim() === 'سعد محمد الزعاقي' &&
+          defSec.instructor === 'عبدالله عبدالرحمن الدهمش');
       const nextInstructor =
         isReplacedBuiltInInstructor || !sec.instructor?.trim()
           ? defSec.instructor
@@ -169,12 +178,12 @@ function syncWithDefaultBank<T extends BankCourse>(list: T[], appendMissingCours
         defSec.status !== sec.status;
       const shouldUpdateStatus =
         isOutdatedBuiltInStatus ||
+        Boolean(defSec.isClosed && !sec.isClosed) ||
         Boolean(
           secSeat &&
             defSeat &&
             secSeat.capacity === defSeat.capacity &&
-            secSeat.remaining === secSeat.capacity &&
-            defSeat.remaining < defSeat.capacity
+            defSeat.remaining < secSeat.remaining
         );
       const nextStatus = shouldUpdateStatus ? defSec.status : sec.status;
       const nextClosed = shouldUpdateStatus ? defSec.isClosed : sec.isClosed;
@@ -221,12 +230,24 @@ function syncWithDefaultBank<T extends BankCourse>(list: T[], appendMissingCours
       removedAnySection ||
       missingSections.length > 0 ||
       updatedSections.some((s, i) => s !== activeSourceSections[i]);
-    if (!sectionsChanged) return course;
+    const nextCollege = course.college ?? builtIn.college;
+    const nextDepartment = course.department ?? builtIn.department;
+    const metaChanged =
+      nextCollege !== course.college || nextDepartment !== course.department;
+    if (!sectionsChanged && !metaChanged) return course;
+
+    const metaPatch = metaChanged
+      ? {
+          ...(nextCollege ? { college: nextCollege } : {}),
+          ...(nextDepartment ? { department: nextDepartment } : {}),
+        }
+      : {};
 
     const courseWithPinned = course as T & { pinnedCrn?: string; excludedCrns?: string[] };
     if (removedAnySection && (courseWithPinned.pinnedCrn === '23618' || courseWithPinned.excludedCrns?.includes('23618'))) {
       return {
         ...course,
+        ...metaPatch,
         sections: [...updatedSections, ...missingSections],
         ...(courseWithPinned.pinnedCrn === '23618' ? { pinnedCrn: undefined } : {}),
         ...(Array.isArray(courseWithPinned.excludedCrns)
@@ -234,7 +255,11 @@ function syncWithDefaultBank<T extends BankCourse>(list: T[], appendMissingCours
           : {}),
       };
     }
-    return { ...course, sections: [...updatedSections, ...missingSections] };
+    return {
+      ...course,
+      ...metaPatch,
+      sections: [...updatedSections, ...missingSections],
+    };
   });
 
   if (appendMissingCourses) {
@@ -357,7 +382,9 @@ export default function App() {
   const [isCatalogModalOpen, setIsCatalogModalOpen] = useState(false);
   const [isInstructorModalOpen, setIsInstructorModalOpen] = useState(false);
   const [isOnboardingOpen, setIsOnboardingOpen] = useState(false);
+  const [isWhatsNewOpen, setIsWhatsNewOpen] = useState(false);
   const hasAutoLaunchedTourRef = useRef(false);
+  const hasCheckedWhatsNewRef = useRef(false);
   const [copiedAllCrns, setCopiedAllCrns] = useState(false);
   const [copiedItemCrn, setCopiedItemCrn] = useState<string | null>(null);
   const [isSummaryExpanded, setIsSummaryExpanded] = useState(false);
@@ -420,7 +447,8 @@ export default function App() {
       isInstructorModalOpen ||
       isExportModalOpen ||
       isAiConnectModalOpen ||
-      isOnboardingOpen
+      isOnboardingOpen ||
+      isWhatsNewOpen
     ) {
       return;
     }
@@ -447,12 +475,81 @@ export default function App() {
     isExportModalOpen,
     isAiConnectModalOpen,
     isOnboardingOpen,
+    isWhatsNewOpen,
+  ]);
+
+  // Show "What's New" once per version for returning users only (never stacked with the onboarding tour)
+  useEffect(() => {
+    if (hasCheckedWhatsNewRef.current) return;
+    if (!hasSeenWelcome || isRevisitingWelcome) return;
+    if (
+      isBannerModalOpen ||
+      isCatalogModalOpen ||
+      isInstructorModalOpen ||
+      isExportModalOpen ||
+      isAiConnectModalOpen ||
+      isOnboardingOpen ||
+      isWhatsNewOpen
+    ) {
+      return;
+    }
+
+    const currentRelease =
+      CHANGELOG_ENTRIES.find((e) => e.current) ?? CHANGELOG_ENTRIES[0];
+    if (!currentRelease?.notifyUsers) {
+      hasCheckedWhatsNewRef.current = true;
+      return;
+    }
+
+    try {
+      const doneTour = localStorage.getItem(ONBOARDING_TOUR_STORAGE_KEY) === '1';
+      if (!doneTour) {
+        // Brand-new users see the interactive tour instead of stacking two modals
+        localStorage.setItem(LAST_SEEN_VERSION_STORAGE_KEY, APP_VERSION);
+        hasCheckedWhatsNewRef.current = true;
+        return;
+      }
+      const lastSeen = localStorage.getItem(LAST_SEEN_VERSION_STORAGE_KEY);
+      if (lastSeen === APP_VERSION) {
+        hasCheckedWhatsNewRef.current = true;
+        return;
+      }
+    } catch {
+      hasCheckedWhatsNewRef.current = true;
+      return;
+    }
+
+    const timer = window.setTimeout(() => {
+      hasCheckedWhatsNewRef.current = true;
+      setIsWhatsNewOpen(true);
+    }, 520);
+    return () => window.clearTimeout(timer);
+  }, [
+    hasSeenWelcome,
+    isRevisitingWelcome,
+    isBannerModalOpen,
+    isCatalogModalOpen,
+    isInstructorModalOpen,
+    isExportModalOpen,
+    isAiConnectModalOpen,
+    isOnboardingOpen,
+    isWhatsNewOpen,
   ]);
 
   const handleCompleteOnboarding = () => {
     setIsOnboardingOpen(false);
     try {
       localStorage.setItem(ONBOARDING_TOUR_STORAGE_KEY, '1');
+      localStorage.setItem(LAST_SEEN_VERSION_STORAGE_KEY, APP_VERSION);
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  const handleCloseWhatsNew = () => {
+    setIsWhatsNewOpen(false);
+    try {
+      localStorage.setItem(LAST_SEEN_VERSION_STORAGE_KEY, APP_VERSION);
     } catch {
       // ignore storage errors
     }
@@ -636,7 +733,8 @@ export default function App() {
       isInstructorModalOpen ||
       isExportModalOpen ||
       isAiConnectModalOpen ||
-      isOnboardingOpen
+      isOnboardingOpen ||
+      isWhatsNewOpen
     ) {
       return;
     }
@@ -2795,6 +2893,14 @@ export default function App() {
       <OnboardingTour
         isOpen={isOnboardingOpen}
         onComplete={handleCompleteOnboarding}
+      />
+
+      {/* What's New Modal (once per version for returning users) */}
+      <WhatsNewModal
+        isOpen={isWhatsNewOpen}
+        onClose={handleCloseWhatsNew}
+        activeCourses={courses}
+        onStartTour={() => setIsOnboardingOpen(true)}
       />
 
       <OfflineIndicator />
