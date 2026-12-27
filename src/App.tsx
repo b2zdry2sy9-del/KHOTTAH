@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
@@ -161,7 +161,11 @@ function syncWithDefaultBank<T extends BankCourse>(list: T[], appendMissingCours
           defSec.instructor === 'بدر بن محمد الحمدان') ||
         (['23274', '23525', '23251', '23230'].includes(sec.crn) &&
           sec.instructor?.trim() === 'سعد محمد الزعاقي' &&
-          defSec.instructor === 'عبدالله عبدالرحمن الدهمش');
+          defSec.instructor === 'عبدالله عبدالرحمن الدهمش') ||
+        (['23695', '23650', '23514', '23250'].includes(sec.crn) &&
+          sec.instructor?.trim() === 'عبدالله عبدالرحمن الدهمش' &&
+          Boolean(defSec.isClosed) &&
+          !defSec.instructor?.trim());
       const nextInstructor =
         isReplacedBuiltInInstructor || !sec.instructor?.trim()
           ? defSec.instructor
@@ -382,6 +386,10 @@ export default function App() {
   const [isBannerModalOpen, setIsBannerModalOpen] = useState(false);
   const [isCatalogModalOpen, setIsCatalogModalOpen] = useState(false);
   const [isInstructorModalOpen, setIsInstructorModalOpen] = useState(false);
+  const [pendingInstructorKey, setPendingInstructorKey] = useState<string | null>(null);
+  const handleConsumeInitialInstructor = useCallback(() => {
+    setPendingInstructorKey(null);
+  }, []);
   const [isOnboardingOpen, setIsOnboardingOpen] = useState(false);
   const [isWhatsNewOpen, setIsWhatsNewOpen] = useState(false);
   const hasAutoLaunchedTourRef = useRef(false);
@@ -1786,6 +1794,7 @@ export default function App() {
     return (
       <>
         <WelcomePage
+          courseBank={courseBank}
           courseBankCount={courseBank.length}
           totalSectionsCount={totalSectionsCount}
           darkMode={darkMode}
@@ -1797,6 +1806,23 @@ export default function App() {
           onStartFromBanner={handleWelcomeStartFromBanner}
           onStartWithDemo={handleWelcomeStartWithDemo}
           onEnterWorkspace={dismissWelcome}
+          onOpenInstructors={() => {
+            dismissWelcome();
+            setIsInstructorModalOpen(true);
+          }}
+          onSelectInstructor={(instructorKey) => {
+            setPendingInstructorKey(instructorKey);
+            dismissWelcome();
+            setIsInstructorModalOpen(true);
+          }}
+          onSelectCourse={(bankCourse) => {
+            handleAddCourseFromBank(bankCourse);
+            dismissWelcome();
+          }}
+          onOpenGuide={() => {
+            dismissWelcome();
+            setIsOnboardingOpen(true);
+          }}
           onOpenAiConnect={() => {
             setHasSeenWelcome(true);
             setIsRevisitingWelcome(false);
@@ -1841,7 +1867,7 @@ export default function App() {
                   خُطّة
                 </span>
                 <span className="hidden sm:inline text-xs font-medium text-slate-500 dark:text-slate-400">
-                  منظم الجداول لطلاب كلية الشريعة
+                  منظم الجداول الجامعية
                 </span>
               </span>
             </button>
@@ -2790,7 +2816,7 @@ export default function App() {
       {/* Quiet Workspace Footer */}
       <footer className="no-print border-t border-slate-200/80 dark:border-slate-800/80 bg-white/60 dark:bg-slate-900/40">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 text-[11px] text-slate-400 dark:text-slate-500">
-          <span>خُطّة · منظم الجداول لطلاب كلية الشريعة · تُحفظ بيانات جدولك محلياً على جهازك</span>
+          <span>خُطّة · منظم الجداول الجامعية · تُحفظ بيانات جدولك محلياً على جهازك</span>
           <div className="flex items-center gap-2.5 shrink-0">
             <button
               type="button"
@@ -2852,6 +2878,8 @@ export default function App() {
         onTogglePinCrn={handleTogglePinCrn}
         darkMode={darkMode}
         accentTheme={accentTheme}
+        initialInstructorKey={pendingInstructorKey}
+        onConsumeInitialInstructor={handleConsumeInitialInstructor}
       />
 
       {/* Export Schedule Image / Lock-Screen Wallpaper Modal */}

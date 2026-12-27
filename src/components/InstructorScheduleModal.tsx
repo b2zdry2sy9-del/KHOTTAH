@@ -56,6 +56,8 @@ interface InstructorScheduleModalProps {
   onTogglePinCrn: (courseKey: string, crn: string) => void;
   darkMode?: boolean;
   accentTheme?: AppThemeId;
+  initialInstructorKey?: string | null;
+  onConsumeInitialInstructor?: () => void;
 }
 
 type PeriodFilter = 'all' | 'morning' | 'afternoon' | 'evening';
@@ -212,6 +214,8 @@ export const InstructorScheduleModal: React.FC<InstructorScheduleModalProps> = (
   onTogglePinCrn,
   darkMode = false,
   accentTheme = 'teal',
+  initialInstructorKey = null,
+  onConsumeInitialInstructor,
 }) => {
   const [search, setSearch] = useState('');
   const [collegeFilter, setCollegeFilter] = useState<CollegeFilter>(() =>
@@ -435,6 +439,16 @@ export const InstructorScheduleModal: React.FC<InstructorScheduleModalProps> = (
   }, [filteredInstructors, collegeFilter]);
 
   useEffect(() => {
+    if (!isOpen || !initialInstructorKey) return;
+    setSearch('');
+    setPeriodFilter('all');
+    setCollegeFilter('all');
+    setSelectedKey(initialInstructorKey);
+    setMobileShowDetail(true);
+    onConsumeInitialInstructor?.();
+  }, [isOpen, initialInstructorKey, onConsumeInitialInstructor]);
+
+  useEffect(() => {
     if (!isOpen) return;
     if (
       selectedKey &&
@@ -636,7 +650,8 @@ export const InstructorScheduleModal: React.FC<InstructorScheduleModalProps> = (
           </button>
         </div>
 
-        {/* Search, College & Period Filters */}
+        {/* Search, College & Period Filters (shown in directory card grid view) */}
+        {!mobileShowDetail && (
         <div className="px-4 sm:px-6 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 space-y-2.5 shrink-0">
           <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
             <div className="relative flex-1">
@@ -703,22 +718,21 @@ export const InstructorScheduleModal: React.FC<InstructorScheduleModalProps> = (
             </div>
           )}
         </div>
+        )}
 
-        {/* Master / Detail Body */}
-        <div className="flex-1 min-h-0 flex flex-col md:flex-row overflow-hidden">
-          {/* Instructor Directory List */}
-          <aside
-            className={`${
-              mobileShowDetail ? 'hidden md:flex' : 'flex'
-            } flex-col w-full md:w-[300px] lg:w-[330px] md:border-l border-slate-200 dark:border-slate-800 min-h-0 flex-1 md:flex-none`}
-          >
-            <div className="px-4 py-2 border-b border-slate-100 dark:border-slate-800/80 text-[11px] font-semibold text-slate-500 dark:text-slate-400 shrink-0">
-              النتائج: {filteredInstructors.length} محاضر
+        {/* Directory Card Grid / Full-Screen Detail Body */}
+        <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
+          {/* Instructor Directory Card Grid */}
+          {!mobileShowDetail && (
+          <div className="flex-1 flex flex-col min-h-0 bg-slate-50/50 dark:bg-slate-950/30">
+            <div className="px-4 sm:px-6 py-2 border-b border-slate-200/70 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/60 flex items-center justify-between gap-2 text-[11px] font-semibold text-slate-500 dark:text-slate-400 shrink-0 tabular-nums">
+              <span>النتائج: {filteredInstructors.length} محاضر</span>
+              <span>اضغط على أي بطاقة لعرض الجدول الأسبوعي</span>
             </div>
 
             {filteredInstructors.length === 0 ? (
               <div className="flex-1 flex flex-col items-center justify-center p-6 text-center text-xs text-slate-500 dark:text-slate-400 space-y-2">
-                <Users className="w-7 h-7 text-slate-300 dark:text-slate-700" />
+                <Users className="w-8 h-8 text-slate-300 dark:text-slate-700" />
                 <p>لا يوجد محاضر يطابق البحث أو الكلية أو الفترة المحددة.</p>
                 {(search || periodFilter !== 'all' || collegeFilter !== 'all') && (
                   <button
@@ -735,24 +749,28 @@ export const InstructorScheduleModal: React.FC<InstructorScheduleModalProps> = (
                 )}
               </div>
             ) : (
-              <div className="flex-1 overflow-y-auto">
+              <div className="flex-1 overflow-y-auto px-3 sm:px-6 py-4 space-y-6">
                 {groupedInstructors.map((group) => (
-                  <div key={group.collegeId}>
+                  <section key={group.collegeId} className="space-y-3">
                     {collegeFilter === 'all' && (
-                      <div className="sticky top-0 z-10 px-4 py-1.5 bg-slate-100/95 dark:bg-slate-800/95 backdrop-blur-xs border-y border-slate-200/80 dark:border-slate-700/80 flex items-center justify-between gap-2 text-[11px] font-bold text-slate-700 dark:text-slate-200">
+                      <div className="sticky top-0 z-10 -mx-3 sm:-mx-6 px-3 sm:px-6 py-2 bg-slate-100/95 dark:bg-slate-900/95 backdrop-blur-xs border-y border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2 text-xs font-bold text-slate-800 dark:text-slate-200">
                         <span className="truncate">{group.label}</span>
                         <span className="tabular-nums text-slate-500 dark:text-slate-400 shrink-0">
-                          {group.items.length}
+                          {group.items.length} محاضر
                         </span>
                       </div>
                     )}
-                    <div className="divide-y divide-slate-100 dark:divide-slate-800/80">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2.5 sm:gap-3">
                       {group.items.map((inst) => {
                         const isSelected = inst.key === selectedInstructor?.key;
                         const daysList = WEEK_DAYS.filter((d) =>
                           inst.days.has(d.code)
                         )
                           .map((d) => d.short)
+                          .join('، ');
+                        const deptSummary = Array.from(inst.departments)
+                          .map((d) => DEPARTMENT_LABEL_BY_ID[d])
+                          .slice(0, 2)
                           .join('، ');
 
                         return (
@@ -763,69 +781,79 @@ export const InstructorScheduleModal: React.FC<InstructorScheduleModalProps> = (
                               setSelectedKey(inst.key);
                               setMobileShowDetail(true);
                             }}
-                            className={`w-full px-4 py-3 text-right transition-colors cursor-pointer flex items-center justify-between gap-2 ${
+                            className={`group rounded-xl border p-3.5 text-right flex flex-col justify-between gap-3 transition-all duration-150 cursor-pointer hover:-translate-y-0.5 ${
                               isSelected
-                                ? 'bg-teal-50/90 dark:bg-teal-950/50 border-r-[3px] border-teal-700 dark:border-teal-400'
-                                : 'hover:bg-slate-50 dark:hover:bg-slate-800/50'
+                                ? 'bg-teal-50/70 dark:bg-teal-950/40 border-teal-500/80 dark:border-teal-500/70'
+                                : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-teal-400 dark:hover:border-teal-600'
                             }`}
                           >
-                            <div className="min-w-0 space-y-1">
-                              <div
-                                className={`text-sm font-bold truncate ${
-                                  isSelected
-                                    ? 'text-teal-950 dark:text-teal-100'
-                                    : 'text-slate-900 dark:text-slate-100'
-                                }`}
-                              >
+                            <div className="space-y-1.5 min-w-0">
+                              <div className="text-sm font-bold text-slate-900 dark:text-slate-100 group-hover:text-teal-800 dark:group-hover:text-teal-300 leading-snug line-clamp-2 transition-colors">
                                 {inst.name}
                               </div>
-                              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11px] text-slate-500 dark:text-slate-400">
-                                <span className="tabular-nums">
-                                  {inst.entries.length} شعب
-                                </span>
-                                <span className="tabular-nums">
-                                  {inst.courseKeys.size} مقررات
-                                </span>
-                                {inst.openSectionsCount > 0 && (
-                                  <span className="text-emerald-700 dark:text-emerald-400 font-medium tabular-nums">
+                              {deptSummary && (
+                                <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                                  {deptSummary}
+                                </div>
+                              )}
+                            </div>
+
+                            <div className="space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800/80">
+                              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-slate-600 dark:text-slate-400 tabular-nums">
+                                <span>{inst.courseKeys.size} مقررات</span>
+                                <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">·</span>
+                                <span>{inst.entries.length} شعب</span>
+                              </div>
+                              <div className="flex items-center justify-between gap-1.5 text-[11px]">
+                                {inst.openSectionsCount > 0 ? (
+                                  <span className="text-emerald-700 dark:text-emerald-400 font-semibold tabular-nums whitespace-nowrap">
                                     {inst.openSectionsCount} مفتوحة
+                                  </span>
+                                ) : (
+                                  <span className="text-slate-400 dark:text-slate-500 font-medium whitespace-nowrap">
+                                    مغلقة
+                                  </span>
+                                )}
+                                {daysList && (
+                                  <span className="text-slate-400 dark:text-slate-500 truncate text-[10.5px]">
+                                    {daysList}
                                   </span>
                                 )}
                               </div>
-                              {daysList && (
-                                <div className="text-[11px] text-slate-400 dark:text-slate-500 truncate">
-                                  {daysList}
-                                </div>
-                              )}
                             </div>
                           </button>
                         );
                       })}
                     </div>
-                  </div>
+                  </section>
                 ))}
               </div>
             )}
-          </aside>
+          </div>
+          )}
 
-          {/* Instructor Detail & Mini Weekly Grid */}
-          <section
-            className={`${
-              mobileShowDetail ? 'flex' : 'hidden md:flex'
-            } flex-1 flex-col min-w-0 min-h-0 overflow-hidden bg-slate-50/40 dark:bg-slate-950/30`}
-          >
+          {/* Full-Screen Instructor Detail & Weekly Grid */}
+          {mobileShowDetail && (
+          <section className="flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden bg-slate-50/40 dark:bg-slate-950/30">
             {!selectedInstructor ? (
-              <div className="flex-1 flex flex-col items-center justify-center p-8 text-center text-sm text-slate-500 dark:text-slate-400">
-                <CalendarDays className="w-9 h-9 text-slate-300 dark:text-slate-700 mb-2" />
-                <p>اختر محاضراً من القائمة لعرض جدوله الأسبوعي وشعبه.</p>
-              </div>
-            ) : (
-              <div className="flex-1 overflow-y-auto p-2.5 sm:p-5 space-y-3.5 sm:space-y-5">
-                {/* Back button on mobile */}
+              <div className="flex-1 flex flex-col items-center justify-center p-8 text-center text-sm text-slate-500 dark:text-slate-400 space-y-3">
+                <CalendarDays className="w-9 h-9 text-slate-300 dark:text-slate-700" />
+                <p>اختر محاضراً لعرض جدوله الأسبوعي وشعبه.</p>
                 <button
                   type="button"
                   onClick={() => setMobileShowDetail(false)}
-                  className="md:hidden inline-flex items-center gap-1 text-xs font-semibold text-teal-700 dark:text-teal-400 cursor-pointer"
+                  className="text-xs font-bold text-teal-700 dark:text-teal-400 hover:underline cursor-pointer"
+                >
+                  العودة إلى قائمة المحاضرين
+                </button>
+              </div>
+            ) : (
+              <div className="flex-1 overflow-y-auto p-2.5 sm:p-5 space-y-3.5 sm:space-y-5">
+                {/* Back button to directory card grid */}
+                <button
+                  type="button"
+                  onClick={() => setMobileShowDetail(false)}
+                  className="inline-flex items-center gap-1.5 h-8 px-2.5 -mr-1 rounded-lg text-xs font-semibold text-teal-700 dark:text-teal-400 hover:bg-teal-50 dark:hover:bg-teal-950/50 transition-colors cursor-pointer"
                 >
                   <ChevronRight className="w-4 h-4" />
                   <span>العودة إلى قائمة المحاضرين</span>
@@ -1195,6 +1223,7 @@ export const InstructorScheduleModal: React.FC<InstructorScheduleModalProps> = (
               </div>
             )}
           </section>
+          )}
         </div>
       </div>
     </div>,

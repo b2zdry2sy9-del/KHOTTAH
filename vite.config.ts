@@ -27,10 +27,10 @@ export default defineConfig(({ command }) => {
         ],
         manifest: {
           id: '/',
-          name: 'خُطّة — منظم الجداول لطلاب كلية الشريعة',
+          name: 'خُطّة — منظم الجداول الجامعية',
           short_name: 'خُطّة',
           description:
-            'منظم الجداول لطلاب كلية الشريعة — أداة عربية لتوليد الجداول الدراسية وفحص تعارض المحاضرات والاختبارات النهائية.',
+            'منظم الجداول الجامعية — أداة عربية لتوليد الجداول الدراسية وفحص تعارض المحاضرات والاختبارات النهائية وتصفّح جداول المحاضرين.',
           lang: 'ar',
           dir: 'rtl',
           theme_color: '#0f766e',
@@ -66,6 +66,7 @@ export default defineConfig(({ command }) => {
           cleanupOutdatedCaches: true,
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
           globIgnores: ['assets/aistudio/**'],
+          maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
           navigateFallbackDenylist: [/^\/mcp/],
           runtimeCaching: [
             {

@@ -128,7 +128,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23695",
         "section": "",
-        "instructor": "عبدالله عبدالرحمن الدهمش",
+        "instructor": "",
         "status": "0 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": true,
         "meetings": [
@@ -160,7 +160,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23650",
         "section": "",
-        "instructor": "عبدالله عبدالرحمن الدهمش",
+        "instructor": "",
         "status": "0 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": true,
         "meetings": [
@@ -224,7 +224,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23514",
         "section": "",
-        "instructor": "عبدالله عبدالرحمن الدهمش",
+        "instructor": "",
         "status": "0 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": true,
         "meetings": [
@@ -1054,7 +1054,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23250",
         "section": "",
-        "instructor": "عبدالله عبدالرحمن الدهمش",
+        "instructor": "",
         "status": "0 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": true,
         "meetings": [

@@ -1251,6 +1251,87 @@ export function mergeScrapedSectionsIntoBank(
     }
   }
 
+  // Track incoming (updated) sections by normalized instructor name so we can
+  // automatically remove that instructor from older conflicting courses.
+  const incomingCrns = new Set<string>();
+  const incomingByInstructor = new Map<
+    string,
+    { courseKey: string; meetings: Meeting[] }[]
+  >();
+  for (const item of scrapedItems) {
+    const crn = String(item.crn || '').trim();
+    const rawInst = String(item.instructor || '').trim();
+    if (!crn) continue;
+    incomingCrns.add(crn);
+    if (!rawInst) continue;
+    const normInst = normalizeArabicName(rawInst);
+    if (!normInst) continue;
+    const code = String(item.course || '').trim();
+    const title = normalizeTitle(String(item.title || code));
+    const parsedMeetings: Meeting[] = [];
+    for (const rawM of item.meetings || []) {
+      const expanded =
+        typeof rawM === 'string'
+          ? parseBannerMeetingString(rawM)
+          : rawM && typeof rawM === 'object'
+          ? [rawM]
+          : [];
+      for (const m of expanded) {
+        const startMin = Number(m.startMin);
+        const endMin = Number(m.endMin);
+        const day = String(m.day || '').trim().toUpperCase();
+        if (
+          m.type !== 'FINAL' &&
+          day &&
+          Number.isFinite(startMin) &&
+          Number.isFinite(endMin) &&
+          endMin > startMin
+        ) {
+          parsedMeetings.push({ day, startMin, endMin });
+        }
+      }
+    }
+    if (parsedMeetings.length === 0) continue;
+    const list = incomingByInstructor.get(normInst) ?? [];
+    list.push({ courseKey: `${code}::${title}`, meetings: parsedMeetings });
+    incomingByInstructor.set(normInst, list);
+  }
+
+  const meetingsOverlap = (a: Meeting, b: Meeting) =>
+    a.day === b.day && a.startMin < b.endMin && b.startMin < a.endMin;
+
+  const clearConflictingOldInstructors = (
+    courseList: { code: string; title: string; sections: Section[] }[]
+  ) => {
+    for (const course of courseList) {
+      const courseKey = `${course.code}::${normalizeTitle(course.title)}`;
+      for (let i = 0; i < course.sections.length; i++) {
+        const sec = course.sections[i];
+        if (incomingCrns.has(sec.crn)) continue;
+        const rawInst = (sec.instructor || '').trim();
+        if (!rawInst || sec.meetings.length === 0) continue;
+        const normInst = normalizeArabicName(rawInst);
+        const incomingList = incomingByInstructor.get(normInst);
+        if (!incomingList) continue;
+        const hasConflictWithNewCourse = incomingList.some(
+          (inc) =>
+            inc.courseKey !== courseKey &&
+            inc.meetings.some((m1) =>
+              sec.meetings.some((m2) => meetingsOverlap(m1, m2))
+            )
+        );
+        if (hasConflictWithNewCourse) {
+          course.sections[i] = { ...sec, instructor: '' };
+        }
+      }
+    }
+  };
+
+  if (incomingByInstructor.size > 0) {
+    clearConflictingOldInstructors(nextBank);
+    clearConflictingOldInstructors(nextCourses);
+  }
+
   return {
     nextBank,
     nextCourses,
