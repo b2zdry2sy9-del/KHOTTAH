@@ -1,5 +1,7 @@
 export type DayCode = 'U' | 'M' | 'T' | 'W' | 'R' | 'S';
 
+export type CampusType = 'male' | 'female';
+
 export type SortBy = 'early' | 'late' | 'compact' | 'days';
 
 export interface BlockedTimeSlot {
@@ -30,6 +32,7 @@ export interface Section {
   instructor: string;
   status: string;
   isClosed: boolean;
+  campus?: CampusType;
   meetings: Meeting[];
   finals: FinalExam[];
 }
@@ -91,6 +94,7 @@ export interface ScrapedSectionInput {
   instructor?: string;
   status?: string;
   isClosed?: boolean;
+  campus?: CampusType;
   college?: string;
   department?: string;
   meetings: (ScrapedMeetingInput | string)[];

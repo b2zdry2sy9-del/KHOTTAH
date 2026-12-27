@@ -10,9 +10,10 @@ import {
   Lock,
   BookOpen,
 } from 'lucide-react';
-import type { BankCourse, Course } from '../types/schedule';
+import type { BankCourse, CampusType, Course } from '../types/schedule';
 import {
   dayLabel,
+  filterCoursesByCampus,
   formatCompactMeetings,
   formatMinutes,
   formatReadableDate,
@@ -36,6 +37,7 @@ import {
   type CollegeId,
   type DepartmentId,
 } from '../data/courseTaxonomy';
+import { findPlanMetaForBankCourse } from '../data/shariaStudyPlan';
 
 interface CourseCatalogModalProps {
   isOpen: boolean;
@@ -44,6 +46,8 @@ interface CourseCatalogModalProps {
   activeCourses: Course[];
   onAddCourse: (bankCourse: BankCourse) => void;
   onRemoveCourse: (courseKey: string) => void;
+  campus?: CampusType;
+  onChangeCampus?: (campus: CampusType) => void;
 }
 
 type CollegeFilter = 'all' | CollegeId | 'added';
@@ -72,10 +76,12 @@ function loadSavedCollegeFilter(): CollegeFilter {
 export const CourseCatalogModal: React.FC<CourseCatalogModalProps> = ({
   isOpen,
   onClose,
-  courseBank,
+  courseBank: fullCourseBank,
   activeCourses,
   onAddCourse,
   onRemoveCourse,
+  campus,
+  onChangeCampus,
 }) => {
   const [search, setSearch] = useState('');
   const [collegeFilter, setCollegeFilter] = useState<CollegeFilter>(() =>
@@ -108,6 +114,19 @@ export const CourseCatalogModal: React.FC<CourseCatalogModalProps> = ({
     }
   };
 
+  const courseBank = useMemo(
+    () => (campus ? filterCoursesByCampus(fullCourseBank, campus) : fullCourseBank),
+    [fullCourseBank, campus]
+  );
+
+  const campusCounts = useMemo(
+    () => ({
+      male: filterCoursesByCampus(fullCourseBank, 'male').length,
+      female: filterCoursesByCampus(fullCourseBank, 'female').length,
+    }),
+    [fullCourseBank]
+  );
+
   const liveInstructorCtx = useMemo(
     () => buildLiveInstructorContext(courseBank),
     [courseBank]
@@ -120,6 +139,12 @@ export const CourseCatalogModal: React.FC<CourseCatalogModalProps> = ({
         : null,
     [courseBank, selectedKey]
   );
+
+  useEffect(() => {
+    if (selectedKey && !selectedCourse) {
+      setSelectedKey(null);
+    }
+  }, [selectedKey, selectedCourse]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -570,6 +595,37 @@ export const CourseCatalogModal: React.FC<CourseCatalogModalProps> = ({
             {/* Search & Filters Bar */}
             <div className="px-4 sm:px-6 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 space-y-3 shrink-0">
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                {campus && onChangeCampus && (
+                  <div
+                    role="group"
+                    aria-label="اختيار الفرع"
+                    className="h-10 p-1 rounded-lg bg-slate-200/80 dark:bg-slate-800 inline-flex items-center shrink-0 tabular-nums"
+                  >
+                    {(
+                      [
+                        { id: 'male' as const, label: 'الطلاب', count: campusCounts.male },
+                        { id: 'female' as const, label: 'الطالبات', count: campusCounts.female },
+                      ]
+                    ).map((opt) => {
+                      const active = campus === opt.id;
+                      return (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          onClick={() => onChangeCampus(opt.id)}
+                          className={`flex-1 sm:flex-none h-8 px-3 rounded-md text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${
+                            active
+                              ? 'bg-teal-700 text-white shadow-xs'
+                              : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                          }`}
+                        >
+                          {opt.label} ({opt.count})
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
                 <div className="relative flex-1">
                   <Search className="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
@@ -744,6 +800,7 @@ export const CourseCatalogModal: React.FC<CourseCatalogModalProps> = ({
                       (s) => !s.isClosed
                     ).length;
                     const seatSummary = getCourseSeatSummary(course.sections);
+                    const planMeta = findPlanMetaForBankCourse(course);
                     const instructors = Array.from(
                       new Set(
                         course.sections
@@ -781,6 +838,17 @@ export const CourseCatalogModal: React.FC<CourseCatalogModalProps> = ({
                               <span className="font-medium text-teal-800 dark:text-teal-300">
                                 {getCourseDepartmentLabel(course)}
                               </span>
+                              {planMeta && (
+                                <>
+                                  <span aria-hidden="true">·</span>
+                                  <span className="font-semibold text-slate-700 dark:text-slate-300">
+                                    {planMeta.course.hours > 0
+                                      ? `${planMeta.course.hours} س`
+                                      : 'تدريب'}
+                                    {planMeta.level ? ` · ف${planMeta.level}` : ''}
+                                  </span>
+                                </>
+                              )}
                               <span aria-hidden="true">·</span>
                               <span>
                                 {openCount} مفتوحة من {course.sections.length}{' '}

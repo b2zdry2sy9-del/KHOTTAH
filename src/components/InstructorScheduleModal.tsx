@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import type {
   BankCourse,
+  CampusType,
   Course,
   CourseColor,
   DayCode,
@@ -27,6 +28,7 @@ import type {
 import {
   COURSE_PALETTE,
   WEEK_DAYS,
+  filterCoursesByCampus,
   formatCompactMeetings,
   formatMinutes,
   formatReadableDate,
@@ -58,6 +60,8 @@ interface InstructorScheduleModalProps {
   accentTheme?: AppThemeId;
   initialInstructorKey?: string | null;
   onConsumeInitialInstructor?: () => void;
+  campus?: CampusType;
+  onChangeCampus?: (campus: CampusType) => void;
 }
 
 type PeriodFilter = 'all' | 'morning' | 'afternoon' | 'evening';
@@ -207,7 +211,7 @@ function assignOverlapLanes<T extends { meeting: Meeting }>(
 export const InstructorScheduleModal: React.FC<InstructorScheduleModalProps> = ({
   isOpen,
   onClose,
-  courseBank,
+  courseBank: fullCourseBank,
   activeCourses,
   onAddCourse,
   onPinCourseSection,
@@ -216,6 +220,8 @@ export const InstructorScheduleModal: React.FC<InstructorScheduleModalProps> = (
   accentTheme = 'teal',
   initialInstructorKey = null,
   onConsumeInitialInstructor,
+  campus,
+  onChangeCampus,
 }) => {
   const [search, setSearch] = useState('');
   const [collegeFilter, setCollegeFilter] = useState<CollegeFilter>(() =>
@@ -244,6 +250,29 @@ export const InstructorScheduleModal: React.FC<InstructorScheduleModalProps> = (
     }
     return map;
   }, [activeCourses]);
+
+  const courseBank = useMemo(
+    () => (campus ? filterCoursesByCampus(fullCourseBank, campus) : fullCourseBank),
+    [fullCourseBank, campus]
+  );
+
+  const campusInstructorCounts = useMemo(() => {
+    const countUnique = (target: CampusType) => {
+      const names = new Set<string>();
+      for (const c of fullCourseBank) {
+        for (const s of c.sections) {
+          if ((s.campus ?? 'male') !== target) continue;
+          const n = normalizeArabicName((s.instructor || '').trim());
+          if (n) names.add(n);
+        }
+      }
+      return names.size;
+    };
+    return {
+      male: countUnique('male'),
+      female: countUnique('female'),
+    };
+  }, [fullCourseBank]);
 
   const instructors = useMemo<InstructorRecord[]>(() => {
     const map = new Map<string, InstructorRecord>();
@@ -654,6 +683,41 @@ export const InstructorScheduleModal: React.FC<InstructorScheduleModalProps> = (
         {!mobileShowDetail && (
         <div className="px-4 sm:px-6 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 space-y-2.5 shrink-0">
           <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
+            {campus && onChangeCampus && (
+              <div
+                role="group"
+                aria-label="اختيار الفرع"
+                className="h-10 p-1 rounded-lg bg-slate-200/80 dark:bg-slate-800 inline-flex items-center shrink-0 tabular-nums"
+              >
+                {(
+                  [
+                    { id: 'male' as const, label: 'الطلاب', count: campusInstructorCounts.male },
+                    { id: 'female' as const, label: 'الطالبات', count: campusInstructorCounts.female },
+                  ]
+                ).map((opt) => {
+                  const active = campus === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => {
+                        onChangeCampus(opt.id);
+                        setSelectedKey(null);
+                        setMobileShowDetail(false);
+                      }}
+                      className={`flex-1 sm:flex-none h-8 px-3 rounded-md text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-teal-700 text-white shadow-xs'
+                          : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                      }`}
+                    >
+                      {opt.label} ({opt.count})
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
             <div className="relative flex-1">
               <Search className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input

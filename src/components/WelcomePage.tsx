@@ -37,18 +37,21 @@ import {
   resolveCourseTaxonomy,
 } from '../data/courseTaxonomy';
 import {
+  filterCoursesByCampus,
   formatDaysRemaining,
   formatHijriDate,
   getCourseKey,
   getDaysUntilExam,
   normalizeArabicName,
 } from '../utils/scheduleEngine';
-import type { BankCourse } from '../types/schedule';
+import type { BankCourse, CampusType } from '../types/schedule';
 
 interface WelcomePageProps {
   courseBank?: BankCourse[];
   courseBankCount: number;
   totalSectionsCount: number;
+  campus?: CampusType;
+  onChangeCampus?: (campus: CampusType) => void;
   darkMode: boolean;
   accentTheme: AppThemeId;
   isOwnerMode?: boolean;
@@ -572,6 +575,8 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
   courseBank,
   courseBankCount,
   totalSectionsCount,
+  campus,
+  onChangeCampus,
   darkMode,
   accentTheme,
   isOwnerMode = false,
@@ -690,7 +695,8 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
 
   // Dynamic live stats & searchable index across all colleges and instructors
   const liveData = useMemo(() => {
-    const courses = courseBank ?? [];
+    const rawCourses = courseBank ?? [];
+    const courses = campus ? filterCoursesByCampus(rawCourses, campus) : rawCourses;
     const collegeMap = new Map<string, { courses: number; sections: number }>();
     const instructorMap = new Map<
       string,
@@ -769,7 +775,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
       instructorsCount: instructorMap.size,
       searchableCourses,
     };
-  }, [courseBank]);
+  }, [courseBank, campus]);
 
   // Smooth fast count-up values
   const animColleges = useCountUp(liveData.colleges.length, 480);
@@ -1008,6 +1014,42 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
 
               {/* Clear CTA Hierarchy: 1 Primary + 1 Secondary */}
               <div className="space-y-3 pt-1">
+                {campus && onChangeCampus && (
+                  <div className="flex items-center gap-2.5">
+                    <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                      الفرع:
+                    </span>
+                    <div
+                      role="group"
+                      aria-label="اختيار الفرع"
+                      className="inline-flex items-center p-1 rounded-lg bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80"
+                    >
+                      {(
+                        [
+                          { id: 'male' as const, label: 'الطلاب' },
+                          { id: 'female' as const, label: 'الطالبات' },
+                        ]
+                      ).map((opt) => {
+                        const active = campus === opt.id;
+                        return (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            onClick={() => onChangeCampus(opt.id)}
+                            className={`h-8 px-4 rounded-md text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${
+                              active
+                                ? 'bg-teal-700 text-white shadow-xs'
+                                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                            }`}
+                          >
+                            {opt.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
                 <div className="flex flex-wrap items-center gap-3">
                   <button
                     type="button"

@@ -18,6 +18,7 @@ import {
   Copy,
   Check,
   Users,
+  GraduationCap,
 } from 'lucide-react';
 import type {
   BankCourse,
@@ -49,6 +50,7 @@ import {
 } from '../utils/instructorPrediction';
 import { PredictedInstructorBadge } from './PredictedInstructorBadge';
 import { BlockedTimesPanel } from './BlockedTimesPanel';
+import { findPlanMetaForBankCourse } from '../data/shariaStudyPlan';
 
 interface CourseSidebarProps {
   courseBank: BankCourse[];
@@ -88,6 +90,7 @@ interface CourseSidebarProps {
   onToggleBlockedTime?: (id: string) => void;
   onRemoveBlockedTime?: (id: string) => void;
   onOpenInstructors?: () => void;
+  onOpenStudyPlan?: () => void;
   isOwnerMode?: boolean;
 }
 
@@ -127,6 +130,7 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
   onToggleBlockedTime,
   onRemoveBlockedTime,
   onOpenInstructors,
+  onOpenStudyPlan,
   isOwnerMode = false,
 }) => {
   const [constraintsOpenMobile, setConstraintsOpenMobile] = useState(true);
@@ -827,10 +831,32 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
         ) : (
           <div className="p-4 lg:p-4.5 space-y-3.5">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-sm lg:text-[15px] font-bold text-slate-900 dark:text-slate-100">
-                المقررات ({courses.filter((c) => c.enabled).length} مفعّل)
-              </h2>
+              {(() => {
+                const enabledCourses = courses.filter((c) => c.enabled);
+                const planHours = enabledCourses.reduce((sum, c) => {
+                  const meta = findPlanMetaForBankCourse(c);
+                  return sum + (meta ? meta.course.hours : 0);
+                }, 0);
+                return (
+                  <h2 className="text-sm lg:text-[15px] font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+                    المقررات ({enabledCourses.length} مفعّل
+                    {planHours > 0 ? ` · ${planHours} س` : ''})
+                  </h2>
+                );
+              })()}
               <div className="flex flex-wrap items-center justify-end gap-1.5">
+                {onOpenStudyPlan && (
+                  <button
+                    id="study-plan-sidebar-btn"
+                    type="button"
+                    onClick={onOpenStudyPlan}
+                    title="استعراض الخطة الدراسية لكلية الشريعة"
+                    className="px-2 lg:px-2.5 py-1.5 lg:py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs lg:text-[13px] font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
+                  >
+                    <GraduationCap className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" />
+                    <span>الخطة</span>
+                  </button>
+                )}
                 {onOpenInstructors && (
                   <button
                     id="instructors-sidebar-btn"

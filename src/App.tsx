@@ -4,7 +4,6 @@ import {
   ChevronRight,
   Copy,
   Check,
-  Download,
   RotateCcw,
   UploadCloud,
   BookOpen,
@@ -20,15 +19,19 @@ import {
   AlertTriangle,
   User,
   Lock,
-  Link2,
-  Users,
   HelpCircle,
+  GraduationCap,
 } from 'lucide-react';
 import { DEFAULT_COURSE_BANK, INITIAL_COURSES } from './data/defaultCourseBank';
+import {
+  loadCompletedPlanCodes,
+  saveCompletedPlanCodes,
+} from './data/shariaStudyPlan';
 import type {
   AIPreferencesResult,
   BankCourse,
   BlockedTimeSlot,
+  CampusType,
   ConflictSuggestion,
   Course,
   CourseColor,
@@ -39,9 +42,11 @@ import type {
   SortBy,
 } from './types/schedule';
 import {
+  CAMPUS_STORAGE_KEY,
   autoFitCoursesFromBank,
   dayLabel,
   ensureDistinctCourseColors,
+  filterCoursesByCampus,
   findMatchingInstructorName,
   formatMinutes,
   formatReadableDate,
@@ -53,22 +58,17 @@ import {
   parseSeatInfo,
   resolveColorClasses,
 } from './utils/scheduleEngine';
+import { syncWithDefaultBank } from './utils/bankSync';
 import type { AiCourseContextItem } from './components/AiAssistantBar';
 import { ConflictExplainerPanel } from './components/ConflictExplainerPanel';
 import { WeeklyTimetable } from './components/WeeklyTimetable';
 import { CourseSidebar } from './components/CourseSidebar';
-import { CourseCatalogModal } from './components/CourseCatalogModal';
-import { InstructorScheduleModal } from './components/InstructorScheduleModal';
+import { WorkspaceHeader } from './components/WorkspaceHeader';
 import { WelcomePage } from './components/WelcomePage';
 import { KhuttaLogo } from './components/KhuttaLogo';
 import { XAccountLink } from './components/XAccountLink';
-import { ExportScheduleModal } from './components/ExportScheduleModal';
-import { AiConnectModal } from './components/AiConnectModal';
-import { PWAInstallButton } from './components/PWAInstallButton';
 import { OfflineIndicator } from './components/OfflineIndicator';
-import { ThemeSwitcher } from './components/ThemeSwitcher';
 import { VersionBadge } from './components/VersionBadge';
-import { WhatsNewModal } from './components/WhatsNewModal';
 import {
   OnboardingTour,
   ONBOARDING_TOUR_STORAGE_KEY,
@@ -84,6 +84,42 @@ import {
   loadSavedAppTheme,
   type AppThemeId,
 } from './themes';
+
+const LazyCourseCatalogModal = lazy(() =>
+  import('./components/CourseCatalogModal').then((m) => ({
+    default: m.CourseCatalogModal,
+  }))
+);
+
+const LazyInstructorScheduleModal = lazy(() =>
+  import('./components/InstructorScheduleModal').then((m) => ({
+    default: m.InstructorScheduleModal,
+  }))
+);
+
+const LazyStudyPlanModal = lazy(() =>
+  import('./components/StudyPlanModal').then((m) => ({
+    default: m.StudyPlanModal,
+  }))
+);
+
+const LazyExportScheduleModal = lazy(() =>
+  import('./components/ExportScheduleModal').then((m) => ({
+    default: m.ExportScheduleModal,
+  }))
+);
+
+const LazyAiConnectModal = lazy(() =>
+  import('./components/AiConnectModal').then((m) => ({
+    default: m.AiConnectModal,
+  }))
+);
+
+const LazyWhatsNewModal = lazy(() =>
+  import('./components/WhatsNewModal').then((m) => ({
+    default: m.WhatsNewModal,
+  }))
+);
 
 const LazyAiAssistantBar = __ENABLE_OWNER_TOOLS__
   ? lazy(() =>
@@ -126,156 +162,6 @@ interface PersistedState {
   currentScheduleIdx: number;
   darkMode?: boolean;
   hasSeenWelcome?: boolean;
-}
-
-function syncWithDefaultBank<T extends BankCourse>(list: T[], appendMissingCourses: boolean): T[] {
-  const defaultByKey = new Map(DEFAULT_COURSE_BANK.map((c) => [getCourseKey(c), c]));
-  const existingKeys = new Set<string>();
-
-  const synced = list.map((course) => {
-    const key = getCourseKey(course);
-    existingKeys.add(key);
-    const builtIn = defaultByKey.get(key);
-    if (!builtIn) return course;
-
-    const builtInSecByCrn = new Map(builtIn.sections.map((s) => [s.crn, s]));
-    const existingCrns = new Set<string>();
-    const isRemovedBuiltInCrn = (sec: { crn: string; instructor?: string }) =>
-      key === '1456::الاجتهاد' &&
-      sec.crn === '23618' &&
-      !sec.instructor?.trim() &&
-      !builtInSecByCrn.has(sec.crn);
-    const activeSourceSections = course.sections.filter((sec) => !isRemovedBuiltInCrn(sec));
-    const removedAnySection = activeSourceSections.length !== course.sections.length;
-
-    const updatedSections = activeSourceSections.map((sec) => {
-      existingCrns.add(sec.crn);
-      const defSec = builtInSecByCrn.get(sec.crn);
-      if (!defSec) return sec;
-      const isReplacedBuiltInInstructor =
-        (sec.crn === '23657' &&
-          sec.instructor?.trim() === 'تميم عثمان السلوم' &&
-          defSec.instructor === 'عبدالله احمد السلمان') ||
-        (sec.crn === '23252' &&
-          sec.instructor?.trim() === 'ابراهيم عبدالله اللحيدان' &&
-          defSec.instructor === 'بدر بن محمد الحمدان') ||
-        (['23274', '23525', '23251', '23230'].includes(sec.crn) &&
-          sec.instructor?.trim() === 'سعد محمد الزعاقي' &&
-          defSec.instructor === 'عبدالله عبدالرحمن الدهمش') ||
-        (['23695', '23650', '23514', '23250'].includes(sec.crn) &&
-          sec.instructor?.trim() === 'عبدالله عبدالرحمن الدهمش' &&
-          Boolean(defSec.isClosed) &&
-          !defSec.instructor?.trim());
-      const nextInstructor =
-        isReplacedBuiltInInstructor || !sec.instructor?.trim()
-          ? defSec.instructor
-          : sec.instructor;
-      const nextSection = sec.section?.trim() ? sec.section : defSec.section;
-
-      const secSeat = parseSeatInfo(sec.status, sec.isClosed);
-      const defSeat = parseSeatInfo(defSec.status, defSec.isClosed);
-      const outdatedStatusByCrn: Record<string, string> = {
-        '11023': '29 من 45 هو عدد المقاعد المتبقي.',
-        '11092': '34 من 50 هو عدد المقاعد المتبقي.',
-      };
-      const isOutdatedBuiltInStatus =
-        outdatedStatusByCrn[sec.crn] === sec.status?.trim() &&
-        defSec.status !== sec.status;
-      const shouldUpdateStatus =
-        isOutdatedBuiltInStatus ||
-        Boolean(defSec.isClosed && !sec.isClosed) ||
-        Boolean(
-          secSeat &&
-            defSeat &&
-            secSeat.capacity === defSeat.capacity &&
-            defSeat.remaining < secSeat.remaining
-        );
-      const nextStatus = shouldUpdateStatus ? defSec.status : sec.status;
-      const nextClosed = shouldUpdateStatus ? defSec.isClosed : sec.isClosed;
-
-      const outdatedFinalDateByCrn: Record<string, string> = {
-        '23536': '2027-06-06',
-        '23252': '2027-06-13',
-        '23426': '2027-06-08',
-        '23888': '2027-06-06',
-        '23623': '2027-06-08',
-        '23207': '2027-06-08',
-      };
-      const outdatedFinalDate = outdatedFinalDateByCrn[sec.crn];
-      const shouldUpdateFinals = Boolean(
-        outdatedFinalDate &&
-          sec.finals.length === 1 &&
-          sec.finals[0].date === outdatedFinalDate &&
-          defSec.finals.length > 0 &&
-          defSec.finals[0].date !== outdatedFinalDate
-      );
-      const nextFinals = shouldUpdateFinals ? defSec.finals : sec.finals;
-
-      if (
-        nextInstructor === sec.instructor &&
-        nextSection === sec.section &&
-        nextStatus === sec.status &&
-        nextClosed === sec.isClosed &&
-        nextFinals === sec.finals
-      ) {
-        return sec;
-      }
-      return {
-        ...sec,
-        instructor: nextInstructor,
-        section: nextSection,
-        status: nextStatus,
-        isClosed: nextClosed,
-        finals: nextFinals,
-      };
-    });
-
-    const missingSections = builtIn.sections.filter((s) => !existingCrns.has(s.crn));
-    const sectionsChanged =
-      removedAnySection ||
-      missingSections.length > 0 ||
-      updatedSections.some((s, i) => s !== activeSourceSections[i]);
-    const nextCollege = course.college ?? builtIn.college;
-    const nextDepartment = course.department ?? builtIn.department;
-    const metaChanged =
-      nextCollege !== course.college || nextDepartment !== course.department;
-    if (!sectionsChanged && !metaChanged) return course;
-
-    const metaPatch = metaChanged
-      ? {
-          ...(nextCollege ? { college: nextCollege } : {}),
-          ...(nextDepartment ? { department: nextDepartment } : {}),
-        }
-      : {};
-
-    const courseWithPinned = course as T & { pinnedCrn?: string; excludedCrns?: string[] };
-    if (removedAnySection && (courseWithPinned.pinnedCrn === '23618' || courseWithPinned.excludedCrns?.includes('23618'))) {
-      return {
-        ...course,
-        ...metaPatch,
-        sections: [...updatedSections, ...missingSections],
-        ...(courseWithPinned.pinnedCrn === '23618' ? { pinnedCrn: undefined } : {}),
-        ...(Array.isArray(courseWithPinned.excludedCrns)
-          ? { excludedCrns: courseWithPinned.excludedCrns.filter((crn) => crn !== '23618') }
-          : {}),
-      };
-    }
-    return {
-      ...course,
-      ...metaPatch,
-      sections: [...updatedSections, ...missingSections],
-    };
-  });
-
-  if (appendMissingCourses) {
-    for (const defCourse of DEFAULT_COURSE_BANK) {
-      if (!existingKeys.has(getCourseKey(defCourse))) {
-        synced.push(defCourse as T);
-      }
-    }
-  }
-
-  return synced;
 }
 
 function loadInitialState(): PersistedState {
@@ -349,6 +235,34 @@ export default function App() {
 
   const [courseBank, setCourseBank] = useState<BankCourse[]>(initial.courseBank);
   const [courses, setCourses] = useState<Course[]>(initial.courses);
+  const [selectedCampus, setSelectedCampus] = useState<CampusType>(() => {
+    try {
+      const saved = localStorage.getItem(CAMPUS_STORAGE_KEY);
+      if (saved === 'male' || saved === 'female') return saved;
+    } catch {
+      // ignore storage errors
+    }
+    return 'male';
+  });
+  const handleChangeCampus = useCallback((next: CampusType) => {
+    setSelectedCampus(next);
+    setScheduleFilter('all');
+    setFavoriteIdx(0);
+    setCurrentScheduleIdx(0);
+    try {
+      localStorage.setItem(CAMPUS_STORAGE_KEY, next);
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+  const campusCourseBank = useMemo(
+    () => filterCoursesByCampus(courseBank, selectedCampus),
+    [courseBank, selectedCampus]
+  );
+  const campusCourses = useMemo(
+    () => filterCoursesByCampus(courses, selectedCampus),
+    [courses, selectedCampus]
+  );
   const [offDays, setOffDays] = useState<DayCode[]>(initial.offDays);
   const [blockedTimes, setBlockedTimes] = useState<BlockedTimeSlot[]>(
     initial.blockedTimes ?? []
@@ -386,6 +300,24 @@ export default function App() {
   const [isBannerModalOpen, setIsBannerModalOpen] = useState(false);
   const [isCatalogModalOpen, setIsCatalogModalOpen] = useState(false);
   const [isInstructorModalOpen, setIsInstructorModalOpen] = useState(false);
+  const [isStudyPlanModalOpen, setIsStudyPlanModalOpen] = useState(false);
+  const [completedPlanCodes, setCompletedPlanCodes] = useState<Set<string>>(() =>
+    loadCompletedPlanCodes()
+  );
+  const handleToggleCompletedPlanCode = useCallback((code: string) => {
+    setCompletedPlanCodes((prev) => {
+      const next = new Set(prev);
+      if (next.has(code)) next.delete(code);
+      else next.add(code);
+      saveCompletedPlanCodes(next);
+      return next;
+    });
+  }, []);
+  const handleResetCompletedPlanCodes = useCallback(() => {
+    const empty = new Set<string>();
+    setCompletedPlanCodes(empty);
+    saveCompletedPlanCodes(empty);
+  }, []);
   const [pendingInstructorKey, setPendingInstructorKey] = useState<string | null>(null);
   const handleConsumeInitialInstructor = useCallback(() => {
     setPendingInstructorKey(null);
@@ -454,6 +386,7 @@ export default function App() {
       isBannerModalOpen ||
       isCatalogModalOpen ||
       isInstructorModalOpen ||
+      isStudyPlanModalOpen ||
       isExportModalOpen ||
       isAiConnectModalOpen ||
       isOnboardingOpen ||
@@ -481,6 +414,7 @@ export default function App() {
     isBannerModalOpen,
     isCatalogModalOpen,
     isInstructorModalOpen,
+    isStudyPlanModalOpen,
     isExportModalOpen,
     isAiConnectModalOpen,
     isOnboardingOpen,
@@ -495,6 +429,7 @@ export default function App() {
       isBannerModalOpen ||
       isCatalogModalOpen ||
       isInstructorModalOpen ||
+      isStudyPlanModalOpen ||
       isExportModalOpen ||
       isAiConnectModalOpen ||
       isOnboardingOpen ||
@@ -616,7 +551,7 @@ export default function App() {
 
   const { schedules, truncated } = useMemo(
     () =>
-      generateSchedules(courses, {
+      generateSchedules(campusCourses, {
         offDays,
         blockedTimes,
         minTime: Number(minTime),
@@ -627,7 +562,7 @@ export default function App() {
         mergeIdenticalSections,
       }),
     [
-      courses,
+      campusCourses,
       offDays,
       blockedTimes,
       minTime,
@@ -740,6 +675,7 @@ export default function App() {
       isBannerModalOpen ||
       isCatalogModalOpen ||
       isInstructorModalOpen ||
+      isStudyPlanModalOpen ||
       isExportModalOpen ||
       isAiConnectModalOpen ||
       isOnboardingOpen ||
@@ -767,6 +703,7 @@ export default function App() {
     isBannerModalOpen,
     isCatalogModalOpen,
     isInstructorModalOpen,
+    isStudyPlanModalOpen,
     isExportModalOpen,
     isAiConnectModalOpen,
     isOnboardingOpen,
@@ -805,13 +742,15 @@ export default function App() {
   };
 
   const handleAddCourseFromBank = (bankCourse: BankCourse) => {
+    const targetKey = getCourseKey(bankCourse);
+    const fullCourse =
+      courseBank.find((b) => getCourseKey(b) === targetKey) ?? bankCourse;
     setCourses((prev) => {
-      const targetKey = getCourseKey(bankCourse);
       if (prev.some((c) => getCourseKey(c) === targetKey)) return prev;
       return ensureDistinctCourseColors([
         ...prev,
         {
-          ...bankCourse,
+          ...fullCourse,
           enabled: true,
           expanded: false,
           pinnedCrn: null,
@@ -1002,7 +941,9 @@ export default function App() {
           }
         : c
     );
-    const { schedules: nextSchedules } = generateSchedules(nextCourses, {
+    const { schedules: nextSchedules } = generateSchedules(
+      filterCoursesByCampus(nextCourses, selectedCampus),
+      {
       offDays,
       blockedTimes,
       minTime: Number(minTime),
@@ -1274,10 +1215,11 @@ export default function App() {
     setScheduleFilter('all');
     setCurrentScheduleIdx(0);
 
-    const enabledCountAfter = nextCourses.filter((c) => c.enabled).length;
+    const nextCampusCourses = filterCoursesByCampus(nextCourses, selectedCampus);
+    const enabledCountAfter = nextCampusCourses.filter((c) => c.enabled).length;
     const generatedAfter =
       enabledCountAfter > 0
-        ? generateSchedules(nextCourses, nextOptions)
+        ? generateSchedules(nextCampusCourses, nextOptions)
         : { schedules: [] };
 
     const noteParts: string[] = [];
@@ -1738,8 +1680,8 @@ export default function App() {
   }, []);
 
   const totalSectionsCount = useMemo(
-    () => courseBank.reduce((sum, c) => sum + c.sections.length, 0),
-    [courseBank]
+    () => campusCourseBank.reduce((sum, c) => sum + c.sections.length, 0),
+    [campusCourseBank]
   );
 
   const handleLoadDemoSample = () => {
@@ -1795,8 +1737,10 @@ export default function App() {
       <>
         <WelcomePage
           courseBank={courseBank}
-          courseBankCount={courseBank.length}
+          courseBankCount={campusCourseBank.length}
           totalSectionsCount={totalSectionsCount}
+          campus={selectedCampus}
+          onChangeCampus={handleChangeCampus}
           darkMode={darkMode}
           accentTheme={accentTheme}
           isOwnerMode={isOwnerMode}
@@ -1848,175 +1792,40 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
-      {/* Top Bar */}
-      <header className="no-print sticky top-0 z-30 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xs">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-5 min-w-0">
-            <button
-              type="button"
-              onClick={() => {
-                setIsRevisitingWelcome(true);
-                window.scrollTo({ top: 0 });
-              }}
-              title="العودة إلى صفحة المقدمة"
-              className="flex items-center gap-2.5 whitespace-nowrap shrink-0 group cursor-pointer text-right"
-            >
-              <KhuttaLogo className="w-8 h-8 rounded-lg shadow-xs group-hover:scale-[1.03] transition-transform" />
-              <span className="flex items-baseline gap-2">
-                <span className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-                  خُطّة
-                </span>
-                <span className="hidden sm:inline text-xs font-medium text-slate-500 dark:text-slate-400">
-                  منظم الجداول الجامعية
-                </span>
-              </span>
-            </button>
-
-            <nav className="hidden md:flex items-center gap-1 text-xs font-semibold text-slate-600 dark:text-slate-300">
-              {isOwnerMode && (
-                <>
-                  <button
-                    type="button"
-                    onClick={() => setIsBannerModalOpen(true)}
-                    className="h-9 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
-                  >
-                    <UploadCloud className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" />
-                    <span>استيراد من بانر</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleExportJson}
-                    className="h-9 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
-                  >
-                    <Download className="w-3.5 h-3.5" />
-                    <span>نسخة احتياطية</span>
-                  </button>
-                </>
-              )}
-              <button
-                id="instructors-nav-btn"
-                type="button"
-                onClick={() => setIsInstructorModalOpen(true)}
-                className="h-9 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
-              >
-                <Users className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" />
-                <span>جدول المحاضرين</span>
-              </button>
-              <button
-                type="button"
-                onClick={handleRequestReset}
-                className="h-9 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
-              >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>مسح الجدول</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setIsOnboardingOpen(true)}
-                className="h-9 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
-              >
-                <HelpCircle className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" />
-                <span>دليل الاستخدام</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setIsRevisitingWelcome(true);
-                  window.scrollTo({ top: 0 });
-                }}
-                className="h-9 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
-              >
-                <span>المقدمة</span>
-              </button>
-            </nav>
-          </div>
-
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            {isOwnerMode && (
-              <>
-                <button
-                  type="button"
-                  onClick={() => setIsBannerModalOpen(true)}
-                  className="md:hidden h-9 px-2.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
-                >
-                  <UploadCloud className="w-4 h-4" />
-                  <span>استيراد</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setOwnerToken(null);
-                    setIsBannerModalOpen(false);
-                  }}
-                  title="إغلاق وضع المالك والعودة لوضع الطالب"
-                  className="h-9 px-2.5 rounded-lg border border-amber-300 dark:border-amber-700/70 bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-900/40 text-amber-800 dark:text-amber-200 text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
-                >
-                  <Lock className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline">قفل وضع المالك</span>
-                </button>
-              </>
-            )}
-            {courses.length > 0 && (
-              <button
-                type="button"
-                onClick={handleRequestReset}
-                className="md:hidden h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold whitespace-nowrap cursor-pointer"
-              >
-                مسح الجدول
-              </button>
-            )}
-            <PWAInstallButton compact />
-            <button
-              type="button"
-              onClick={() => setIsAiConnectModalOpen(true)}
-              title="ربط بكلود أو شات جي بي تي"
-              aria-label="ربط الذكاء الاصطناعي"
-              className="h-9 px-2.5 sm:px-3 rounded-lg border border-teal-200 dark:border-teal-800/80 bg-teal-50 dark:bg-teal-950/50 hover:bg-teal-100 dark:hover:bg-teal-900/50 text-teal-800 dark:text-teal-200 text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
-            >
-              <Link2 className="w-3.5 h-3.5 text-teal-700 dark:text-teal-300" />
-              <span className="hidden sm:inline">ربط الذكاء الاصطناعي</span>
-            </button>
-            <ThemeSwitcher
-              accentTheme={accentTheme}
-              onChangeAccentTheme={setAccentTheme}
-              darkMode={darkMode}
-              onToggleDarkMode={() => setDarkMode((v) => !v)}
-              compact
-            />
-          </div>
-        </div>
-        {confirmingReset && (
-          <div className="border-t border-rose-200 dark:border-rose-900/60 bg-rose-50/90 dark:bg-rose-950/40 px-4 sm:px-6 py-2.5">
-            <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span className="font-semibold text-rose-900 dark:text-rose-200">
-                هل تريد مسح جميع المقررات المختارة وإعادة ضبط القيود؟
-              </span>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={handleConfirmReset}
-                  className="h-8 px-3 rounded-md bg-rose-600 hover:bg-rose-700 text-white font-semibold whitespace-nowrap cursor-pointer"
-                >
-                  نعم، امسح الجدول
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setConfirmingReset(false)}
-                  className="h-8 px-3 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 font-semibold whitespace-nowrap cursor-pointer"
-                >
-                  إلغاء
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-      </header>
+      <WorkspaceHeader
+        isOwnerMode={isOwnerMode}
+        coursesCount={courses.length}
+        selectedCampus={selectedCampus}
+        confirmingReset={confirmingReset}
+        accentTheme={accentTheme}
+        darkMode={darkMode}
+        onRevisitWelcome={() => {
+          setIsRevisitingWelcome(true);
+          window.scrollTo({ top: 0 });
+        }}
+        onOpenBannerImport={() => setIsBannerModalOpen(true)}
+        onExportJson={handleExportJson}
+        onOpenInstructors={() => setIsInstructorModalOpen(true)}
+        onOpenStudyPlan={() => setIsStudyPlanModalOpen(true)}
+        onRequestReset={handleRequestReset}
+        onConfirmReset={handleConfirmReset}
+        onCancelReset={() => setConfirmingReset(false)}
+        onOpenOnboarding={() => setIsOnboardingOpen(true)}
+        onLockOwnerMode={() => {
+          setOwnerToken(null);
+          setIsBannerModalOpen(false);
+        }}
+        onChangeCampus={handleChangeCampus}
+        onOpenAiConnect={() => setIsAiConnectModalOpen(true)}
+        onChangeAccentTheme={setAccentTheme}
+        onToggleDarkMode={() => setDarkMode((v) => !v)}
+      />
 
       {/* Main Workspace */}
       <main className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-5 flex flex-col lg:flex-row items-start gap-5">
         <CourseSidebar
-          courseBank={courseBank}
-          courses={courses}
+          courseBank={campusCourseBank}
+          courses={campusCourses}
           offDays={offDays}
           minTime={minTime}
           maxTime={maxTime}
@@ -2069,6 +1878,7 @@ export default function App() {
           onToggleBlockedTime={handleToggleBlockedTime}
           onRemoveBlockedTime={handleRemoveBlockedTime}
           onOpenInstructors={() => setIsInstructorModalOpen(true)}
+          onOpenStudyPlan={() => setIsStudyPlanModalOpen(true)}
           isOwnerMode={isOwnerMode}
         />
 
@@ -2159,8 +1969,8 @@ export default function App() {
                   </div>
                   <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                     {isOwnerMode
-                      ? `اختر موادك من المخزن المدمج (${courseBank.length} مقرراً) أو ارفع لقطة شاشة/PDF من نظام بانر لاستخراج الشعب تلقائياً.`
-                      : `اختر موادك مباشرة من المخزن المدمج (${courseBank.length} مقرراً) مع استعراض الشعب والمحاضرين والمقاعد المتبقية.`}
+                      ? `اختر موادك من المخزن المدمج (${campusCourseBank.length} مقرراً) أو ارفع لقطة شاشة/PDF من نظام بانر لاستخراج الشعب تلقائياً.`
+                      : `اختر موادك مباشرة من المخزن المدمج (${campusCourseBank.length} مقرراً) مع استعراض الشعب والمحاضرين والمقاعد المتبقية.`}
                   </p>
                 </div>
 
@@ -2203,7 +2013,7 @@ export default function App() {
                   className="h-10 px-4 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
-                  <span>اختر مقرراتك من المخزن ({courseBank.length})</span>
+                  <span>اختر مقرراتك من المخزن ({campusCourseBank.length})</span>
                 </button>
                 {isOwnerMode && (
                   <button
@@ -2215,6 +2025,14 @@ export default function App() {
                     <span>استيراد من بانر (صورة / PDF / JSON)</span>
                   </button>
                 )}
+                <button
+                  type="button"
+                  onClick={() => setIsStudyPlanModalOpen(true)}
+                  className="h-10 px-4 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
+                >
+                  <GraduationCap className="w-4 h-4 text-teal-700 dark:text-teal-400" />
+                  <span>الخطة الدراسية (الشريعة)</span>
+                </button>
                 <button
                   type="button"
                   onClick={handleLoadDemoSample}
@@ -2329,7 +2147,7 @@ export default function App() {
                 </div>
               )}
               <ConflictExplainerPanel
-                courses={courses}
+                courses={campusCourses}
                 constraints={{
                   offDays,
                   minTime,
@@ -2346,8 +2164,8 @@ export default function App() {
             <>
               <WeeklyTimetable
                 schedule={currentSchedule}
-                courses={courses}
-                courseBank={courseBank}
+                courses={campusCourses}
+                courseBank={campusCourseBank}
                 offDays={offDays}
                 blockedTimes={blockedTimes}
                 constraints={{
@@ -2857,59 +2675,96 @@ export default function App() {
         </Suspense>
       )}
 
-      {/* Spacious Course Catalog Modal */}
-      <CourseCatalogModal
-        isOpen={isCatalogModalOpen}
-        onClose={() => setIsCatalogModalOpen(false)}
-        courseBank={courseBank}
-        activeCourses={courses}
-        onAddCourse={handleAddCourseFromBank}
-        onRemoveCourse={handleRemoveCourse}
-      />
-
-      {/* Instructor Schedules Directory Modal */}
-      <InstructorScheduleModal
-        isOpen={isInstructorModalOpen}
-        onClose={() => setIsInstructorModalOpen(false)}
-        courseBank={courseBank}
-        activeCourses={courses}
-        onAddCourse={handleAddCourseFromBank}
-        onPinCourseSection={handlePinCourseSection}
-        onTogglePinCrn={handleTogglePinCrn}
-        darkMode={darkMode}
-        accentTheme={accentTheme}
-        initialInstructorKey={pendingInstructorKey}
-        onConsumeInitialInstructor={handleConsumeInitialInstructor}
-      />
-
-      {/* Export Schedule Image / Lock-Screen Wallpaper Modal */}
-      {currentSchedule && (
-        <ExportScheduleModal
-          isOpen={isExportModalOpen}
-          onClose={() => setIsExportModalOpen(false)}
-          schedule={currentSchedule}
-          scheduleNumber={safeIdx + 1}
-          totalSchedules={displayedSchedules.length}
-          offDays={offDays}
-          appDarkMode={darkMode}
-          accentTheme={accentTheme}
-        />
+      {/* Spacious Course Catalog Modal (Lazy) */}
+      {isCatalogModalOpen && (
+        <Suspense fallback={null}>
+          <LazyCourseCatalogModal
+            isOpen={isCatalogModalOpen}
+            onClose={() => setIsCatalogModalOpen(false)}
+            courseBank={courseBank}
+            activeCourses={campusCourses}
+            onAddCourse={handleAddCourseFromBank}
+            onRemoveCourse={handleRemoveCourse}
+            campus={selectedCampus}
+            onChangeCampus={handleChangeCampus}
+          />
+        </Suspense>
       )}
 
-      {/* Claude & ChatGPT MCP Connector / Share Modal */}
-      <AiConnectModal
-        isOpen={isAiConnectModalOpen}
-        onClose={() => setIsAiConnectModalOpen(false)}
-        courseBank={courseBank}
-        activeCourses={courses}
-        offDays={offDays}
-        minTime={minTime}
-        maxTime={maxTime}
-        sortBy={sortBy}
-        excludeClosed={excludeClosed}
-        preventSameDayExams={preventSameDayExams}
-        onApplyCrns={(crns) => applyCrnsToSchedule(crns)}
-      />
+      {/* Instructor Schedules Directory Modal (Lazy) */}
+      {isInstructorModalOpen && (
+        <Suspense fallback={null}>
+          <LazyInstructorScheduleModal
+            isOpen={isInstructorModalOpen}
+            onClose={() => setIsInstructorModalOpen(false)}
+            courseBank={courseBank}
+            activeCourses={campusCourses}
+            onAddCourse={handleAddCourseFromBank}
+            onPinCourseSection={handlePinCourseSection}
+            onTogglePinCrn={handleTogglePinCrn}
+            darkMode={darkMode}
+            accentTheme={accentTheme}
+            initialInstructorKey={pendingInstructorKey}
+            onConsumeInitialInstructor={handleConsumeInitialInstructor}
+            campus={selectedCampus}
+            onChangeCampus={handleChangeCampus}
+          />
+        </Suspense>
+      )}
+
+      {/* Official Sharia 1447H Study Plan Tracker Modal (Lazy) */}
+      {isStudyPlanModalOpen && (
+        <Suspense fallback={null}>
+          <LazyStudyPlanModal
+            isOpen={isStudyPlanModalOpen}
+            onClose={() => setIsStudyPlanModalOpen(false)}
+            courseBank={courseBank}
+            activeCourses={campusCourses}
+            campus={selectedCampus}
+            onChangeCampus={handleChangeCampus}
+            completedCodes={completedPlanCodes}
+            onToggleCompleted={handleToggleCompletedPlanCode}
+            onResetCompleted={handleResetCompletedPlanCodes}
+            onAddCourse={handleAddCourseFromBank}
+            onRemoveCourse={handleRemoveCourse}
+          />
+        </Suspense>
+      )}
+
+      {/* Export Schedule Image / Lock-Screen Wallpaper Modal (Lazy) */}
+      {currentSchedule && isExportModalOpen && (
+        <Suspense fallback={null}>
+          <LazyExportScheduleModal
+            isOpen={isExportModalOpen}
+            onClose={() => setIsExportModalOpen(false)}
+            schedule={currentSchedule}
+            scheduleNumber={safeIdx + 1}
+            totalSchedules={displayedSchedules.length}
+            offDays={offDays}
+            appDarkMode={darkMode}
+            accentTheme={accentTheme}
+          />
+        </Suspense>
+      )}
+
+      {/* Claude & ChatGPT MCP Connector / Share Modal (Lazy) */}
+      {isAiConnectModalOpen && (
+        <Suspense fallback={null}>
+          <LazyAiConnectModal
+            isOpen={isAiConnectModalOpen}
+            onClose={() => setIsAiConnectModalOpen(false)}
+            courseBank={campusCourseBank}
+            activeCourses={campusCourses}
+            offDays={offDays}
+            minTime={minTime}
+            maxTime={maxTime}
+            sortBy={sortBy}
+            excludeClosed={excludeClosed}
+            preventSameDayExams={preventSameDayExams}
+            onApplyCrns={(crns) => applyCrnsToSchedule(crns)}
+          />
+        </Suspense>
+      )}
 
       {/* Owner Passcode Modal */}
       {__ENABLE_OWNER_TOOLS__ && isOwnerUnlockOpen && LazyOwnerUnlockModal && (
@@ -2927,13 +2782,17 @@ export default function App() {
         onComplete={handleCompleteOnboarding}
       />
 
-      {/* What's New Modal (once per version for returning users) */}
-      <WhatsNewModal
-        isOpen={isWhatsNewOpen}
-        onClose={handleCloseWhatsNew}
-        activeCourses={courses}
-        onStartTour={() => setIsOnboardingOpen(true)}
-      />
+      {/* What's New Modal (once per version for returning users, Lazy) */}
+      {isWhatsNewOpen && (
+        <Suspense fallback={null}>
+          <LazyWhatsNewModal
+            isOpen={isWhatsNewOpen}
+            onClose={handleCloseWhatsNew}
+            activeCourses={courses}
+            onStartTour={() => setIsOnboardingOpen(true)}
+          />
+        </Suspense>
+      )}
 
       <OfflineIndicator />
     </div>

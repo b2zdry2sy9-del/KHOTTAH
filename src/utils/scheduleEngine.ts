@@ -1,6 +1,7 @@
 import type {
   BankCourse,
   BlockedTimeSlot,
+  CampusType,
   Course,
   CourseColor,
   DayCode,
@@ -13,6 +14,34 @@ import type {
   Section,
   SortBy,
 } from '../types/schedule.ts';
+
+export const CAMPUS_STORAGE_KEY = 'khutta_campus_v1';
+
+export const CAMPUS_LABEL_BY_ID: Record<CampusType, string> = {
+  male: 'طلاب',
+  female: 'طالبات',
+};
+
+export function matchesCampus(section: Pick<Section, 'campus'>, campus: CampusType): boolean {
+  return (section.campus ?? 'male') === campus;
+}
+
+export function filterCoursesByCampus<T extends BankCourse>(
+  courses: T[],
+  campus: CampusType,
+  keepEmptyCourses = false
+): T[] {
+  const result: T[] = [];
+  for (const course of courses) {
+    const filteredSections = course.sections.filter((s) => matchesCampus(s, campus));
+    if (filteredSections.length === 0 && !keepEmptyCourses) continue;
+    result.push({
+      ...course,
+      sections: filteredSections,
+    });
+  }
+  return result;
+}
 
 export function getCourseKey(course: { code: string; title: string }): string {
   return `${course.code}::${course.title}`;
@@ -1097,6 +1126,7 @@ export function mergeScrapedSectionsIntoBank(
     instructor: incoming.instructor || existing.instructor,
     status: incoming.status || existing.status,
     isClosed: incoming.isClosed,
+    campus: incoming.campus ?? existing.campus,
     meetings:
       incoming.meetings.length > 0 ? incoming.meetings : existing.meetings,
     finals: incoming.finals.length > 0 ? incoming.finals : existing.finals,
@@ -1159,6 +1189,7 @@ export function mergeScrapedSectionsIntoBank(
       instructor: String(item.instructor || '').trim(),
       status: status || (isClosed ? 'مغلقة' : 'مفتوحة'),
       isClosed,
+      ...(item.campus ? { campus: item.campus } : {}),
       meetings: classMeetings,
       finals: finalExams,
     };
