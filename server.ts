@@ -796,9 +796,57 @@ ${JSON.stringify(courses, null, 2)}`,
   } else {
     const distPath = path.resolve(__dirname, 'dist');
     if (fs.existsSync(distPath)) {
-      app.use(express.static(distPath));
-      app.get('*', (_req, res) => {
-        res.sendFile(path.join(distPath, 'index.html'));
+      const resolveOrigin = (req: Request) => {
+        const envOrigin = process.env.APP_URL?.trim().replace(/\/+$/, '');
+        const host = req.get('host');
+        return envOrigin || (host ? `${req.protocol}://${host}` : '');
+      };
+      const escapeHtmlAttr = (val: string) =>
+        val
+          .replace(/&/g, '&amp;')
+          .replace(/"/g, '&quot;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+
+      app.get('/robots.txt', (req, res) => {
+        const origin = resolveOrigin(req);
+        const sitemapLine = origin
+          ? `Sitemap: ${origin}/sitemap.xml`
+          : 'Sitemap: /sitemap.xml';
+        return res
+          .type('text/plain')
+          .send(`User-agent: *\nAllow: /\n\n${sitemapLine}\n`);
+      });
+
+      app.get('/sitemap.xml', (req, res) => {
+        const origin = resolveOrigin(req);
+        const loc = escapeHtmlAttr(origin ? `${origin}/` : '/');
+        const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${loc}</loc>\n    <changefreq>daily</changefreq>\n    <priority>1.0</priority>\n  </url>\n</urlset>\n`;
+        return res.type('application/xml').send(xml);
+      });
+
+      const indexHtmlPath = path.join(distPath, 'index.html');
+      const cachedIndexHtml = fs.existsSync(indexHtmlPath)
+        ? fs.readFileSync(indexHtmlPath, 'utf8')
+        : null;
+      app.use(express.static(distPath, { index: false }));
+      app.get('*', (req, res) => {
+        if (!cachedIndexHtml) {
+          return res.sendFile(indexHtmlPath);
+        }
+        const origin = resolveOrigin(req);
+        if (!origin) {
+          return res.type('html').send(cachedIndexHtml);
+        }
+        const ogImageUrl = escapeHtmlAttr(`${origin}/og-image.jpg`);
+        const escapedUrl = escapeHtmlAttr(`${origin}${req.path === '/' ? '' : req.path}`);
+        const html = cachedIndexHtml
+          .replace(/content="\/og-image\.jpg"/g, `content="${ogImageUrl}"`)
+          .replace(
+            '<meta property="og:type" content="website" />',
+            `<meta property="og:type" content="website" />\n    <meta property="og:url" content="${escapedUrl}" />\n    <link rel="canonical" href="${escapedUrl}" />`
+          );
+        return res.type('html').send(html);
       });
     }
   }

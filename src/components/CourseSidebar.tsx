@@ -17,8 +17,6 @@ import {
   Clock,
   Copy,
   Check,
-  Users,
-  GraduationCap,
 } from 'lucide-react';
 import type {
   BankCourse,
@@ -120,7 +118,7 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
   onToggleExcludeClosed,
   onTogglePreventSameDayExams,
   onToggleMergeIdenticalSections,
-  onOpenBannerImport,
+  onOpenBannerImport: _onOpenBannerImport,
   onOpenCatalog,
   onUpdateSectionFinal,
   onSetPreferredInstructor,
@@ -129,11 +127,13 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
   onAddBlockedTime,
   onToggleBlockedTime,
   onRemoveBlockedTime,
-  onOpenInstructors,
-  onOpenStudyPlan,
+  onOpenInstructors: _onOpenInstructors,
+  onOpenStudyPlan: _onOpenStudyPlan,
   isOwnerMode = false,
 }) => {
-  const [constraintsOpenMobile, setConstraintsOpenMobile] = useState(true);
+  const [constraintsOpen, setConstraintsOpen] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
+  );
   const [selectedCourseKey, setSelectedCourseKey] = useState<string | null>(
     null
   );
@@ -173,32 +173,54 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
     }
   }, [selectedCourseKey, selectedCourse]);
 
+  const constraintsSummary = React.useMemo(() => {
+    const parts: string[] = [];
+    if (offDays.length > 0) {
+      parts.push(`أوف: ${offDays.map((d) => dayLabel(d)).join('، ')}`);
+    }
+    parts.push(`${formatMinutes(Number(minTime))}–${formatMinutes(Number(maxTime))}`);
+    const activeBlocked = blockedTimes.filter((b) => b.enabled !== false).length;
+    if (activeBlocked > 0) {
+      parts.push(`${activeBlocked} وقت محجوب`);
+    }
+    if (excludeClosed) parts.push('بدون مغلقة');
+    return parts.join(' · ');
+  }, [offDays, minTime, maxTime, blockedTimes, excludeClosed]);
+
   return (
-    <aside className="no-print order-2 lg:order-1 w-full lg:w-[400px] xl:w-[430px] shrink-0 space-y-4">
-      {/* Constraints & Preferences Card */}
+    <aside className="no-print order-2 lg:order-1 w-full lg:w-[400px] xl:w-[430px] shrink-0 flex flex-col gap-4">
+      {/* Constraints & Preferences Card (placed below Courses in student flow) */}
       <div
         id="constraints-sidebar-card"
-        className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-4 scroll-mt-20"
+        className="order-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-4 scroll-mt-20"
       >
-        <div className="flex items-center justify-between gap-2">
-          <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
-            القيود والتفضيلات
-          </h2>
-          <button
-            type="button"
-            onClick={() => setConstraintsOpenMobile((v) => !v)}
-            className="lg:hidden text-xs font-semibold text-teal-700 dark:text-teal-400 inline-flex items-center gap-1 cursor-pointer"
-          >
-            <span>{constraintsOpenMobile ? 'طي' : 'تعديل القيود'}</span>
-            {constraintsOpenMobile ? (
+        <button
+          type="button"
+          onClick={() => setConstraintsOpen((v) => !v)}
+          aria-expanded={constraintsOpen}
+          className="w-full flex items-center justify-between gap-2 text-right cursor-pointer group"
+        >
+          <div className="min-w-0 space-y-0.5">
+            <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100 group-hover:text-teal-700 dark:group-hover:text-teal-400 transition-colors">
+              القيود والتفضيلات
+            </h2>
+            {!constraintsOpen && (
+              <p className="text-[11.5px] text-slate-500 dark:text-slate-400 truncate tabular-nums">
+                {constraintsSummary}
+              </p>
+            )}
+          </div>
+          <span className="text-xs font-semibold text-teal-700 dark:text-teal-400 inline-flex items-center gap-1 shrink-0 whitespace-nowrap">
+            <span>{constraintsOpen ? 'طي' : 'تعديل'}</span>
+            {constraintsOpen ? (
               <ChevronUp className="w-3.5 h-3.5" />
             ) : (
               <ChevronDown className="w-3.5 h-3.5" />
             )}
-          </button>
-        </div>
+          </span>
+        </button>
 
-        <div className={`${constraintsOpenMobile ? 'block' : 'hidden lg:block'} space-y-4`}>
+        <div className={`${constraintsOpen ? 'block' : 'hidden'} space-y-4`}>
 
         {/* Off days */}
         <div className="space-y-2">
@@ -333,10 +355,10 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
         </div>
       </div>
 
-      {/* Courses List / Focused Single-Course Sections Card */}
+      {/* Courses List / Focused Single-Course Sections Card (primary first step) */}
       <div
         id="courses-sidebar-card"
-        className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden scroll-mt-20"
+        className="order-1 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden scroll-mt-20"
       >
         {selectedCourse ? (
           (() => {
@@ -844,75 +866,32 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
                   </h2>
                 );
               })()}
-              <div className="flex flex-wrap items-center justify-end gap-1.5">
-                {onOpenStudyPlan && (
-                  <button
-                    id="study-plan-sidebar-btn"
-                    type="button"
-                    onClick={onOpenStudyPlan}
-                    title="استعراض الخطة الدراسية لكلية الشريعة"
-                    className="px-2 lg:px-2.5 py-1.5 lg:py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs lg:text-[13px] font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
-                  >
-                    <GraduationCap className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" />
-                    <span>الخطة</span>
-                  </button>
-                )}
-                {onOpenInstructors && (
-                  <button
-                    id="instructors-sidebar-btn"
-                    type="button"
-                    onClick={onOpenInstructors}
-                    title="استعراض جدول المحاضرين"
-                    className="px-2 lg:px-2.5 py-1.5 lg:py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs lg:text-[13px] font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
-                  >
-                    <Users className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" />
-                    <span>المحاضرون</span>
-                  </button>
-                )}
+              <div className="flex items-center justify-end gap-1.5 shrink-0">
                 <button
                   type="button"
                   onClick={onOpenCatalog}
-                  className="px-2.5 lg:px-3 py-1.5 lg:py-2 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs lg:text-[13px] font-semibold inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
+                  className="h-9 px-3 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
                 >
-                  <Plus className="w-3.5 h-3.5 lg:w-4 lg:h-4" />
-                  <span>تصفح المقررات ({courseBank.length})</span>
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>إضافة مقررات</span>
                 </button>
-                {isOwnerMode && (
-                  <button
-                    type="button"
-                    onClick={onOpenBannerImport}
-                    className="px-2.5 lg:px-3 py-1.5 lg:py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs lg:text-[13px] font-semibold text-slate-700 dark:text-slate-200 whitespace-nowrap cursor-pointer"
-                  >
-                    استيراد بانر
-                  </button>
-                )}
               </div>
             </div>
 
             {courses.length === 0 ? (
-              <div className="rounded-lg border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/40 px-3 py-5 text-center text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                لم تُضف أي مقررات بعد. اضغط على{' '}
-                <button
-                  type="button"
-                  onClick={onOpenCatalog}
-                  className="font-semibold text-teal-700 dark:text-teal-400 hover:underline cursor-pointer"
-                >
-                  تصفح المقررات ({courseBank.length})
-                </button>
-                {isOwnerMode && (
-                  <>
-                    {' '}
-                    أو{' '}
-                    <button
-                      type="button"
-                      onClick={onOpenBannerImport}
-                      className="font-semibold text-teal-700 dark:text-teal-400 hover:underline cursor-pointer"
-                    >
-                      استيراد بانر
-                    </button>
-                  </>
-                )}{' '}
-                للبدء.
+              <div className="rounded-lg border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/40 px-3.5 py-6 text-center text-xs text-slate-500 dark:text-slate-400 leading-relaxed space-y-1">
+                <p>لم تُضف أي مقررات بعد.</p>
+                <p>
+                  اضغط على{' '}
+                  <button
+                    type="button"
+                    onClick={onOpenCatalog}
+                    className="font-semibold text-teal-700 dark:text-teal-400 hover:underline cursor-pointer"
+                  >
+                    إضافة مقررات ({courseBank.length})
+                  </button>{' '}
+                  للبحث واختيار موادك.
+                </p>
               </div>
             ) : (
               <div className="divide-y divide-slate-200 dark:divide-slate-800 border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden">

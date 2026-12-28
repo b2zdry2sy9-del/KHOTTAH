@@ -76,6 +76,7 @@ export interface GeneratedSchedule {
   earliestStart: number;
   latestEnd: number;
   totalGapMin: number;
+  label?: string;
 }
 
 export interface ScrapedMeetingInput {

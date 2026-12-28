@@ -252,12 +252,51 @@ export function getAppTheme(id: AppThemeId): AppThemeOption {
   return APP_THEMES.find((t) => t.id === id) ?? APP_THEMES[0];
 }
 
+export function getDefaultThemeForCampus(campus: 'male' | 'female'): AppThemeId {
+  return campus === 'female' ? 'violet' : 'teal';
+}
+
+export function getCampusThemeStorageKey(campus: 'male' | 'female'): string {
+  return `${APP_THEME_STORAGE_KEY}_${campus}`;
+}
+
+export function loadSavedAppThemeForCampus(campus: 'male' | 'female'): AppThemeId {
+  try {
+    const campusRaw = localStorage.getItem(getCampusThemeStorageKey(campus));
+    if (isValidAppThemeId(campusRaw)) {
+      return campusRaw;
+    }
+    if (campus === 'male') {
+      const legacyRaw = localStorage.getItem(APP_THEME_STORAGE_KEY);
+      if (isValidAppThemeId(legacyRaw)) {
+        return legacyRaw;
+      }
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return getDefaultThemeForCampus(campus);
+}
+
+export function saveAppThemeForCampus(
+  campus: 'male' | 'female',
+  themeId: AppThemeId
+): void {
+  try {
+    localStorage.setItem(getCampusThemeStorageKey(campus), themeId);
+    if (campus === 'male') {
+      localStorage.setItem(APP_THEME_STORAGE_KEY, themeId);
+    }
+  } catch {
+    // ignore storage errors
+  }
+}
+
 export function loadSavedAppTheme(): AppThemeId {
   try {
-    const raw = localStorage.getItem(APP_THEME_STORAGE_KEY);
-    if (isValidAppThemeId(raw)) {
-      return raw;
-    }
+    const campusRaw = localStorage.getItem('khutta_campus_v1');
+    const campus: 'male' | 'female' = campusRaw === 'female' ? 'female' : 'male';
+    return loadSavedAppThemeForCampus(campus);
   } catch {
     // ignore storage errors
   }
