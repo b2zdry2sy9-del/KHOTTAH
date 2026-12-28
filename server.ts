@@ -840,12 +840,22 @@ ${JSON.stringify(courses, null, 2)}`,
         }
         const ogImageUrl = escapeHtmlAttr(`${origin}/og-image.jpg`);
         const escapedUrl = escapeHtmlAttr(`${origin}${req.path === '/' ? '' : req.path}`);
-        const html = cachedIndexHtml
-          .replace(/content="\/og-image\.jpg"/g, `content="${ogImageUrl}"`)
-          .replace(
+        let html = cachedIndexHtml.replace(
+          /content="\/og-image\.jpg"/g,
+          `content="${ogImageUrl}"`
+        );
+        if (!html.includes('property="og:url"')) {
+          html = html.replace(
             '<meta property="og:type" content="website" />',
-            `<meta property="og:type" content="website" />\n    <meta property="og:url" content="${escapedUrl}" />\n    <link rel="canonical" href="${escapedUrl}" />`
+            `<meta property="og:type" content="website" />\n    <meta property="og:url" content="${escapedUrl}" />`
           );
+        }
+        if (!html.includes('rel="canonical"')) {
+          html = html.replace(
+            '<meta property="og:type" content="website" />',
+            `<meta property="og:type" content="website" />\n    <link rel="canonical" href="${escapedUrl}" />`
+          );
+        }
         return res.type('html').send(html);
       });
     }
