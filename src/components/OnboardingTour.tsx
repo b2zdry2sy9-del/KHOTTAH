@@ -5,7 +5,9 @@ import {
   SlidersHorizontal,
   Users,
   CalendarRange,
-  ImageDown,
+  GraduationCap,
+  Link2,
+  ArrowLeftRight,
   ChevronRight,
   ChevronLeft,
   X,
@@ -20,18 +22,19 @@ interface TourStep {
   title: string;
   description: string;
   tip?: string;
+  missingTargetHint?: string;
   icon: React.FC<{ className?: string }>;
 }
 
 const TOUR_STEPS: TourStep[] = [
   {
-    id: 'courses',
-    selectors: ['#courses-sidebar-card'],
-    title: 'أضف مقرراتك وتصفّح الشعب',
+    id: 'campus',
+    selectors: ['#campus-switcher-group'],
+    title: 'اختر فرع الطلاب أو الطالبات',
     description:
-      'ابدأ بإضافة المقررات التي تنوي تسجيلها من دليل المقررات، ويمكنك تفعيل أو إيقاف أي مقرر، أو تثبيت شعبة معيّنة، أو استبعاد شعب محددة بنقرة واحدة.',
-    tip: 'اضغط على أي مقرر في القائمة لعرض جميع شعبه واختيار المحاضر المفضّل.',
-    icon: BookOpen,
+      'بدّل بين فرع الطلاب وفرع الطالبات من الشريط العلوي لتُعرض لك مقررات وشعب وجداول محاضرين فرعك فقط دون خلط.',
+    tip: 'يُحفظ اختيارك تلقائياً على جهازك في الزيارات القادمة.',
+    icon: ArrowLeftRight,
   },
   {
     id: 'constraints',
@@ -39,34 +42,53 @@ const TOUR_STEPS: TourStep[] = [
     title: 'اضبط القيود والأوقات الشخصية',
     description:
       'حدد أيام الإجازة، وأوقات بداية ونهاية الدوام، وطريقة ترتيب الجداول المقترحة. كما يمكنك حجز أوقات شخصية مثل الاستراحة أو العمل لاستبعادها تلقائياً.',
-    tip: 'تُعرض الأوقات المحجوزة بوضوح داخل الجدول الأسبوعي وتُحفظ على جهازك.',
+    tip: 'على الجوال اضغط على عنوان «القيود والتفضيلات» لإظهار جميع الخيارات.',
     icon: SlidersHorizontal,
+  },
+  {
+    id: 'courses',
+    selectors: ['#courses-sidebar-card'],
+    title: 'أضف مقرراتك من مخزن المقررات',
+    description:
+      'اضغط على زر «تصفح المقررات» لإضافة موادك من مخزن المقررات، ويمكنك تفعيل أو إيقاف أي مقرر، أو تثبيت شعبة معيّنة، أو استبعاد شعب محددة بنقرة واحدة.',
+    tip: 'اضغط على أي مقرر في القائمة لعرض جميع شعبه واختيار المحاضر المفضّل.',
+    icon: BookOpen,
+  },
+  {
+    id: 'study-plan',
+    selectors: ['#study-plan-nav-btn', '#study-plan-sidebar-btn'],
+    title: 'تابع الخطة الدراسية للشريعة',
+    description:
+      'حدّد المواد التي أنهيتها لمتابعة ساعاتك المنجزة ومعرفة المقررات المتاحة لك حسب المتطلبات السابقة، مع إمكانية إضافة أي مقرر متاح مباشرة إلى جدولك.',
+    icon: GraduationCap,
   },
   {
     id: 'instructors',
     selectors: ['#instructors-nav-btn', '#instructors-sidebar-btn'],
     title: 'تصفّح جدول المحاضرين',
     description:
-      'ابحث عن أي محاضر بالاسم أو المقرر أو رقم الشعبة، وشاهد جدوله الأسبوعي الكامل حسب الفترة مع إمكانية إضافة المقرر أو تثبيت شعبته مباشرة.',
+      'ابحث عن أي محاضر بالاسم أو المقرر أو رقم الشعبة، وشاهد جدوله الأسبوعي الكامل حسب الفرع المختار مع إمكانية إضافة المقرر أو تثبيت شعبته مباشرة.',
     icon: Users,
   },
   {
     id: 'navigator',
-    selectors: ['#schedule-navigator-bar'],
-    title: 'تنقّل بين الجداول واحفظ المفضلة',
+    selectors: ['#schedule-navigator-bar', '#export-schedule-btn'],
+    title: 'تنقّل بين الجداول واحفظ جدولك واختباراتك',
     description:
-      'قلّب بين جميع الجداول المتوافقة مع قيودك باستخدام الأسهم أو بالانتقال السريع لرقم الجدول، واحفظ أفضل الخيارات في المفضلة للمقارنة لاحقاً.',
-    tip: 'على الحاسوب يمكنك أيضاً استخدام أسهم لوحة المفاتيح للتنقل السريع.',
+      'بعد توليد الجداول قلّب بينها باستخدام الأسهم أو بالانتقال السريع لرقم الجدول واحفظ المفضلة، ثم انسخ أرقام الشعب أو صدّر جدولك كصورة عالية الجودة وأضف مواعيد الاختبارات إلى تقويم جوالك.',
+    missingTargetHint:
+      'سيظهر شريط التنقل وأزرار النسخ والتصدير تلقائياً فور إضافة مقرراتك وتوليد جدول.',
+    tip: 'على الحاسوب يمكنك أيضاً استخدام أسهم لوحة المفاتيح للتنقل السريع بين الجداول.',
     icon: CalendarRange,
   },
   {
-    id: 'export',
-    selectors: ['#export-schedule-btn', '#schedule-navigator-bar'],
-    title: 'انسخ أرقام الشعب واحفظ جدولك',
+    id: 'ai-connect',
+    selectors: ['#ai-connect-btn'],
+    title: 'الربط بالذكاء الاصطناعي وإعادة الدليل',
     description:
-      'بعد اختيار الجدول المناسب، انسخ جميع أرقام الشعب دفعة واحدة للتسجيل السريع، أو صدّر جدولك كصورة عالية الجودة أو خلفية للجوال.',
-    tip: 'يمكنك إعادة تشغيل هذا الدليل في أي وقت من الشريط العلوي أو أسفل الصفحة.',
-    icon: ImageDown,
+      'يمكنك ربط خُطّة بمساعد الذكاء الاصطناعي لاقتراح وتطبيق أرقام الشعب مباشرة داخل جدولك حسب تفضيلاتك.',
+    tip: 'يمكنك إعادة فتح دليل الاستخدام في أي وقت من الشريط العلوي على الحاسوب أو من أسفل الصفحة على الجوال.',
+    icon: Link2,
   },
 ];
 
@@ -174,7 +196,7 @@ export const OnboardingTour: React.FC<OnboardingTourProps> = ({
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         onComplete();
-      } else if (e.key === 'ArrowLeft' || e.key === 'Enter') {
+      } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
         if (isLast) {
           onComplete();
@@ -195,52 +217,39 @@ export const OnboardingTour: React.FC<OnboardingTourProps> = ({
   const StepIcon = step.icon;
   const isMobile = viewport.width < 640;
   const cardWidth = Math.min(368, viewport.width - 24);
-  const estimatedCardHeight = 250;
+  const estimatedCardHeight = 260;
   const gap = 14;
 
   // Compute smart desktop card position around spotlight target
   let cardStyle: React.CSSProperties | undefined;
   if (!isMobile && targetRect) {
-    const spaceRight =
-      viewport.width - (targetRect.left + targetRect.width);
+    const spaceRight = viewport.width - (targetRect.left + targetRect.width);
     const spaceLeft = targetRect.left;
-    const spaceBelow =
-      viewport.height - (targetRect.top + targetRect.height);
+    const spaceBelow = viewport.height - (targetRect.top + targetRect.height);
     const spaceAbove = targetRect.top;
 
     let top = 0;
     let left = 0;
 
     if (spaceBelow >= estimatedCardHeight + gap) {
-      // Place below target
       top = targetRect.top + targetRect.height + gap;
       left = targetRect.left + targetRect.width / 2 - cardWidth / 2;
     } else if (spaceAbove >= estimatedCardHeight + gap) {
-      // Place above target
       top = targetRect.top - estimatedCardHeight - gap;
       left = targetRect.left + targetRect.width / 2 - cardWidth / 2;
     } else if (spaceLeft >= cardWidth + gap) {
-      // Tall element on the right (RTL sidebar) -> place to its left
       left = targetRect.left - cardWidth - gap;
       top = Math.max(
         76,
-        Math.min(
-          targetRect.top + 16,
-          viewport.height - estimatedCardHeight - 20
-        )
+        Math.min(targetRect.top + 16, viewport.height - estimatedCardHeight - 20)
       );
     } else if (spaceRight >= cardWidth + gap) {
-      // Place to its right
       left = targetRect.left + targetRect.width + gap;
       top = Math.max(
         76,
-        Math.min(
-          targetRect.top + 16,
-          viewport.height - estimatedCardHeight - 20
-        )
+        Math.min(targetRect.top + 16, viewport.height - estimatedCardHeight - 20)
       );
     } else {
-      // Fallback center
       left = (viewport.width - cardWidth) / 2;
       top = Math.max(24, (viewport.height - estimatedCardHeight) / 2);
     }
@@ -271,7 +280,7 @@ export const OnboardingTour: React.FC<OnboardingTourProps> = ({
       {/* Dimmed backdrop when no target rect is visible */}
       {!targetRect && (
         <div
-          className="fixed inset-0 bg-slate-950/60 backdrop-blur-[1px] transition-opacity duration-200"
+          className="fixed inset-0 bg-slate-950/60 backdrop-blur-[1px] transition-opacity duration-200 cursor-pointer"
           onClick={onComplete}
         />
       )}
@@ -280,7 +289,8 @@ export const OnboardingTour: React.FC<OnboardingTourProps> = ({
       {targetRect && (
         <>
           <div
-            className="fixed inset-0 cursor-default"
+            className="fixed inset-0 cursor-pointer"
+            onClick={onComplete}
             aria-hidden="true"
           />
           <div
@@ -353,6 +363,11 @@ export const OnboardingTour: React.FC<OnboardingTourProps> = ({
             <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed">
               {step.description}
             </p>
+            {!targetRect && step.missingTargetHint && (
+              <p className="text-[11px] font-medium text-amber-800 dark:text-amber-300 bg-amber-50/90 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/70 rounded-lg px-2.5 py-1.5 leading-relaxed">
+                {step.missingTargetHint}
+              </p>
+            )}
             {step.tip && (
               <p className="text-[11px] font-medium text-teal-800 dark:text-teal-300 bg-teal-50/80 dark:bg-teal-950/40 border border-teal-200/70 dark:border-teal-800/70 rounded-lg px-2.5 py-1.5 leading-relaxed">
                 {step.tip}

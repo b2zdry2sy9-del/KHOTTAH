@@ -34,15 +34,65 @@ const DEC27_CLEARED_INSTRUCTORS: Record<string, string> = {
   '26155': 'عبدالملك ابراهيم التميمي',
   '26156': 'عبدالرحمن يوسف الشبل',
   '23734': 'عبدالرحمن يوسف الشبل',
-  '26085': 'جميل عبدالمحسن الخلف',
+};
+
+const DEC28_INSTRUCTOR_REPLACEMENTS: Record<string, string> = {
+  '23629': 'عبدالله عبدالرحمن الدهمش',
 };
 
 const OUTDATED_STATUS_BY_CRN: Record<string, string> = {
   '11023': '29 من 45 هو عدد المقاعد المتبقي.',
   '11092': '34 من 50 هو عدد المقاعد المتبقي.',
+  '11312': '7 من 40 هو عدد المقاعد المتبقي.',
+  '11384': '4 من 40 هو عدد المقاعد المتبقي.',
+  '23228': '2 من 55 هو عدد المقاعد المتبقي.',
+  '23251': '30 من 45 هو عدد المقاعد المتبقي.',
+  '23309': '19 من 40 هو عدد المقاعد المتبقي.',
+  '23316': '10 من 40 هو عدد المقاعد المتبقي.',
+  '23324': '1 من 40 هو عدد المقاعد المتبقي.',
+  '23345': '28 من 40 هو عدد المقاعد المتبقي.',
+  '23349': '11 من 45 هو عدد المقاعد المتبقي.',
+  '23356': '6 من 45 هو عدد المقاعد المتبقي.',
+  '23441': '11 من 40 هو عدد المقاعد المتبقي.',
+  '23442': '32 من 45 هو عدد المقاعد المتبقي.',
+  '23458': '15 من 45 هو عدد المقاعد المتبقي.',
+  '23470': '19 من 40 هو عدد المقاعد المتبقي.',
+  '23479': '45 من 55 هو عدد المقاعد المتبقي.',
+  '23491': '13 من 55 هو عدد المقاعد المتبقي.',
+  '23492': '16 من 40 هو عدد المقاعد المتبقي.',
+  '23501': '10 من 40 هو عدد المقاعد المتبقي.',
+  '23530': '13 من 45 هو عدد المقاعد المتبقي.',
+  '23535': '22 من 45 هو عدد المقاعد المتبقي.',
+  '23637': '13 من 55 هو عدد المقاعد المتبقي.',
+  '23638': '23 من 55 هو عدد المقاعد المتبقي.',
+  '23692': '16 من 40 هو عدد المقاعد المتبقي.',
+  '23699': '8 من 35 هو عدد المقاعد المتبقي.',
+  '23771': '14 من 45 هو عدد المقاعد المتبقي.',
+  '23789': '15 من 40 هو عدد المقاعد المتبقي.',
+  '23826': '19 من 55 هو عدد المقاعد المتبقي.',
+  '23830': '16 من 55 هو عدد المقاعد المتبقي.',
+  '23869': '30 من 40 هو عدد المقاعد المتبقي.',
+  '23907': '34 من 40 هو عدد المقاعد المتبقي.',
+  '24995': '4 من 40 هو عدد المقاعد المتبقي.',
 };
 
-const REOPENED_BUILTIN_CRNS = new Set(['23564', '23571', '23973', '23346']);
+const REOPENED_BUILTIN_CRNS = new Set([
+  '23564',
+  '23571',
+  '23973',
+  '23346',
+  '23629',
+  '23828',
+  '23318',
+  '23725',
+  '23448',
+  '23227',
+  '23487',
+  '23517',
+  '23636',
+  '23208',
+  '23258',
+]);
 
 const OUTDATED_FINAL_DATE_BY_CRN: Record<string, string> = {
   '23536': '2027-06-06',
@@ -51,6 +101,13 @@ const OUTDATED_FINAL_DATE_BY_CRN: Record<string, string> = {
   '23888': '2027-06-06',
   '23623': '2027-06-08',
   '23207': '2027-06-08',
+};
+
+const OUTDATED_SINGLE_MEETING_BY_CRN: Record<
+  string,
+  { day: string; startMin: number; endMin: number }
+> = {
+  '26102': { day: 'W', startMin: 930, endMin: 1070 },
 };
 
 function isKnownReplacedInstructor(
@@ -84,6 +141,12 @@ function isKnownReplacedInstructor(
       DEC27_CLEARED_INSTRUCTORS[crn] &&
         trimmed === DEC27_CLEARED_INSTRUCTORS[crn] &&
         !defInstructor?.trim()
+    ) ||
+    Boolean(
+      DEC28_INSTRUCTOR_REPLACEMENTS[crn] &&
+        trimmed === DEC28_INSTRUCTOR_REPLACEMENTS[crn] &&
+        defInstructor?.trim() &&
+        defInstructor !== currentInstructor
     )
   );
 }
@@ -157,12 +220,28 @@ export function syncWithDefaultBank<T extends BankCourse>(
       );
       const nextFinals = shouldUpdateFinals ? defSec.finals : sec.finals;
 
+      const outdatedMeeting = OUTDATED_SINGLE_MEETING_BY_CRN[sec.crn];
+      const shouldUpdateMeetings = Boolean(
+        outdatedMeeting &&
+          sec.meetings.length === 1 &&
+          sec.meetings[0].day === outdatedMeeting.day &&
+          sec.meetings[0].startMin === outdatedMeeting.startMin &&
+          sec.meetings[0].endMin === outdatedMeeting.endMin &&
+          defSec.meetings.length > 0 &&
+          (defSec.meetings.length !== 1 ||
+            defSec.meetings[0].day !== outdatedMeeting.day ||
+            defSec.meetings[0].startMin !== outdatedMeeting.startMin ||
+            defSec.meetings[0].endMin !== outdatedMeeting.endMin)
+      );
+      const nextMeetings = shouldUpdateMeetings ? defSec.meetings : sec.meetings;
+
       const nextCampus = defSec.campus ?? sec.campus;
       if (
         nextInstructor === sec.instructor &&
         nextSection === sec.section &&
         nextStatus === sec.status &&
         nextClosed === sec.isClosed &&
+        nextMeetings === sec.meetings &&
         nextFinals === sec.finals &&
         nextCampus === sec.campus
       ) {
@@ -174,6 +253,7 @@ export function syncWithDefaultBank<T extends BankCourse>(
         section: nextSection,
         status: nextStatus,
         isClosed: nextClosed,
+        meetings: nextMeetings,
         finals: nextFinals,
         ...(nextCampus ? { campus: nextCampus } : {}),
       };

@@ -184,6 +184,7 @@ export const WorkspaceHeader: React.FC<WorkspaceHeaderProps> = ({
             </button>
           )}
           <div
+            id="campus-switcher-group"
             role="group"
             aria-label="اختيار الفرع"
             className="h-9 p-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 inline-flex items-center shrink-0"
@@ -213,6 +214,7 @@ export const WorkspaceHeader: React.FC<WorkspaceHeaderProps> = ({
           </div>
           <PWAInstallButton compact />
           <button
+            id="ai-connect-btn"
             type="button"
             onClick={onOpenAiConnect}
             title="ربط بكلود أو شات جي بي تي"

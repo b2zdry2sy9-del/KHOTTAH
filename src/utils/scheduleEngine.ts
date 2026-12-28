@@ -120,6 +120,7 @@ export const DAY_NAME_MAP: Record<string, string> = {
   T: 'الثلاثاء',
   W: 'الأربعاء',
   R: 'الخميس',
+  F: 'الجمعة',
   S: 'السبت',
 };
 

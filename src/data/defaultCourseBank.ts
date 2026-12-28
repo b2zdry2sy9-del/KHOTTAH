@@ -226,10 +226,15 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23629",
         "section": "",
-        "instructor": "عبدالله عبدالرحمن الدهمش",
-        "status": "0 من 45 هو عدد المقاعد المتبقي.",
-        "isClosed": true,
+        "instructor": "سعد محمد الزعاقي",
+        "status": "1 من 45 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
         "meetings": [
+          {
+            "day": "M",
+            "startMin": 670,
+            "endMin": 720
+          },
           {
             "day": "U",
             "startMin": 505,
@@ -239,11 +244,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "U",
             "startMin": 560,
             "endMin": 610
-          },
-          {
-            "day": "M",
-            "startMin": 670,
-            "endMin": 720
           }
         ],
         "finals": [
@@ -425,7 +425,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23488",
         "section": "",
         "instructor": "محمد صالح بن سعيد",
-        "status": "7 من 55 هو عدد المقاعد المتبقي.",
+        "status": "6 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -458,7 +458,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23221",
         "section": "",
         "instructor": "محمد صالح بن سعيد",
-        "status": "14 من 55 هو عدد المقاعد المتبقي.",
+        "status": "13 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -491,9 +491,14 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23827",
         "section": "",
         "instructor": "محمد صالح بن سعيد",
-        "status": "3 من 55 هو عدد المقاعد المتبقي.",
+        "status": "2 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
+          {
+            "day": "M",
+            "startMin": 670,
+            "endMin": 720
+          },
           {
             "day": "U",
             "startMin": 505,
@@ -503,11 +508,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "U",
             "startMin": 560,
             "endMin": 610
-          },
-          {
-            "day": "M",
-            "startMin": 670,
-            "endMin": 720
           }
         ],
         "finals": [
@@ -524,18 +524,18 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23828",
         "section": "",
         "instructor": "محمد صالح بن سعيد",
-        "status": "0 من 55 هو عدد المقاعد المتبقي.",
-        "isClosed": true,
+        "status": "1 من 55 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
         "meetings": [
-          {
-            "day": "W",
-            "startMin": 615,
-            "endMin": 665
-          },
           {
             "day": "T",
             "startMin": 670,
             "endMin": 720
+          },
+          {
+            "day": "W",
+            "startMin": 615,
+            "endMin": 665
           },
           {
             "day": "W",
@@ -814,12 +814,12 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "endMin": 910
           },
           {
-            "day": "U",
+            "day": "T",
             "startMin": 940,
             "endMin": 990
           },
           {
-            "day": "T",
+            "day": "U",
             "startMin": 940,
             "endMin": 990
           },
@@ -957,7 +957,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23638",
         "section": "",
         "instructor": "عبدالله عبدالرحمن الدهمش",
-        "status": "23 من 55 هو عدد المقاعد المتبقي.",
+        "status": "24 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -995,7 +995,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23261",
         "section": "",
         "instructor": "محمد صالح السليم",
-        "status": "2 من 55 هو عدد المقاعد المتبقي.",
+        "status": "1 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -1004,14 +1004,14 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "endMin": 800
           },
           {
-            "day": "W",
-            "startMin": 750,
-            "endMin": 800
-          },
-          {
             "day": "T",
             "startMin": 805,
             "endMin": 855
+          },
+          {
+            "day": "W",
+            "startMin": 750,
+            "endMin": 800
           },
           {
             "day": "W",
@@ -1109,7 +1109,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23771",
         "section": "",
         "instructor": "المثنى عبدالعزيز الجربا",
-        "status": "14 من 45 هو عدد المقاعد المتبقي.",
+        "status": "17 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -1118,12 +1118,12 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "endMin": 910
           },
           {
-            "day": "U",
+            "day": "T",
             "startMin": 940,
             "endMin": 990
           },
           {
-            "day": "T",
+            "day": "U",
             "startMin": 940,
             "endMin": 990
           },
@@ -1270,12 +1270,12 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "endMin": 910
           },
           {
-            "day": "U",
+            "day": "T",
             "startMin": 940,
             "endMin": 990
           },
           {
-            "day": "T",
+            "day": "U",
             "startMin": 940,
             "endMin": 990
           },
@@ -1755,7 +1755,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23229",
         "section": "",
         "instructor": "بدر بن محمد الحمدان",
-        "status": "20 من 45 هو عدد المقاعد المتبقي.",
+        "status": "19 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -2127,17 +2127,17 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
+            "day": "M",
+            "startMin": 860,
+            "endMin": 910
+          },
+          {
             "day": "U",
             "startMin": 805,
             "endMin": 855
           },
           {
             "day": "U",
-            "startMin": 860,
-            "endMin": 910
-          },
-          {
-            "day": "M",
             "startMin": 860,
             "endMin": 910
           }
@@ -2189,18 +2189,18 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23545",
         "section": "",
         "instructor": "",
-        "status": "20 من 45 هو عدد المقاعد المتبقي.",
+        "status": "18 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
-          {
-            "day": "W",
-            "startMin": 940,
-            "endMin": 990
-          },
           {
             "day": "T",
             "startMin": 995,
             "endMin": 1045
+          },
+          {
+            "day": "W",
+            "startMin": 940,
+            "endMin": 990
           },
           {
             "day": "W",
@@ -2288,7 +2288,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23642",
         "section": "",
         "instructor": "",
-        "status": "19 من 40 هو عدد المقاعد المتبقي.",
+        "status": "18 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -2321,18 +2321,18 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "24996",
         "section": "",
         "instructor": "توفيق عبدالرحمن سالم العكايلة",
-        "status": "34 من 45 هو عدد المقاعد المتبقي.",
+        "status": "33 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
-          {
-            "day": "W",
-            "startMin": 940,
-            "endMin": 990
-          },
           {
             "day": "T",
             "startMin": 995,
             "endMin": 1045
+          },
+          {
+            "day": "W",
+            "startMin": 940,
+            "endMin": 990
           },
           {
             "day": "W",
@@ -2358,14 +2358,14 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
-            "day": "W",
-            "startMin": 805,
-            "endMin": 855
-          },
-          {
             "day": "T",
             "startMin": 860,
             "endMin": 910
+          },
+          {
+            "day": "W",
+            "startMin": 805,
+            "endMin": 855
           },
           {
             "day": "W",
@@ -2391,17 +2391,17 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
+            "day": "M",
+            "startMin": 860,
+            "endMin": 910
+          },
+          {
             "day": "U",
             "startMin": 805,
             "endMin": 855
           },
           {
             "day": "U",
-            "startMin": 860,
-            "endMin": 910
-          },
-          {
-            "day": "M",
             "startMin": 860,
             "endMin": 910
           }
@@ -2643,7 +2643,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23656",
         "section": "",
         "instructor": "بدر بن محمد الحمدان",
-        "status": "9 من 45 هو عدد المقاعد المتبقي.",
+        "status": "8 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -2699,7 +2699,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23535",
         "section": "",
         "instructor": "بدر بن محمد الحمدان",
-        "status": "22 من 45 هو عدد المقاعد المتبقي.",
+        "status": "23 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -2783,8 +2783,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23318",
         "section": "",
         "instructor": "احمد بن هزاع الهزاع",
-        "status": "0 من 40 هو عدد المقاعد المتبقي.",
-        "isClosed": true,
+        "status": "1 من 40 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
         "meetings": [
           {
             "day": "U",
@@ -3224,6 +3224,11 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
+            "day": "T",
+            "startMin": 1140,
+            "endMin": 1190
+          },
+          {
             "day": "W",
             "startMin": 860,
             "endMin": 910
@@ -3232,11 +3237,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "W",
             "startMin": 940,
             "endMin": 990
-          },
-          {
-            "day": "T",
-            "startMin": 1140,
-            "endMin": 1190
           }
         ],
         "finals": [
@@ -3290,6 +3290,11 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
+            "day": "M",
+            "startMin": 1230,
+            "endMin": 1280
+          },
+          {
             "day": "T",
             "startMin": 940,
             "endMin": 990
@@ -3298,11 +3303,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "T",
             "startMin": 995,
             "endMin": 1045
-          },
-          {
-            "day": "M",
-            "startMin": 1230,
-            "endMin": 1280
           }
         ],
         "finals": [
@@ -3356,6 +3356,11 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
+            "day": "T",
+            "startMin": 1140,
+            "endMin": 1190
+          },
+          {
             "day": "W",
             "startMin": 860,
             "endMin": 910
@@ -3364,11 +3369,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "W",
             "startMin": 940,
             "endMin": 990
-          },
-          {
-            "day": "T",
-            "startMin": 1140,
-            "endMin": 1190
           }
         ],
         "finals": [
@@ -3385,9 +3385,14 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23530",
         "section": "",
         "instructor": "محمد ابراهيم محمد القنام",
-        "status": "13 من 45 هو عدد المقاعد المتبقي.",
+        "status": "14 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
+          {
+            "day": "M",
+            "startMin": 1140,
+            "endMin": 1190
+          },
           {
             "day": "T",
             "startMin": 750,
@@ -3397,11 +3402,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "T",
             "startMin": 805,
             "endMin": 855
-          },
-          {
-            "day": "M",
-            "startMin": 1140,
-            "endMin": 1190
           }
         ],
         "finals": [
@@ -3422,6 +3422,11 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
+            "day": "M",
+            "startMin": 1230,
+            "endMin": 1280
+          },
+          {
             "day": "T",
             "startMin": 940,
             "endMin": 990
@@ -3430,11 +3435,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "T",
             "startMin": 995,
             "endMin": 1045
-          },
-          {
-            "day": "M",
-            "startMin": 1230,
-            "endMin": 1280
           }
         ],
         "finals": [
@@ -3455,6 +3455,11 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
+            "day": "T",
+            "startMin": 1230,
+            "endMin": 1280
+          },
+          {
             "day": "W",
             "startMin": 750,
             "endMin": 800
@@ -3463,11 +3468,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "W",
             "startMin": 805,
             "endMin": 855
-          },
-          {
-            "day": "T",
-            "startMin": 1230,
-            "endMin": 1280
           }
         ],
         "finals": [
@@ -3484,9 +3484,14 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23869",
         "section": "",
         "instructor": "",
-        "status": "30 من 40 هو عدد المقاعد المتبقي.",
+        "status": "31 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
+          {
+            "day": "T",
+            "startMin": 1140,
+            "endMin": 1190
+          },
           {
             "day": "W",
             "startMin": 860,
@@ -3496,11 +3501,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "W",
             "startMin": 940,
             "endMin": 990
-          },
-          {
-            "day": "T",
-            "startMin": 1140,
-            "endMin": 1190
           }
         ],
         "finals": [
@@ -3554,6 +3554,11 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
+            "day": "M",
+            "startMin": 1230,
+            "endMin": 1280
+          },
+          {
             "day": "T",
             "startMin": 940,
             "endMin": 990
@@ -3562,11 +3567,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "T",
             "startMin": 995,
             "endMin": 1045
-          },
-          {
-            "day": "M",
-            "startMin": 1230,
-            "endMin": 1280
           }
         ],
         "finals": [
@@ -3583,9 +3583,14 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "24995",
         "section": "",
         "instructor": "دسوقي يوسف دسوقي نصر",
-        "status": "4 من 40 هو عدد المقاعد المتبقي.",
+        "status": "5 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
+          {
+            "day": "T",
+            "startMin": 1230,
+            "endMin": 1280
+          },
           {
             "day": "W",
             "startMin": 750,
@@ -3595,11 +3600,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "W",
             "startMin": 805,
             "endMin": 855
-          },
-          {
-            "day": "T",
-            "startMin": 1230,
-            "endMin": 1280
           }
         ],
         "finals": [
@@ -4014,7 +4014,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23633",
         "section": "",
         "instructor": "مسفر هادي علي ال دواس",
-        "status": "7 من 55 هو عدد المقاعد المتبقي.",
+        "status": "5 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -4070,7 +4070,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23231",
         "section": "",
         "instructor": "احمد ابراهيم الضويحي",
-        "status": "20 من 40 هو عدد المقاعد المتبقي.",
+        "status": "19 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -4098,7 +4098,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23694",
         "section": "",
         "instructor": "احمد ابراهيم الضويحي",
-        "status": "30 من 40 هو عدد المقاعد المتبقي.",
+        "status": "29 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -4238,7 +4238,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23876",
         "section": "",
         "instructor": "عبدالله عيسى العيسى",
-        "status": "33 من 40 هو عدد المقاعد المتبقي.",
+        "status": "32 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -4502,7 +4502,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23439",
         "section": "",
         "instructor": "عبدالرحمن محمد عبدالله العوض",
-        "status": "36 من 55 هو عدد المقاعد المتبقي.",
+        "status": "34 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -4558,7 +4558,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23643",
         "section": "",
         "instructor": "عبدالرحمن محمد عبدالله العوض",
-        "status": "4 من 40 هو عدد المقاعد المتبقي.",
+        "status": "3 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -4586,7 +4586,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23550",
         "section": "",
         "instructor": "عبدالعزيز سعد الشثري",
-        "status": "8 من 40 هو عدد المقاعد المتبقي.",
+        "status": "6 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -4938,16 +4938,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
-            "day": "W",
-            "startMin": 450,
-            "endMin": 500
-          },
-          {
-            "day": "W",
-            "startMin": 505,
-            "endMin": 555
-          },
-          {
             "day": "M",
             "startMin": 560,
             "endMin": 610
@@ -4956,6 +4946,16 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "M",
             "startMin": 615,
             "endMin": 665
+          },
+          {
+            "day": "W",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "W",
+            "startMin": 505,
+            "endMin": 555
           }
         ],
         "finals": [
@@ -5010,19 +5010,9 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23274",
         "section": "",
         "instructor": "عبدالله عبدالرحمن الدهمش",
-        "status": "32 من 45 هو عدد المقاعد المتبقي.",
+        "status": "31 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
-          {
-            "day": "T",
-            "startMin": 450,
-            "endMin": 500
-          },
-          {
-            "day": "T",
-            "startMin": 505,
-            "endMin": 555
-          },
           {
             "day": "R",
             "startMin": 615,
@@ -5032,6 +5022,16 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "R",
             "startMin": 670,
             "endMin": 720
+          },
+          {
+            "day": "T",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "T",
+            "startMin": 505,
+            "endMin": 555
           }
         ],
         "finals": [
@@ -5086,19 +5086,9 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23251",
         "section": "",
         "instructor": "عبدالله عبدالرحمن الدهمش",
-        "status": "30 من 45 هو عدد المقاعد المتبقي.",
+        "status": "31 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
-          {
-            "day": "W",
-            "startMin": 450,
-            "endMin": 500
-          },
-          {
-            "day": "W",
-            "startMin": 505,
-            "endMin": 555
-          },
           {
             "day": "M",
             "startMin": 560,
@@ -5108,6 +5098,16 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "M",
             "startMin": 615,
             "endMin": 665
+          },
+          {
+            "day": "W",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "W",
+            "startMin": 505,
+            "endMin": 555
           }
         ],
         "finals": [
@@ -5166,16 +5166,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
-            "day": "T",
-            "startMin": 450,
-            "endMin": 500
-          },
-          {
-            "day": "T",
-            "startMin": 505,
-            "endMin": 555
-          },
-          {
             "day": "R",
             "startMin": 615,
             "endMin": 665
@@ -5184,6 +5174,16 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "R",
             "startMin": 670,
             "endMin": 720
+          },
+          {
+            "day": "T",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "T",
+            "startMin": 505,
+            "endMin": 555
           }
         ],
         "finals": [
@@ -5200,7 +5200,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23902",
         "section": "",
         "instructor": "",
-        "status": "25 من 45 هو عدد المقاعد المتبقي.",
+        "status": "24 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -5318,22 +5318,22 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
-            "day": "T",
-            "startMin": 750,
-            "endMin": 800
-          },
-          {
             "day": "R",
             "startMin": 750,
             "endMin": 800
           },
           {
-            "day": "T",
+            "day": "R",
             "startMin": 805,
             "endMin": 855
           },
           {
-            "day": "R",
+            "day": "T",
+            "startMin": 750,
+            "endMin": 800
+          },
+          {
+            "day": "T",
             "startMin": 805,
             "endMin": 855
           }
@@ -5696,7 +5696,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23470",
         "section": "",
         "instructor": "عبدالله عثمان السنيدي",
-        "status": "19 من 40 هو عدد المقاعد المتبقي.",
+        "status": "20 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -5724,7 +5724,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23503",
         "section": "",
         "instructor": "عبدالله عثمان السنيدي",
-        "status": "34 من 45 هو عدد المقاعد المتبقي.",
+        "status": "33 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -5892,7 +5892,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23267",
         "section": "",
         "instructor": "فيصل خالد المبدل",
-        "status": "14 من 45 هو عدد المقاعد المتبقي.",
+        "status": "13 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -6226,22 +6226,22 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
-            "day": "U",
-            "startMin": 615,
-            "endMin": 665
-          },
-          {
             "day": "M",
             "startMin": 615,
             "endMin": 665
           },
           {
-            "day": "U",
+            "day": "M",
             "startMin": 670,
             "endMin": 720
           },
           {
-            "day": "M",
+            "day": "U",
+            "startMin": 615,
+            "endMin": 665
+          },
+          {
+            "day": "U",
             "startMin": 670,
             "endMin": 720
           }
@@ -6412,26 +6412,26 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23930",
         "section": "",
         "instructor": "عيسى محمد العويس",
-        "status": "10 من 40 هو عدد المقاعد المتبقي.",
+        "status": "9 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
-          {
-            "day": "W",
-            "startMin": 505,
-            "endMin": 555
-          },
           {
             "day": "R",
             "startMin": 505,
             "endMin": 555
           },
           {
-            "day": "W",
+            "day": "R",
             "startMin": 560,
             "endMin": 610
           },
           {
-            "day": "R",
+            "day": "W",
+            "startMin": 505,
+            "endMin": 555
+          },
+          {
+            "day": "W",
             "startMin": 560,
             "endMin": 610
           }
@@ -6454,22 +6454,22 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
-            "day": "W",
-            "startMin": 615,
-            "endMin": 665
-          },
-          {
             "day": "R",
             "startMin": 615,
             "endMin": 665
           },
           {
-            "day": "W",
+            "day": "R",
             "startMin": 670,
             "endMin": 720
           },
           {
-            "day": "R",
+            "day": "W",
+            "startMin": 615,
+            "endMin": 665
+          },
+          {
+            "day": "W",
             "startMin": 670,
             "endMin": 720
           }
@@ -6535,14 +6535,14 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "endMin": 910
           },
           {
-            "day": "W",
-            "startMin": 860,
-            "endMin": 910
-          },
-          {
             "day": "T",
             "startMin": 940,
             "endMin": 990
+          },
+          {
+            "day": "W",
+            "startMin": 860,
+            "endMin": 910
           },
           {
             "day": "W",
@@ -6573,14 +6573,14 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "endMin": 800
           },
           {
-            "day": "W",
-            "startMin": 750,
-            "endMin": 800
-          },
-          {
             "day": "T",
             "startMin": 805,
             "endMin": 855
+          },
+          {
+            "day": "W",
+            "startMin": 750,
+            "endMin": 800
           },
           {
             "day": "W",
@@ -6860,7 +6860,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23458",
         "section": "",
         "instructor": "محمد عبدالعزيز المبارك",
-        "status": "15 من 45 هو عدد المقاعد المتبقي.",
+        "status": "16 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -6944,7 +6944,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23442",
         "section": "",
         "instructor": "حسن بن علي السفياني",
-        "status": "32 من 45 هو عدد المقاعد المتبقي.",
+        "status": "33 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -7028,7 +7028,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23906",
         "section": "",
         "instructor": "احمد ابراهيم الضويحي",
-        "status": "18 من 45 هو عدد المقاعد المتبقي.",
+        "status": "17 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -7056,7 +7056,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23907",
         "section": "",
         "instructor": "احمد ابراهيم الضويحي",
-        "status": "34 من 40 هو عدد المقاعد المتبقي.",
+        "status": "38 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -7376,7 +7376,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23778",
         "section": "",
         "instructor": "احمد محمد السراح",
-        "status": "18 من 55 هو عدد المقاعد المتبقي.",
+        "status": "17 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -7656,7 +7656,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23946",
         "section": "",
         "instructor": "عيسى علي السهيمي",
-        "status": "24 من 40 هو عدد المقاعد المتبقي.",
+        "status": "23 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -8145,11 +8145,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
-            "day": "U",
-            "startMin": 450,
-            "endMin": 500
-          },
-          {
             "day": "M",
             "startMin": 615,
             "endMin": 665
@@ -8158,6 +8153,11 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "M",
             "startMin": 670,
             "endMin": 720
+          },
+          {
+            "day": "U",
+            "startMin": 450,
+            "endMin": 500
           }
         ],
         "finals": [
@@ -8240,7 +8240,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23938",
         "section": "",
         "instructor": "جميل عبدالمحسن الخلف",
-        "status": "14 من 45 هو عدد المقاعد المتبقي.",
+        "status": "13 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -9165,7 +9165,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "11150",
         "section": "",
         "instructor": "",
-        "status": "8 من 50 هو عدد المقاعد المتبقي.",
+        "status": "5 من 50 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -9261,7 +9261,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "11171",
         "section": "",
         "instructor": "Saad Abdullah Saad BinMutrib",
-        "status": "34 من 50 هو عدد المقاعد المتبقي.",
+        "status": "32 من 50 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -9289,7 +9289,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "11145",
         "section": "",
         "instructor": "Saad Abdullah Saad BinMutrib",
-        "status": "16 من 50 هو عدد المقاعد المتبقي.",
+        "status": "15 من 50 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -9413,7 +9413,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "11068",
         "section": "",
         "instructor": "Saad Abdullah Saad BinMutrib",
-        "status": "32 من 50 هو عدد المقاعد المتبقي.",
+        "status": "30 من 50 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -9739,7 +9739,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "26085",
         "section": "",
-        "instructor": "",
+        "instructor": "جميل عبدالمحسن الخلف",
         "status": "25 من 25 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -9885,13 +9885,13 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "26102",
         "section": "",
         "instructor": "عبداللطيف سعود الصرامي",
-        "status": "25 من 25 هو عدد المقاعد المتبقي.",
+        "status": "24 من 25 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
             "day": "W",
             "startMin": 930,
-            "endMin": 1070
+            "endMin": 1035
           }
         ],
         "finals": [
@@ -9920,7 +9920,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "26103",
         "section": "",
         "instructor": "احمد عبدالله الضويحي",
-        "status": "25 من 25 هو عدد المقاعد المتبقي.",
+        "status": "24 من 25 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -9983,7 +9983,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23380",
         "section": "",
         "instructor": "عثمان صالح البليهي",
-        "status": "9 من 55 هو عدد المقاعد المتبقي.",
+        "status": "8 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -10011,7 +10011,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23356",
         "section": "",
         "instructor": "عبدالحكيم بن مزروع المزروع",
-        "status": "6 من 45 هو عدد المقاعد المتبقي.",
+        "status": "7 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -10095,7 +10095,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23637",
         "section": "",
         "instructor": "عبدالحكيم بن مزروع المزروع",
-        "status": "13 من 55 هو عدد المقاعد المتبقي.",
+        "status": "14 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -10207,7 +10207,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23589",
         "section": "",
         "instructor": "عبدالرحمن محمد عبدالله العوض",
-        "status": "7 من 55 هو عدد المقاعد المتبقي.",
+        "status": "6 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -10263,7 +10263,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23830",
         "section": "",
         "instructor": "عبدالرحمن محمد عبدالله العوض",
-        "status": "16 من 55 هو عدد المقاعد المتبقي.",
+        "status": "17 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -11053,9 +11053,14 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23662",
         "section": "",
         "instructor": "عبدالله احمد محمد المنيعي",
-        "status": "17 من 55 هو عدد المقاعد المتبقي.",
+        "status": "16 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
+          {
+            "day": "M",
+            "startMin": 1230,
+            "endMin": 1280
+          },
           {
             "day": "U",
             "startMin": 615,
@@ -11065,11 +11070,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "U",
             "startMin": 670,
             "endMin": 720
-          },
-          {
-            "day": "M",
-            "startMin": 1230,
-            "endMin": 1280
           }
         ],
         "finals": [
@@ -11090,6 +11090,11 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
+            "day": "M",
+            "startMin": 1140,
+            "endMin": 1190
+          },
+          {
             "day": "U",
             "startMin": 505,
             "endMin": 555
@@ -11098,11 +11103,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "U",
             "startMin": 560,
             "endMin": 610
-          },
-          {
-            "day": "M",
-            "startMin": 1140,
-            "endMin": 1190
           }
         ],
         "finals": [
@@ -11118,10 +11118,15 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23585",
         "section": "",
-        "instructor": "",
-        "status": "33 من 40 هو عدد المقاعد المتبقي.",
+        "instructor": "خالد مرزوق الذيابي",
+        "status": "32 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
+          {
+            "day": "T",
+            "startMin": 1230,
+            "endMin": 1280
+          },
           {
             "day": "W",
             "startMin": 505,
@@ -11131,11 +11136,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "W",
             "startMin": 560,
             "endMin": 610
-          },
-          {
-            "day": "T",
-            "startMin": 1230,
-            "endMin": 1280
           }
         ],
         "finals": [
@@ -11151,10 +11151,15 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23316",
         "section": "",
-        "instructor": "",
-        "status": "10 من 40 هو عدد المقاعد المتبقي.",
+        "instructor": "خالد مرزوق الذيابي",
+        "status": "11 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
+          {
+            "day": "T",
+            "startMin": 1140,
+            "endMin": 1190
+          },
           {
             "day": "W",
             "startMin": 615,
@@ -11164,11 +11169,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "W",
             "startMin": 670,
             "endMin": 720
-          },
-          {
-            "day": "T",
-            "startMin": 1140,
-            "endMin": 1190
           }
         ],
         "finals": [
@@ -11184,10 +11184,15 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23410",
         "section": "",
-        "instructor": "",
+        "instructor": "محمد سعود العريفي",
         "status": "39 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
+          {
+            "day": "M",
+            "startMin": 1230,
+            "endMin": 1280
+          },
           {
             "day": "U",
             "startMin": 615,
@@ -11197,11 +11202,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "U",
             "startMin": 670,
             "endMin": 720
-          },
-          {
-            "day": "M",
-            "startMin": 1230,
-            "endMin": 1280
           }
         ],
         "finals": [
@@ -11217,10 +11217,15 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23303",
         "section": "",
-        "instructor": "",
-        "status": "39 من 45 هو عدد المقاعد المتبقي.",
+        "instructor": "محمد سعود العريفي",
+        "status": "38 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
+          {
+            "day": "M",
+            "startMin": 1140,
+            "endMin": 1190
+          },
           {
             "day": "U",
             "startMin": 505,
@@ -11230,11 +11235,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "U",
             "startMin": 560,
             "endMin": 610
-          },
-          {
-            "day": "M",
-            "startMin": 1140,
-            "endMin": 1190
           }
         ],
         "finals": [
@@ -11250,10 +11250,15 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23682",
         "section": "",
-        "instructor": "",
+        "instructor": "طلال ثامر المطيري",
         "status": "38 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
+          {
+            "day": "T",
+            "startMin": 1230,
+            "endMin": 1280
+          },
           {
             "day": "W",
             "startMin": 505,
@@ -11263,11 +11268,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "W",
             "startMin": 560,
             "endMin": 610
-          },
-          {
-            "day": "T",
-            "startMin": 1230,
-            "endMin": 1280
           }
         ],
         "finals": [
@@ -11316,7 +11316,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23886",
         "section": "",
-        "instructor": "",
+        "instructor": "طلال ثامر المطيري",
         "status": "22 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -11685,7 +11685,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23675",
         "section": "",
         "instructor": "",
-        "status": "17 من 45 هو عدد المقاعد المتبقي.",
+        "status": "16 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -11713,8 +11713,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23725",
         "section": "",
         "instructor": "",
-        "status": "0 من 40 هو عدد المقاعد المتبقي.",
-        "isClosed": true,
+        "status": "1 من 40 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
         "meetings": [
           {
             "day": "T",
@@ -11797,7 +11797,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "25007",
         "section": "",
         "instructor": "",
-        "status": "3 من 40 هو عدد المقاعد المتبقي.",
+        "status": "1 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -12144,8 +12144,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23724",
         "section": "",
-        "instructor": "",
-        "status": "10 من 45 هو عدد المقاعد المتبقي.",
+        "instructor": "حسن علي العمري",
+        "status": "8 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -12177,7 +12177,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23401",
         "section": "",
-        "instructor": "",
+        "instructor": "حسن علي العمري",
         "status": "19 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -12276,7 +12276,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23580",
         "section": "",
-        "instructor": "",
+        "instructor": "خالد مرزوق الذيابي",
         "status": "32 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -12309,8 +12309,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23640",
         "section": "",
-        "instructor": "",
-        "status": "24 من 40 هو عدد المقاعد المتبقي.",
+        "instructor": "خالد مرزوق الذيابي",
+        "status": "23 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -12342,10 +12342,15 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23405",
         "section": "",
-        "instructor": "",
+        "instructor": "إبراهيم عبدالله المطرودي",
         "status": "26 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
+          {
+            "day": "M",
+            "startMin": 1140,
+            "endMin": 1190
+          },
           {
             "day": "T",
             "startMin": 505,
@@ -12355,11 +12360,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "T",
             "startMin": 560,
             "endMin": 610
-          },
-          {
-            "day": "M",
-            "startMin": 1140,
-            "endMin": 1190
           }
         ],
         "finals": [
@@ -12380,6 +12380,11 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
+            "day": "M",
+            "startMin": 1230,
+            "endMin": 1280
+          },
+          {
             "day": "T",
             "startMin": 615,
             "endMin": 665
@@ -12388,11 +12393,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "T",
             "startMin": 670,
             "endMin": 720
-          },
-          {
-            "day": "M",
-            "startMin": 1230,
-            "endMin": 1280
           }
         ],
         "finals": [
@@ -12441,10 +12441,15 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23378",
         "section": "",
-        "instructor": "",
-        "status": "12 من 40 هو عدد المقاعد المتبقي.",
+        "instructor": "إبراهيم عبدالله المطرودي",
+        "status": "11 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
+          {
+            "day": "T",
+            "startMin": 1140,
+            "endMin": 1190
+          },
           {
             "day": "W",
             "startMin": 805,
@@ -12454,11 +12459,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "W",
             "startMin": 860,
             "endMin": 910
-          },
-          {
-            "day": "T",
-            "startMin": 1140,
-            "endMin": 1190
           }
         ],
         "finals": [
@@ -12474,10 +12474,15 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23888",
         "section": "",
-        "instructor": "",
+        "instructor": "إبراهيم عبدالله المطرودي",
         "status": "21 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
+          {
+            "day": "T",
+            "startMin": 1230,
+            "endMin": 1280
+          },
           {
             "day": "W",
             "startMin": 940,
@@ -12487,11 +12492,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "W",
             "startMin": 995,
             "endMin": 1045
-          },
-          {
-            "day": "T",
-            "startMin": 1230,
-            "endMin": 1280
           }
         ],
         "finals": [
@@ -12651,10 +12651,15 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23699",
         "section": "",
-        "instructor": "",
-        "status": "8 من 35 هو عدد المقاعد المتبقي.",
+        "instructor": "أسامة محمد القناص",
+        "status": "9 من 35 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
+          {
+            "day": "M",
+            "startMin": 1230,
+            "endMin": 1280
+          },
           {
             "day": "U",
             "startMin": 615,
@@ -12664,11 +12669,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "U",
             "startMin": 670,
             "endMin": 720
-          },
-          {
-            "day": "M",
-            "startMin": 1230,
-            "endMin": 1280
           }
         ],
         "finals": [
@@ -12684,10 +12684,15 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23345",
         "section": "",
-        "instructor": "",
-        "status": "28 من 40 هو عدد المقاعد المتبقي.",
+        "instructor": "أسامة محمد القناص",
+        "status": "30 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
+          {
+            "day": "M",
+            "startMin": 1140,
+            "endMin": 1190
+          },
           {
             "day": "U",
             "startMin": 505,
@@ -12697,11 +12702,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "U",
             "startMin": 560,
             "endMin": 610
-          },
-          {
-            "day": "M",
-            "startMin": 1140,
-            "endMin": 1190
           }
         ],
         "finals": [
@@ -12718,9 +12718,14 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23623",
         "section": "",
         "instructor": "احمد عبدالعزيز سليمان الشبيب",
-        "status": "34 من 45 هو عدد المقاعد المتبقي.",
+        "status": "32 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
+          {
+            "day": "T",
+            "startMin": 1230,
+            "endMin": 1280
+          },
           {
             "day": "W",
             "startMin": 615,
@@ -12730,11 +12735,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "W",
             "startMin": 670,
             "endMin": 720
-          },
-          {
-            "day": "T",
-            "startMin": 1230,
-            "endMin": 1280
           }
         ],
         "finals": [
@@ -12755,6 +12755,11 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
+            "day": "T",
+            "startMin": 1140,
+            "endMin": 1190
+          },
+          {
             "day": "W",
             "startMin": 505,
             "endMin": 555
@@ -12763,11 +12768,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "W",
             "startMin": 560,
             "endMin": 610
-          },
-          {
-            "day": "T",
-            "startMin": 1140,
-            "endMin": 1190
           }
         ],
         "finals": [
@@ -12783,10 +12783,15 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23711",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالله أحمد العبودي",
         "status": "35 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
+          {
+            "day": "M",
+            "startMin": 1230,
+            "endMin": 1280
+          },
           {
             "day": "U",
             "startMin": 615,
@@ -12796,11 +12801,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "U",
             "startMin": 670,
             "endMin": 720
-          },
-          {
-            "day": "M",
-            "startMin": 1230,
-            "endMin": 1280
           }
         ],
         "finals": [
@@ -12816,10 +12816,15 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23663",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالله أحمد العبودي",
         "status": "39 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
+          {
+            "day": "M",
+            "startMin": 1140,
+            "endMin": 1190
+          },
           {
             "day": "U",
             "startMin": 505,
@@ -12829,11 +12834,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "U",
             "startMin": 560,
             "endMin": 610
-          },
-          {
-            "day": "M",
-            "startMin": 1140,
-            "endMin": 1190
           }
         ],
         "finals": [
@@ -12849,10 +12849,15 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23896",
         "section": "",
-        "instructor": "",
-        "status": "27 من 40 هو عدد المقاعد المتبقي.",
+        "instructor": "هاجد عبدالهادي المهيدلي",
+        "status": "26 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
+          {
+            "day": "T",
+            "startMin": 1230,
+            "endMin": 1280
+          },
           {
             "day": "W",
             "startMin": 615,
@@ -12862,11 +12867,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "W",
             "startMin": 670,
             "endMin": 720
-          },
-          {
-            "day": "T",
-            "startMin": 1230,
-            "endMin": 1280
           }
         ],
         "finals": [
@@ -12887,6 +12887,11 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
+            "day": "T",
+            "startMin": 1140,
+            "endMin": 1190
+          },
+          {
             "day": "W",
             "startMin": 505,
             "endMin": 555
@@ -12895,11 +12900,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "W",
             "startMin": 560,
             "endMin": 610
-          },
-          {
-            "day": "T",
-            "startMin": 1140,
-            "endMin": 1190
           }
         ],
         "finals": [
@@ -12915,10 +12915,15 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23910",
         "section": "",
-        "instructor": "",
-        "status": "37 من 45 هو عدد المقاعد المتبقي.",
+        "instructor": "أحمد علي الشمراني",
+        "status": "36 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
+          {
+            "day": "M",
+            "startMin": 1230,
+            "endMin": 1280
+          },
           {
             "day": "U",
             "startMin": 615,
@@ -12928,11 +12933,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "U",
             "startMin": 670,
             "endMin": 720
-          },
-          {
-            "day": "M",
-            "startMin": 1230,
-            "endMin": 1280
           }
         ],
         "finals": [
@@ -12948,10 +12948,15 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "25217",
         "section": "",
-        "instructor": "",
-        "status": "34 من 40 هو عدد المقاعد المتبقي.",
+        "instructor": "أحمد علي الشمراني",
+        "status": "32 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
+          {
+            "day": "M",
+            "startMin": 1140,
+            "endMin": 1190
+          },
           {
             "day": "U",
             "startMin": 505,
@@ -12961,11 +12966,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "U",
             "startMin": 560,
             "endMin": 610
-          },
-          {
-            "day": "M",
-            "startMin": 1140,
-            "endMin": 1190
           }
         ],
         "finals": [
@@ -12981,7 +12981,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "25795",
         "section": "",
-        "instructor": "",
+        "instructor": "أحمد علي الشمراني",
         "status": "33 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -13014,8 +13014,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "25805",
         "section": "",
-        "instructor": "",
-        "status": "24 من 45 هو عدد المقاعد المتبقي.",
+        "instructor": "أحمد علي الشمراني",
+        "status": "23 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -13126,7 +13126,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23228",
         "section": "",
         "instructor": "عبدالرحمن صالح السحيباني",
-        "status": "2 من 55 هو عدد المقاعد المتبقي.",
+        "status": "3 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -13154,8 +13154,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23448",
         "section": "",
         "instructor": "عبدالرحمن صالح السحيباني",
-        "status": "0 من 40 هو عدد المقاعد المتبقي.",
-        "isClosed": true,
+        "status": "1 من 40 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
         "meetings": [
           {
             "day": "U",
@@ -13237,8 +13237,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23807",
         "section": "",
-        "instructor": "",
-        "status": "15 من 45 هو عدد المقاعد المتبقي.",
+        "instructor": "هاجد عبدالهادي المهيدلي",
+        "status": "13 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -13265,7 +13265,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23513",
         "section": "",
-        "instructor": "",
+        "instructor": "هاجد عبدالهادي المهيدلي",
         "status": "21 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -13293,8 +13293,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23672",
         "section": "",
-        "instructor": "",
-        "status": "17 من 45 هو عدد المقاعد المتبقي.",
+        "instructor": "سعد محمد مريزن",
+        "status": "16 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -13349,8 +13349,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23554",
         "section": "",
-        "instructor": "",
-        "status": "11 من 45 هو عدد المقاعد المتبقي.",
+        "instructor": "سعد محمد مريزن",
+        "status": "10 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -13377,8 +13377,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23789",
         "section": "",
-        "instructor": "",
-        "status": "15 من 40 هو عدد المقاعد المتبقي.",
+        "instructor": "سعد محمد مريزن",
+        "status": "16 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -13405,8 +13405,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "25008",
         "section": "",
-        "instructor": "",
-        "status": "22 من 45 هو عدد المقاعد المتبقي.",
+        "instructor": "فهد محمد فهد القحطاني",
+        "status": "21 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -13461,7 +13461,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "25010",
         "section": "",
-        "instructor": "",
+        "instructor": "فهد محمد فهد القحطاني",
         "status": "14 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -13809,8 +13809,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23324",
         "section": "",
-        "instructor": "",
-        "status": "1 من 40 هو عدد المقاعد المتبقي.",
+        "instructor": "عبدالله أحمد العسكر",
+        "status": "2 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -13838,7 +13838,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23305",
         "section": "",
         "instructor": "صالح ابراهيم التويجري",
-        "status": "15 من 45 هو عدد المقاعد المتبقي.",
+        "status": "14 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -13866,7 +13866,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23207",
         "section": "",
         "instructor": "صالح ابراهيم التويجري",
-        "status": "7 من 40 هو عدد المقاعد المتبقي.",
+        "status": "5 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -13893,7 +13893,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23622",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالمجيد صالح الجارالله",
         "status": "24 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -13921,8 +13921,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23521",
         "section": "",
-        "instructor": "",
-        "status": "26 من 45 هو عدد المقاعد المتبقي.",
+        "instructor": "عبدالمجيد صالح الجارالله",
+        "status": "25 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -13949,8 +13949,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23897",
         "section": "",
-        "instructor": "",
-        "status": "18 من 40 هو عدد المقاعد المتبقي.",
+        "instructor": "عبدالله أحمد العسكر",
+        "status": "16 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -13977,8 +13977,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23908",
         "section": "",
-        "instructor": "",
-        "status": "18 من 45 هو عدد المقاعد المتبقي.",
+        "instructor": "عبدالمجيد صالح الجارالله",
+        "status": "16 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -14061,7 +14061,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "25796",
         "section": "",
-        "instructor": "",
+        "instructor": "حسن علي العمري",
         "status": "16 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -14158,7 +14158,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23701",
         "section": "",
         "instructor": "",
-        "status": "12 من 40 هو عدد المقاعد المتبقي.",
+        "status": "11 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -14186,7 +14186,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23393",
         "section": "",
         "instructor": "",
-        "status": "14 من 45 هو عدد المقاعد المتبقي.",
+        "status": "12 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -14214,7 +14214,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23692",
         "section": "",
         "instructor": "",
-        "status": "16 من 40 هو عدد المقاعد المتبقي.",
+        "status": "17 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -14241,8 +14241,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23567",
         "section": "",
-        "instructor": "",
-        "status": "28 من 40 هو عدد المقاعد المتبقي.",
+        "instructor": "عبدالمجيد صالح الجارالله",
+        "status": "27 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -14269,7 +14269,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23584",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالمجيد صالح الجارالله",
         "status": "24 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -14297,7 +14297,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23898",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالمجيد صالح الجارالله",
         "status": "24 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -14325,7 +14325,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23913",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالمجيد صالح الجارالله",
         "status": "30 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -14353,7 +14353,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23914",
         "section": "",
-        "instructor": "",
+        "instructor": "علي صالح التويجري",
         "status": "35 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -14381,8 +14381,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23915",
         "section": "",
-        "instructor": "",
-        "status": "29 من 40 هو عدد المقاعد المتبقي.",
+        "instructor": "علي صالح التويجري",
+        "status": "28 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -14409,8 +14409,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "25797",
         "section": "",
-        "instructor": "",
-        "status": "25 من 40 هو عدد المقاعد المتبقي.",
+        "instructor": "مصعب سليمان الوابل",
+        "status": "24 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -14437,8 +14437,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "25807",
         "section": "",
-        "instructor": "",
-        "status": "29 من 45 هو عدد المقاعد المتبقي.",
+        "instructor": "مصعب سليمان الوابل",
+        "status": "28 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -14673,7 +14673,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23560",
         "section": "",
-        "instructor": "",
+        "instructor": "ماجد نايف الشيباني",
         "status": "45 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -14706,10 +14706,15 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23791",
         "section": "",
-        "instructor": "",
-        "status": "22 من 40 هو عدد المقاعد المتبقي.",
+        "instructor": "ماجد نايف الشيباني",
+        "status": "21 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
+          {
+            "day": "T",
+            "startMin": 1230,
+            "endMin": 1280
+          },
           {
             "day": "W",
             "startMin": 450,
@@ -14719,11 +14724,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "W",
             "startMin": 505,
             "endMin": 555
-          },
-          {
-            "day": "T",
-            "startMin": 1230,
-            "endMin": 1280
           }
         ],
         "finals": [
@@ -14739,10 +14739,15 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23268",
         "section": "",
-        "instructor": "",
+        "instructor": "نافع عوض الله السهلي",
         "status": "17 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
+          {
+            "day": "M",
+            "startMin": 1140,
+            "endMin": 1190
+          },
           {
             "day": "T",
             "startMin": 505,
@@ -14752,11 +14757,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "T",
             "startMin": 560,
             "endMin": 610
-          },
-          {
-            "day": "M",
-            "startMin": 1140,
-            "endMin": 1190
           }
         ],
         "finals": [
@@ -14772,7 +14772,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23483",
         "section": "",
-        "instructor": "",
+        "instructor": "نافع عوض الله السهلي",
         "status": "28 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -14805,7 +14805,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23961",
         "section": "",
-        "instructor": "",
+        "instructor": "علي شايع الشايع",
         "status": "35 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -14838,10 +14838,15 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23962",
         "section": "",
-        "instructor": "",
+        "instructor": "علي شايع الشايع",
         "status": "28 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
+          {
+            "day": "T",
+            "startMin": 1230,
+            "endMin": 1280
+          },
           {
             "day": "W",
             "startMin": 450,
@@ -14851,11 +14856,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "W",
             "startMin": 505,
             "endMin": 555
-          },
-          {
-            "day": "T",
-            "startMin": 1230,
-            "endMin": 1280
           }
         ],
         "finals": [
@@ -14871,10 +14871,15 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23963",
         "section": "",
-        "instructor": "",
+        "instructor": "علي شايع الشايع",
         "status": "11 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
+          {
+            "day": "M",
+            "startMin": 1140,
+            "endMin": 1190
+          },
           {
             "day": "T",
             "startMin": 505,
@@ -14884,11 +14889,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "T",
             "startMin": 560,
             "endMin": 610
-          },
-          {
-            "day": "M",
-            "startMin": 1140,
-            "endMin": 1190
           }
         ],
         "finals": [
@@ -14904,7 +14904,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23964",
         "section": "",
-        "instructor": "",
+        "instructor": "ماجد نايف الشيباني",
         "status": "42 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -14937,7 +14937,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23965",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالعزيز أحمد العسكر",
         "status": "38 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -14970,10 +14970,15 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23966",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالعزيز أحمد العسكر",
         "status": "8 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
+          {
+            "day": "T",
+            "startMin": 1230,
+            "endMin": 1280
+          },
           {
             "day": "W",
             "startMin": 750,
@@ -14983,11 +14988,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "W",
             "startMin": 805,
             "endMin": 855
-          },
-          {
-            "day": "T",
-            "startMin": 1230,
-            "endMin": 1280
           }
         ],
         "finals": [
@@ -15003,7 +15003,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23967",
         "section": "",
-        "instructor": "",
+        "instructor": "علي شايع الشايع",
         "status": "4 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -15180,7 +15180,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23336",
         "section": "",
-        "instructor": "",
+        "instructor": "مشاري عبدالله الناصر",
         "status": "19 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -15237,7 +15237,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23499",
         "section": "",
         "instructor": "عبد الله فهد القاسم",
-        "status": "16 من 40 هو عدد المقاعد المتبقي.",
+        "status": "15 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -15293,7 +15293,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23449",
         "section": "",
         "instructor": "",
-        "status": "36 من 45 هو عدد المقاعد المتبقي.",
+        "status": "35 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -15612,7 +15612,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23346",
         "section": "",
-        "instructor": "",
+        "instructor": "منصور عبدالله المنصور",
         "status": "1 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -15640,7 +15640,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23780",
         "section": "",
-        "instructor": "",
+        "instructor": "منصور عبدالله المنصور",
         "status": "7 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -15668,7 +15668,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23573",
         "section": "",
-        "instructor": "",
+        "instructor": "منصور عبدالله المنصور",
         "status": "13 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -15696,9 +15696,9 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23227",
         "section": "",
-        "instructor": "",
-        "status": "0 من 55 هو عدد المقاعد المتبقي.",
-        "isClosed": true,
+        "instructor": "منصور عبدالله المنصور",
+        "status": "2 من 55 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
         "meetings": [
           {
             "day": "U",
@@ -15724,7 +15724,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23339",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالرحمن أحمد العريني",
         "status": "4 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -15752,7 +15752,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23976",
         "section": "",
-        "instructor": "",
+        "instructor": "عبدالرحمن أحمد العريني",
         "status": "27 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -15780,7 +15780,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23977",
         "section": "",
-        "instructor": "",
+        "instructor": "د.عمر عبدالله المهيدب",
         "status": "16 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -15808,8 +15808,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23978",
         "section": "",
-        "instructor": "",
-        "status": "8 من 55 هو عدد المقاعد المتبقي.",
+        "instructor": "د.عمر عبدالله المهيدب",
+        "status": "7 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -15893,7 +15893,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23981",
         "section": "",
         "instructor": "",
-        "status": "18 من 40 هو عدد المقاعد المتبقي.",
+        "status": "17 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -16072,8 +16072,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23297",
         "section": "",
-        "instructor": "",
-        "status": "23 من 55 هو عدد المقاعد المتبقي.",
+        "instructor": "عبدالله عبدالعزيز الجهني",
+        "status": "22 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -16082,14 +16082,14 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "endMin": 1190
           },
           {
-            "day": "T",
-            "startMin": 1140,
-            "endMin": 1190
-          },
-          {
             "day": "M",
             "startMin": 1230,
             "endMin": 1280
+          },
+          {
+            "day": "T",
+            "startMin": 1140,
+            "endMin": 1190
           }
         ],
         "finals": [
@@ -16105,19 +16105,19 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23509",
         "section": "",
-        "instructor": "",
-        "status": "9 من 55 هو عدد المقاعد المتبقي.",
+        "instructor": "عبدالله عبدالعزيز الجهني",
+        "status": "8 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
-          {
-            "day": "W",
-            "startMin": 1140,
-            "endMin": 1190
-          },
           {
             "day": "T",
             "startMin": 1230,
             "endMin": 1280
+          },
+          {
+            "day": "W",
+            "startMin": 1140,
+            "endMin": 1190
           },
           {
             "day": "W",
@@ -16143,17 +16143,17 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
+            "day": "M",
+            "startMin": 1230,
+            "endMin": 1280
+          },
+          {
             "day": "U",
             "startMin": 1140,
             "endMin": 1190
           },
           {
             "day": "U",
-            "startMin": 1230,
-            "endMin": 1280
-          },
-          {
-            "day": "M",
             "startMin": 1230,
             "endMin": 1280
           }
@@ -16233,7 +16233,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23751",
         "section": "",
         "instructor": "عبدالرحمن صالح السحيباني",
-        "status": "4 من 20 هو عدد المقاعد المتبقي.",
+        "status": "3 من 20 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -16297,7 +16297,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23559",
         "section": "",
         "instructor": "عبدالرحمن صالح السحيباني",
-        "status": "3 من 20 هو عدد المقاعد المتبقي.",
+        "status": "2 من 20 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -16387,7 +16387,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
           }
         ],
         "finals": [],
-        "campus": "female"
+        "campus": "male"
       },
       {
         "crn": "28706",
@@ -16403,7 +16403,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
           }
         ],
         "finals": [],
-        "campus": "female"
+        "campus": "male"
       }
     ],
     "color": {
@@ -16593,8 +16593,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23487",
         "section": "",
         "instructor": "فهد عبدالعزيز الكثيري",
-        "status": "0 من 45 هو عدد المقاعد المتبقي.",
-        "isClosed": true,
+        "status": "1 من 45 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
         "meetings": [
           {
             "day": "M",
@@ -16677,7 +16677,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23609",
         "section": "",
         "instructor": "عبدالرحمن علي هديان",
-        "status": "11 من 55 هو عدد المقاعد المتبقي.",
+        "status": "10 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -16789,7 +16789,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23481",
         "section": "",
         "instructor": "عبدالحميد عبدالله عبدالرحمن بن خنين",
-        "status": "15 من 55 هو عدد المقاعد المتبقي.",
+        "status": "14 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -16845,7 +16845,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23722",
         "section": "",
         "instructor": "عمر عبدالعزيز الغديان",
-        "status": "2 من 55 هو عدد المقاعد المتبقي.",
+        "status": "1 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -17141,29 +17141,29 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
-            "day": "U",
-            "startMin": 505,
-            "endMin": 555
-          },
-          {
-            "day": "W",
-            "startMin": 505,
-            "endMin": 555
-          },
-          {
-            "day": "U",
-            "startMin": 560,
-            "endMin": 610
-          },
-          {
-            "day": "W",
-            "startMin": 560,
-            "endMin": 610
-          },
-          {
             "day": "T",
             "startMin": 1140,
             "endMin": 1190
+          },
+          {
+            "day": "U",
+            "startMin": 505,
+            "endMin": 555
+          },
+          {
+            "day": "U",
+            "startMin": 560,
+            "endMin": 610
+          },
+          {
+            "day": "W",
+            "startMin": 505,
+            "endMin": 555
+          },
+          {
+            "day": "W",
+            "startMin": 560,
+            "endMin": 610
           }
         ],
         "finals": [
@@ -17184,29 +17184,29 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
-            "day": "U",
-            "startMin": 615,
-            "endMin": 665
-          },
-          {
-            "day": "W",
-            "startMin": 615,
-            "endMin": 665
-          },
-          {
-            "day": "U",
-            "startMin": 670,
-            "endMin": 720
-          },
-          {
-            "day": "W",
-            "startMin": 670,
-            "endMin": 720
-          },
-          {
             "day": "T",
             "startMin": 1230,
             "endMin": 1280
+          },
+          {
+            "day": "U",
+            "startMin": 615,
+            "endMin": 665
+          },
+          {
+            "day": "U",
+            "startMin": 670,
+            "endMin": 720
+          },
+          {
+            "day": "W",
+            "startMin": 615,
+            "endMin": 665
+          },
+          {
+            "day": "W",
+            "startMin": 670,
+            "endMin": 720
           }
         ],
         "finals": [
@@ -17223,7 +17223,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23349",
         "section": "",
         "instructor": "ناصر سعد العصفور",
-        "status": "11 من 45 هو عدد المقاعد المتبقي.",
+        "status": "12 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -17270,16 +17270,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
-            "day": "R",
-            "startMin": 450,
-            "endMin": 500
-          },
-          {
-            "day": "R",
-            "startMin": 505,
-            "endMin": 555
-          },
-          {
             "day": "M",
             "startMin": 560,
             "endMin": 610
@@ -17288,6 +17278,16 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "M",
             "startMin": 615,
             "endMin": 665
+          },
+          {
+            "day": "R",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "R",
+            "startMin": 505,
+            "endMin": 555
           },
           {
             "day": "W",
@@ -17313,29 +17313,29 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
-            "day": "U",
-            "startMin": 505,
-            "endMin": 555
-          },
-          {
-            "day": "W",
-            "startMin": 505,
-            "endMin": 555
-          },
-          {
-            "day": "U",
-            "startMin": 560,
-            "endMin": 610
-          },
-          {
-            "day": "W",
-            "startMin": 560,
-            "endMin": 610
-          },
-          {
             "day": "T",
             "startMin": 1140,
             "endMin": 1190
+          },
+          {
+            "day": "U",
+            "startMin": 505,
+            "endMin": 555
+          },
+          {
+            "day": "U",
+            "startMin": 560,
+            "endMin": 610
+          },
+          {
+            "day": "W",
+            "startMin": 505,
+            "endMin": 555
+          },
+          {
+            "day": "W",
+            "startMin": 560,
+            "endMin": 610
           }
         ],
         "finals": [
@@ -17352,33 +17352,33 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23569",
         "section": "",
         "instructor": "عبدالحكيم بن مزروع المزروع",
-        "status": "19 من 55 هو عدد المقاعد المتبقي.",
+        "status": "18 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
-          {
-            "day": "U",
-            "startMin": 615,
-            "endMin": 665
-          },
-          {
-            "day": "W",
-            "startMin": 615,
-            "endMin": 665
-          },
-          {
-            "day": "U",
-            "startMin": 670,
-            "endMin": 720
-          },
-          {
-            "day": "W",
-            "startMin": 670,
-            "endMin": 720
-          },
           {
             "day": "T",
             "startMin": 1230,
             "endMin": 1280
+          },
+          {
+            "day": "U",
+            "startMin": 615,
+            "endMin": 665
+          },
+          {
+            "day": "U",
+            "startMin": 670,
+            "endMin": 720
+          },
+          {
+            "day": "W",
+            "startMin": 615,
+            "endMin": 665
+          },
+          {
+            "day": "W",
+            "startMin": 670,
+            "endMin": 720
           }
         ],
         "finals": [
@@ -17438,19 +17438,9 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23357",
         "section": "",
         "instructor": "عبدالرحمن عبدالله عبدالرحمن الراشد",
-        "status": "9 من 55 هو عدد المقاعد المتبقي.",
+        "status": "8 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
-          {
-            "day": "R",
-            "startMin": 450,
-            "endMin": 500
-          },
-          {
-            "day": "R",
-            "startMin": 505,
-            "endMin": 555
-          },
           {
             "day": "M",
             "startMin": 560,
@@ -17460,6 +17450,16 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "M",
             "startMin": 615,
             "endMin": 665
+          },
+          {
+            "day": "R",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "R",
+            "startMin": 505,
+            "endMin": 555
           },
           {
             "day": "W",
@@ -17485,29 +17485,29 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
-            "day": "U",
-            "startMin": 505,
-            "endMin": 555
-          },
-          {
-            "day": "W",
-            "startMin": 505,
-            "endMin": 555
-          },
-          {
-            "day": "U",
-            "startMin": 560,
-            "endMin": 610
-          },
-          {
-            "day": "W",
-            "startMin": 560,
-            "endMin": 610
-          },
-          {
             "day": "T",
             "startMin": 1140,
             "endMin": 1190
+          },
+          {
+            "day": "U",
+            "startMin": 505,
+            "endMin": 555
+          },
+          {
+            "day": "U",
+            "startMin": 560,
+            "endMin": 610
+          },
+          {
+            "day": "W",
+            "startMin": 505,
+            "endMin": 555
+          },
+          {
+            "day": "W",
+            "startMin": 560,
+            "endMin": 610
           }
         ],
         "finals": [
@@ -17610,19 +17610,9 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23826",
         "section": "",
         "instructor": "ناصر سعد العصفور",
-        "status": "19 من 55 هو عدد المقاعد المتبقي.",
+        "status": "20 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
-          {
-            "day": "R",
-            "startMin": 450,
-            "endMin": 500
-          },
-          {
-            "day": "R",
-            "startMin": 505,
-            "endMin": 555
-          },
           {
             "day": "M",
             "startMin": 560,
@@ -17632,6 +17622,16 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "M",
             "startMin": 615,
             "endMin": 665
+          },
+          {
+            "day": "R",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "R",
+            "startMin": 505,
+            "endMin": 555
           },
           {
             "day": "W",
@@ -18181,7 +18181,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23491",
         "section": "",
         "instructor": "عثمان بن محمد ابا حسين",
-        "status": "13 من 55 هو عدد المقاعد المتبقي.",
+        "status": "14 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -18190,14 +18190,14 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "endMin": 800
           },
           {
-            "day": "R",
-            "startMin": 750,
-            "endMin": 800
-          },
-          {
             "day": "M",
             "startMin": 805,
             "endMin": 855
+          },
+          {
+            "day": "R",
+            "startMin": 750,
+            "endMin": 800
           },
           {
             "day": "R",
@@ -18224,9 +18224,14 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23360",
         "section": "",
         "instructor": "عبدالحميد عبدالله عبدالرحمن بن خنين",
-        "status": "9 من 55 هو عدد المقاعد المتبقي.",
+        "status": "6 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
+          {
+            "day": "T",
+            "startMin": 1230,
+            "endMin": 1280
+          },
           {
             "day": "U",
             "startMin": 805,
@@ -18246,11 +18251,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "W",
             "startMin": 995,
             "endMin": 1045
-          },
-          {
-            "day": "T",
-            "startMin": 1230,
-            "endMin": 1280
           }
         ],
         "finals": [
@@ -18353,8 +18353,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23517",
         "section": "",
         "instructor": "",
-        "status": "0 من 45 هو عدد المقاعد المتبقي.",
-        "isClosed": true,
+        "status": "1 من 45 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
         "meetings": [
           {
             "day": "M",
@@ -18362,14 +18362,14 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "endMin": 800
           },
           {
-            "day": "R",
-            "startMin": 750,
-            "endMin": 800
-          },
-          {
             "day": "M",
             "startMin": 805,
             "endMin": 855
+          },
+          {
+            "day": "R",
+            "startMin": 750,
+            "endMin": 800
           },
           {
             "day": "R",
@@ -18928,19 +18928,9 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
-            "day": "W",
-            "startMin": 615,
-            "endMin": 665
-          },
-          {
             "day": "R",
             "startMin": 615,
             "endMin": 665
-          },
-          {
-            "day": "W",
-            "startMin": 670,
-            "endMin": 720
           },
           {
             "day": "R",
@@ -18951,6 +18941,16 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "T",
             "startMin": 1230,
             "endMin": 1280
+          },
+          {
+            "day": "W",
+            "startMin": 615,
+            "endMin": 665
+          },
+          {
+            "day": "W",
+            "startMin": 670,
+            "endMin": 720
           }
         ],
         "finals": [
@@ -18967,23 +18967,13 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23848",
         "section": "",
         "instructor": "عثمان بن محمد ابا حسين",
-        "status": "14 من 35 هو عدد المقاعد المتبقي.",
+        "status": "13 من 35 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
-          {
-            "day": "W",
-            "startMin": 505,
-            "endMin": 555
-          },
           {
             "day": "R",
             "startMin": 505,
             "endMin": 555
-          },
-          {
-            "day": "W",
-            "startMin": 560,
-            "endMin": 610
           },
           {
             "day": "R",
@@ -18994,6 +18984,16 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "T",
             "startMin": 1140,
             "endMin": 1190
+          },
+          {
+            "day": "W",
+            "startMin": 505,
+            "endMin": 555
+          },
+          {
+            "day": "W",
+            "startMin": 560,
+            "endMin": 610
           }
         ],
         "finals": [
@@ -19452,8 +19452,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23636",
         "section": "",
         "instructor": "عبدالحميد عبدالله عبدالرحمن بن خنين",
-        "status": "0 من 55 هو عدد المقاعد المتبقي.",
-        "isClosed": true,
+        "status": "1 من 55 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
         "meetings": [
           {
             "day": "M",
@@ -19592,7 +19592,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23464",
         "section": "",
         "instructor": "زيد عبدالله آل قرون",
-        "status": "5 من 55 هو عدد المقاعد المتبقي.",
+        "status": "1 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -19704,7 +19704,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23236",
         "section": "",
         "instructor": "عبدالله عبدالعزيز المسند",
-        "status": "6 من 40 هو عدد المقاعد المتبقي.",
+        "status": "5 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -19732,7 +19732,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23995",
         "section": "",
         "instructor": "عبدالرحمن علي هديان",
-        "status": "10 من 45 هو عدد المقاعد المتبقي.",
+        "status": "9 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -20250,19 +20250,9 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23208",
         "section": "",
         "instructor": "احمد بن عيسى العلي",
-        "status": "0 من 35 هو عدد المقاعد المتبقي.",
-        "isClosed": true,
+        "status": "1 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
         "meetings": [
-          {
-            "day": "U",
-            "startMin": 750,
-            "endMin": 800
-          },
-          {
-            "day": "U",
-            "startMin": 805,
-            "endMin": 855
-          },
           {
             "day": "M",
             "startMin": 805,
@@ -20272,6 +20262,16 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "M",
             "startMin": 860,
             "endMin": 910
+          },
+          {
+            "day": "U",
+            "startMin": 750,
+            "endMin": 800
+          },
+          {
+            "day": "U",
+            "startMin": 805,
+            "endMin": 855
           }
         ],
         "finals": [
@@ -20288,7 +20288,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23812",
         "section": "",
         "instructor": "هشام مزروع المزروع",
-        "status": "27 من 45 هو عدد المقاعد المتبقي.",
+        "status": "26 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -20364,19 +20364,9 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23328",
         "section": "",
         "instructor": "احمد بن عيسى العلي",
-        "status": "19 من 45 هو عدد المقاعد المتبقي.",
+        "status": "18 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
-          {
-            "day": "U",
-            "startMin": 860,
-            "endMin": 910
-          },
-          {
-            "day": "U",
-            "startMin": 940,
-            "endMin": 990
-          },
           {
             "day": "M",
             "startMin": 940,
@@ -20386,6 +20376,16 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "M",
             "startMin": 995,
             "endMin": 1045
+          },
+          {
+            "day": "U",
+            "startMin": 860,
+            "endMin": 910
+          },
+          {
+            "day": "U",
+            "startMin": 940,
+            "endMin": 990
           }
         ],
         "finals": [
@@ -20440,7 +20440,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23504",
         "section": "",
         "instructor": "",
-        "status": "25 من 45 هو عدد المقاعد المتبقي.",
+        "status": "24 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -20482,16 +20482,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
-            "day": "W",
-            "startMin": 750,
-            "endMin": 800
-          },
-          {
-            "day": "W",
-            "startMin": 805,
-            "endMin": 855
-          },
-          {
             "day": "T",
             "startMin": 940,
             "endMin": 990
@@ -20500,6 +20490,16 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "T",
             "startMin": 995,
             "endMin": 1045
+          },
+          {
+            "day": "W",
+            "startMin": 750,
+            "endMin": 800
+          },
+          {
+            "day": "W",
+            "startMin": 805,
+            "endMin": 855
           }
         ],
         "finals": [
@@ -20520,16 +20520,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
-            "day": "U",
-            "startMin": 860,
-            "endMin": 910
-          },
-          {
-            "day": "U",
-            "startMin": 940,
-            "endMin": 990
-          },
-          {
             "day": "M",
             "startMin": 940,
             "endMin": 990
@@ -20538,6 +20528,16 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "M",
             "startMin": 995,
             "endMin": 1045
+          },
+          {
+            "day": "U",
+            "startMin": 860,
+            "endMin": 910
+          },
+          {
+            "day": "U",
+            "startMin": 940,
+            "endMin": 990
           }
         ],
         "finals": [
@@ -20756,26 +20756,26 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23493",
         "section": "",
         "instructor": "عبدالإله سعود السيف",
-        "status": "26 من 45 هو عدد المقاعد المتبقي.",
+        "status": "25 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
-          {
-            "day": "U",
-            "startMin": 560,
-            "endMin": 610
-          },
           {
             "day": "T",
             "startMin": 560,
             "endMin": 610
           },
           {
-            "day": "U",
+            "day": "T",
             "startMin": 615,
             "endMin": 665
           },
           {
-            "day": "T",
+            "day": "U",
+            "startMin": 560,
+            "endMin": 610
+          },
+          {
+            "day": "U",
             "startMin": 615,
             "endMin": 665
           }
@@ -20794,26 +20794,26 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23334",
         "section": "",
         "instructor": "رائد بن عبدالرحمن الشعلان",
-        "status": "4 من 40 هو عدد المقاعد المتبقي.",
+        "status": "3 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
-          {
-            "day": "U",
-            "startMin": 450,
-            "endMin": 500
-          },
           {
             "day": "T",
             "startMin": 450,
             "endMin": 500
           },
           {
-            "day": "U",
+            "day": "T",
             "startMin": 505,
             "endMin": 555
           },
           {
-            "day": "T",
+            "day": "U",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "U",
             "startMin": 505,
             "endMin": 555
           }
@@ -20836,17 +20836,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
-            "day": "W",
-            "startMin": 450,
-            "endMin": 500
-          },
-          {
             "day": "M",
-            "startMin": 505,
-            "endMin": 555
-          },
-          {
-            "day": "W",
             "startMin": 505,
             "endMin": 555
           },
@@ -20854,6 +20844,16 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "M",
             "startMin": 560,
             "endMin": 610
+          },
+          {
+            "day": "W",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "W",
+            "startMin": 505,
+            "endMin": 555
           }
         ],
         "finals": [
@@ -20879,14 +20879,14 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "endMin": 665
           },
           {
-            "day": "W",
-            "startMin": 615,
-            "endMin": 665
-          },
-          {
             "day": "M",
             "startMin": 670,
             "endMin": 720
+          },
+          {
+            "day": "W",
+            "startMin": 615,
+            "endMin": 665
           },
           {
             "day": "W",
@@ -20912,22 +20912,22 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
-            "day": "U",
-            "startMin": 560,
-            "endMin": 610
-          },
-          {
             "day": "T",
             "startMin": 560,
             "endMin": 610
           },
           {
-            "day": "U",
+            "day": "T",
             "startMin": 615,
             "endMin": 665
           },
           {
-            "day": "T",
+            "day": "U",
+            "startMin": 560,
+            "endMin": 610
+          },
+          {
+            "day": "U",
             "startMin": 615,
             "endMin": 665
           }
@@ -20946,26 +20946,26 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23241",
         "section": "",
         "instructor": "عبدالحكيم بن مزروع المزروع",
-        "status": "30 من 40 هو عدد المقاعد المتبقي.",
+        "status": "29 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
-          {
-            "day": "U",
-            "startMin": 450,
-            "endMin": 500
-          },
           {
             "day": "T",
             "startMin": 450,
             "endMin": 500
           },
           {
-            "day": "U",
+            "day": "T",
             "startMin": 505,
             "endMin": 555
           },
           {
-            "day": "T",
+            "day": "U",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "U",
             "startMin": 505,
             "endMin": 555
           }
@@ -20988,17 +20988,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
-            "day": "W",
-            "startMin": 450,
-            "endMin": 500
-          },
-          {
             "day": "M",
-            "startMin": 505,
-            "endMin": 555
-          },
-          {
-            "day": "W",
             "startMin": 505,
             "endMin": 555
           },
@@ -21006,6 +20996,16 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "M",
             "startMin": 560,
             "endMin": 610
+          },
+          {
+            "day": "W",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "W",
+            "startMin": 505,
+            "endMin": 555
           }
         ],
         "finals": [
@@ -21064,22 +21064,22 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
-            "day": "U",
-            "startMin": 560,
-            "endMin": 610
-          },
-          {
             "day": "T",
             "startMin": 560,
             "endMin": 610
           },
           {
-            "day": "U",
+            "day": "T",
             "startMin": 615,
             "endMin": 665
           },
           {
-            "day": "T",
+            "day": "U",
+            "startMin": 560,
+            "endMin": 610
+          },
+          {
+            "day": "U",
             "startMin": 615,
             "endMin": 665
           }
@@ -21262,19 +21262,9 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23239",
         "section": "",
         "instructor": "علي عبدالله الكثيري",
-        "status": "26 من 45 هو عدد المقاعد المتبقي.",
+        "status": "24 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
-          {
-            "day": "U",
-            "startMin": 450,
-            "endMin": 500
-          },
-          {
-            "day": "U",
-            "startMin": 505,
-            "endMin": 555
-          },
           {
             "day": "M",
             "startMin": 505,
@@ -21284,6 +21274,16 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "M",
             "startMin": 560,
             "endMin": 610
+          },
+          {
+            "day": "U",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "U",
+            "startMin": 505,
+            "endMin": 555
           }
         ],
         "finals": [
@@ -21300,19 +21300,9 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23441",
         "section": "",
         "instructor": "علي عبدالله الكثيري",
-        "status": "11 من 40 هو عدد المقاعد المتبقي.",
+        "status": "14 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
-          {
-            "day": "U",
-            "startMin": 560,
-            "endMin": 610
-          },
-          {
-            "day": "U",
-            "startMin": 615,
-            "endMin": 665
-          },
           {
             "day": "M",
             "startMin": 615,
@@ -21322,6 +21312,16 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "M",
             "startMin": 670,
             "endMin": 720
+          },
+          {
+            "day": "U",
+            "startMin": 560,
+            "endMin": 610
+          },
+          {
+            "day": "U",
+            "startMin": 615,
+            "endMin": 665
           }
         ],
         "finals": [
@@ -21342,16 +21342,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
-            "day": "W",
-            "startMin": 560,
-            "endMin": 610
-          },
-          {
-            "day": "W",
-            "startMin": 615,
-            "endMin": 665
-          },
-          {
             "day": "R",
             "startMin": 615,
             "endMin": 665
@@ -21360,6 +21350,16 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "R",
             "startMin": 670,
             "endMin": 720
+          },
+          {
+            "day": "W",
+            "startMin": 560,
+            "endMin": 610
+          },
+          {
+            "day": "W",
+            "startMin": 615,
+            "endMin": 665
           }
         ],
         "finals": [
@@ -21380,16 +21380,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
-            "day": "W",
-            "startMin": 450,
-            "endMin": 500
-          },
-          {
-            "day": "W",
-            "startMin": 505,
-            "endMin": 555
-          },
-          {
             "day": "R",
             "startMin": 505,
             "endMin": 555
@@ -21398,6 +21388,16 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "R",
             "startMin": 560,
             "endMin": 610
+          },
+          {
+            "day": "W",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "W",
+            "startMin": 505,
+            "endMin": 555
           }
         ],
         "finals": [
@@ -21418,16 +21418,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
-            "day": "U",
-            "startMin": 450,
-            "endMin": 500
-          },
-          {
-            "day": "U",
-            "startMin": 505,
-            "endMin": 555
-          },
-          {
             "day": "M",
             "startMin": 505,
             "endMin": 555
@@ -21436,6 +21426,16 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "M",
             "startMin": 560,
             "endMin": 610
+          },
+          {
+            "day": "U",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "U",
+            "startMin": 505,
+            "endMin": 555
           }
         ],
         "finals": [
@@ -21490,19 +21490,9 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23787",
         "section": "",
         "instructor": "عاصم علي الزهراني",
-        "status": "29 من 55 هو عدد المقاعد المتبقي.",
+        "status": "25 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
-          {
-            "day": "W",
-            "startMin": 560,
-            "endMin": 610
-          },
-          {
-            "day": "W",
-            "startMin": 615,
-            "endMin": 665
-          },
           {
             "day": "R",
             "startMin": 615,
@@ -21512,6 +21502,16 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "R",
             "startMin": 670,
             "endMin": 720
+          },
+          {
+            "day": "W",
+            "startMin": 560,
+            "endMin": 610
+          },
+          {
+            "day": "W",
+            "startMin": 615,
+            "endMin": 665
           }
         ],
         "finals": [
@@ -21532,16 +21532,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
-            "day": "W",
-            "startMin": 450,
-            "endMin": 500
-          },
-          {
-            "day": "W",
-            "startMin": 505,
-            "endMin": 555
-          },
-          {
             "day": "R",
             "startMin": 505,
             "endMin": 555
@@ -21550,6 +21540,16 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "R",
             "startMin": 560,
             "endMin": 610
+          },
+          {
+            "day": "W",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "W",
+            "startMin": 505,
+            "endMin": 555
           }
         ],
         "finals": [
@@ -21570,16 +21570,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
-            "day": "U",
-            "startMin": 450,
-            "endMin": 500
-          },
-          {
-            "day": "U",
-            "startMin": 505,
-            "endMin": 555
-          },
-          {
             "day": "M",
             "startMin": 505,
             "endMin": 555
@@ -21588,6 +21578,16 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "M",
             "startMin": 560,
             "endMin": 610
+          },
+          {
+            "day": "U",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "U",
+            "startMin": 505,
+            "endMin": 555
           }
         ],
         "finals": [
@@ -21613,12 +21613,12 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "endMin": 855
           },
           {
-            "day": "T",
+            "day": "R",
             "startMin": 860,
             "endMin": 910
           },
           {
-            "day": "R",
+            "day": "T",
             "startMin": 860,
             "endMin": 910
           },
@@ -21646,22 +21646,22 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
-            "day": "U",
-            "startMin": 940,
-            "endMin": 990
-          },
-          {
             "day": "T",
             "startMin": 940,
             "endMin": 990
           },
           {
-            "day": "U",
+            "day": "T",
             "startMin": 995,
             "endMin": 1045
           },
           {
-            "day": "T",
+            "day": "U",
+            "startMin": 940,
+            "endMin": 990
+          },
+          {
+            "day": "U",
             "startMin": 995,
             "endMin": 1045
           }
@@ -21920,14 +21920,9 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23668",
         "section": "",
         "instructor": "مصعب بن عبدالله الخنين",
-        "status": "36 من 45 هو عدد المقاعد المتبقي.",
+        "status": "35 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
-          {
-            "day": "W",
-            "startMin": 450,
-            "endMin": 500
-          },
           {
             "day": "R",
             "startMin": 615,
@@ -21937,6 +21932,11 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "R",
             "startMin": 670,
             "endMin": 720
+          },
+          {
+            "day": "W",
+            "startMin": 450,
+            "endMin": 500
           }
         ],
         "finals": [
@@ -21962,12 +21962,12 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "endMin": 555
           },
           {
-            "day": "W",
+            "day": "R",
             "startMin": 560,
             "endMin": 610
           },
           {
-            "day": "R",
+            "day": "W",
             "startMin": 560,
             "endMin": 610
           }
@@ -21990,11 +21990,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
-            "day": "U",
-            "startMin": 560,
-            "endMin": 610
-          },
-          {
             "day": "M",
             "startMin": 615,
             "endMin": 665
@@ -22003,6 +21998,11 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "M",
             "startMin": 670,
             "endMin": 720
+          },
+          {
+            "day": "U",
+            "startMin": 560,
+            "endMin": 610
           }
         ],
         "finals": [
@@ -22019,14 +22019,9 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23479",
         "section": "",
         "instructor": "",
-        "status": "45 من 55 هو عدد المقاعد المتبقي.",
+        "status": "46 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
-          {
-            "day": "U",
-            "startMin": 450,
-            "endMin": 500
-          },
           {
             "day": "M",
             "startMin": 450,
@@ -22036,6 +22031,11 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "M",
             "startMin": 505,
             "endMin": 555
+          },
+          {
+            "day": "U",
+            "startMin": 450,
+            "endMin": 500
           }
         ],
         "finals": [
@@ -22056,11 +22056,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
-            "day": "W",
-            "startMin": 450,
-            "endMin": 500
-          },
-          {
             "day": "R",
             "startMin": 615,
             "endMin": 665
@@ -22069,6 +22064,11 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "R",
             "startMin": 670,
             "endMin": 720
+          },
+          {
+            "day": "W",
+            "startMin": 450,
+            "endMin": 500
           }
         ],
         "finals": [
@@ -22085,7 +22085,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23253",
         "section": "",
         "instructor": "مصعب بن عبدالله الخنين",
-        "status": "35 من 40 هو عدد المقاعد المتبقي.",
+        "status": "34 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -22094,12 +22094,12 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "endMin": 555
           },
           {
-            "day": "W",
+            "day": "R",
             "startMin": 560,
             "endMin": 610
           },
           {
-            "day": "R",
+            "day": "W",
             "startMin": 560,
             "endMin": 610
           }
@@ -22122,11 +22122,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
-            "day": "U",
-            "startMin": 560,
-            "endMin": 610
-          },
-          {
             "day": "M",
             "startMin": 615,
             "endMin": 665
@@ -22135,6 +22130,11 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "M",
             "startMin": 670,
             "endMin": 720
+          },
+          {
+            "day": "U",
+            "startMin": 560,
+            "endMin": 610
           }
         ],
         "finals": [
@@ -22155,11 +22155,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
-            "day": "U",
-            "startMin": 450,
-            "endMin": 500
-          },
-          {
             "day": "M",
             "startMin": 450,
             "endMin": 500
@@ -22168,6 +22163,11 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "M",
             "startMin": 505,
             "endMin": 555
+          },
+          {
+            "day": "U",
+            "startMin": 450,
+            "endMin": 500
           }
         ],
         "finals": [
@@ -22188,11 +22188,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
-            "day": "W",
-            "startMin": 450,
-            "endMin": 500
-          },
-          {
             "day": "R",
             "startMin": 615,
             "endMin": 665
@@ -22201,6 +22196,11 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "R",
             "startMin": 670,
             "endMin": 720
+          },
+          {
+            "day": "W",
+            "startMin": 450,
+            "endMin": 500
           }
         ],
         "finals": [
@@ -22250,7 +22250,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23882",
         "section": "",
         "instructor": "",
-        "status": "14 من 40 هو عدد المقاعد المتبقي.",
+        "status": "13 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -22389,7 +22389,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23518",
         "section": "",
         "instructor": "مصعب بن عبدالله الخنين",
-        "status": "12 من 40 هو عدد المقاعد المتبقي.",
+        "status": "10 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -22501,7 +22501,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23543",
         "section": "",
         "instructor": "ابراهيم سليمان الزمامي",
-        "status": "26 من 45 هو عدد المقاعد المتبقي.",
+        "status": "24 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -22998,12 +22998,12 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "endMin": 610
           },
           {
-            "day": "T",
+            "day": "R",
             "startMin": 615,
             "endMin": 665
           },
           {
-            "day": "R",
+            "day": "T",
             "startMin": 615,
             "endMin": 665
           },
@@ -23027,7 +23027,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23492",
         "section": "",
         "instructor": "علي عبدالله الكثيري",
-        "status": "16 من 40 هو عدد المقاعد المتبقي.",
+        "status": "17 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -23036,12 +23036,12 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "endMin": 500
           },
           {
-            "day": "T",
+            "day": "R",
             "startMin": 505,
             "endMin": 555
           },
           {
-            "day": "R",
+            "day": "T",
             "startMin": 505,
             "endMin": 555
           },
@@ -23150,12 +23150,12 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "endMin": 610
           },
           {
-            "day": "T",
+            "day": "R",
             "startMin": 615,
             "endMin": 665
           },
           {
-            "day": "R",
+            "day": "T",
             "startMin": 615,
             "endMin": 665
           },
@@ -23373,16 +23373,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
-            "day": "T",
-            "startMin": 615,
-            "endMin": 665
-          },
-          {
-            "day": "T",
-            "startMin": 670,
-            "endMin": 720
-          },
-          {
             "day": "M",
             "startMin": 940,
             "endMin": 990
@@ -23391,6 +23381,16 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "M",
             "startMin": 995,
             "endMin": 1045
+          },
+          {
+            "day": "T",
+            "startMin": 615,
+            "endMin": 665
+          },
+          {
+            "day": "T",
+            "startMin": 670,
+            "endMin": 720
           }
         ],
         "finals": [
@@ -23884,12 +23884,12 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "endMin": 610
           },
           {
-            "day": "U",
+            "day": "M",
             "startMin": 615,
             "endMin": 665
           },
           {
-            "day": "M",
+            "day": "U",
             "startMin": 615,
             "endMin": 665
           },
@@ -23917,22 +23917,22 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
-            "day": "W",
-            "startMin": 505,
-            "endMin": 555
-          },
-          {
             "day": "R",
             "startMin": 505,
             "endMin": 555
           },
           {
-            "day": "W",
+            "day": "R",
             "startMin": 560,
             "endMin": 610
           },
           {
-            "day": "R",
+            "day": "W",
+            "startMin": 505,
+            "endMin": 555
+          },
+          {
+            "day": "W",
             "startMin": 560,
             "endMin": 610
           }
@@ -23955,22 +23955,22 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
-            "day": "W",
-            "startMin": 615,
-            "endMin": 665
-          },
-          {
             "day": "R",
             "startMin": 615,
             "endMin": 665
           },
           {
-            "day": "W",
+            "day": "R",
             "startMin": 670,
             "endMin": 720
           },
           {
-            "day": "R",
+            "day": "W",
+            "startMin": 615,
+            "endMin": 665
+          },
+          {
+            "day": "W",
             "startMin": 670,
             "endMin": 720
           }
@@ -23998,12 +23998,12 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "endMin": 500
           },
           {
-            "day": "U",
+            "day": "M",
             "startMin": 505,
             "endMin": 555
           },
           {
-            "day": "M",
+            "day": "U",
             "startMin": 505,
             "endMin": 555
           },
@@ -24036,12 +24036,12 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "endMin": 610
           },
           {
-            "day": "U",
+            "day": "M",
             "startMin": 615,
             "endMin": 665
           },
           {
-            "day": "M",
+            "day": "U",
             "startMin": 615,
             "endMin": 665
           },
@@ -24150,12 +24150,12 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "endMin": 500
           },
           {
-            "day": "U",
+            "day": "M",
             "startMin": 505,
             "endMin": 555
           },
           {
-            "day": "M",
+            "day": "U",
             "startMin": 505,
             "endMin": 555
           },
@@ -24255,7 +24255,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "25804",
         "section": "",
         "instructor": "",
-        "status": "22 من 45 هو عدد المقاعد المتبقي.",
+        "status": "21 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -25075,7 +25075,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23625",
         "section": "",
         "instructor": "",
-        "status": "6 من 55 هو عدد المقاعد المتبقي.",
+        "status": "5 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -25103,7 +25103,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23309",
         "section": "",
         "instructor": "عيسى بن سليمان العيسى",
-        "status": "19 من 40 هو عدد المقاعد المتبقي.",
+        "status": "20 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -25131,8 +25131,8 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23258",
         "section": "",
         "instructor": "عبدالله فهد السند",
-        "status": "0 من 40 هو عدد المقاعد المتبقي.",
-        "isClosed": true,
+        "status": "1 من 40 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
         "meetings": [
           {
             "day": "W",
@@ -25243,7 +25243,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23955",
         "section": "",
         "instructor": "فراس خالد عبدالعزيز الغنام",
-        "status": "9 من 40 هو عدد المقاعد المتبقي.",
+        "status": "8 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -25299,7 +25299,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23957",
         "section": "",
         "instructor": "",
-        "status": "19 من 45 هو عدد المقاعد المتبقي.",
+        "status": "18 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -25355,7 +25355,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23959",
         "section": "",
         "instructor": "",
-        "status": "20 من 40 هو عدد المقاعد المتبقي.",
+        "status": "19 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -25712,6 +25712,11 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
+            "day": "T",
+            "startMin": 1140,
+            "endMin": 1190
+          },
+          {
             "day": "U",
             "startMin": 750,
             "endMin": 800
@@ -25720,11 +25725,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "U",
             "startMin": 805,
             "endMin": 855
-          },
-          {
-            "day": "T",
-            "startMin": 1140,
-            "endMin": 1190
           }
         ],
         "finals": [
@@ -25819,9 +25819,14 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23433",
         "section": "",
         "instructor": "خالد عبدالله القحطاني",
-        "status": "13 من 40 هو عدد المقاعد المتبقي.",
+        "status": "12 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
+          {
+            "day": "T",
+            "startMin": 1140,
+            "endMin": 1190
+          },
           {
             "day": "W",
             "startMin": 860,
@@ -25831,11 +25836,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "W",
             "startMin": 940,
             "endMin": 990
-          },
-          {
-            "day": "T",
-            "startMin": 1140,
-            "endMin": 1190
           }
         ],
         "finals": [
@@ -25852,9 +25852,14 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23501",
         "section": "",
         "instructor": "خالد عبدالله القحطاني",
-        "status": "10 من 40 هو عدد المقاعد المتبقي.",
+        "status": "11 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
+          {
+            "day": "M",
+            "startMin": 1230,
+            "endMin": 1280
+          },
           {
             "day": "U",
             "startMin": 860,
@@ -25864,11 +25869,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "U",
             "startMin": 940,
             "endMin": 990
-          },
-          {
-            "day": "M",
-            "startMin": 1230,
-            "endMin": 1280
           }
         ],
         "finals": [
@@ -26000,6 +26000,11 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
+            "day": "T",
+            "startMin": 1230,
+            "endMin": 1280
+          },
+          {
             "day": "W",
             "startMin": 860,
             "endMin": 910
@@ -26008,11 +26013,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "W",
             "startMin": 940,
             "endMin": 990
-          },
-          {
-            "day": "T",
-            "startMin": 1230,
-            "endMin": 1280
           }
         ],
         "finals": [
@@ -26253,7 +26253,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23270",
         "section": "",
         "instructor": "عثمان بن محمد ابا حسين",
-        "status": "2 من 15 هو عدد المقاعد المتبقي.",
+        "status": "1 من 15 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -26349,7 +26349,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "27485",
         "section": "",
         "instructor": "عبدالله عبدالعزيز المسند",
-        "status": "2 من 15 هو عدد المقاعد المتبقي.",
+        "status": "1 من 15 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -26365,7 +26365,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "27486",
         "section": "",
         "instructor": "ابراهيم سليمان الزمامي",
-        "status": "5 من 15 هو عدد المقاعد المتبقي.",
+        "status": "4 من 15 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -26589,7 +26589,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "11268",
         "section": "",
         "instructor": "فهد علي الأحيدب",
-        "status": "3 من 40 هو عدد المقاعد المتبقي.",
+        "status": "2 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -26645,7 +26645,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "11312",
         "section": "",
         "instructor": "خالد عبدالله القحطاني",
-        "status": "7 من 40 هو عدد المقاعد المتبقي.",
+        "status": "8 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -26757,7 +26757,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "11384",
         "section": "",
         "instructor": "فهد علي الأحيدب",
-        "status": "4 من 40 هو عدد المقاعد المتبقي.",
+        "status": "5 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -27161,7 +27161,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "11297",
         "section": "",
         "instructor": "محمد سعود الخميس",
-        "status": "9 من 45 هو عدد المقاعد المتبقي.",
+        "status": "8 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -27217,7 +27217,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "11358",
         "section": "",
         "instructor": "",
-        "status": "7 من 45 هو عدد المقاعد المتبقي.",
+        "status": "2 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -27245,7 +27245,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "11217",
         "section": "",
         "instructor": "",
-        "status": "7 من 45 هو عدد المقاعد المتبقي.",
+        "status": "6 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -27301,7 +27301,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "11321",
         "section": "",
         "instructor": "خالد عبدالله القحطاني",
-        "status": "10 من 45 هو عدد المقاعد المتبقي.",
+        "status": "9 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -27385,7 +27385,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "21553",
         "section": "",
         "instructor": "خالد عبدالله القحطاني",
-        "status": "12 من 45 هو عدد المقاعد المتبقي.",
+        "status": "11 من 45 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -27425,7 +27425,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "11092",
         "section": "",
         "instructor": "",
-        "status": "5 من 50 هو عدد المقاعد المتبقي.",
+        "status": "2 من 50 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -27605,7 +27605,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "11324",
         "section": "",
         "instructor": "",
-        "status": "35 من 50 هو عدد المقاعد المتبقي.",
+        "status": "32 من 50 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -27633,7 +27633,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "11244",
         "section": "",
         "instructor": "محمد سعود الخميس",
-        "status": "5 من 50 هو عدد المقاعد المتبقي.",
+        "status": "4 من 50 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -27729,7 +27729,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "11154",
         "section": "",
         "instructor": "محمد سعود الخميس",
-        "status": "22 من 50 هو عدد المقاعد المتبقي.",
+        "status": "20 من 50 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -27937,7 +27937,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "11371",
         "section": "",
         "instructor": "",
-        "status": "16 من 50 هو عدد المقاعد المتبقي.",
+        "status": "15 من 50 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -28093,14 +28093,14 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
-            "day": "W",
-            "startMin": 940,
-            "endMin": 990
-          },
-          {
             "day": "T",
             "startMin": 995,
             "endMin": 1045
+          },
+          {
+            "day": "W",
+            "startMin": 940,
+            "endMin": 990
           },
           {
             "day": "W",
@@ -28126,14 +28126,14 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
-            "day": "W",
-            "startMin": 805,
-            "endMin": 855
-          },
-          {
             "day": "T",
             "startMin": 860,
             "endMin": 910
+          },
+          {
+            "day": "W",
+            "startMin": 805,
+            "endMin": 855
           },
           {
             "day": "W",
@@ -28159,11 +28159,6 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "isClosed": false,
         "meetings": [
           {
-            "day": "U",
-            "startMin": 860,
-            "endMin": 910
-          },
-          {
             "day": "M",
             "startMin": 940,
             "endMin": 990
@@ -28172,6 +28167,11 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
             "day": "M",
             "startMin": 995,
             "endMin": 1045
+          },
+          {
+            "day": "U",
+            "startMin": 860,
+            "endMin": 910
           }
         ],
         "finals": [
@@ -28385,7 +28385,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23669",
         "section": "",
         "instructor": "احمد بن عبدالله الشلالي",
-        "status": "8 من 40 هو عدد المقاعد المتبقي.",
+        "status": "4 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -28413,7 +28413,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "23337",
         "section": "",
         "instructor": "احمد بن عبدالله الشلالي",
-        "status": "4 من 55 هو عدد المقاعد المتبقي.",
+        "status": "3 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -28712,7 +28712,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "26097",
         "section": "",
         "instructor": "عبدالعزيز بن إبراهيم محمد الشبل",
-        "status": "25 من 25 هو عدد المقاعد المتبقي.",
+        "status": "24 من 25 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -28747,7 +28747,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "26100",
         "section": "",
         "instructor": "سعد تركي الخثلان",
-        "status": "25 من 25 هو عدد المقاعد المتبقي.",
+        "status": "24 من 25 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -28782,7 +28782,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
         "crn": "26099",
         "section": "",
         "instructor": "عبدالرحمن ابراهيم العثمان",
-        "status": "25 من 25 هو عدد المقاعد المتبقي.",
+        "status": "24 من 25 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
           {
@@ -64324,6 +64324,7409 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       "border": "border-cyan-500 dark:border-cyan-400",
       "text": "text-cyan-950 dark:text-cyan-100",
       "badge": "bg-cyan-600 dark:bg-cyan-500"
+    }
+  },
+  {
+    "code": "1101",
+    "title": "أحاديث جوامع الكلم",
+    "sections": [
+      {
+        "crn": "11110",
+        "section": "",
+        "instructor": "خليل جمعان الغامدي",
+        "status": "14 من 45 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 615,
+            "endMin": 665
+          },
+          {
+            "day": "W",
+            "startMin": 670,
+            "endMin": 720
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-09",
+            "startMin": 600,
+            "endMin": 720
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "11235",
+        "section": "",
+        "instructor": "خليل جمعان الغامدي",
+        "status": "24 من 45 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "W",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-09",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "11315",
+        "section": "",
+        "instructor": "فهد إبراهيم الشمسان",
+        "status": "14 من 45 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 560,
+            "endMin": 610
+          },
+          {
+            "day": "U",
+            "startMin": 615,
+            "endMin": 665
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-13",
+            "startMin": 600,
+            "endMin": 720
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "11388",
+        "section": "",
+        "instructor": "فهد إبراهيم الشمسان",
+        "status": "29 من 45 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 615,
+            "endMin": 665
+          },
+          {
+            "day": "W",
+            "startMin": 670,
+            "endMin": 720
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-09",
+            "startMin": 600,
+            "endMin": 720
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "11389",
+        "section": "",
+        "instructor": "فهد إبراهيم الشمسان",
+        "status": "28 من 45 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "W",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-09",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "11390",
+        "section": "",
+        "instructor": "",
+        "status": "25 من 45 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "T",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-08",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "19033",
+        "section": "",
+        "instructor": "البندري محمد أبا الخيل",
+        "status": "1 من 25 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 615,
+            "endMin": 665
+          },
+          {
+            "day": "W",
+            "startMin": 670,
+            "endMin": 720
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-09",
+            "startMin": 600,
+            "endMin": 720
+          }
+        ],
+        "campus": "female"
+      }
+    ],
+    "color": {
+      "bg": "bg-pink-50 dark:bg-pink-950/60",
+      "border": "border-pink-500 dark:border-pink-400",
+      "text": "text-pink-950 dark:text-pink-100",
+      "badge": "bg-pink-600 dark:bg-pink-500"
+    }
+  },
+  {
+    "code": "1102",
+    "title": "أحاديث الآداب والعلم والاعتصام",
+    "sections": [
+      {
+        "crn": "19115",
+        "section": "",
+        "instructor": "ريم احمد البدر",
+        "status": "8 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 615,
+            "endMin": 665
+          },
+          {
+            "day": "T",
+            "startMin": 670,
+            "endMin": 720
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-09",
+            "startMin": 600,
+            "endMin": 720
+          }
+        ],
+        "campus": "female"
+      },
+      {
+        "crn": "19114",
+        "section": "",
+        "instructor": "",
+        "status": "8 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 560,
+            "endMin": 610
+          },
+          {
+            "day": "U",
+            "startMin": 615,
+            "endMin": 665
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-13",
+            "startMin": 600,
+            "endMin": 720
+          }
+        ],
+        "campus": "female"
+      },
+      {
+        "crn": "11114",
+        "section": "",
+        "instructor": "خليل جمعان الغامدي",
+        "status": "5 من 40 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "T",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-08",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "11173",
+        "section": "",
+        "instructor": "عبدالله بن عباس بن صالح الظاهري",
+        "status": "5 من 40 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "U",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-06",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "11079",
+        "section": "",
+        "instructor": "عبدالله بن عباس بن صالح الظاهري",
+        "status": "4 من 40 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 560,
+            "endMin": 610
+          },
+          {
+            "day": "U",
+            "startMin": 615,
+            "endMin": 665
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-13",
+            "startMin": 600,
+            "endMin": 720
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "11247",
+        "section": "",
+        "instructor": "",
+        "status": "9 من 40 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "T",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-08",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "11338",
+        "section": "",
+        "instructor": "",
+        "status": "7 من 40 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 615,
+            "endMin": 665
+          },
+          {
+            "day": "T",
+            "startMin": 670,
+            "endMin": 720
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-09",
+            "startMin": 600,
+            "endMin": 720
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "11188",
+        "section": "",
+        "instructor": "احمد حرشان الشراري",
+        "status": "8 من 40 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "U",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-06",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "11056",
+        "section": "",
+        "instructor": "احمد حرشان الشراري",
+        "status": "8 من 40 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 560,
+            "endMin": 610
+          },
+          {
+            "day": "U",
+            "startMin": 615,
+            "endMin": 665
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-13",
+            "startMin": 600,
+            "endMin": 720
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "11376",
+        "section": "",
+        "instructor": "محمد إسحاق آل إبراهيم",
+        "status": "8 من 40 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "U",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-06",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "11382",
+        "section": "",
+        "instructor": "",
+        "status": "6 من 40 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "T",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-08",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "18860",
+        "section": "",
+        "instructor": "نجلاء إبراهيم النزهة",
+        "status": "5 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "T",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-08",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "female"
+      },
+      {
+        "crn": "18888",
+        "section": "",
+        "instructor": "نجلاء إبراهيم النزهة",
+        "status": "7 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 615,
+            "endMin": 665
+          },
+          {
+            "day": "T",
+            "startMin": 670,
+            "endMin": 720
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-08",
+            "startMin": 600,
+            "endMin": 720
+          }
+        ],
+        "campus": "female"
+      },
+      {
+        "crn": "19011",
+        "section": "",
+        "instructor": "صفا محمد مليباري",
+        "status": "5 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "U",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-06",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "female"
+      },
+      {
+        "crn": "18946",
+        "section": "",
+        "instructor": "صفا محمد مليباري",
+        "status": "7 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 560,
+            "endMin": 610
+          },
+          {
+            "day": "U",
+            "startMin": 615,
+            "endMin": 665
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-13",
+            "startMin": 600,
+            "endMin": 720
+          }
+        ],
+        "campus": "female"
+      },
+      {
+        "crn": "18863",
+        "section": "",
+        "instructor": "صفا محمد مليباري",
+        "status": "8 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "T",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-08",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "female"
+      },
+      {
+        "crn": "18967",
+        "section": "",
+        "instructor": "فاطمة أحمد القاسم",
+        "status": "7 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 615,
+            "endMin": 665
+          },
+          {
+            "day": "T",
+            "startMin": 670,
+            "endMin": 720
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-09",
+            "startMin": 600,
+            "endMin": 720
+          }
+        ],
+        "campus": "female"
+      },
+      {
+        "crn": "18947",
+        "section": "",
+        "instructor": "فاطمة أحمد القاسم",
+        "status": "8 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "U",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-06",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "female"
+      },
+      {
+        "crn": "18782",
+        "section": "",
+        "instructor": "مها فالح السهلي",
+        "status": "8 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 560,
+            "endMin": 610
+          },
+          {
+            "day": "U",
+            "startMin": 615,
+            "endMin": 665
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-13",
+            "startMin": 600,
+            "endMin": 720
+          }
+        ],
+        "campus": "female"
+      },
+      {
+        "crn": "18794",
+        "section": "",
+        "instructor": "مها فالح السهلي",
+        "status": "8 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "U",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-06",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "female"
+      },
+      {
+        "crn": "19116",
+        "section": "",
+        "instructor": "ريم احمد البدر",
+        "status": "7 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "T",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-08",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "female"
+      }
+    ],
+    "color": {
+      "bg": "bg-violet-50 dark:bg-violet-950/60",
+      "border": "border-violet-500 dark:border-violet-400",
+      "text": "text-violet-950 dark:text-violet-100",
+      "badge": "bg-violet-600 dark:bg-violet-500"
+    }
+  },
+  {
+    "code": "1103",
+    "title": "أحاديث العبادات 1",
+    "sections": [
+      {
+        "crn": "11290",
+        "section": "",
+        "instructor": "عبدالله إبراهيم المعدي",
+        "status": "11 من 45 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 560,
+            "endMin": 610
+          },
+          {
+            "day": "T",
+            "startMin": 615,
+            "endMin": 665
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-15",
+            "startMin": 600,
+            "endMin": 720
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "11367",
+        "section": "",
+        "instructor": "عبدالله إبراهيم المعدي",
+        "status": "23 من 45 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "T",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-08",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "11022",
+        "section": "",
+        "instructor": "عبدالله محمد الحبر",
+        "status": "17 من 45 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 615,
+            "endMin": 665
+          },
+          {
+            "day": "W",
+            "startMin": 670,
+            "endMin": 720
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-09",
+            "startMin": 600,
+            "endMin": 720
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "11080",
+        "section": "",
+        "instructor": "عبدالله محمد الحبر",
+        "status": "25 من 45 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 560,
+            "endMin": 610
+          },
+          {
+            "day": "T",
+            "startMin": 615,
+            "endMin": 665
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-15",
+            "startMin": 600,
+            "endMin": 720
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "11109",
+        "section": "",
+        "instructor": "عبدالله محمد الحبر",
+        "status": "25 من 45 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "T",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-08",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "11046",
+        "section": "",
+        "instructor": "عبدالله إبراهيم المعدي",
+        "status": "22 من 45 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 615,
+            "endMin": 665
+          },
+          {
+            "day": "W",
+            "startMin": 670,
+            "endMin": 720
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-09",
+            "startMin": 600,
+            "endMin": 720
+          }
+        ],
+        "campus": "male"
+      }
+    ],
+    "color": {
+      "bg": "bg-emerald-50 dark:bg-emerald-950/60",
+      "border": "border-emerald-500 dark:border-emerald-400",
+      "text": "text-emerald-950 dark:text-emerald-100",
+      "badge": "bg-emerald-600 dark:bg-emerald-500"
+    }
+  },
+  {
+    "code": "1104",
+    "title": "البحث العلمي",
+    "sections": [
+      {
+        "crn": "11136",
+        "section": "",
+        "instructor": "عبدالله إبراهيم المعدي",
+        "status": "1 من 45 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "U",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-13",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "11295",
+        "section": "",
+        "instructor": "عبدالله إبراهيم المعدي",
+        "status": "2 من 45 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 615,
+            "endMin": 665
+          },
+          {
+            "day": "U",
+            "startMin": 670,
+            "endMin": 720
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-13",
+            "startMin": 600,
+            "endMin": 720
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "11057",
+        "section": "",
+        "instructor": "خالد حمود عبدالله التويجري",
+        "status": "1 من 45 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "U",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-13",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "21549",
+        "section": "",
+        "instructor": "عادل محمد السبيعي",
+        "status": "1 من 45 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "U",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-13",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "male"
+      }
+    ],
+    "color": {
+      "bg": "bg-emerald-50",
+      "border": "border-emerald-500",
+      "text": "text-emerald-950",
+      "badge": "bg-emerald-600"
+    }
+  },
+  {
+    "code": "111",
+    "title": "مدخل إلى البحث العلمي",
+    "sections": [
+      {
+        "crn": "11003",
+        "section": "",
+        "instructor": "عبدالله ناصر الصبيح",
+        "status": "28 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "19140",
+        "section": "",
+        "instructor": "سمية علي النفيسة",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "female"
+      }
+    ],
+    "color": {
+      "bg": "bg-rose-50",
+      "border": "border-rose-500",
+      "text": "text-rose-950",
+      "badge": "bg-rose-600"
+    }
+  },
+  {
+    "code": "1116",
+    "title": "أحاديث الأحكام 1",
+    "sections": [
+      {
+        "crn": "23582",
+        "section": "",
+        "instructor": "",
+        "status": "14 من 55 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "R",
+            "startMin": 615,
+            "endMin": 665
+          },
+          {
+            "day": "R",
+            "startMin": 670,
+            "endMin": 720
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-15",
+            "startMin": 480,
+            "endMin": 600
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "23370",
+        "section": "",
+        "instructor": "إبراهيم حمود التويجري",
+        "status": "16 من 55 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "R",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "R",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-16",
+            "startMin": 480,
+            "endMin": 600
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "23747",
+        "section": "",
+        "instructor": "بندر عايش المطيري",
+        "status": "7 من 45 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 670,
+            "endMin": 720
+          },
+          {
+            "day": "W",
+            "startMin": 505,
+            "endMin": 555
+          },
+          {
+            "day": "W",
+            "startMin": 560,
+            "endMin": 610
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-06",
+            "startMin": 480,
+            "endMin": 600
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "23732",
+        "section": "",
+        "instructor": "",
+        "status": "14 من 55 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 670,
+            "endMin": 720
+          },
+          {
+            "day": "T",
+            "startMin": 560,
+            "endMin": 610
+          },
+          {
+            "day": "T",
+            "startMin": 615,
+            "endMin": 665
+          }
+        ],
+        "finals": [
+          {
+            "day": "M",
+            "date": "2027-06-07",
+            "startMin": 480,
+            "endMin": 600
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "23384",
+        "section": "",
+        "instructor": "بندر عايش المطيري",
+        "status": "21 من 55 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "R",
+            "startMin": 615,
+            "endMin": 665
+          },
+          {
+            "day": "R",
+            "startMin": 670,
+            "endMin": 720
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-09",
+            "startMin": 480,
+            "endMin": 600
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "23549",
+        "section": "",
+        "instructor": "بندر عايش المطيري",
+        "status": "21 من 55 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "R",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "R",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "R",
+            "date": "2027-06-10",
+            "startMin": 480,
+            "endMin": 600
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "23242",
+        "section": "",
+        "instructor": "إبراهيم حمود التويجري",
+        "status": "16 من 55 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 670,
+            "endMin": 720
+          },
+          {
+            "day": "W",
+            "startMin": 505,
+            "endMin": 555
+          },
+          {
+            "day": "W",
+            "startMin": 560,
+            "endMin": 610
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-13",
+            "startMin": 480,
+            "endMin": 600
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "23743",
+        "section": "",
+        "instructor": "",
+        "status": "16 من 55 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 670,
+            "endMin": 720
+          },
+          {
+            "day": "T",
+            "startMin": 560,
+            "endMin": 610
+          },
+          {
+            "day": "T",
+            "startMin": 615,
+            "endMin": 665
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-15",
+            "startMin": 480,
+            "endMin": 600
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "23447",
+        "section": "",
+        "instructor": "إبراهيم حمود التويجري",
+        "status": "19 من 55 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "R",
+            "startMin": 615,
+            "endMin": 665
+          },
+          {
+            "day": "R",
+            "startMin": 670,
+            "endMin": 720
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-16",
+            "startMin": 480,
+            "endMin": 600
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "23249",
+        "section": "",
+        "instructor": "",
+        "status": "21 من 55 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "R",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "R",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-06",
+            "startMin": 480,
+            "endMin": 600
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "23833",
+        "section": "",
+        "instructor": "",
+        "status": "22 من 55 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 670,
+            "endMin": 720
+          },
+          {
+            "day": "W",
+            "startMin": 505,
+            "endMin": 555
+          },
+          {
+            "day": "W",
+            "startMin": 560,
+            "endMin": 610
+          }
+        ],
+        "finals": [
+          {
+            "day": "M",
+            "date": "2027-06-07",
+            "startMin": 480,
+            "endMin": 600
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "23834",
+        "section": "",
+        "instructor": "",
+        "status": "18 من 55 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 670,
+            "endMin": 720
+          },
+          {
+            "day": "T",
+            "startMin": 560,
+            "endMin": 610
+          },
+          {
+            "day": "T",
+            "startMin": 615,
+            "endMin": 665
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-09",
+            "startMin": 480,
+            "endMin": 600
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "18303",
+        "section": "",
+        "instructor": "بناء مفلح مساعد الشهراني",
+        "status": "19 من 50 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 670,
+            "endMin": 720
+          },
+          {
+            "day": "U",
+            "startMin": 750,
+            "endMin": 800
+          },
+          {
+            "day": "M",
+            "startMin": 615,
+            "endMin": 665
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-15",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "female"
+      },
+      {
+        "crn": "18521",
+        "section": "",
+        "instructor": "بناء مفلح مساعد الشهراني",
+        "status": "18 من 50 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "U",
+            "startMin": 505,
+            "endMin": 555
+          },
+          {
+            "day": "M",
+            "startMin": 750,
+            "endMin": 800
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-15",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "female"
+      },
+      {
+        "crn": "18354",
+        "section": "",
+        "instructor": "عفاف إبراهيم محمد ال زرعه",
+        "status": "20 من 50 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 560,
+            "endMin": 610
+          },
+          {
+            "day": "R",
+            "startMin": 560,
+            "endMin": 610
+          },
+          {
+            "day": "R",
+            "startMin": 615,
+            "endMin": 665
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-15",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "female"
+      },
+      {
+        "crn": "18448",
+        "section": "",
+        "instructor": "عفاف إبراهيم محمد ال زرعه",
+        "status": "19 من 50 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 750,
+            "endMin": 800
+          },
+          {
+            "day": "R",
+            "startMin": 670,
+            "endMin": 720
+          },
+          {
+            "day": "R",
+            "startMin": 750,
+            "endMin": 800
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-15",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "female"
+      },
+      {
+        "crn": "18342",
+        "section": "",
+        "instructor": "عفاف إبراهيم محمد ال زرعه",
+        "status": "19 من 50 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "W",
+            "startMin": 560,
+            "endMin": 610
+          },
+          {
+            "day": "W",
+            "startMin": 615,
+            "endMin": 665
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-15",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "female"
+      },
+      {
+        "crn": "18253",
+        "section": "",
+        "instructor": "عفاف إبراهيم محمد ال زرعه",
+        "status": "19 من 50 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 615,
+            "endMin": 665
+          },
+          {
+            "day": "W",
+            "startMin": 670,
+            "endMin": 720
+          },
+          {
+            "day": "W",
+            "startMin": 750,
+            "endMin": 800
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-15",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "female"
+      },
+      {
+        "crn": "18183",
+        "section": "",
+        "instructor": "بناء مفلح مساعد الشهراني",
+        "status": "19 من 50 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 670,
+            "endMin": 720
+          },
+          {
+            "day": "R",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "R",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-15",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "female"
+      },
+      {
+        "crn": "18252",
+        "section": "",
+        "instructor": "بناء مفلح مساعد الشهراني",
+        "status": "19 من 50 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 560,
+            "endMin": 610
+          },
+          {
+            "day": "U",
+            "startMin": 615,
+            "endMin": 665
+          },
+          {
+            "day": "M",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-15",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "female"
+      }
+    ],
+    "color": {
+      "bg": "bg-purple-50",
+      "border": "border-purple-500",
+      "text": "text-purple-950",
+      "badge": "bg-purple-600"
+    }
+  },
+  {
+    "code": "1204",
+    "title": "أحاديث العبادات 2",
+    "sections": [
+      {
+        "crn": "11314",
+        "section": "",
+        "instructor": "طارق عودة العودة",
+        "status": "15 من 40 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 560,
+            "endMin": 610
+          },
+          {
+            "day": "U",
+            "startMin": 615,
+            "endMin": 665
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-13",
+            "startMin": 600,
+            "endMin": 720
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "11028",
+        "section": "",
+        "instructor": "ياسر سعد العسكر",
+        "status": "26 من 40 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "U",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-06",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "11345",
+        "section": "",
+        "instructor": "بكر محمد البخاري",
+        "status": "6 من 40 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "M",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "M",
+            "date": "2027-06-07",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "11103",
+        "section": "",
+        "instructor": "ياسر سعد العسكر",
+        "status": "26 من 40 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 560,
+            "endMin": 610
+          },
+          {
+            "day": "U",
+            "startMin": 615,
+            "endMin": 665
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-13",
+            "startMin": 600,
+            "endMin": 720
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "18965",
+        "section": "",
+        "instructor": "سمية علي النفيسة",
+        "status": "6 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 560,
+            "endMin": 610
+          },
+          {
+            "day": "U",
+            "startMin": 615,
+            "endMin": 665
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-13",
+            "startMin": 600,
+            "endMin": 720
+          }
+        ],
+        "campus": "female"
+      },
+      {
+        "crn": "22729",
+        "section": "",
+        "instructor": "سمية علي النفيسة",
+        "status": "15 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "U",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-06",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "female"
+      }
+    ],
+    "color": {
+      "bg": "bg-orange-50",
+      "border": "border-orange-500",
+      "text": "text-orange-950",
+      "badge": "bg-orange-500"
+    }
+  },
+  {
+    "code": "1205",
+    "title": "أحاديث العبادات 3",
+    "sections": [
+      {
+        "crn": "11266",
+        "section": "",
+        "instructor": "",
+        "status": "22 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 860,
+            "endMin": 910
+          },
+          {
+            "day": "T",
+            "startMin": 940,
+            "endMin": 990
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-15",
+            "startMin": 930,
+            "endMin": 1050
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "11112",
+        "section": "",
+        "instructor": "خالد صالح الحجي",
+        "status": "9 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 750,
+            "endMin": 800
+          },
+          {
+            "day": "T",
+            "startMin": 805,
+            "endMin": 855
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-08",
+            "startMin": 780,
+            "endMin": 900
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "11204",
+        "section": "",
+        "instructor": "عبدالله صالح العنزي",
+        "status": "23 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 860,
+            "endMin": 910
+          },
+          {
+            "day": "M",
+            "startMin": 940,
+            "endMin": 990
+          }
+        ],
+        "finals": [
+          {
+            "day": "M",
+            "date": "2027-06-14",
+            "startMin": 930,
+            "endMin": 1050
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "11149",
+        "section": "",
+        "instructor": "خالد صالح الحجي",
+        "status": "26 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 860,
+            "endMin": 910
+          },
+          {
+            "day": "T",
+            "startMin": 940,
+            "endMin": 990
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-15",
+            "startMin": 930,
+            "endMin": 1050
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "19039",
+        "section": "",
+        "instructor": "تغريد ناصر الزغيبي",
+        "status": "14 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 560,
+            "endMin": 610
+          },
+          {
+            "day": "T",
+            "startMin": 615,
+            "endMin": 665
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-15",
+            "startMin": 600,
+            "endMin": 720
+          }
+        ],
+        "campus": "female"
+      },
+      {
+        "crn": "18852",
+        "section": "",
+        "instructor": "تغريد ناصر الزغيبي",
+        "status": "7 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "T",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-08",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "female"
+      },
+      {
+        "crn": "22822",
+        "section": "",
+        "instructor": "",
+        "status": "11 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 560,
+            "endMin": 610
+          },
+          {
+            "day": "T",
+            "startMin": 615,
+            "endMin": 665
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-15",
+            "startMin": 600,
+            "endMin": 720
+          }
+        ],
+        "campus": "female"
+      }
+    ],
+    "color": {
+      "bg": "bg-amber-50 dark:bg-amber-950/60",
+      "border": "border-amber-500 dark:border-amber-400",
+      "text": "text-amber-950 dark:text-amber-100",
+      "badge": "bg-amber-500 dark:bg-amber-500"
+    }
+  },
+  {
+    "code": "1216",
+    "title": "أحاديث الأحكام 2",
+    "sections": [
+      {
+        "crn": "23639",
+        "section": "",
+        "instructor": "عبدالله محمد الحبر",
+        "status": "12 من 55 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 805,
+            "endMin": 855
+          },
+          {
+            "day": "R",
+            "startMin": 860,
+            "endMin": 910
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-06",
+            "startMin": 630,
+            "endMin": 750
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "23332",
+        "section": "",
+        "instructor": "",
+        "status": "5 من 55 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 940,
+            "endMin": 990
+          },
+          {
+            "day": "U",
+            "startMin": 995,
+            "endMin": 1045
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-13",
+            "startMin": 630,
+            "endMin": 750
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "23772",
+        "section": "",
+        "instructor": "ممدوح مطلق الشمري",
+        "status": "13 من 55 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 805,
+            "endMin": 855
+          },
+          {
+            "day": "R",
+            "startMin": 860,
+            "endMin": 910
+          }
+        ],
+        "finals": [
+          {
+            "day": "M",
+            "date": "2027-06-14",
+            "startMin": 630,
+            "endMin": 750
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "23647",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 55 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 750,
+            "endMin": 800
+          },
+          {
+            "day": "U",
+            "startMin": 805,
+            "endMin": 855
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-16",
+            "startMin": 630,
+            "endMin": 750
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "24187",
+        "section": "",
+        "instructor": "",
+        "status": "1 من 45 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 940,
+            "endMin": 990
+          },
+          {
+            "day": "U",
+            "startMin": 995,
+            "endMin": 1045
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-08",
+            "startMin": 630,
+            "endMin": 750
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "24188",
+        "section": "",
+        "instructor": "بندر عايش المطيري",
+        "status": "3 من 55 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 805,
+            "endMin": 855
+          },
+          {
+            "day": "R",
+            "startMin": 860,
+            "endMin": 910
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-09",
+            "startMin": 630,
+            "endMin": 750
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "24199",
+        "section": "",
+        "instructor": "",
+        "status": "3 من 55 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 750,
+            "endMin": 800
+          },
+          {
+            "day": "U",
+            "startMin": 805,
+            "endMin": 855
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-13",
+            "startMin": 630,
+            "endMin": 750
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "18128",
+        "section": "",
+        "instructor": "أريج عبدالله العيسى",
+        "status": "15 من 65 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "R",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-16",
+            "startMin": 600,
+            "endMin": 720
+          }
+        ],
+        "campus": "female"
+      },
+      {
+        "crn": "18497",
+        "section": "",
+        "instructor": "مها فالح السهلي",
+        "status": "16 من 65 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 615,
+            "endMin": 665
+          },
+          {
+            "day": "R",
+            "startMin": 670,
+            "endMin": 720
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-16",
+            "startMin": 600,
+            "endMin": 720
+          }
+        ],
+        "campus": "female"
+      },
+      {
+        "crn": "18467",
+        "section": "",
+        "instructor": "",
+        "status": "23 من 65 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 560,
+            "endMin": 610
+          },
+          {
+            "day": "U",
+            "startMin": 615,
+            "endMin": 665
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-16",
+            "startMin": 600,
+            "endMin": 720
+          }
+        ],
+        "campus": "female"
+      },
+      {
+        "crn": "18430",
+        "section": "",
+        "instructor": "سمية علي النفيسة",
+        "status": "19 من 65 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 670,
+            "endMin": 720
+          },
+          {
+            "day": "U",
+            "startMin": 750,
+            "endMin": 800
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-16",
+            "startMin": 600,
+            "endMin": 720
+          }
+        ],
+        "campus": "female"
+      },
+      {
+        "crn": "18291",
+        "section": "",
+        "instructor": "هيا عبدالله الدعيلج",
+        "status": "16 من 65 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 560,
+            "endMin": 610
+          },
+          {
+            "day": "T",
+            "startMin": 615,
+            "endMin": 665
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-16",
+            "startMin": 600,
+            "endMin": 720
+          }
+        ],
+        "campus": "female"
+      },
+      {
+        "crn": "18173",
+        "section": "",
+        "instructor": "هيا عبدالله الدعيلج",
+        "status": "17 من 65 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 670,
+            "endMin": 720
+          },
+          {
+            "day": "T",
+            "startMin": 750,
+            "endMin": 800
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-16",
+            "startMin": 600,
+            "endMin": 720
+          }
+        ],
+        "campus": "female"
+      },
+      {
+        "crn": "18134",
+        "section": "",
+        "instructor": "أريج عبدالله العيسى",
+        "status": "18 من 65 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 560,
+            "endMin": 610
+          },
+          {
+            "day": "R",
+            "startMin": 615,
+            "endMin": 665
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-16",
+            "startMin": 600,
+            "endMin": 720
+          }
+        ],
+        "campus": "female"
+      },
+      {
+        "crn": "18356",
+        "section": "",
+        "instructor": "أريج عبدالله العيسى",
+        "status": "24 من 65 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 670,
+            "endMin": 720
+          },
+          {
+            "day": "R",
+            "startMin": 750,
+            "endMin": 800
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-16",
+            "startMin": 600,
+            "endMin": 720
+          }
+        ],
+        "campus": "female"
+      },
+      {
+        "crn": "22765",
+        "section": "",
+        "instructor": "النيره بدر غزاي العتيبي",
+        "status": "24 من 65 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 560,
+            "endMin": 610
+          },
+          {
+            "day": "U",
+            "startMin": 615,
+            "endMin": 665
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-16",
+            "startMin": 600,
+            "endMin": 720
+          }
+        ],
+        "campus": "female"
+      },
+      {
+        "crn": "22780",
+        "section": "",
+        "instructor": "هيا عبدالله الدعيلج",
+        "status": "21 من 65 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 670,
+            "endMin": 720
+          },
+          {
+            "day": "U",
+            "startMin": 750,
+            "endMin": 800
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-16",
+            "startMin": 600,
+            "endMin": 720
+          }
+        ],
+        "campus": "female"
+      }
+    ],
+    "color": {
+      "bg": "bg-rose-50 dark:bg-rose-950/60",
+      "border": "border-rose-500 dark:border-rose-400",
+      "text": "text-rose-950 dark:text-rose-100",
+      "badge": "bg-rose-600 dark:bg-rose-500"
+    }
+  },
+  {
+    "code": "1217",
+    "title": "مصطلح الحديث وتخريجه",
+    "sections": [
+      {
+        "crn": "23849",
+        "section": "",
+        "instructor": "",
+        "status": "2 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 505,
+            "endMin": 555
+          },
+          {
+            "day": "T",
+            "startMin": 560,
+            "endMin": 610
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-13",
+            "startMin": 780,
+            "endMin": 900
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "23850",
+        "section": "",
+        "instructor": "احمد سويد العنزي",
+        "status": "8 من 40 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 505,
+            "endMin": 555
+          },
+          {
+            "day": "U",
+            "startMin": 560,
+            "endMin": 610
+          }
+        ],
+        "finals": [
+          {
+            "day": "M",
+            "date": "2027-06-14",
+            "startMin": 780,
+            "endMin": 900
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "23863",
+        "section": "",
+        "instructor": "فهد إبراهيم الشمسان",
+        "status": "1 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 860,
+            "endMin": 910
+          },
+          {
+            "day": "M",
+            "startMin": 940,
+            "endMin": 990
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-15",
+            "startMin": 1140,
+            "endMin": 1260
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "18633",
+        "section": "",
+        "instructor": "سندس عبدالله التويجري",
+        "status": "7 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 560,
+            "endMin": 610
+          },
+          {
+            "day": "R",
+            "startMin": 615,
+            "endMin": 665
+          }
+        ],
+        "finals": [
+          {
+            "day": "M",
+            "date": "2027-06-07",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "female"
+      },
+      {
+        "crn": "18635",
+        "section": "",
+        "instructor": "ريناد مقعد سليمان العتيبي",
+        "status": "12 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 670,
+            "endMin": 720
+          },
+          {
+            "day": "R",
+            "startMin": 750,
+            "endMin": 800
+          }
+        ],
+        "finals": [
+          {
+            "day": "M",
+            "date": "2027-06-07",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "female"
+      },
+      {
+        "crn": "18637",
+        "section": "",
+        "instructor": "ريناد مقعد سليمان العتيبي",
+        "status": "1 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 560,
+            "endMin": 610
+          },
+          {
+            "day": "R",
+            "startMin": 615,
+            "endMin": 665
+          }
+        ],
+        "finals": [
+          {
+            "day": "M",
+            "date": "2027-06-07",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "female"
+      }
+    ],
+    "color": {
+      "bg": "bg-orange-50 dark:bg-orange-950/60",
+      "border": "border-orange-500 dark:border-orange-400",
+      "text": "text-orange-950 dark:text-orange-100",
+      "badge": "bg-orange-500 dark:bg-orange-500"
+    }
+  },
+  {
+    "code": "124",
+    "title": "مصطلح الحديث 2",
+    "sections": [
+      {
+        "crn": "11158",
+        "section": "",
+        "instructor": "حسام عبدالله الحسين",
+        "status": "25 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "male"
+      }
+    ],
+    "color": {
+      "bg": "bg-pink-50 dark:bg-pink-950/60",
+      "border": "border-pink-500 dark:border-pink-400",
+      "text": "text-pink-950 dark:text-pink-100",
+      "badge": "bg-pink-600 dark:bg-pink-500"
+    }
+  },
+  {
+    "code": "1240",
+    "title": "علوم الحديث 1",
+    "sections": [
+      {
+        "crn": "11045",
+        "section": "",
+        "instructor": "علي فايز الشهري",
+        "status": "3 من 45 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "U",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-06",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "11054",
+        "section": "",
+        "instructor": "رياض عبدالمحسن سعد سعيد",
+        "status": "10 من 45 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 560,
+            "endMin": 610
+          },
+          {
+            "day": "T",
+            "startMin": 615,
+            "endMin": 665
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-08",
+            "startMin": 600,
+            "endMin": 720
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "11091",
+        "section": "",
+        "instructor": "رياض عبدالمحسن سعد سعيد",
+        "status": "14 من 45 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "T",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-15",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "11009",
+        "section": "",
+        "instructor": "خليل جمعان الغامدي",
+        "status": "10 من 45 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "U",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-06",
+            "startMin": 600,
+            "endMin": 720
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "11186",
+        "section": "",
+        "instructor": "خليل جمعان الغامدي",
+        "status": "7 من 45 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 560,
+            "endMin": 610
+          },
+          {
+            "day": "U",
+            "startMin": 615,
+            "endMin": 665
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-13",
+            "startMin": 600,
+            "endMin": 720
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "21548",
+        "section": "",
+        "instructor": "ياسر سعد العسكر",
+        "status": "1 من 45 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "T",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-15",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "male"
+      }
+    ],
+    "color": {
+      "bg": "bg-violet-50 dark:bg-violet-950/60",
+      "border": "border-violet-500 dark:border-violet-400",
+      "text": "text-violet-950 dark:text-violet-100",
+      "badge": "bg-violet-600 dark:bg-violet-500"
+    }
+  },
+  {
+    "code": "1306",
+    "title": "أحاديث المعاملات",
+    "sections": [
+      {
+        "crn": "11122",
+        "section": "",
+        "instructor": "خالد حمود عبدالله التويجري",
+        "status": "5 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 750,
+            "endMin": 800
+          },
+          {
+            "day": "M",
+            "startMin": 805,
+            "endMin": 855
+          }
+        ],
+        "finals": [
+          {
+            "day": "M",
+            "date": "2027-06-07",
+            "startMin": 780,
+            "endMin": 900
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "11363",
+        "section": "",
+        "instructor": "",
+        "status": "17 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 860,
+            "endMin": 910
+          },
+          {
+            "day": "U",
+            "startMin": 940,
+            "endMin": 990
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-13",
+            "startMin": 930,
+            "endMin": 1050
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "11373",
+        "section": "",
+        "instructor": "احمد حرشان الشراري",
+        "status": "8 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 750,
+            "endMin": 800
+          },
+          {
+            "day": "U",
+            "startMin": 805,
+            "endMin": 855
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-06",
+            "startMin": 780,
+            "endMin": 900
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "11356",
+        "section": "",
+        "instructor": "",
+        "status": "22 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 750,
+            "endMin": 800
+          },
+          {
+            "day": "M",
+            "startMin": 805,
+            "endMin": 855
+          }
+        ],
+        "finals": [
+          {
+            "day": "M",
+            "date": "2027-06-07",
+            "startMin": 780,
+            "endMin": 900
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "18963",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "M",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "M",
+            "date": "2027-06-07",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "female"
+      },
+      {
+        "crn": "18833",
+        "section": "",
+        "instructor": "",
+        "status": "4 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 560,
+            "endMin": 610
+          },
+          {
+            "day": "U",
+            "startMin": 615,
+            "endMin": 665
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-13",
+            "startMin": 600,
+            "endMin": 720
+          }
+        ],
+        "campus": "female"
+      },
+      {
+        "crn": "22826",
+        "section": "",
+        "instructor": "مها فالح السهلي",
+        "status": "7 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "M",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "M",
+            "date": "2027-06-07",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "female"
+      }
+    ],
+    "color": {
+      "bg": "bg-emerald-50 dark:bg-emerald-950/60",
+      "border": "border-emerald-500 dark:border-emerald-400",
+      "text": "text-emerald-950 dark:text-emerald-100",
+      "badge": "bg-emerald-600 dark:bg-emerald-500"
+    }
+  },
+  {
+    "code": "1310",
+    "title": "أحاديث الأسرة",
+    "sections": [
+      {
+        "crn": "11248",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 940,
+            "endMin": 990
+          },
+          {
+            "day": "U",
+            "startMin": 995,
+            "endMin": 1045
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-13",
+            "startMin": 930,
+            "endMin": 1050
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "19058",
+        "section": "",
+        "instructor": "البندري محمد أبا الخيل",
+        "status": "13 من 15 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 615,
+            "endMin": 665
+          },
+          {
+            "day": "U",
+            "startMin": 670,
+            "endMin": 720
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-13",
+            "startMin": 600,
+            "endMin": 720
+          }
+        ],
+        "campus": "female"
+      }
+    ],
+    "color": {
+      "bg": "bg-emerald-50",
+      "border": "border-emerald-500",
+      "text": "text-emerald-950",
+      "badge": "bg-emerald-600"
+    }
+  },
+  {
+    "code": "1311",
+    "title": "أحاديث الدعاء والفتن",
+    "sections": [
+      {
+        "crn": "11201",
+        "section": "",
+        "instructor": "عبدالله محمد الحبر",
+        "status": "32 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 750,
+            "endMin": 800
+          },
+          {
+            "day": "W",
+            "startMin": 805,
+            "endMin": 855
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-09",
+            "startMin": 780,
+            "endMin": 900
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "19102",
+        "section": "",
+        "instructor": "إيمان سليمان الصقر",
+        "status": "14 من 15 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "W",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-09",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "female"
+      }
+    ],
+    "color": {
+      "bg": "bg-rose-50",
+      "border": "border-rose-500",
+      "text": "text-rose-950",
+      "badge": "bg-rose-600"
+    }
+  },
+  {
+    "code": "1312",
+    "title": "تاريخ السنة",
+    "sections": [
+      {
+        "crn": "11196",
+        "section": "",
+        "instructor": "خالد حمود عبدالله التويجري",
+        "status": "31 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 860,
+            "endMin": 910
+          },
+          {
+            "day": "W",
+            "startMin": 940,
+            "endMin": 990
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-09",
+            "startMin": 930,
+            "endMin": 1050
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "19103",
+        "section": "",
+        "instructor": "مها فالح السهلي",
+        "status": "14 من 15 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 560,
+            "endMin": 610
+          },
+          {
+            "day": "W",
+            "startMin": 615,
+            "endMin": 665
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-09",
+            "startMin": 600,
+            "endMin": 720
+          }
+        ],
+        "campus": "female"
+      }
+    ],
+    "color": {
+      "bg": "bg-purple-50",
+      "border": "border-purple-500",
+      "text": "text-purple-950",
+      "badge": "bg-purple-600"
+    }
+  },
+  {
+    "code": "1313",
+    "title": "علوم الحديث 2",
+    "sections": [
+      {
+        "crn": "11264",
+        "section": "",
+        "instructor": "ناصر محمد الهويمل",
+        "status": "35 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 750,
+            "endMin": 800
+          },
+          {
+            "day": "U",
+            "startMin": 805,
+            "endMin": 855
+          },
+          {
+            "day": "U",
+            "startMin": 860,
+            "endMin": 910
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-06",
+            "startMin": 780,
+            "endMin": 900
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "19059",
+        "section": "",
+        "instructor": "ريناد مقعد سليمان العتيبي",
+        "status": "14 من 15 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "U",
+            "startMin": 505,
+            "endMin": 555
+          },
+          {
+            "day": "U",
+            "startMin": 560,
+            "endMin": 610
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-06",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "female"
+      }
+    ],
+    "color": {
+      "bg": "bg-orange-50",
+      "border": "border-orange-500",
+      "text": "text-orange-950",
+      "badge": "bg-orange-500"
+    }
+  },
+  {
+    "code": "1314",
+    "title": "الجرح والتعديل",
+    "sections": [
+      {
+        "crn": "11065",
+        "section": "",
+        "instructor": "محمد إسحاق آل إبراهيم",
+        "status": "22 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 750,
+            "endMin": 800
+          },
+          {
+            "day": "M",
+            "startMin": 805,
+            "endMin": 855
+          },
+          {
+            "day": "T",
+            "startMin": 940,
+            "endMin": 990
+          },
+          {
+            "day": "T",
+            "startMin": 995,
+            "endMin": 1045
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-15",
+            "startMin": 930,
+            "endMin": 1050
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "19060",
+        "section": "",
+        "instructor": "",
+        "status": "13 من 15 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "M",
+            "startMin": 505,
+            "endMin": 555
+          },
+          {
+            "day": "T",
+            "startMin": 615,
+            "endMin": 665
+          },
+          {
+            "day": "T",
+            "startMin": 670,
+            "endMin": 720
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-15",
+            "startMin": 600,
+            "endMin": 720
+          }
+        ],
+        "campus": "female"
+      }
+    ],
+    "color": {
+      "bg": "bg-amber-50 dark:bg-amber-950/60",
+      "border": "border-amber-500 dark:border-amber-400",
+      "text": "text-amber-950 dark:text-amber-100",
+      "badge": "bg-amber-500 dark:bg-amber-500"
+    }
+  },
+  {
+    "code": "1315",
+    "title": "مناهج المحدثين 1",
+    "sections": [
+      {
+        "crn": "11329",
+        "section": "",
+        "instructor": "",
+        "status": "27 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 860,
+            "endMin": 910
+          },
+          {
+            "day": "M",
+            "startMin": 940,
+            "endMin": 990
+          },
+          {
+            "day": "M",
+            "startMin": 995,
+            "endMin": 1045
+          }
+        ],
+        "finals": [
+          {
+            "day": "M",
+            "date": "2027-06-14",
+            "startMin": 930,
+            "endMin": 1050
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "19061",
+        "section": "",
+        "instructor": "",
+        "status": "13 من 15 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 560,
+            "endMin": 610
+          },
+          {
+            "day": "M",
+            "startMin": 615,
+            "endMin": 665
+          },
+          {
+            "day": "M",
+            "startMin": 670,
+            "endMin": 720
+          }
+        ],
+        "finals": [
+          {
+            "day": "M",
+            "date": "2027-06-14",
+            "startMin": 600,
+            "endMin": 720
+          }
+        ],
+        "campus": "female"
+      }
+    ],
+    "color": {
+      "bg": "bg-rose-50 dark:bg-rose-950/60",
+      "border": "border-rose-500 dark:border-rose-400",
+      "text": "text-rose-950 dark:text-rose-100",
+      "badge": "bg-rose-600 dark:bg-rose-500"
+    }
+  },
+  {
+    "code": "1316",
+    "title": "الحديث الموضوعي",
+    "sections": [
+      {
+        "crn": "11197",
+        "section": "",
+        "instructor": "احمد شهاب حامد",
+        "status": "33 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 750,
+            "endMin": 800
+          },
+          {
+            "day": "T",
+            "startMin": 805,
+            "endMin": 855
+          },
+          {
+            "day": "T",
+            "startMin": 860,
+            "endMin": 910
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-08",
+            "startMin": 780,
+            "endMin": 900
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "19062",
+        "section": "",
+        "instructor": "فاطمة أحمد القاسم",
+        "status": "13 من 15 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "T",
+            "startMin": 505,
+            "endMin": 555
+          },
+          {
+            "day": "T",
+            "startMin": 560,
+            "endMin": 610
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-08",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "female"
+      }
+    ],
+    "color": {
+      "bg": "bg-orange-50 dark:bg-orange-950/60",
+      "border": "border-orange-500 dark:border-orange-400",
+      "text": "text-orange-950 dark:text-orange-100",
+      "badge": "bg-orange-500 dark:bg-orange-500"
+    }
+  },
+  {
+    "code": "1323",
+    "title": "تخريج الحديث",
+    "sections": [
+      {
+        "crn": "11234",
+        "section": "",
+        "instructor": "عبدالله بن عباس بن صالح الظاهري",
+        "status": "14 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 750,
+            "endMin": 800
+          },
+          {
+            "day": "U",
+            "startMin": 805,
+            "endMin": 855
+          },
+          {
+            "day": "U",
+            "startMin": 860,
+            "endMin": 910
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-06",
+            "startMin": 780,
+            "endMin": 900
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "11063",
+        "section": "",
+        "instructor": "عبدالله بن عباس بن صالح الظاهري",
+        "status": "10 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 860,
+            "endMin": 910
+          },
+          {
+            "day": "M",
+            "startMin": 940,
+            "endMin": 990
+          },
+          {
+            "day": "M",
+            "startMin": 995,
+            "endMin": 1045
+          }
+        ],
+        "finals": [
+          {
+            "day": "M",
+            "date": "2027-06-14",
+            "startMin": 930,
+            "endMin": 1050
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "11002",
+        "section": "",
+        "instructor": "علي فايز الشهري",
+        "status": "12 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 750,
+            "endMin": 800
+          },
+          {
+            "day": "T",
+            "startMin": 805,
+            "endMin": 855
+          },
+          {
+            "day": "T",
+            "startMin": 860,
+            "endMin": 910
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-08",
+            "startMin": 780,
+            "endMin": 900
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "11161",
+        "section": "",
+        "instructor": "علي فايز الشهري",
+        "status": "27 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 750,
+            "endMin": 800
+          },
+          {
+            "day": "U",
+            "startMin": 805,
+            "endMin": 855
+          },
+          {
+            "day": "U",
+            "startMin": 860,
+            "endMin": 910
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-06",
+            "startMin": 780,
+            "endMin": 900
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "18898",
+        "section": "",
+        "instructor": "البندري محمد أبا الخيل",
+        "status": "14 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "U",
+            "startMin": 505,
+            "endMin": 555
+          },
+          {
+            "day": "U",
+            "startMin": 560,
+            "endMin": 610
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-06",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "female"
+      },
+      {
+        "crn": "18865",
+        "section": "",
+        "instructor": "مها فالح السهلي",
+        "status": "2 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 560,
+            "endMin": 610
+          },
+          {
+            "day": "M",
+            "startMin": 615,
+            "endMin": 665
+          },
+          {
+            "day": "M",
+            "startMin": 670,
+            "endMin": 720
+          }
+        ],
+        "finals": [
+          {
+            "day": "M",
+            "date": "2027-06-14",
+            "startMin": 600,
+            "endMin": 720
+          }
+        ],
+        "campus": "female"
+      },
+      {
+        "crn": "22828",
+        "section": "",
+        "instructor": "لطيفه عبدالله الجلعود",
+        "status": "12 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "U",
+            "startMin": 505,
+            "endMin": 555
+          },
+          {
+            "day": "U",
+            "startMin": 560,
+            "endMin": 610
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-06",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "female"
+      }
+    ],
+    "color": {
+      "bg": "bg-pink-50 dark:bg-pink-950/60",
+      "border": "border-pink-500 dark:border-pink-400",
+      "text": "text-pink-950 dark:text-pink-100",
+      "badge": "bg-pink-600 dark:bg-pink-500"
+    }
+  },
+  {
+    "code": "1351",
+    "title": "أحاديث الأحكام 3",
+    "sections": [
+      {
+        "crn": "23715",
+        "section": "",
+        "instructor": "حسام عبدالله الحسين",
+        "status": "18 من 40 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "W",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-06",
+            "startMin": 930,
+            "endMin": 1050
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "23354",
+        "section": "",
+        "instructor": "علي فايز الشهري",
+        "status": "36 من 55 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "R",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "M",
+            "date": "2027-06-07",
+            "startMin": 930,
+            "endMin": 1050
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "23576",
+        "section": "",
+        "instructor": "عبدالله بن حمدان الشلوي",
+        "status": "35 من 55 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "T",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-08",
+            "startMin": 930,
+            "endMin": 1050
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "23390",
+        "section": "",
+        "instructor": "إبراهيم حمود التويجري",
+        "status": "19 من 40 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 615,
+            "endMin": 665
+          },
+          {
+            "day": "W",
+            "startMin": 670,
+            "endMin": 720
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-09",
+            "startMin": 930,
+            "endMin": 1050
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "23689",
+        "section": "",
+        "instructor": "عبدالله بن حمدان الشلوي",
+        "status": "33 من 40 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "W",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-13",
+            "startMin": 930,
+            "endMin": 1050
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "23814",
+        "section": "",
+        "instructor": "راجح عبدالله الزيد",
+        "status": "47 من 55 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "R",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "M",
+            "date": "2027-06-14",
+            "startMin": 930,
+            "endMin": 1050
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "23691",
+        "section": "",
+        "instructor": "علي فايز الشهري",
+        "status": "29 من 45 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "T",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-15",
+            "startMin": 930,
+            "endMin": 1050
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "23298",
+        "section": "",
+        "instructor": "عبدالله بن حمدان الشلوي",
+        "status": "29 من 45 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 615,
+            "endMin": 665
+          },
+          {
+            "day": "W",
+            "startMin": 670,
+            "endMin": 720
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-16",
+            "startMin": 930,
+            "endMin": 1050
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "23319",
+        "section": "",
+        "instructor": "راجح عبدالله الزيد",
+        "status": "18 من 40 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 615,
+            "endMin": 665
+          },
+          {
+            "day": "R",
+            "startMin": 670,
+            "endMin": 720
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-16",
+            "startMin": 1140,
+            "endMin": 1260
+          }
+        ],
+        "campus": "male"
+      },
+      {
+        "crn": "18259",
+        "section": "",
+        "instructor": "إيمان سليمان الصقر",
+        "status": "12 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 505,
+            "endMin": 555
+          },
+          {
+            "day": "T",
+            "startMin": 560,
+            "endMin": 610
+          }
+        ],
+        "finals": [
+          {
+            "day": "R",
+            "date": "2027-06-17",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "female"
+      },
+      {
+        "crn": "18170",
+        "section": "",
+        "instructor": "إيمان سليمان الصقر",
+        "status": "9 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 615,
+            "endMin": 665
+          },
+          {
+            "day": "T",
+            "startMin": 670,
+            "endMin": 720
+          }
+        ],
+        "finals": [
+          {
+            "day": "R",
+            "date": "2027-06-17",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "female"
+      },
+      {
+        "crn": "18355",
+        "section": "",
+        "instructor": "هند عبدالاله المشرف",
+        "status": "5 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 670,
+            "endMin": 720
+          },
+          {
+            "day": "R",
+            "startMin": 750,
+            "endMin": 800
+          }
+        ],
+        "finals": [
+          {
+            "day": "R",
+            "date": "2027-06-17",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "female"
+      },
+      {
+        "crn": "18321",
+        "section": "",
+        "instructor": "عفاف إبراهيم محمد ال زرعه",
+        "status": "3 من 35 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 450,
+            "endMin": 500
+          },
+          {
+            "day": "R",
+            "startMin": 505,
+            "endMin": 555
+          }
+        ],
+        "finals": [
+          {
+            "day": "R",
+            "date": "2027-06-17",
+            "startMin": 450,
+            "endMin": 570
+          }
+        ],
+        "campus": "female"
+      }
+    ],
+    "color": {
+      "bg": "bg-violet-50 dark:bg-violet-950/60",
+      "border": "border-violet-500 dark:border-violet-400",
+      "text": "text-violet-950 dark:text-violet-100",
+      "badge": "bg-violet-600 dark:bg-violet-500"
+    }
+  },
+  {
+    "code": "1417",
+    "title": "أحاديث الجنايات والحدود",
+    "sections": [
+      {
+        "crn": "11410",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 40 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 860,
+            "endMin": 910
+          },
+          {
+            "day": "M",
+            "startMin": 940,
+            "endMin": 990
+          }
+        ],
+        "finals": [
+          {
+            "day": "M",
+            "date": "2027-06-14",
+            "startMin": 930,
+            "endMin": 1050
+          }
+        ],
+        "campus": "male"
+      }
+    ],
+    "color": {
+      "bg": "bg-emerald-50 dark:bg-emerald-950/60",
+      "border": "border-emerald-500 dark:border-emerald-400",
+      "text": "text-emerald-950 dark:text-emerald-100",
+      "badge": "bg-emerald-600 dark:bg-emerald-500"
+    }
+  },
+  {
+    "code": "1418",
+    "title": "أحاديث الأطعمة والأيمان",
+    "sections": [
+      {
+        "crn": "11411",
+        "section": "",
+        "instructor": "",
+        "status": "32 من 40 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 940,
+            "endMin": 990
+          },
+          {
+            "day": "T",
+            "startMin": 995,
+            "endMin": 1045
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-15",
+            "startMin": 930,
+            "endMin": 1050
+          }
+        ],
+        "campus": "male"
+      }
+    ],
+    "color": {
+      "bg": "bg-emerald-50",
+      "border": "border-emerald-500",
+      "text": "text-emerald-950",
+      "badge": "bg-emerald-600"
+    }
+  },
+  {
+    "code": "1419",
+    "title": "مناهج المحدثين 2",
+    "sections": [
+      {
+        "crn": "11412",
+        "section": "",
+        "instructor": "فهد بن عبدالرحمن بن فهد الحمودي",
+        "status": "31 من 40 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 750,
+            "endMin": 800
+          },
+          {
+            "day": "T",
+            "startMin": 805,
+            "endMin": 855
+          },
+          {
+            "day": "T",
+            "startMin": 860,
+            "endMin": 910
+          }
+        ],
+        "finals": [
+          {
+            "day": "T",
+            "date": "2027-06-08",
+            "startMin": 780,
+            "endMin": 900
+          }
+        ],
+        "campus": "male"
+      }
+    ],
+    "color": {
+      "bg": "bg-rose-50",
+      "border": "border-rose-500",
+      "text": "text-rose-950",
+      "badge": "bg-rose-600"
+    }
+  },
+  {
+    "code": "1420",
+    "title": "أحاديث الفضائل واللباس",
+    "sections": [
+      {
+        "crn": "11413",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 40 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 750,
+            "endMin": 800
+          },
+          {
+            "day": "W",
+            "startMin": 805,
+            "endMin": 855
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-09",
+            "startMin": 780,
+            "endMin": 900
+          }
+        ],
+        "campus": "male"
+      }
+    ],
+    "color": {
+      "bg": "bg-purple-50",
+      "border": "border-purple-500",
+      "text": "text-purple-950",
+      "badge": "bg-purple-600"
+    }
+  },
+  {
+    "code": "1421",
+    "title": "علوم الحديث 3",
+    "sections": [
+      {
+        "crn": "11414",
+        "section": "",
+        "instructor": "",
+        "status": "29 من 40 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 750,
+            "endMin": 800
+          },
+          {
+            "day": "R",
+            "startMin": 805,
+            "endMin": 855
+          }
+        ],
+        "finals": [
+          {
+            "day": "R",
+            "date": "2027-06-10",
+            "startMin": 780,
+            "endMin": 900
+          }
+        ],
+        "campus": "male"
+      }
+    ],
+    "color": {
+      "bg": "bg-orange-50",
+      "border": "border-orange-500",
+      "text": "text-orange-950",
+      "badge": "bg-orange-500"
+    }
+  },
+  {
+    "code": "1422",
+    "title": "الدفاع عن السنة",
+    "sections": [
+      {
+        "crn": "11415",
+        "section": "",
+        "instructor": "عبدالله إبراهيم المعدي",
+        "status": "30 من 40 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 860,
+            "endMin": 910
+          },
+          {
+            "day": "W",
+            "startMin": 940,
+            "endMin": 990
+          }
+        ],
+        "finals": [
+          {
+            "day": "W",
+            "date": "2027-06-09",
+            "startMin": 930,
+            "endMin": 1050
+          }
+        ],
+        "campus": "male"
+      }
+    ],
+    "color": {
+      "bg": "bg-amber-50 dark:bg-amber-950/60",
+      "border": "border-amber-500 dark:border-amber-400",
+      "text": "text-amber-950 dark:text-amber-100",
+      "badge": "bg-amber-500 dark:bg-amber-500"
+    }
+  },
+  {
+    "code": "1423",
+    "title": "الشمائل والدلائل النبوية",
+    "sections": [
+      {
+        "crn": "11416",
+        "section": "",
+        "instructor": "",
+        "status": "23 من 40 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 750,
+            "endMin": 800
+          },
+          {
+            "day": "U",
+            "startMin": 805,
+            "endMin": 855
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-13",
+            "startMin": 780,
+            "endMin": 900
+          }
+        ],
+        "campus": "male"
+      }
+    ],
+    "color": {
+      "bg": "bg-rose-50 dark:bg-rose-950/60",
+      "border": "border-rose-500 dark:border-rose-400",
+      "text": "text-rose-950 dark:text-rose-100",
+      "badge": "bg-rose-600 dark:bg-rose-500"
+    }
+  },
+  {
+    "code": "1424",
+    "title": "دراسة الأسانيد",
+    "sections": [
+      {
+        "crn": "11417",
+        "section": "",
+        "instructor": "عبدالله صالح العنزي",
+        "status": "30 من 40 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 860,
+            "endMin": 910
+          },
+          {
+            "day": "U",
+            "startMin": 940,
+            "endMin": 990
+          },
+          {
+            "day": "M",
+            "startMin": 750,
+            "endMin": 800
+          },
+          {
+            "day": "M",
+            "startMin": 805,
+            "endMin": 855
+          }
+        ],
+        "finals": [
+          {
+            "day": "U",
+            "date": "2027-06-06",
+            "startMin": 930,
+            "endMin": 1050
+          }
+        ],
+        "campus": "male"
+      }
+    ],
+    "color": {
+      "bg": "bg-orange-50 dark:bg-orange-950/60",
+      "border": "border-orange-500 dark:border-orange-400",
+      "text": "text-orange-950 dark:text-orange-100",
+      "badge": "bg-orange-500 dark:bg-orange-500"
+    }
+  },
+  {
+    "code": "147",
+    "title": "دراسة الأسانيد",
+    "sections": [
+      {
+        "crn": "11464",
+        "section": "",
+        "instructor": "خالد يوسف احمد الهشوم",
+        "status": "1 من 1 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "male"
+      }
+    ],
+    "color": {
+      "bg": "bg-pink-50 dark:bg-pink-950/60",
+      "border": "border-pink-500 dark:border-pink-400",
+      "text": "text-pink-950 dark:text-pink-100",
+      "badge": "bg-pink-600 dark:bg-pink-500"
+    }
+  },
+  {
+    "code": "1493",
+    "title": "خبرة ميدانية 2 (السنة)",
+    "sections": [
+      {
+        "crn": "19064",
+        "section": "",
+        "instructor": "",
+        "status": "5 من 6 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "female"
+      },
+      {
+        "crn": "19066",
+        "section": "",
+        "instructor": "",
+        "status": "6 من 6 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "female"
+      },
+      {
+        "crn": "11024",
+        "section": "",
+        "instructor": "",
+        "status": "6 من 6 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "11026",
+        "section": "",
+        "instructor": "",
+        "status": "6 من 6 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "11083",
+        "section": "",
+        "instructor": "",
+        "status": "6 من 6 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "male"
+      }
+    ],
+    "color": {
+      "bg": "bg-violet-50 dark:bg-violet-950/60",
+      "border": "border-violet-500 dark:border-violet-400",
+      "text": "text-violet-950 dark:text-violet-100",
+      "badge": "bg-violet-600 dark:bg-violet-500"
+    }
+  },
+  {
+    "code": "152",
+    "title": "تاريخ السنة",
+    "sections": [
+      {
+        "crn": "11043",
+        "section": "",
+        "instructor": "خالد يوسف احمد الهشوم",
+        "status": "24 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "male"
+      }
+    ],
+    "color": {
+      "bg": "bg-emerald-50 dark:bg-emerald-950/60",
+      "border": "border-emerald-500 dark:border-emerald-400",
+      "text": "text-emerald-950 dark:text-emerald-100",
+      "badge": "bg-emerald-600 dark:bg-emerald-500"
+    }
+  },
+  {
+    "code": "158",
+    "title": "مشروع التخرج (السنة)",
+    "sections": [
+      {
+        "crn": "18923",
+        "section": "",
+        "instructor": "",
+        "status": "2 من 2 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "female"
+      },
+      {
+        "crn": "18857",
+        "section": "",
+        "instructor": "",
+        "status": "2 من 2 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "female"
+      },
+      {
+        "crn": "18805",
+        "section": "",
+        "instructor": "",
+        "status": "2 من 2 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "female"
+      },
+      {
+        "crn": "18992",
+        "section": "",
+        "instructor": "",
+        "status": "2 من 2 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "female"
+      },
+      {
+        "crn": "18982",
+        "section": "",
+        "instructor": "",
+        "status": "2 من 2 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "female"
+      },
+      {
+        "crn": "18792",
+        "section": "",
+        "instructor": "",
+        "status": "2 من 2 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "female"
+      },
+      {
+        "crn": "18840",
+        "section": "",
+        "instructor": "",
+        "status": "2 من 2 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "female"
+      },
+      {
+        "crn": "18801",
+        "section": "",
+        "instructor": "",
+        "status": "2 من 2 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "female"
+      },
+      {
+        "crn": "18838",
+        "section": "",
+        "instructor": "",
+        "status": "2 من 2 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "female"
+      },
+      {
+        "crn": "18986",
+        "section": "",
+        "instructor": "",
+        "status": "2 من 2 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "female"
+      },
+      {
+        "crn": "18806",
+        "section": "",
+        "instructor": "",
+        "status": "2 من 2 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "female"
+      },
+      {
+        "crn": "11037",
+        "section": "",
+        "instructor": "",
+        "status": "2 من 2 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "11342",
+        "section": "",
+        "instructor": "",
+        "status": "2 من 2 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "11301",
+        "section": "",
+        "instructor": "",
+        "status": "2 من 2 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "11369",
+        "section": "",
+        "instructor": "",
+        "status": "2 من 2 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "11318",
+        "section": "",
+        "instructor": "",
+        "status": "2 من 2 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "11025",
+        "section": "",
+        "instructor": "",
+        "status": "2 من 2 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "11128",
+        "section": "",
+        "instructor": "",
+        "status": "2 من 2 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "11098",
+        "section": "",
+        "instructor": "",
+        "status": "2 من 2 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "11162",
+        "section": "",
+        "instructor": "",
+        "status": "2 من 2 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "11343",
+        "section": "",
+        "instructor": "",
+        "status": "2 من 2 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "11176",
+        "section": "",
+        "instructor": "",
+        "status": "2 من 2 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "11051",
+        "section": "",
+        "instructor": "",
+        "status": "2 من 2 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "11088",
+        "section": "",
+        "instructor": "",
+        "status": "2 من 2 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "11029",
+        "section": "",
+        "instructor": "",
+        "status": "2 من 2 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "11138",
+        "section": "",
+        "instructor": "",
+        "status": "2 من 2 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "11319",
+        "section": "",
+        "instructor": "",
+        "status": "2 من 2 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "11327",
+        "section": "",
+        "instructor": "",
+        "status": "2 من 2 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "male"
+      }
+    ],
+    "color": {
+      "bg": "bg-emerald-50",
+      "border": "border-emerald-500",
+      "text": "text-emerald-950",
+      "badge": "bg-emerald-600"
+    }
+  },
+  {
+    "code": "165",
+    "title": "فقه السيرة",
+    "sections": [
+      {
+        "crn": "11236",
+        "section": "",
+        "instructor": "حسام عبدالله الحسين",
+        "status": "23 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "male"
+      }
+    ],
+    "color": {
+      "bg": "bg-rose-50",
+      "border": "border-rose-500",
+      "text": "text-rose-950",
+      "badge": "bg-rose-600"
+    }
+  },
+  {
+    "code": "6101",
+    "title": "دراسة الأسانيد",
+    "sections": [
+      {
+        "crn": "28722",
+        "section": "",
+        "instructor": "",
+        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 600,
+            "endMin": 710
+          },
+          {
+            "day": "M",
+            "startMin": 480,
+            "endMin": 590
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "28211",
+        "section": "",
+        "instructor": "",
+        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "female"
+      }
+    ],
+    "color": {
+      "bg": "bg-purple-50",
+      "border": "border-purple-500",
+      "text": "text-purple-950",
+      "badge": "bg-purple-600"
+    }
+  },
+  {
+    "code": "6102",
+    "title": "تخريج الحديث",
+    "sections": [
+      {
+        "crn": "28727",
+        "section": "",
+        "instructor": "",
+        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 480,
+            "endMin": 590
+          },
+          {
+            "day": "M",
+            "startMin": 660,
+            "endMin": 800
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "28215",
+        "section": "",
+        "instructor": "",
+        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "female"
+      }
+    ],
+    "color": {
+      "bg": "bg-orange-50",
+      "border": "border-orange-500",
+      "text": "text-orange-950",
+      "badge": "bg-orange-500"
+    }
+  },
+  {
+    "code": "6103",
+    "title": "مناهج المحدثين",
+    "sections": [
+      {
+        "crn": "28710",
+        "section": "",
+        "instructor": "",
+        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 1080,
+            "endMin": 1190
+          },
+          {
+            "day": "M",
+            "startMin": 960,
+            "endMin": 1070
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "28714",
+        "section": "",
+        "instructor": "",
+        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 960,
+            "endMin": 1070
+          },
+          {
+            "day": "W",
+            "startMin": 1080,
+            "endMin": 1190
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "28183",
+        "section": "",
+        "instructor": "",
+        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 480,
+            "endMin": 590
+          },
+          {
+            "day": "M",
+            "startMin": 660,
+            "endMin": 800
+          }
+        ],
+        "finals": [],
+        "campus": "female"
+      },
+      {
+        "crn": "28196",
+        "section": "",
+        "instructor": "",
+        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "female"
+      }
+    ],
+    "color": {
+      "bg": "bg-amber-50 dark:bg-amber-950/60",
+      "border": "border-amber-500 dark:border-amber-400",
+      "text": "text-amber-950 dark:text-amber-100",
+      "badge": "bg-amber-500 dark:bg-amber-500"
+    }
+  },
+  {
+    "code": "6106",
+    "title": "الاختلاف على الراوي",
+    "sections": [
+      {
+        "crn": "28712",
+        "section": "",
+        "instructor": "",
+        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 960,
+            "endMin": 1070
+          },
+          {
+            "day": "W",
+            "startMin": 1080,
+            "endMin": 1130
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "28716",
+        "section": "",
+        "instructor": "",
+        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 1080,
+            "endMin": 1130
+          },
+          {
+            "day": "M",
+            "startMin": 960,
+            "endMin": 1070
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "28190",
+        "section": "",
+        "instructor": "",
+        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 480,
+            "endMin": 590
+          },
+          {
+            "day": "W",
+            "startMin": 600,
+            "endMin": 650
+          }
+        ],
+        "finals": [],
+        "campus": "female"
+      },
+      {
+        "crn": "28201",
+        "section": "",
+        "instructor": "",
+        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "female"
+      }
+    ],
+    "color": {
+      "bg": "bg-rose-50 dark:bg-rose-950/60",
+      "border": "border-rose-500 dark:border-rose-400",
+      "text": "text-rose-950 dark:text-rose-100",
+      "badge": "bg-rose-600 dark:bg-rose-500"
+    }
+  },
+  {
+    "code": "6107",
+    "title": "علوم الحديث",
+    "sections": [
+      {
+        "crn": "28728",
+        "section": "",
+        "instructor": "",
+        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 480,
+            "endMin": 590
+          },
+          {
+            "day": "W",
+            "startMin": 600,
+            "endMin": 710
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "28232",
+        "section": "",
+        "instructor": "",
+        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "female"
+      }
+    ],
+    "color": {
+      "bg": "bg-orange-50 dark:bg-orange-950/60",
+      "border": "border-orange-500 dark:border-orange-400",
+      "text": "text-orange-950 dark:text-orange-100",
+      "badge": "bg-orange-500 dark:bg-orange-500"
+    }
+  },
+  {
+    "code": "6108",
+    "title": "الشروح الحديثية",
+    "sections": [
+      {
+        "crn": "28713",
+        "section": "",
+        "instructor": "",
+        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 1080,
+            "endMin": 1190
+          },
+          {
+            "day": "W",
+            "startMin": 960,
+            "endMin": 1070
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "28717",
+        "section": "",
+        "instructor": "",
+        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 960,
+            "endMin": 1070
+          },
+          {
+            "day": "M",
+            "startMin": 1080,
+            "endMin": 1190
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "28194",
+        "section": "",
+        "instructor": "",
+        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 600,
+            "endMin": 710
+          },
+          {
+            "day": "W",
+            "startMin": 480,
+            "endMin": 590
+          }
+        ],
+        "finals": [],
+        "campus": "female"
+      },
+      {
+        "crn": "28204",
+        "section": "",
+        "instructor": "",
+        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "female"
+      }
+    ],
+    "color": {
+      "bg": "bg-pink-50 dark:bg-pink-950/60",
+      "border": "border-pink-500 dark:border-pink-400",
+      "text": "text-pink-950 dark:text-pink-100",
+      "badge": "bg-pink-600 dark:bg-pink-500"
+    }
+  },
+  {
+    "code": "6110",
+    "title": "ضوابط الجرح والتعديل",
+    "sections": [
+      {
+        "crn": "28711",
+        "section": "",
+        "instructor": "",
+        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 960,
+            "endMin": 1070
+          },
+          {
+            "day": "M",
+            "startMin": 1080,
+            "endMin": 1190
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "28715",
+        "section": "",
+        "instructor": "",
+        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 1080,
+            "endMin": 1190
+          },
+          {
+            "day": "W",
+            "startMin": 960,
+            "endMin": 1070
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "28187",
+        "section": "",
+        "instructor": "",
+        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 600,
+            "endMin": 710
+          },
+          {
+            "day": "M",
+            "startMin": 480,
+            "endMin": 590
+          }
+        ],
+        "finals": [],
+        "campus": "female"
+      },
+      {
+        "crn": "28199",
+        "section": "",
+        "instructor": "",
+        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "female"
+      }
+    ],
+    "color": {
+      "bg": "bg-violet-50 dark:bg-violet-950/60",
+      "border": "border-violet-500 dark:border-violet-400",
+      "text": "text-violet-950 dark:text-violet-100",
+      "badge": "bg-violet-600 dark:bg-violet-500"
+    }
+  },
+  {
+    "code": "6115",
+    "title": "الرسالة",
+    "sections": [
+      {
+        "crn": "28729",
+        "section": "",
+        "instructor": "",
+        "status": "1 من 1 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "28259",
+        "section": "",
+        "instructor": "",
+        "status": "1 من 1 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "female"
+      }
+    ],
+    "color": {
+      "bg": "bg-emerald-50 dark:bg-emerald-950/60",
+      "border": "border-emerald-500 dark:border-emerald-400",
+      "text": "text-emerald-950 dark:text-emerald-100",
+      "badge": "bg-emerald-600 dark:bg-emerald-500"
+    }
+  },
+  {
+    "code": "616",
+    "title": "الرسالة",
+    "sections": [
+      {
+        "crn": "28730",
+        "section": "",
+        "instructor": "",
+        "status": "1 من 1 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "28260",
+        "section": "",
+        "instructor": "",
+        "status": "1 من 1 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "female"
+      }
+    ],
+    "color": {
+      "bg": "bg-emerald-50",
+      "border": "border-emerald-500",
+      "text": "text-emerald-950",
+      "badge": "bg-emerald-600"
+    }
+  },
+  {
+    "code": "62101",
+    "title": "الحديث",
+    "sections": [
+      {
+        "crn": "19962",
+        "section": "",
+        "instructor": "",
+        "status": "99 من 99 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 530,
+            "endMin": 580
+          },
+          {
+            "day": "F",
+            "startMin": 530,
+            "endMin": 580
+          },
+          {
+            "day": "F",
+            "startMin": 665,
+            "endMin": 715
+          }
+        ],
+        "finals": [],
+        "campus": "female"
+      },
+      {
+        "crn": "20550",
+        "section": "",
+        "instructor": "",
+        "status": "99 من 99 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 530,
+            "endMin": 580
+          },
+          {
+            "day": "F",
+            "startMin": 530,
+            "endMin": 580
+          },
+          {
+            "day": "F",
+            "startMin": 665,
+            "endMin": 715
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "19954",
+        "section": "",
+        "instructor": "",
+        "status": "99 من 99 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 805,
+            "endMin": 855
+          },
+          {
+            "day": "R",
+            "startMin": 860,
+            "endMin": 910
+          },
+          {
+            "day": "F",
+            "startMin": 860,
+            "endMin": 910
+          }
+        ],
+        "finals": [],
+        "campus": "female"
+      },
+      {
+        "crn": "20689",
+        "section": "",
+        "instructor": "",
+        "status": "99 من 99 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 805,
+            "endMin": 855
+          },
+          {
+            "day": "R",
+            "startMin": 860,
+            "endMin": 910
+          },
+          {
+            "day": "F",
+            "startMin": 860,
+            "endMin": 910
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      }
+    ],
+    "color": {
+      "bg": "bg-rose-50",
+      "border": "border-rose-500",
+      "text": "text-rose-950",
+      "badge": "bg-rose-600"
+    }
+  },
+  {
+    "code": "62151",
+    "title": "الحديث",
+    "sections": [
+      {
+        "crn": "19998",
+        "section": "",
+        "instructor": "",
+        "status": "66 من 66 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 610,
+            "endMin": 660
+          },
+          {
+            "day": "R",
+            "startMin": 665,
+            "endMin": 715
+          },
+          {
+            "day": "F",
+            "startMin": 610,
+            "endMin": 660
+          }
+        ],
+        "finals": [],
+        "campus": "female"
+      },
+      {
+        "crn": "20152",
+        "section": "",
+        "instructor": "",
+        "status": "99 من 99 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 940,
+            "endMin": 990
+          },
+          {
+            "day": "F",
+            "startMin": 750,
+            "endMin": 800
+          },
+          {
+            "day": "F",
+            "startMin": 940,
+            "endMin": 990
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "20639",
+        "section": "",
+        "instructor": "",
+        "status": "99 من 99 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 610,
+            "endMin": 660
+          },
+          {
+            "day": "R",
+            "startMin": 665,
+            "endMin": 715
+          },
+          {
+            "day": "F",
+            "startMin": 610,
+            "endMin": 660
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "19902",
+        "section": "",
+        "instructor": "",
+        "status": "99 من 99 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 940,
+            "endMin": 990
+          },
+          {
+            "day": "F",
+            "startMin": 750,
+            "endMin": 800
+          },
+          {
+            "day": "F",
+            "startMin": 940,
+            "endMin": 990
+          }
+        ],
+        "finals": [],
+        "campus": "female"
+      }
+    ],
+    "color": {
+      "bg": "bg-purple-50",
+      "border": "border-purple-500",
+      "text": "text-purple-950",
+      "badge": "bg-purple-600"
+    }
+  },
+  {
+    "code": "62201",
+    "title": "الحديث",
+    "sections": [
+      {
+        "crn": "20263",
+        "section": "",
+        "instructor": "أحمد ذيب العتيبي",
+        "status": "99 من 99 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 530,
+            "endMin": 580
+          },
+          {
+            "day": "M",
+            "startMin": 610,
+            "endMin": 660
+          },
+          {
+            "day": "T",
+            "startMin": 475,
+            "endMin": 525
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "19905",
+        "section": "",
+        "instructor": "",
+        "status": "99 من 99 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 530,
+            "endMin": 580
+          },
+          {
+            "day": "M",
+            "startMin": 610,
+            "endMin": 660
+          },
+          {
+            "day": "T",
+            "startMin": 475,
+            "endMin": 525
+          }
+        ],
+        "finals": [],
+        "campus": "female"
+      },
+      {
+        "crn": "19900",
+        "section": "",
+        "instructor": "",
+        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 940,
+            "endMin": 990
+          },
+          {
+            "day": "M",
+            "startMin": 995,
+            "endMin": 1045
+          },
+          {
+            "day": "W",
+            "startMin": 805,
+            "endMin": 855
+          }
+        ],
+        "finals": [],
+        "campus": "female"
+      },
+      {
+        "crn": "20565",
+        "section": "",
+        "instructor": "",
+        "status": "99 من 99 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 940,
+            "endMin": 990
+          },
+          {
+            "day": "M",
+            "startMin": 995,
+            "endMin": 1045
+          },
+          {
+            "day": "W",
+            "startMin": 805,
+            "endMin": 855
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      }
+    ],
+    "color": {
+      "bg": "bg-orange-50",
+      "border": "border-orange-500",
+      "text": "text-orange-950",
+      "badge": "bg-orange-500"
+    }
+  },
+  {
+    "code": "62251",
+    "title": "الحديث",
+    "sections": [
+      {
+        "crn": "20798",
+        "section": "",
+        "instructor": "أحمد ذيب العتيبي",
+        "status": "99 من 99 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 420,
+            "endMin": 470
+          },
+          {
+            "day": "W",
+            "startMin": 420,
+            "endMin": 470
+          },
+          {
+            "day": "W",
+            "startMin": 475,
+            "endMin": 525
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "20814",
+        "section": "",
+        "instructor": "أحمد ذيب العتيبي",
+        "status": "99 من 99 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 420,
+            "endMin": 470
+          },
+          {
+            "day": "W",
+            "startMin": 420,
+            "endMin": 470
+          },
+          {
+            "day": "W",
+            "startMin": 475,
+            "endMin": 525
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "20185",
+        "section": "",
+        "instructor": "أحمد ذيب العتيبي",
+        "status": "99 من 99 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 750,
+            "endMin": 800
+          },
+          {
+            "day": "M",
+            "startMin": 860,
+            "endMin": 910
+          },
+          {
+            "day": "W",
+            "startMin": 805,
+            "endMin": 855
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "20374",
+        "section": "",
+        "instructor": "أحمد ذيب العتيبي",
+        "status": "99 من 99 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 750,
+            "endMin": 800
+          },
+          {
+            "day": "M",
+            "startMin": 860,
+            "endMin": 910
+          },
+          {
+            "day": "W",
+            "startMin": 805,
+            "endMin": 855
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      }
+    ],
+    "color": {
+      "bg": "bg-amber-50 dark:bg-amber-950/60",
+      "border": "border-amber-500 dark:border-amber-400",
+      "text": "text-amber-950 dark:text-amber-100",
+      "badge": "bg-amber-500 dark:bg-amber-500"
+    }
+  },
+  {
+    "code": "62301",
+    "title": "الحديث",
+    "sections": [
+      {
+        "crn": "20030",
+        "section": "",
+        "instructor": "",
+        "status": "99 من 99 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 420,
+            "endMin": 470
+          },
+          {
+            "day": "R",
+            "startMin": 530,
+            "endMin": 580
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "20337",
+        "section": "",
+        "instructor": "أحمد ذيب العتيبي",
+        "status": "99 من 99 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 530,
+            "endMin": 580
+          },
+          {
+            "day": "W",
+            "startMin": 530,
+            "endMin": 580
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "20308",
+        "section": "",
+        "instructor": "أحمد ذيب العتيبي",
+        "status": "99 من 99 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 530,
+            "endMin": 580
+          },
+          {
+            "day": "W",
+            "startMin": 530,
+            "endMin": 580
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "20560",
+        "section": "",
+        "instructor": "",
+        "status": "99 من 99 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 750,
+            "endMin": 800
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "20050",
+        "section": "",
+        "instructor": "",
+        "status": "99 من 99 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 420,
+            "endMin": 470
+          },
+          {
+            "day": "R",
+            "startMin": 530,
+            "endMin": 580
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      }
+    ],
+    "color": {
+      "bg": "bg-rose-50 dark:bg-rose-950/60",
+      "border": "border-rose-500 dark:border-rose-400",
+      "text": "text-rose-950 dark:text-rose-100",
+      "badge": "bg-rose-600 dark:bg-rose-500"
+    }
+  },
+  {
+    "code": "62351",
+    "title": "الحديث",
+    "sections": [
+      {
+        "crn": "20698",
+        "section": "",
+        "instructor": "",
+        "status": "99 من 99 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "F",
+            "startMin": 530,
+            "endMin": 580
+          },
+          {
+            "day": "F",
+            "startMin": 610,
+            "endMin": 660
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "20573",
+        "section": "",
+        "instructor": "",
+        "status": "99 من 99 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "F",
+            "startMin": 530,
+            "endMin": 580
+          },
+          {
+            "day": "F",
+            "startMin": 610,
+            "endMin": 660
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "20444",
+        "section": "",
+        "instructor": "أحمد ذيب العتيبي",
+        "status": "99 من 99 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 805,
+            "endMin": 855
+          },
+          {
+            "day": "W",
+            "startMin": 750,
+            "endMin": 800
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "20298",
+        "section": "",
+        "instructor": "أحمد ذيب العتيبي",
+        "status": "10 من 10 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 805,
+            "endMin": 855
+          },
+          {
+            "day": "W",
+            "startMin": 750,
+            "endMin": 800
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      }
+    ],
+    "color": {
+      "bg": "bg-orange-50 dark:bg-orange-950/60",
+      "border": "border-orange-500 dark:border-orange-400",
+      "text": "text-orange-950 dark:text-orange-100",
+      "badge": "bg-orange-500 dark:bg-orange-500"
+    }
+  },
+  {
+    "code": "62401",
+    "title": "الحديث",
+    "sections": [
+      {
+        "crn": "20352",
+        "section": "",
+        "instructor": "",
+        "status": "99 من 99 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 860,
+            "endMin": 910
+          },
+          {
+            "day": "F",
+            "startMin": 805,
+            "endMin": 855
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "20266",
+        "section": "",
+        "instructor": "",
+        "status": "99 من 99 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "F",
+            "startMin": 420,
+            "endMin": 470
+          },
+          {
+            "day": "F",
+            "startMin": 665,
+            "endMin": 715
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "20189",
+        "section": "",
+        "instructor": "",
+        "status": "99 من 99 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "F",
+            "startMin": 420,
+            "endMin": 470
+          },
+          {
+            "day": "F",
+            "startMin": 665,
+            "endMin": 715
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "19997",
+        "section": "",
+        "instructor": "",
+        "status": "100 من 100 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 860,
+            "endMin": 910
+          },
+          {
+            "day": "F",
+            "startMin": 805,
+            "endMin": 855
+          }
+        ],
+        "finals": [],
+        "campus": "female"
+      }
+    ],
+    "color": {
+      "bg": "bg-pink-50 dark:bg-pink-950/60",
+      "border": "border-pink-500 dark:border-pink-400",
+      "text": "text-pink-950 dark:text-pink-100",
+      "badge": "bg-pink-600 dark:bg-pink-500"
+    }
+  },
+  {
+    "code": "62451",
+    "title": "الحديث",
+    "sections": [
+      {
+        "crn": "20764",
+        "section": "",
+        "instructor": "أحمد ذيب العتيبي",
+        "status": "99 من 99 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 475,
+            "endMin": 525
+          },
+          {
+            "day": "W",
+            "startMin": 665,
+            "endMin": 715
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "20184",
+        "section": "",
+        "instructor": "أحمد ذيب العتيبي",
+        "status": "99 من 99 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 475,
+            "endMin": 525
+          },
+          {
+            "day": "W",
+            "startMin": 665,
+            "endMin": 715
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "19964",
+        "section": "",
+        "instructor": "",
+        "status": "99 من 99 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 750,
+            "endMin": 800
+          },
+          {
+            "day": "R",
+            "startMin": 805,
+            "endMin": 855
+          }
+        ],
+        "finals": [],
+        "campus": "female"
+      },
+      {
+        "crn": "20037",
+        "section": "",
+        "instructor": "",
+        "status": "10 من 10 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 750,
+            "endMin": 800
+          },
+          {
+            "day": "R",
+            "startMin": 805,
+            "endMin": 855
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      }
+    ],
+    "color": {
+      "bg": "bg-violet-50 dark:bg-violet-950/60",
+      "border": "border-violet-500 dark:border-violet-400",
+      "text": "text-violet-950 dark:text-violet-100",
+      "badge": "bg-violet-600 dark:bg-violet-500"
+    }
+  },
+  {
+    "code": "64111",
+    "title": "مصطلح الحديث",
+    "sections": [
+      {
+        "crn": "24787",
+        "section": "",
+        "instructor": "محمد مهدي ابراهيم",
+        "status": "5000 من 5000 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 940,
+            "endMin": 990
+          },
+          {
+            "day": "M",
+            "startMin": 995,
+            "endMin": 1045
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "24525",
+        "section": "",
+        "instructor": "",
+        "status": "5000 من 5000 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 530,
+            "endMin": 580
+          },
+          {
+            "day": "M",
+            "startMin": 610,
+            "endMin": 660
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "24788",
+        "section": "",
+        "instructor": "",
+        "status": "9999 من 9999 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "male"
+      }
+    ],
+    "color": {
+      "bg": "bg-emerald-50 dark:bg-emerald-950/60",
+      "border": "border-emerald-500 dark:border-emerald-400",
+      "text": "text-emerald-950 dark:text-emerald-100",
+      "badge": "bg-emerald-600 dark:bg-emerald-500"
+    }
+  },
+  {
+    "code": "64152",
+    "title": "أحاديث العبادات 1",
+    "sections": [
+      {
+        "crn": "24740",
+        "section": "",
+        "instructor": "الصديق الإمام عبدالمطلب فضل الكريم",
+        "status": "9999 من 9999 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 610,
+            "endMin": 660
+          },
+          {
+            "day": "R",
+            "startMin": 610,
+            "endMin": 660
+          },
+          {
+            "day": "R",
+            "startMin": 665,
+            "endMin": 715
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "24409",
+        "section": "",
+        "instructor": "الصديق الإمام عبدالمطلب فضل الكريم",
+        "status": "9999 من 9999 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 940,
+            "endMin": 990
+          },
+          {
+            "day": "M",
+            "startMin": 995,
+            "endMin": 1045
+          },
+          {
+            "day": "R",
+            "startMin": 750,
+            "endMin": 800
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "24516",
+        "section": "",
+        "instructor": "",
+        "status": "9999 من 9999 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "male"
+      }
+    ],
+    "color": {
+      "bg": "bg-emerald-50",
+      "border": "border-emerald-500",
+      "text": "text-emerald-950",
+      "badge": "bg-emerald-600"
+    }
+  },
+  {
+    "code": "64153",
+    "title": "تخريج الحديث",
+    "sections": [
+      {
+        "crn": "24909",
+        "section": "",
+        "instructor": "",
+        "status": "9999 من 9999 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "male"
+      }
+    ],
+    "color": {
+      "bg": "bg-rose-50",
+      "border": "border-rose-500",
+      "text": "text-rose-950",
+      "badge": "bg-rose-600"
+    }
+  },
+  {
+    "code": "64202",
+    "title": "أحاديث العبادات 2",
+    "sections": [
+      {
+        "crn": "24629",
+        "section": "",
+        "instructor": "محمد مهدي ابراهيم",
+        "status": "9999 من 9999 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "R",
+            "startMin": 750,
+            "endMin": 800
+          },
+          {
+            "day": "R",
+            "startMin": 805,
+            "endMin": 855
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "24639",
+        "section": "",
+        "instructor": "",
+        "status": "999 من 999 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 610,
+            "endMin": 660
+          },
+          {
+            "day": "U",
+            "startMin": 665,
+            "endMin": 715
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "24462",
+        "section": "",
+        "instructor": "",
+        "status": "999 من 999 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "male"
+      }
+    ],
+    "color": {
+      "bg": "bg-purple-50",
+      "border": "border-purple-500",
+      "text": "text-purple-950",
+      "badge": "bg-purple-600"
+    }
+  },
+  {
+    "code": "64252",
+    "title": "أحاديث العبادات 3",
+    "sections": [
+      {
+        "crn": "24834",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "24538",
+        "section": "",
+        "instructor": "عبدالله برجس ال عبدالكريم",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 420,
+            "endMin": 470
+          },
+          {
+            "day": "M",
+            "startMin": 475,
+            "endMin": 525
+          },
+          {
+            "day": "T",
+            "startMin": 610,
+            "endMin": 660
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "24561",
+        "section": "",
+        "instructor": "",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "24722",
+        "section": "",
+        "instructor": "عبدالله برجس ال عبدالكريم",
+        "status": "9999 من 9999 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 940,
+            "endMin": 990
+          },
+          {
+            "day": "U",
+            "startMin": 995,
+            "endMin": 1045
+          },
+          {
+            "day": "T",
+            "startMin": 750,
+            "endMin": 800
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      }
+    ],
+    "color": {
+      "bg": "bg-orange-50",
+      "border": "border-orange-500",
+      "text": "text-orange-950",
+      "badge": "bg-orange-500"
+    }
+  },
+  {
+    "code": "64302",
+    "title": "أحاديث المعاملات",
+    "sections": [
+      {
+        "crn": "24344",
+        "section": "",
+        "instructor": "عبدالله برجس ال عبدالكريم",
+        "status": "9999 من 9999 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 805,
+            "endMin": 855
+          },
+          {
+            "day": "U",
+            "startMin": 860,
+            "endMin": 910
+          },
+          {
+            "day": "T",
+            "startMin": 805,
+            "endMin": 855
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "24377",
+        "section": "",
+        "instructor": "عبدالله برجس ال عبدالكريم",
+        "status": "40 من 40 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 530,
+            "endMin": 580
+          },
+          {
+            "day": "M",
+            "startMin": 610,
+            "endMin": 660
+          },
+          {
+            "day": "T",
+            "startMin": 665,
+            "endMin": 715
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      }
+    ],
+    "color": {
+      "bg": "bg-amber-50 dark:bg-amber-950/60",
+      "border": "border-amber-500 dark:border-amber-400",
+      "text": "text-amber-950 dark:text-amber-100",
+      "badge": "bg-amber-500 dark:bg-amber-500"
+    }
+  },
+  {
+    "code": "64352",
+    "title": "أحاديث النكاح والطلاق",
+    "sections": [
+      {
+        "crn": "24385",
+        "section": "",
+        "instructor": "",
+        "status": "9999 من 9999 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "male"
+      }
+    ],
+    "color": {
+      "bg": "bg-rose-50 dark:bg-rose-950/60",
+      "border": "border-rose-500 dark:border-rose-400",
+      "text": "text-rose-950 dark:text-rose-100",
+      "badge": "bg-rose-600 dark:bg-rose-500"
+    }
+  },
+  {
+    "code": "64353",
+    "title": "أحاديث فقه الأسرة",
+    "sections": [
+      {
+        "crn": "24688",
+        "section": "",
+        "instructor": "محمد مهدي ابراهيم",
+        "status": "999 من 999 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "W",
+            "startMin": 750,
+            "endMin": 800
+          },
+          {
+            "day": "W",
+            "startMin": 805,
+            "endMin": 855
+          },
+          {
+            "day": "R",
+            "startMin": 860,
+            "endMin": 910
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "24328",
+        "section": "",
+        "instructor": "محمد مهدي ابراهيم",
+        "status": "30 من 30 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "M",
+            "startMin": 420,
+            "endMin": 470
+          },
+          {
+            "day": "M",
+            "startMin": 475,
+            "endMin": 525
+          },
+          {
+            "day": "W",
+            "startMin": 665,
+            "endMin": 715
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      }
+    ],
+    "color": {
+      "bg": "bg-orange-50 dark:bg-orange-950/60",
+      "border": "border-orange-500 dark:border-orange-400",
+      "text": "text-orange-950 dark:text-orange-100",
+      "badge": "bg-orange-500 dark:bg-orange-500"
+    }
+  },
+  {
+    "code": "64402",
+    "title": "أحاديث الجنايات والحدود",
+    "sections": [
+      {
+        "crn": "24661",
+        "section": "",
+        "instructor": "",
+        "status": "100 من 100 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "24914",
+        "section": "",
+        "instructor": "",
+        "status": "999 من 999 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "male"
+      }
+    ],
+    "color": {
+      "bg": "bg-pink-50 dark:bg-pink-950/60",
+      "border": "border-pink-500 dark:border-pink-400",
+      "text": "text-pink-950 dark:text-pink-100",
+      "badge": "bg-pink-600 dark:bg-pink-500"
+    }
+  },
+  {
+    "code": "64452",
+    "title": "أحاديث الأطعمة والقضاء",
+    "sections": [
+      {
+        "crn": "24542",
+        "section": "",
+        "instructor": "محمد مهدي ابراهيم",
+        "status": "1000 من 1000 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 940,
+            "endMin": 990
+          },
+          {
+            "day": "U",
+            "startMin": 995,
+            "endMin": 1045
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "25671",
+        "section": "",
+        "instructor": "محمد مهدي ابراهيم",
+        "status": "1000 من 1000 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 610,
+            "endMin": 660
+          },
+          {
+            "day": "T",
+            "startMin": 665,
+            "endMin": 715
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      }
+    ],
+    "color": {
+      "bg": "bg-violet-50 dark:bg-violet-950/60",
+      "border": "border-violet-500 dark:border-violet-400",
+      "text": "text-violet-950 dark:text-violet-100",
+      "badge": "bg-violet-600 dark:bg-violet-500"
+    }
+  },
+  {
+    "code": "7101",
+    "title": "منهج الشرح الحديثي",
+    "sections": [
+      {
+        "crn": "28718",
+        "section": "",
+        "instructor": "",
+        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 1080,
+            "endMin": 1190
+          },
+          {
+            "day": "M",
+            "startMin": 960,
+            "endMin": 1070
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "28160",
+        "section": "",
+        "instructor": "",
+        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 600,
+            "endMin": 710
+          },
+          {
+            "day": "M",
+            "startMin": 480,
+            "endMin": 590
+          }
+        ],
+        "finals": [],
+        "campus": "female"
+      }
+    ],
+    "color": {
+      "bg": "bg-emerald-50 dark:bg-emerald-950/60",
+      "border": "border-emerald-500 dark:border-emerald-400",
+      "text": "text-emerald-950 dark:text-emerald-100",
+      "badge": "bg-emerald-600 dark:bg-emerald-500"
+    }
+  },
+  {
+    "code": "7102",
+    "title": "مشكل الأخبار",
+    "sections": [
+      {
+        "crn": "28719",
+        "section": "",
+        "instructor": "",
+        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 1080,
+            "endMin": 1130
+          },
+          {
+            "day": "W",
+            "startMin": 960,
+            "endMin": 1070
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "28161",
+        "section": "",
+        "instructor": "",
+        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 600,
+            "endMin": 650
+          },
+          {
+            "day": "W",
+            "startMin": 480,
+            "endMin": 590
+          }
+        ],
+        "finals": [],
+        "campus": "female"
+      }
+    ],
+    "color": {
+      "bg": "bg-emerald-50",
+      "border": "border-emerald-500",
+      "text": "text-emerald-950",
+      "badge": "bg-emerald-600"
+    }
+  },
+  {
+    "code": "7103",
+    "title": "النقد الحديثي",
+    "sections": [
+      {
+        "crn": "28720",
+        "section": "",
+        "instructor": "",
+        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 960,
+            "endMin": 1070
+          },
+          {
+            "day": "M",
+            "startMin": 1080,
+            "endMin": 1190
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "28163",
+        "section": "",
+        "instructor": "",
+        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "U",
+            "startMin": 480,
+            "endMin": 590
+          },
+          {
+            "day": "M",
+            "startMin": 660,
+            "endMin": 800
+          }
+        ],
+        "finals": [],
+        "campus": "female"
+      }
+    ],
+    "color": {
+      "bg": "bg-rose-50",
+      "border": "border-rose-500",
+      "text": "text-rose-950",
+      "badge": "bg-rose-600"
+    }
+  },
+  {
+    "code": "7104",
+    "title": "نقد الاتجاهات المخالفة للسنة النبوية",
+    "sections": [
+      {
+        "crn": "28721",
+        "section": "",
+        "instructor": "",
+        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 960,
+            "endMin": 1070
+          },
+          {
+            "day": "W",
+            "startMin": 1080,
+            "endMin": 1130
+          }
+        ],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "28165",
+        "section": "",
+        "instructor": "",
+        "status": "50 من 50 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [
+          {
+            "day": "T",
+            "startMin": 480,
+            "endMin": 590
+          },
+          {
+            "day": "W",
+            "startMin": 600,
+            "endMin": 650
+          }
+        ],
+        "finals": [],
+        "campus": "female"
+      }
+    ],
+    "color": {
+      "bg": "bg-purple-50",
+      "border": "border-purple-500",
+      "text": "text-purple-950",
+      "badge": "bg-purple-600"
+    }
+  },
+  {
+    "code": "7191",
+    "title": "الرسالة",
+    "sections": [
+      {
+        "crn": "28731",
+        "section": "",
+        "instructor": "",
+        "status": "1 من 1 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "28268",
+        "section": "",
+        "instructor": "",
+        "status": "1 من 1 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "female"
+      }
+    ],
+    "color": {
+      "bg": "bg-orange-50",
+      "border": "border-orange-500",
+      "text": "text-orange-950",
+      "badge": "bg-orange-500"
+    }
+  },
+  {
+    "code": "810",
+    "title": "الرسالة",
+    "sections": [
+      {
+        "crn": "28732",
+        "section": "",
+        "instructor": "",
+        "status": "1 من 1 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "male"
+      },
+      {
+        "crn": "28272",
+        "section": "",
+        "instructor": "",
+        "status": "1 من 1 هو عدد المقاعد المتبقي.",
+        "isClosed": false,
+        "meetings": [],
+        "finals": [],
+        "campus": "female"
+      }
+    ],
+    "color": {
+      "bg": "bg-amber-50 dark:bg-amber-950/60",
+      "border": "border-amber-500 dark:border-amber-400",
+      "text": "text-amber-950 dark:text-amber-100",
+      "badge": "bg-amber-500 dark:bg-amber-500"
     }
   }
 ];
