@@ -15,6 +15,9 @@ import {
   Copy,
   ImageDown,
   Loader2,
+  UserX,
+  StickyNote,
+  History,
 } from 'lucide-react';
 import type {
   BankCourse,
@@ -33,6 +36,7 @@ import {
   formatMinutes,
   formatReadableDate,
   getCourseKey,
+  isSectionExcludedByInstructor,
   normalizeArabicName,
   parseSeatInfo,
   resolveColorClasses,
@@ -46,6 +50,7 @@ import {
   type DepartmentId,
 } from '../data/courseTaxonomy';
 import { exportInstructorScheduleToPng } from '../utils/exportInstructorImage';
+import { HISTORICAL_COURSE_INSTRUCTORS } from '../data/instructorHistory';
 import type { AppThemeId } from '../themes';
 
 interface InstructorScheduleModalProps {
@@ -62,6 +67,8 @@ interface InstructorScheduleModalProps {
   onConsumeInitialInstructor?: () => void;
   campus?: CampusType;
   onChangeCampus?: (campus: CampusType) => void;
+  excludedInstructors?: string[];
+  onToggleExcludeInstructor?: (instructorName: string) => void;
 }
 
 type PeriodFilter = 'all' | 'morning' | 'afternoon' | 'evening';
@@ -89,7 +96,26 @@ interface InstructorRecord {
 }
 
 const INSTRUCTOR_COLLEGE_STORAGE_KEY = 'khutta_instructor_college_v1';
+const INSTRUCTOR_NOTES_STORAGE_KEY = 'khutta_instructor_notes_v1';
 type CollegeFilter = 'all' | CollegeId;
+
+function loadInstructorNotes(): Record<string, string> {
+  try {
+    const raw = localStorage.getItem(INSTRUCTOR_NOTES_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as unknown;
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+      const out: Record<string, string> = {};
+      for (const [k, v] of Object.entries(parsed)) {
+        if (typeof v === 'string' && v.trim()) out[k] = v;
+      }
+      return out;
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return {};
+}
 
 const COLLEGE_ORDER: CollegeId[] = [
   ...COLLEGES.map((c) => c.id),
@@ -222,6 +248,8 @@ export const InstructorScheduleModal: React.FC<InstructorScheduleModalProps> = (
   onConsumeInitialInstructor,
   campus,
   onChangeCampus,
+  excludedInstructors = [],
+  onToggleExcludeInstructor,
 }) => {
   const [search, setSearch] = useState('');
   const [collegeFilter, setCollegeFilter] = useState<CollegeFilter>(() =>
@@ -229,6 +257,50 @@ export const InstructorScheduleModal: React.FC<InstructorScheduleModalProps> = (
   );
   const [periodFilter, setPeriodFilter] = useState<PeriodFilter>('all');
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
+  const [instructorNotes, setInstructorNotes] = useState<Record<string, string>>(() =>
+    loadInstructorNotes()
+  );
+  const [noteDraft, setNoteDraft] = useState('');
+  const [noteSavedToast, setNoteSavedToast] = useState(false);
+
+  const historicalCoursesByInstructor = useMemo(() => {
+    const map = new Map<
+      string,
+      { code: string; title: string; fallCount: number; springCount: number; total: number }[]
+    >();
+    for (const [courseKey, entries] of Object.entries(HISTORICAL_COURSE_INSTRUCTORS)) {
+      const sepIdx = courseKey.indexOf('::');
+      const code = sepIdx >= 0 ? courseKey.slice(0, sepIdx) : courseKey;
+      const title = sepIdx >= 0 ? courseKey.slice(sepIdx + 2) : courseKey;
+      if (!title.trim()) continue;
+      for (const entry of entries) {
+        const norm = normalizeArabicName(entry.i);
+        if (!norm) continue;
+        const total = (entry.fc || 0) + (entry.sc || 0);
+        if (total <= 0) continue;
+        const list = map.get(norm) ?? [];
+        const existing = list.find((item) => item.code === code && item.title === title);
+        if (existing) {
+          existing.fallCount += entry.fc || 0;
+          existing.springCount += entry.sc || 0;
+          existing.total += total;
+        } else {
+          list.push({
+            code,
+            title,
+            fallCount: entry.fc || 0,
+            springCount: entry.sc || 0,
+            total,
+          });
+        }
+        map.set(norm, list);
+      }
+    }
+    for (const list of map.values()) {
+      list.sort((a, b) => b.total - a.total || a.title.localeCompare(b.title));
+    }
+    return map;
+  }, []);
   const [mobileShowDetail, setMobileShowDetail] = useState(false);
   const [copiedCrn, setCopiedCrn] = useState<string | null>(null);
   const [isExporting, setIsExporting] = useState(false);
@@ -506,6 +578,13 @@ export const InstructorScheduleModal: React.FC<InstructorScheduleModalProps> = (
         : null,
     [filteredInstructors, selectedKey]
   );
+
+  useEffect(() => {
+    setNoteDraft(
+      selectedInstructor ? instructorNotes[selectedInstructor.normName] ?? '' : ''
+    );
+    setNoteSavedToast(false);
+  }, [selectedInstructor?.normName, instructorNotes]);
 
   const visibleEntries = useMemo(() => {
     if (!selectedInstructor) return [];
@@ -852,9 +931,22 @@ export const InstructorScheduleModal: React.FC<InstructorScheduleModalProps> = (
                             }`}
                           >
                             <div className="space-y-1.5 min-w-0">
-                              <div className="text-sm font-bold text-slate-900 dark:text-slate-100 group-hover:text-teal-800 dark:group-hover:text-teal-300 leading-snug line-clamp-2 transition-colors">
-                                {inst.name}
+                              <div className="flex items-start justify-between gap-1.5">
+                                <div className="text-sm font-bold text-slate-900 dark:text-slate-100 group-hover:text-teal-800 dark:group-hover:text-teal-300 leading-snug line-clamp-2 transition-colors min-w-0">
+                                  {inst.name}
+                                </div>
+                                {Boolean(instructorNotes[inst.normName]?.trim()) && (
+                                  <StickyNote
+                                    aria-label="توجد ملاحظة خاصة"
+                                    className="w-3.5 h-3.5 text-amber-500 shrink-0 mt-0.5"
+                                  />
+                                )}
                               </div>
+                              {isSectionExcludedByInstructor(inst.name, excludedInstructors) && (
+                                <div className="text-[11px] font-semibold text-rose-600 dark:text-rose-400">
+                                  مستبعد من التوليد
+                                </div>
+                              )}
                               {deptSummary && (
                                 <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
                                   {deptSummary}
@@ -956,6 +1048,28 @@ export const InstructorScheduleModal: React.FC<InstructorScheduleModalProps> = (
                       {selectedInstructor.openSectionsCount} شعبة مفتوحة من{' '}
                       {selectedInstructor.entries.length}
                     </div>
+                    {onToggleExcludeInstructor && (() => {
+                      const excluded = isSectionExcludedByInstructor(
+                        selectedInstructor.name,
+                        excludedInstructors
+                      );
+                      return (
+                        <button
+                          type="button"
+                          onClick={() => onToggleExcludeInstructor(selectedInstructor.name)}
+                          className={`h-8 px-3 rounded-lg border text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer ${
+                            excluded
+                              ? 'border-rose-400 dark:border-rose-700 bg-rose-100 dark:bg-rose-900/60 text-rose-800 dark:text-rose-200 hover:bg-rose-200/80 dark:hover:bg-rose-900/80'
+                              : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-rose-300 hover:text-rose-700 dark:hover:text-rose-300'
+                          }`}
+                        >
+                          <UserX className="w-3.5 h-3.5" />
+                          <span>
+                            {excluded ? 'مستبعد · إلغاء' : 'استبعاد من الجداول'}
+                          </span>
+                        </button>
+                      );
+                    })()}
                     <button
                       type="button"
                       onClick={handleExportImage}
@@ -983,6 +1097,120 @@ export const InstructorScheduleModal: React.FC<InstructorScheduleModalProps> = (
                     </button>
                   </div>
                 </div>
+
+                {/* Private Device-Only Note & Previous Semesters History */}
+                {(() => {
+                  const normKey = selectedInstructor.normName;
+                  const savedNote = instructorNotes[normKey] ?? '';
+                  const historyRows = historicalCoursesByInstructor.get(normKey) ?? [];
+                  const handleSaveNote = (val: string) => {
+                    const trimmed = val.trim();
+                    setInstructorNotes((prev) => {
+                      const next = { ...prev };
+                      if (trimmed) next[normKey] = val;
+                      else delete next[normKey];
+                      try {
+                        localStorage.setItem(INSTRUCTOR_NOTES_STORAGE_KEY, JSON.stringify(next));
+                      } catch {
+                        // ignore storage quota errors
+                      }
+                      return next;
+                    });
+                    setNoteSavedToast(true);
+                    setTimeout(() => setNoteSavedToast(false), 1600);
+                  };
+
+                  return (
+                    <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
+                      <div className="md:col-span-7 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5 space-y-2">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-slate-100">
+                            <History className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" />
+                            <span>سجل التدريس السابق (آخر فصلين)</span>
+                          </span>
+                          <span className="text-[11px] text-slate-400 dark:text-slate-500 tabular-nums">
+                            {historyRows.length > 0 ? `${historyRows.length} مقرر` : 'لا يوجد سجل'}
+                          </span>
+                        </div>
+                        {historyRows.length === 0 ? (
+                          <p className="text-[11.5px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                            لا توجد بيانات مسجلة لهذا المحاضر في الفصلين الماضيين.
+                          </p>
+                        ) : (
+                          <div className="flex flex-wrap gap-x-3 gap-y-1.5 text-xs">
+                            {historyRows.slice(0, 10).map((row) => (
+                              <span
+                                key={`${row.code}::${row.title}`}
+                                className="text-slate-700 dark:text-slate-300 tabular-nums"
+                              >
+                                <span className="font-semibold">{row.title}</span>
+                                <span className="text-slate-400 dark:text-slate-500 text-[11px]">
+                                  {' '}({row.total})
+                                </span>
+                              </span>
+                            ))}
+                            {historyRows.length > 10 && (
+                              <span className="text-[11px] text-slate-400">
+                                +{historyRows.length - 10} أخرى
+                              </span>
+                            )}
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="md:col-span-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5 space-y-2">
+                        <div className="flex items-center justify-between gap-2">
+                          <label
+                            htmlFor="instructor-private-note"
+                            className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-slate-100"
+                          >
+                            <StickyNote className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+                            <span>ملاحظتك الخاصة</span>
+                          </label>
+                          {noteSavedToast ? (
+                            <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
+                              تم الحفظ
+                            </span>
+                          ) : (
+                            <span className="text-[10.5px] text-slate-400 dark:text-slate-500">
+                              تُحفظ على جهازك فقط
+                            </span>
+                          )}
+                        </div>
+                        <div className="flex items-start gap-2">
+                          <textarea
+                            id="instructor-private-note"
+                            rows={2}
+                            maxLength={240}
+                            value={noteDraft}
+                            onChange={(e) => setNoteDraft(e.target.value)}
+                            onBlur={(e) => {
+                              if (e.target.value !== savedNote) {
+                                handleSaveNote(e.target.value);
+                              }
+                            }}
+                            placeholder="اكتب ملاحظة أو تذكيراً خاصاً بك..."
+                            className="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500/30 resize-none"
+                          />
+                          {savedNote && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setNoteDraft('');
+                                handleSaveNote('');
+                              }}
+                              title="حذف الملاحظة"
+                              aria-label="حذف الملاحظة الخاصة"
+                              className="h-8 px-2 rounded-lg border border-slate-200 dark:border-slate-700 text-[11px] font-semibold text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 cursor-pointer shrink-0"
+                            >
+                              مسح
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })()}
 
                 {/* Mini Weekly Timetable Grid */}
                 <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">

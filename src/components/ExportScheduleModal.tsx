@@ -122,6 +122,8 @@ export const ExportScheduleModal: React.FC<ExportScheduleModalProps> = ({
     initialPrefs.showFinals
   );
   const [showCrns, setShowCrns] = useState<boolean>(initialPrefs.showCrns);
+  const [showLabel, setShowLabel] = useState<boolean>(true);
+  const hasScheduleLabel = Boolean(schedule.label?.trim());
   const [exportState, setExportState] = useState<'idle' | 'exporting' | 'saved'>(
     'idle'
   );
@@ -170,6 +172,8 @@ export const ExportScheduleModal: React.FC<ExportScheduleModalProps> = ({
             format,
             showFinalsOnWallpaper: showFinals,
             showCrnsOnWallpaper: showCrns,
+            scheduleLabel: schedule.label,
+            showLabelOnExport: showLabel,
           },
           previewCanvasRef.current
         );
@@ -193,6 +197,7 @@ export const ExportScheduleModal: React.FC<ExportScheduleModalProps> = ({
     format,
     showFinals,
     showCrns,
+    showLabel,
   ]);
 
   if (!isOpen) return null;
@@ -211,6 +216,8 @@ export const ExportScheduleModal: React.FC<ExportScheduleModalProps> = ({
         format,
         showFinalsOnWallpaper: showFinals,
         showCrnsOnWallpaper: showCrns,
+        scheduleLabel: schedule.label,
+        showLabelOnExport: showLabel,
       });
       setExportState('saved');
       setTimeout(() => setExportState('idle'), 2000);
@@ -325,11 +332,22 @@ export const ExportScheduleModal: React.FC<ExportScheduleModalProps> = ({
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <span
-                          className={`w-9 h-9 rounded-lg border ${opt.swatchBg} ${opt.swatchBorder} flex items-end justify-end p-1 shrink-0 shadow-xs`}
+                          className={`w-9 h-9 rounded-lg border ${
+                            opt.id === 'emerald'
+                              ? `${activeAccent.swatchBgClass} ${activeAccent.swatchBorderClass}`
+                              : `${opt.swatchBg} ${opt.swatchBorder}`
+                          } flex items-end justify-end p-1 shrink-0 shadow-xs`}
                           aria-hidden="true"
                         >
                           <span
-                            className={`w-4 h-2 rounded-xs ${opt.swatchAccent}`}
+                            className={`w-4 h-2 rounded-xs ${
+                              opt.id === 'emerald' ? '' : opt.swatchAccent
+                            }`}
+                            style={
+                              opt.id === 'emerald'
+                                ? { backgroundColor: activeAccent.swatchStart }
+                                : undefined
+                            }
                           />
                         </span>
                         <div className="min-w-0">
@@ -354,32 +372,49 @@ export const ExportScheduleModal: React.FC<ExportScheduleModalProps> = ({
               </div>
             </div>
 
-            {/* Wallpaper extra toggles */}
-            {format === 'wallpaper' && (
+            {/* Extra export toggles */}
+            {(format === 'wallpaper' || hasScheduleLabel) && (
               <div className="space-y-2.5 pt-2 border-t border-slate-200 dark:border-slate-800">
-                <label className="flex items-center justify-between gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
-                  <span>إظهار مواعيد الاختبارات النهائية أسفل الخلفية</span>
-                  <input
-                    type="checkbox"
-                    checked={showFinals}
-                    onChange={(e) => setShowFinals(e.target.checked)}
-                    className="w-4 h-4 accent-teal-700 rounded cursor-pointer shrink-0"
-                  />
-                </label>
-                <label className="flex items-center justify-between gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
-                  <span>إظهار الرقم المرجعي (CRN) داخل الحصص</span>
-                  <input
-                    type="checkbox"
-                    checked={showCrns}
-                    onChange={(e) => setShowCrns(e.target.checked)}
-                    className="w-4 h-4 accent-teal-700 rounded cursor-pointer shrink-0"
-                  />
-                </label>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-                  تُترك مساحة آمنة في أعلى الخلفية لساعة الجوال وتاريخ اليوم حتى لا
-                  تُغطّى أي محاضرة. (الساعة الظاهرة في المعاينة للتوضيح فقط ولن
-                  تُحفظ في الصورة).
-                </p>
+                {hasScheduleLabel && (
+                  <label className="flex items-center justify-between gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
+                    <span className="min-w-0 truncate">
+                      إظهار اسم الجدول: <strong className="text-slate-900 dark:text-white">{schedule.label?.trim()}</strong>
+                    </span>
+                    <input
+                      type="checkbox"
+                      checked={showLabel}
+                      onChange={(e) => setShowLabel(e.target.checked)}
+                      className="w-4 h-4 accent-teal-700 rounded cursor-pointer shrink-0"
+                    />
+                  </label>
+                )}
+                {format === 'wallpaper' && (
+                  <>
+                    <label className="flex items-center justify-between gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
+                      <span>إظهار مواعيد الاختبارات النهائية أسفل الخلفية</span>
+                      <input
+                        type="checkbox"
+                        checked={showFinals}
+                        onChange={(e) => setShowFinals(e.target.checked)}
+                        className="w-4 h-4 accent-teal-700 rounded cursor-pointer shrink-0"
+                      />
+                    </label>
+                    <label className="flex items-center justify-between gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
+                      <span>إظهار الرقم المرجعي (CRN) داخل الحصص</span>
+                      <input
+                        type="checkbox"
+                        checked={showCrns}
+                        onChange={(e) => setShowCrns(e.target.checked)}
+                        className="w-4 h-4 accent-teal-700 rounded cursor-pointer shrink-0"
+                      />
+                    </label>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                      تُترك مساحة آمنة في أعلى الخلفية لساعة الجوال وتاريخ اليوم حتى لا
+                      تُغطّى أي محاضرة. (الساعة الظاهرة في المعاينة للتوضيح فقط ولن
+                      تُحفظ في الصورة).
+                    </p>
+                  </>
+                )}
               </div>
             )}
 

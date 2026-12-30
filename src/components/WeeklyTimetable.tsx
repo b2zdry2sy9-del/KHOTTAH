@@ -61,6 +61,7 @@ interface WeeklyTimetableProps {
     maxTime: number;
     excludeClosed: boolean;
     preventSameDayExams: boolean;
+    excludedInstructors?: string[];
   };
   onBulkAssignFinalsWeek?: (sundayDateStr: string) => void;
   onQuickExcludeCrn?: (
@@ -294,6 +295,7 @@ export const WeeklyTimetable: React.FC<WeeklyTimetableProps> = ({
         excludeClosed: constraints.excludeClosed,
         preventSameDayExams: constraints.preventSameDayExams,
         blockedTimes,
+        excludedInstructors: constraints.excludedInstructors,
       }
     );
   }, [selectedItem, courses, schedule, offDays, constraints, blockedTimes]);

@@ -7,6 +7,7 @@ import {
   CalendarOff,
   CalendarPlus,
   Check,
+  ChevronDown,
   Clock,
   Copy,
   HelpCircle,
@@ -29,6 +30,7 @@ import { PWAInstallButton } from './PWAInstallButton';
 import { ThemeSwitcher } from './ThemeSwitcher';
 import { VersionBadge } from './VersionBadge';
 import { XAccountLink } from './XAccountLink';
+import { DATA_LAST_UPDATED_LABEL } from '../version';
 import { APP_THEMES, getAppTheme, type AppThemeId } from '../themes';
 import {
   COLLEGE_LABEL_BY_ID,
@@ -571,6 +573,29 @@ const PREVIEW_TABS: { id: PreviewTab; label: string }[] = [
   { id: 'wallpaper', label: 'خلفية الجوال' },
 ];
 
+const FAQ_ITEMS: { question: string; answer: string }[] = [
+  {
+    question: 'هل البيانات في خُطّة رسمية ومعتمدة للتسجيل؟',
+    answer:
+      'لا. خُطّة أداة مساعدة لتنظيم الجدول وترتيب الخيارات فقط، وقد تتغيّر المواعيد أو المقاعد أو أسماء المحاضرين في أي وقت. المرجع الرسمي والمعتمد للتسجيل هو نظام الجامعة (بانر) وحده.',
+  },
+  {
+    question: 'لماذا لا يظهر اسم المحاضر في بعض الشعب؟',
+    answer:
+      'لأن بعض الشعب لم يُنشر اسم مدرّسها بعد في بيانات النظام عند آخر تحديث. يمكنك استخدام خيار «بمحاضر فقط» في قائمة الشعب، كما يعرض الموقع أحياناً توقعاً غير رسمي مميزاً بوضوح عند توفر سجل سابق.',
+  },
+  {
+    question: 'كيف يعمل سجل التدريس السابق والتوقع غير الرسمي؟',
+    answer:
+      'يعتمدان على بيانات آخر فصلين دراسيين لتقريب الصورة ومعرفة المقررات التي سبق لكل محاضر تدريسها؛ وهما للاستئناس فقط ولا يُضمن تطابقهما مع الإسناد الفعلي هذا الفصل.',
+  },
+  {
+    question: 'أين تُحفظ جداولي وملاحظاتي، وكيف أفتحها على جهاز آخر؟',
+    answer:
+      'لا يتطلب الموقع إنشاء حساب أو تسجيل دخول؛ تُحفظ جداولك المفضلة وتقدّمك في الخطة الدراسية وملاحظاتك الخاصة على المحاضرين محلياً على جهازك فقط. لمشاركة جدول مع زميل أو فتحه من جهاز آخر، استخدم زر «رابط» داخل شريط الجداول أو تصدير النسخة الاحتياطية.',
+  },
+];
+
 export const WelcomePage: React.FC<WelcomePageProps> = ({
   courseBank,
   courseBankCount,
@@ -612,6 +637,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
   const [wallpaperStudentName, setWallpaperStudentName] = useState('');
   const [phoneTilt, setPhoneTilt] = useState({ rx: 0, ry: 0 });
   const [reminderPreview, setReminderPreview] = useState<'both' | 'hours'>('both');
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
   // Quick live search across real courses & instructors
   const [quickQuery, setQuickQuery] = useState('');
@@ -962,6 +988,12 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
               className="hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap shrink-0"
             >
               كيف تعمل
+            </a>
+            <a
+              href="#faq"
+              className="hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap shrink-0"
+            >
+              الأسئلة
             </a>
           </nav>
 
@@ -1606,7 +1638,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
                               <div
                                 className={`pt-1 text-[10px] font-bold truncate ${wpStyle.accentText}`}
                               >
-                                جدول {trimmedName}
+                                {trimmedName}
                               </div>
                             )}
                           </div>
@@ -1681,19 +1713,19 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
                             خلفية شاشة قفل جاهزة بمقاس الجوال
                           </h3>
                           <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                            مساحة علوية مخصصة للساعة والتاريخ حتى لا تُغطّى محاضراتك، مع إمكانية إضافة اسمك وتغيير الثيم مباشرة.
+                            مساحة علوية مخصصة للساعة والتاريخ حتى لا تُغطّى محاضراتك، مع إمكانية إظهار اسم الجدول المفضل وتغيير الثيم مباشرة.
                           </p>
                         </div>
 
                         <div className="space-y-2">
                           <label className="block">
-                            <span className="sr-only">اسمك على الخلفية</span>
+                            <span className="sr-only">اسم الجدول المفضل على الخلفية</span>
                             <input
                               type="text"
                               value={wallpaperStudentName}
                               maxLength={24}
                               onChange={(e) => setWallpaperStudentName(e.target.value)}
-                              placeholder="اكتب اسمك ليظهر على الخلفية..."
+                              placeholder="اكتب اسم الجدول ليظهر على الخلفية..."
                               className="w-full h-9 px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600/35 focus:border-teal-600 transition-colors"
                             />
                           </label>
@@ -1948,7 +1980,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
                   </h3>
                 </div>
                 <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl">
-                  يستبعد المحرك تلقائياً أي تداخل في أوقات المحاضرات أو الاختبارات النهائية، ويتيح تحديد أيام الإجازة والمحاضرين المفضلين واستبعاد الشعب الممتلئة، مع زر «امتلأت» للانتقال فوراً إلى البديل المناسب.
+                  يستبعد المحرك تلقائياً أي تداخل في أوقات المحاضرات أو الاختبارات النهائية، ويتيح تحديد أيام الإجازة، وتفضيل أو استبعاد المحاضرين، وتسمية الجداول المفضلة والمقارنة بين جدولين جنباً إلى جنب، مع زر «امتلأت» للبديل الفوري.
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
@@ -1957,9 +1989,9 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
                   تبديل من داخل الجدول
                 </span>
                 <span aria-hidden="true">·</span>
-                <span>منع اختبارين في اليوم نفسه</span>
+                <span>مقارنة جدولين مفضلين</span>
                 <span aria-hidden="true">·</span>
-                <span>حفظ الجداول المفضلة</span>
+                <span>رابط مشاركة مباشر</span>
               </div>
             </div>
 
@@ -1974,8 +2006,8 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
                 </div>
                 <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                   {liveData.instructorsCount > 0
-                    ? `استعرض ${liveData.instructorsCount} محاضراً مصنّفين حسب الكلية، وافتح جدول كل محاضر بملء الشاشة، وثبّت شعبه مباشرة في خطتك أو احفظ جدوله كصورة واضحة.`
-                    : 'استعرض المحاضرين مصنّفين حسب الكلية، وافتح جدول كل محاضر بملء الشاشة، وثبّت شعبه مباشرة في خطتك أو احفظ جدوله كصورة واضحة.'}
+                    ? `استعرض ${liveData.instructorsCount} محاضراً مصنّفين حسب الكلية، واطّلع على سجل التدريس السابق لآخر فصلين، واستبعد أي محاضر من التوليد، وأضف ملاحظاتك الخاصة المحفوظة على جهازك فقط، مع تصدير جدول المحاضر كصورة.`
+                    : 'استعرض المحاضرين مصنّفين حسب الكلية، واطّلع على سجل التدريس السابق لآخر فصلين، واستبعد أي محاضر من التوليد، وأضف ملاحظاتك الخاصة المحفوظة على جهازك فقط، مع تصدير جدول المحاضر كصورة.'}
                 </p>
               </div>
               <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
@@ -2020,7 +2052,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
                   </h3>
                 </div>
                 <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl">
-                  صدّر جدولك كخلفية جوال عالية الدقة بمساحة آمنة للساعة والتاريخ أو كصورة أفقية كاملة. جرّب الثيمات اللونية الخمسة مباشرة على الموقع وعلى معاينة الجوال في الأعلى.
+                  صدّر جدولك كخلفية جوال عالية الدقة بمساحة آمنة للساعة والتاريخ أو كصورة أفقية كاملة، مع خيار إظهار اسم الجدول المفضل. جرّب الثيمات اللونية الخمسة مباشرة على الموقع وعلى معاينة الجوال في الأعلى.
                 </p>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
@@ -2106,11 +2138,11 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
                 <div className="flex items-center gap-2.5 text-slate-900 dark:text-white">
                   <BookOpen className="w-5 h-5 text-teal-700 dark:text-teal-400 shrink-0" />
                   <h3 className="text-base sm:text-lg font-bold">
-                    تصنيف بالكليات والأقسام، ربط بالذكاء الاصطناعي، ودليل تفاعلي
+                    متابعة خطة الشريعة، التصنيف بالكليات، وربط الذكاء الاصطناعي
                   </h3>
                 </div>
                 <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl">
-                  يُرتّب مخزن المقررات حسب الكلية ثم القسم مع حفظ اختيارك تلقائياً. ويمكنك نسخ ملخص موادك أو ربطها بأدوات الذكاء الاصطناعي، كما يرافقك دليل استخدام تفاعلي خطوة بخطوة في أي وقت.
+                  تابع المواد المنجزة والمتبقية في خطة كلية الشريعة (1447هـ · 190 ساعة) وأضف المتاح منها لجدولك مباشرة، إلى جانب تصنيف المقررات بالكليات والأقسام، ونسخ ملخص موادك لأدوات الذكاء الاصطناعي، ودليل استخدام تفاعلي خطوة بخطوة.
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
@@ -2176,7 +2208,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
                   اضبط وقتك وتفضيلاتك
                 </h3>
                 <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  حدّد أيام الإجازة والأوقات الشخصية المحجوزة والمحاضرين المفضلين، واستبعد الشعب الممتلئة وتعارض اختبارين في اليوم نفسه.
+                  حدّد أيام الإجازة والأوقات الشخصية المحجوزة، وفضّل أو استبعد المحاضرين، وصفِّ قائمة الشعب بالخيارات المفتوحة أو التي تحمل اسم محاضر.
                 </p>
               </div>
 
@@ -2185,12 +2217,67 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
                   03.
                 </div>
                 <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                  احفظ جدولك وتقويم اختباراتك
+                  احفظ جدولك وشاركه وصدّر اختباراتك
                 </h3>
                 <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  انسخ أرقام الشعب لنظام بانر، وحمّل جدولك كخلفية جوال بالثيم الذي يناسبك، وأضف اختباراتك النهائية إلى تقويمك بضغطة واحدة.
+                  انسخ أرقام الشعب لنظام بانر، أو انسخ رابطاً مباشراً لجدولك، وقارن بين جداولك المفضلة بأسمائها، وحمّله كخلفية جوال أو صدّر اختباراتك النهائية للتقويم.
                 </p>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Concise FAQ Section */}
+        <section
+          id="faq"
+          className="border-t border-slate-200/80 dark:border-slate-800/80 bg-slate-50 dark:bg-slate-950"
+        >
+          <div className="max-w-[1280px] mx-auto px-4 sm:px-8 py-14 sm:py-16 grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div className="lg:col-span-4 space-y-2">
+              <h2
+                className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white"
+                style={{ textWrap: 'balance' }}
+              >
+                أسئلة شائعة
+              </h2>
+              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                أهم الإجابات المختصرة حول دقة البيانات، وأسماء المحاضرين، وطريقة حفظ جداولك.
+              </p>
+            </div>
+
+            <div className="lg:col-span-8 divide-y divide-slate-200 dark:divide-slate-800 border-y border-slate-200 dark:border-slate-800">
+              {FAQ_ITEMS.map((item, idx) => {
+                const isOpen = openFaqIndex === idx;
+                return (
+                  <div key={item.question}>
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={`faq-panel-${idx}`}
+                      onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                      className="w-full py-4 sm:py-5 flex items-center justify-between gap-4 text-right cursor-pointer group"
+                    >
+                      <span className="text-sm sm:text-base font-bold text-slate-900 dark:text-white group-hover:text-teal-700 dark:group-hover:text-teal-400 transition-colors">
+                        {item.question}
+                      </span>
+                      <ChevronDown
+                        className={`w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200 ${
+                          isOpen ? 'rotate-180 text-teal-700 dark:text-teal-400' : ''
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                    {isOpen && (
+                      <div
+                        id={`faq-panel-${idx}`}
+                        className="pb-5 pl-6 text-sm text-slate-600 dark:text-slate-400 leading-[1.85]"
+                      >
+                        {item.answer}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -2209,7 +2296,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
                 جاهز لترتيب جدولك الدراسي؟
               </h2>
               <p className="text-sm text-slate-600 dark:text-slate-400">
-                تُحفظ اختياراتك ومقرراتك تلقائياً على جهازك للرجوع إليها في أي وقت.
+                تُحفظ اختياراتك وجداولك المفضلة وملاحظاتك تلقائياً على جهازك للرجوع إليها في أي وقت.
               </p>
             </div>
 
@@ -2259,6 +2346,8 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
             </span>
             <span aria-hidden="true">·</span>
             <span>منظم الجداول الجامعية</span>
+            <span aria-hidden="true">·</span>
+            <span>آخر تحديث للبيانات: {DATA_LAST_UPDATED_LABEL}</span>
             <span aria-hidden="true">·</span>
             <span>بياناتك محفوظة محلياً على جهازك</span>
           </div>

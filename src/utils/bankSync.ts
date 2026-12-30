@@ -38,6 +38,8 @@ const DEC27_CLEARED_INSTRUCTORS: Record<string, string> = {
 
 const DEC28_INSTRUCTOR_REPLACEMENTS: Record<string, string> = {
   '23629': 'عبدالله عبدالرحمن الدهمش',
+  '23977': 'د.عمر عبدالله المهيدب',
+  '23978': 'د.عمر عبدالله المهيدب',
 };
 
 const OUTDATED_STATUS_BY_CRN: Record<string, string> = {

@@ -20,6 +20,8 @@ import {
   User,
   Lock,
   Pencil,
+  Columns2,
+  Link2,
 } from 'lucide-react';
 import { DEFAULT_COURSE_BANK, INITIAL_COURSES } from './data/defaultCourseBank';
 import {
@@ -75,6 +77,7 @@ import {
 import {
   APP_VERSION,
   CHANGELOG_ENTRIES,
+  DATA_LAST_UPDATED_LABEL,
   LAST_SEEN_VERSION_STORAGE_KEY,
 } from './version';
 import {
@@ -120,6 +123,12 @@ const LazyWhatsNewModal = lazy(() =>
   }))
 );
 
+const LazyCompareFavoritesModal = lazy(() =>
+  import('./components/CompareFavoritesModal').then((m) => ({
+    default: m.CompareFavoritesModal,
+  }))
+);
+
 const LazyAiAssistantBar = __ENABLE_OWNER_TOOLS__
   ? lazy(() =>
       import('./components/AiAssistantBar').then((m) => ({
@@ -151,6 +160,7 @@ interface PersistedState {
   courses: Course[];
   offDays: DayCode[];
   blockedTimes?: BlockedTimeSlot[];
+  excludedInstructors?: string[];
   minTime: string;
   maxTime: string;
   sortBy: SortBy;
@@ -179,6 +189,9 @@ function loadInitialState(): PersistedState {
           offDays: Array.isArray(parsed.offDays) ? parsed.offDays : [],
           blockedTimes: Array.isArray(parsed.blockedTimes)
             ? parsed.blockedTimes
+            : [],
+          excludedInstructors: Array.isArray(parsed.excludedInstructors)
+            ? parsed.excludedInstructors.filter((x): x is string => typeof x === 'string' && x.trim().length > 0)
             : [],
           minTime: parsed.minTime || '420',
           maxTime: parsed.maxTime || '780',
@@ -216,6 +229,7 @@ function loadInitialState(): PersistedState {
     courses: INITIAL_COURSES,
     offDays: [],
     blockedTimes: [],
+    excludedInstructors: [],
     minTime: '420',
     maxTime: '780',
     sortBy: 'early',
@@ -267,6 +281,9 @@ export default function App() {
   const [blockedTimes, setBlockedTimes] = useState<BlockedTimeSlot[]>(
     initial.blockedTimes ?? []
   );
+  const [excludedInstructors, setExcludedInstructors] = useState<string[]>(
+    initial.excludedInstructors ?? []
+  );
   const [minTime, setMinTime] = useState<string>(initial.minTime);
   const [maxTime, setMaxTime] = useState<string>(initial.maxTime);
   const [sortBy, setSortBy] = useState<SortBy>(initial.sortBy);
@@ -290,6 +307,7 @@ export default function App() {
     null
   );
   const [favoriteLabelDraft, setFavoriteLabelDraft] = useState<string>('');
+  const [isCompareFavoritesOpen, setIsCompareFavoritesOpen] = useState(false);
   const [currentScheduleIdx, setCurrentScheduleIdx] = useState<number>(
     initial.currentScheduleIdx
   );
@@ -338,6 +356,7 @@ export default function App() {
   const hasAutoLaunchedTourRef = useRef(false);
   const hasCheckedWhatsNewRef = useRef(false);
   const [copiedAllCrns, setCopiedAllCrns] = useState(false);
+  const [copiedShareLink, setCopiedShareLink] = useState(false);
   const [copiedItemCrn, setCopiedItemCrn] = useState<string | null>(null);
   const [isSummaryExpanded, setIsSummaryExpanded] = useState(false);
   const [confirmingReset, setConfirmingReset] = useState(false);
@@ -523,6 +542,7 @@ export default function App() {
         courses,
         offDays,
         blockedTimes,
+        excludedInstructors,
         minTime,
         maxTime,
         sortBy,
@@ -543,6 +563,7 @@ export default function App() {
     courses,
     offDays,
     blockedTimes,
+    excludedInstructors,
     minTime,
     maxTime,
     sortBy,
@@ -560,6 +581,7 @@ export default function App() {
       generateSchedules(campusCourses, {
         offDays,
         blockedTimes,
+        excludedInstructors,
         minTime: Number(minTime),
         maxTime: Number(maxTime),
         sortBy,
@@ -571,6 +593,7 @@ export default function App() {
       campusCourses,
       offDays,
       blockedTimes,
+      excludedInstructors,
       minTime,
       maxTime,
       sortBy,
@@ -638,6 +661,7 @@ export default function App() {
     return isScheduleCompatible(currentSchedule, courses, {
       offDays,
       blockedTimes,
+      excludedInstructors,
       minTime: Number(minTime),
       maxTime: Number(maxTime),
       excludeClosed,
@@ -649,6 +673,7 @@ export default function App() {
     courses,
     offDays,
     blockedTimes,
+    excludedInstructors,
     minTime,
     maxTime,
     excludeClosed,
@@ -891,6 +916,11 @@ export default function App() {
     instructor: string | null
   ) => {
     const cleaned = instructor?.trim() ? instructor.trim() : null;
+    if (cleaned) {
+      setExcludedInstructors((prev) =>
+        prev.filter((x) => !instructorMatches(x, cleaned))
+      );
+    }
     setCourses((prev) =>
       prev.map((c) => {
         if (getCourseKey(c) !== courseKey) return c;
@@ -910,6 +940,50 @@ export default function App() {
     );
     setCurrentScheduleIdx(0);
   };
+
+  const handleToggleExcludeInstructor = useCallback(
+    (instructorName: string) => {
+      const cleaned = instructorName.trim();
+      if (!cleaned) return;
+      const alreadyExcluded = excludedInstructors.some((x) =>
+        instructorMatches(x, cleaned)
+      );
+      if (alreadyExcluded) {
+        setExcludedInstructors((prev) =>
+          prev.filter((x) => !instructorMatches(x, cleaned))
+        );
+      } else {
+        setExcludedInstructors((prev) =>
+          prev.some((x) => instructorMatches(x, cleaned))
+            ? prev
+            : [...prev, cleaned]
+        );
+        // Clear any conflicting preferred instructor or pinned section for the excluded doctor
+        setCourses((prev) =>
+          prev.map((c) => {
+            const nextPref =
+              c.preferredInstructor &&
+              instructorMatches(c.preferredInstructor, cleaned)
+                ? null
+                : c.preferredInstructor;
+            let nextPin = c.pinnedCrn;
+            if (nextPin) {
+              const sec = c.sections.find((s) => s.crn === nextPin);
+              if (sec && instructorMatches(sec.instructor, cleaned)) {
+                nextPin = null;
+              }
+            }
+            if (nextPref === c.preferredInstructor && nextPin === c.pinnedCrn) {
+              return c;
+            }
+            return { ...c, preferredInstructor: nextPref, pinnedCrn: nextPin };
+          })
+        );
+      }
+      setCurrentScheduleIdx(0);
+    },
+    [excludedInstructors]
+  );
 
   const handleQuickExcludeCrn = (
     courseKey: string,
@@ -980,6 +1054,7 @@ export default function App() {
       {
       offDays,
       blockedTimes,
+      excludedInstructors,
       minTime: Number(minTime),
       maxTime: Number(maxTime),
       sortBy,
@@ -1218,6 +1293,7 @@ export default function App() {
     const nextOptions = {
       offDays: nextOffDays,
       blockedTimes,
+      excludedInstructors,
       minTime: Number(nextMinTime),
       maxTime: Number(nextMaxTime),
       sortBy: nextSortBy,
@@ -1455,6 +1531,13 @@ export default function App() {
     setCourses(obj.courses);
     if (Array.isArray(obj.offDays)) setOffDays(obj.offDays);
     if (Array.isArray(obj.blockedTimes)) setBlockedTimes(obj.blockedTimes);
+    if (Array.isArray(obj.excludedInstructors)) {
+      setExcludedInstructors(
+        obj.excludedInstructors.filter(
+          (x): x is string => typeof x === 'string' && x.trim().length > 0
+        )
+      );
+    }
     if (obj.minTime) setMinTime(String(obj.minTime));
     if (obj.maxTime) setMaxTime(String(obj.maxTime));
     if (obj.sortBy) setSortBy(obj.sortBy);
@@ -1482,6 +1565,7 @@ export default function App() {
       courses,
       offDays,
       blockedTimes,
+      excludedInstructors,
       minTime,
       maxTime,
       sortBy,
@@ -1507,6 +1591,7 @@ export default function App() {
     setCourses(INITIAL_COURSES);
     setOffDays([]);
     setBlockedTimes([]);
+    setExcludedInstructors([]);
     setMinTime('420');
     setMaxTime('780');
     setSortBy('early');
@@ -1538,6 +1623,30 @@ export default function App() {
     } catch {
       setActionNotice(`تعذر النسخ التلقائي للحافظة — أرقام الشعب: ${crns}`);
       setTimeout(() => setActionNotice(null), 5000);
+    }
+  };
+
+  const handleCopyShareLink = async () => {
+    if (!currentSchedule) return;
+    const params = new URLSearchParams();
+    params.set(
+      'crns',
+      currentSchedule.items.map((i) => i.section.crn).join(',')
+    );
+    if (offDays.length > 0) params.set('off', offDays.join(','));
+    params.set('min', minTime);
+    params.set('max', maxTime);
+    params.set('sort', sortBy);
+    params.set('closed', excludeClosed ? '0' : '1');
+    params.set('exams', preventSameDayExams ? 'prevent' : 'allow');
+    const url = `${window.location.origin}${window.location.pathname}?${params.toString()}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopiedShareLink(true);
+      setTimeout(() => setCopiedShareLink(false), 1800);
+    } catch {
+      setActionNotice(`تعذر النسخ التلقائي — رابط الجدول: ${url}`);
+      setTimeout(() => setActionNotice(null), 6000);
     }
   };
 
@@ -1911,6 +2020,8 @@ export default function App() {
           onAddBlockedTime={handleAddBlockedTime}
           onToggleBlockedTime={handleToggleBlockedTime}
           onRemoveBlockedTime={handleRemoveBlockedTime}
+          excludedInstructors={excludedInstructors}
+          onToggleExcludeInstructor={handleToggleExcludeInstructor}
           onOpenInstructors={() => setIsInstructorModalOpen(true)}
           onOpenStudyPlan={() => setIsStudyPlanModalOpen(true)}
           isOwnerMode={isOwnerMode}
@@ -2199,6 +2310,7 @@ export default function App() {
                   maxTime: Number(maxTime),
                   excludeClosed,
                   preventSameDayExams,
+                  excludedInstructors,
                 }}
                 onBulkAssignFinalsWeek={
                   isOwnerMode ? handleBulkAssignFinalsWeek : undefined
@@ -2388,6 +2500,26 @@ export default function App() {
                       </button>
 
                       <button
+                        type="button"
+                        onClick={() => void handleCopyShareLink()}
+                        title="نسخ رابط يفتح هذا الجدول مباشرة"
+                        aria-label="نسخ رابط الجدول"
+                        className="h-8.5 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+                      >
+                        {copiedShareLink ? (
+                          <>
+                            <Check className="w-3.5 h-3.5 text-emerald-600" />
+                            <span className="hidden sm:inline">تم نسخ الرابط</span>
+                          </>
+                        ) : (
+                          <>
+                            <Link2 className="w-3.5 h-3.5" />
+                            <span className="hidden sm:inline">رابط</span>
+                          </>
+                        )}
+                      </button>
+
+                      <button
                         id="export-schedule-btn"
                         type="button"
                         onClick={() => setIsExportModalOpen(true)}
@@ -2475,7 +2607,7 @@ export default function App() {
 
                       {scheduleFilter === 'favorites' &&
                         resolvedFavorites.length > 1 && (
-                          <div className="flex flex-wrap items-center gap-1">
+                          <div className="flex flex-wrap items-center gap-1.5">
                             {resolvedFavorites.map((fav, idx) => {
                               const active = idx === safeIdx;
                               return (
@@ -2493,6 +2625,14 @@ export default function App() {
                                 </button>
                               );
                             })}
+                            <button
+                              type="button"
+                              onClick={() => setIsCompareFavoritesOpen(true)}
+                              className="h-6.5 px-2.5 rounded-md border border-teal-300 dark:border-teal-700 bg-white dark:bg-slate-900 text-teal-800 dark:text-teal-300 hover:bg-teal-50 dark:hover:bg-teal-950/60 text-[11px] font-bold inline-flex items-center gap-1 whitespace-nowrap cursor-pointer transition-colors"
+                            >
+                              <Columns2 className="w-3 h-3 shrink-0" />
+                              <span>مقارنة جدولين</span>
+                            </button>
                           </div>
                         )}
                     </div>
@@ -2775,7 +2915,9 @@ export default function App() {
             وخُطّة مجرد أداة مساعدة لتنظيم الجدول وترتيب الخيارات.
           </p>
           <div className="pt-2 border-t border-slate-200/70 dark:border-slate-800/70 flex flex-wrap items-center justify-between gap-3 text-slate-400 dark:text-slate-500">
-            <span>خُطّة · منظم الجداول الجامعية · تُحفظ بيانات جدولك محلياً على جهازك</span>
+            <span>
+              خُطّة · منظم الجداول الجامعية · آخر تحديث للبيانات: {DATA_LAST_UPDATED_LABEL} · تُحفظ بيانات جدولك محلياً على جهازك
+            </span>
           <div className="flex items-center gap-2.5 shrink-0">
             <XAccountLink />
             <VersionBadge />
@@ -2842,6 +2984,8 @@ export default function App() {
             onConsumeInitialInstructor={handleConsumeInitialInstructor}
             campus={selectedCampus}
             onChangeCampus={handleChangeCampus}
+            excludedInstructors={excludedInstructors}
+            onToggleExcludeInstructor={handleToggleExcludeInstructor}
           />
         </Suspense>
       )}
@@ -2877,6 +3021,22 @@ export default function App() {
             offDays={offDays}
             appDarkMode={darkMode}
             accentTheme={accentTheme}
+          />
+        </Suspense>
+      )}
+
+      {/* Compare Two Favorite Schedules Modal (Lazy) */}
+      {isCompareFavoritesOpen && resolvedFavorites.length >= 2 && (
+        <Suspense fallback={null}>
+          <LazyCompareFavoritesModal
+            isOpen={isCompareFavoritesOpen}
+            onClose={() => setIsCompareFavoritesOpen(false)}
+            favorites={resolvedFavorites}
+            initialLeftIndex={scheduleFilter === 'favorites' ? safeIdx : 0}
+            onSelectFavorite={(idx) => {
+              setScheduleFilter('favorites');
+              setFavoriteIdx(idx);
+            }}
           />
         </Suspense>
       )}

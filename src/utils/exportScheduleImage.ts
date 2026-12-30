@@ -445,15 +445,17 @@ function drawKhuttaLogoMark(
   ctx: CanvasRenderingContext2D,
   x: number,
   y: number,
-  size: number
+  size: number,
+  startColor = '#0D9488',
+  endColor = '#0F766E'
 ) {
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(size / 64, size / 64);
 
   const brandGrad = ctx.createLinearGradient(6, 4, 58, 60);
-  brandGrad.addColorStop(0, '#0D9488');
-  brandGrad.addColorStop(1, '#0F766E');
+  brandGrad.addColorStop(0, startColor);
+  brandGrad.addColorStop(1, endColor);
   ctx.fillStyle = brandGrad;
   drawRoundedRect(ctx, 2, 2, 60, 60, 16);
   ctx.fill();
@@ -538,6 +540,17 @@ export interface ExportScheduleImageOptions {
   format?: ExportFormat;
   showFinalsOnWallpaper?: boolean;
   showCrnsOnWallpaper?: boolean;
+  scheduleLabel?: string;
+  showLabelOnExport?: boolean;
+}
+
+function hexToRgba(hex: string, alpha: number): string {
+  const clean = hex.replace('#', '');
+  if (clean.length !== 6) return `rgba(13, 148, 136, ${alpha})`;
+  const r = parseInt(clean.slice(0, 2), 16);
+  const g = parseInt(clean.slice(2, 4), 16);
+  const b = parseInt(clean.slice(4, 6), 16);
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 }
 
 const FONT_AR = '"Cairo", "Segoe UI", Tahoma, Arial, sans-serif';
@@ -554,8 +567,14 @@ function renderLandscapeCanvas(
     offDays,
     theme = 'light',
     accentTheme = 'teal',
+    scheduleLabel,
+    showLabelOnExport = true,
   } = options;
+  const accentOption = getAppTheme(accentTheme);
   const tokens = getThemeTokens(theme, accentTheme);
+  const resolvedLabel = showLabelOnExport
+    ? (scheduleLabel ?? schedule.label ?? '').trim()
+    : '';
 
   const WIDTH = 1400;
   const PADDING = 40;
@@ -751,12 +770,12 @@ function renderLandscapeCanvas(
 
   let cursorY = PADDING;
 
-  // Emerald subtle top accent strip
+  // Branded subtle top accent strip
   if (theme === 'emerald') {
     const topBar = ctx.createLinearGradient(0, 0, WIDTH, 0);
-    topBar.addColorStop(0, '#0F766E');
-    topBar.addColorStop(0.85, '#0D9488');
-    topBar.addColorStop(1, '#FBBF24');
+    topBar.addColorStop(0, accentOption.swatchEnd);
+    topBar.addColorStop(0.85, accentOption.swatchStart);
+    topBar.addColorStop(1, tokens.accentGold);
     ctx.fillStyle = topBar;
     ctx.fillRect(0, 0, WIDTH, 7);
   }
@@ -765,13 +784,24 @@ function renderLandscapeCanvas(
   const brandBoxSize = 52;
   const brandBoxX = RIGHT_EDGE - brandBoxSize;
   const brandBoxY = cursorY + 8;
-  drawKhuttaLogoMark(ctx, brandBoxX, brandBoxY, brandBoxSize);
+  drawKhuttaLogoMark(
+    ctx,
+    brandBoxX,
+    brandBoxY,
+    brandBoxSize,
+    accentOption.swatchStart,
+    accentOption.swatchEnd
+  );
 
   const titleX = brandBoxX - 16;
   ctx.fillStyle = tokens.titleText;
   ctx.font = `800 24px ${FONT_AR}`;
   ctx.textAlign = 'right';
-  ctx.fillText('خُطّة — منظم الجداول لطلاب كلية الشريعة', titleX, cursorY + 22);
+  ctx.fillText(
+    resolvedLabel ? resolvedLabel : 'خُطّة — منظم الجداول الجامعية',
+    titleX,
+    cursorY + 22
+  );
 
   const offDaysText =
     offDays.length > 0
@@ -779,8 +809,9 @@ function renderLandscapeCanvas(
       : '';
   ctx.fillStyle = tokens.mutedText;
   ctx.font = `600 13.5px ${FONT_AR}`;
+  const labelPrefix = resolvedLabel ? 'خُطّة · ' : '';
   ctx.fillText(
-    `عدد المقررات: ${items.length} · أيام الدوام: ${schedule.daysUsed.length} · أوقات المحاضرات: ${formatMinutes(
+    `${labelPrefix}عدد المقررات: ${items.length} · أيام الدوام: ${schedule.daysUsed.length} · أوقات المحاضرات: ${formatMinutes(
       schedule.earliestStart
     )} – ${formatMinutes(schedule.latestEnd)}${offDaysText}`,
     titleX,
@@ -1279,8 +1310,14 @@ function renderWallpaperCanvas(
     accentTheme = 'teal',
     showFinalsOnWallpaper = true,
     showCrnsOnWallpaper = false,
+    scheduleLabel,
+    showLabelOnExport = true,
   } = options;
+  const accentOption = getAppTheme(accentTheme);
   const tokens = getThemeTokens(theme, accentTheme);
+  const resolvedLabel = showLabelOnExport
+    ? (scheduleLabel ?? schedule.label ?? '').trim()
+    : '';
 
   // Modern phone lock-screen resolution (iPhone 14/15/16 class 1170 x 2532)
   const WIDTH = 1170;
@@ -1306,7 +1343,7 @@ function renderWallpaperCanvas(
   // Background gradient
   fillCanvasBackground(ctx, WIDTH, HEIGHT, tokens);
 
-  // Subtle decorative glow in top-left/bottom-right for dark & emerald wallpapers
+  // Subtle decorative glow in top-left/bottom-right for dark & branded wallpapers
   if (theme === 'dark') {
     const glow = ctx.createRadialGradient(
       WIDTH * 0.2,
@@ -1316,7 +1353,7 @@ function renderWallpaperCanvas(
       HEIGHT * 0.14,
       580
     );
-    glow.addColorStop(0, 'rgba(13, 148, 136, 0.20)');
+    glow.addColorStop(0, hexToRgba(accentOption.swatchStart, 0.22));
     glow.addColorStop(1, 'rgba(11, 17, 32, 0)');
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, WIDTH, 900);
@@ -1329,8 +1366,8 @@ function renderWallpaperCanvas(
       HEIGHT * 0.1,
       560
     );
-    glow.addColorStop(0, 'rgba(15, 118, 110, 0.16)');
-    glow.addColorStop(1, 'rgba(236, 247, 245, 0)');
+    glow.addColorStop(0, hexToRgba(accentOption.swatchEnd, 0.16));
+    glow.addColorStop(1, hexToRgba(tokens.canvasBg, 0));
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, WIDTH, 860);
   }
@@ -1340,7 +1377,14 @@ function renderWallpaperCanvas(
 
   // Compact Brand Header directly below clock safe zone
   const logoSize = 56;
-  drawKhuttaLogoMark(ctx, RIGHT_EDGE - logoSize, cursorY, logoSize);
+  drawKhuttaLogoMark(
+    ctx,
+    RIGHT_EDGE - logoSize,
+    cursorY,
+    logoSize,
+    accentOption.swatchStart,
+    accentOption.swatchEnd
+  );
 
   ctx.textAlign = 'right';
   ctx.fillStyle = tokens.titleText;
@@ -1350,7 +1394,11 @@ function renderWallpaperCanvas(
   ctx.fillStyle = tokens.mutedText;
   ctx.font = `600 20px ${FONT_AR}`;
   ctx.fillText(
-    'جدولي الدراسي — كلية الشريعة',
+    truncateLine(
+      ctx,
+      resolvedLabel || 'جدولي الدراسي — منظم الجداول الجامعية',
+      CONTENT_W - logoSize - 240
+    ),
     RIGHT_EDGE - logoSize - 18,
     cursorY + 50
   );
@@ -1698,7 +1746,7 @@ function renderWallpaperCanvas(
   ctx.textAlign = 'center';
   ctx.fillStyle = tokens.mutedText;
   ctx.font = `600 18px ${FONT_AR}`;
-  ctx.fillText('خُطّة — منظم الجداول لطلاب كلية الشريعة', WIDTH / 2, HEIGHT - 150);
+  ctx.fillText('خُطّة — منظم الجداول الجامعية', WIDTH / 2, HEIGHT - 150);
 
   return canvas;
 }

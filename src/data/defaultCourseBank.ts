@@ -15780,7 +15780,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23977",
         "section": "",
-        "instructor": "د.عمر عبدالله المهيدب",
+        "instructor": "عمر عبدالله المهيدب",
         "status": "16 من 40 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [
@@ -15808,7 +15808,7 @@ export const DEFAULT_COURSE_BANK: BankCourse[] = [
       {
         "crn": "23978",
         "section": "",
-        "instructor": "د.عمر عبدالله المهيدب",
+        "instructor": "عمر عبدالله المهيدب",
         "status": "7 من 55 هو عدد المقاعد المتبقي.",
         "isClosed": false,
         "meetings": [

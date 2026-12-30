@@ -72,6 +72,16 @@ export function instructorMatches(
   return tokens.length > 0 && tokens.every((t) => normSec.includes(t));
 }
 
+export function isSectionExcludedByInstructor(
+  sectionInstructor: string | undefined,
+  excludedInstructors?: string[]
+): boolean {
+  if (!excludedInstructors || excludedInstructors.length === 0) return false;
+  const cleanSec = sectionInstructor?.trim();
+  if (!cleanSec) return false;
+  return excludedInstructors.some((ex) => instructorMatches(cleanSec, ex));
+}
+
 export function findMatchingInstructorName(
   course: { sections: Section[] },
   query: string
@@ -457,6 +467,7 @@ export function getCompatibleAlternativeSections(
     excludeClosed: boolean;
     preventSameDayExams: boolean;
     blockedTimes?: BlockedTimeSlot[];
+    excludedInstructors?: string[];
   }
 ): Section[] {
   const targetKey = getCourseKey(course);
@@ -472,6 +483,11 @@ export function getCompatibleAlternativeSections(
     if (
       course.preferredInstructor &&
       !instructorMatches(sec.instructor, course.preferredInstructor)
+    ) {
+      return false;
+    }
+    if (
+      isSectionExcludedByInstructor(sec.instructor, options.excludedInstructors)
     ) {
       return false;
     }
@@ -615,6 +631,7 @@ export interface GenerateOptions {
   preventSameDayExams: boolean;
   mergeIdenticalSections?: boolean;
   blockedTimes?: BlockedTimeSlot[];
+  excludedInstructors?: string[];
 }
 
 export function getSectionTimeSignature(section: Section): string {
@@ -675,6 +692,14 @@ export function generateSchedules(
       if (
         course.preferredInstructor &&
         !instructorMatches(sec.instructor, course.preferredInstructor)
+      ) {
+        return false;
+      }
+      if (
+        isSectionExcludedByInstructor(
+          sec.instructor,
+          options.excludedInstructors
+        )
       ) {
         return false;
       }
@@ -862,6 +887,7 @@ export function isScheduleCompatible(
     excludeClosed: boolean;
     preventSameDayExams: boolean;
     blockedTimes?: BlockedTimeSlot[];
+    excludedInstructors?: string[];
   }
 ): boolean {
   const enabledCourses = courses.filter((c) => c.enabled);
@@ -885,6 +911,14 @@ export function isScheduleCompatible(
     if (
       course.preferredInstructor &&
       !instructorMatches(liveSection.instructor, course.preferredInstructor)
+    ) {
+      return false;
+    }
+    if (
+      isSectionExcludedByInstructor(
+        liveSection.instructor,
+        options.excludedInstructors
+      )
     ) {
       return false;
     }

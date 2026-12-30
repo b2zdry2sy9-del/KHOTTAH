@@ -13,6 +13,8 @@ import {
   Lock,
   CalendarDays,
   User,
+  UserX,
+  UserCheck,
   X,
   Clock,
   Copy,
@@ -39,6 +41,7 @@ import {
   getCourseKey,
   getCourseSeatSummary,
   instructorMatches,
+  isSectionExcludedByInstructor,
   parseSeatInfo,
   resolveColorClasses,
 } from '../utils/scheduleEngine';
@@ -87,6 +90,8 @@ interface CourseSidebarProps {
   onAddBlockedTime?: (slot: Omit<BlockedTimeSlot, 'id'>) => void;
   onToggleBlockedTime?: (id: string) => void;
   onRemoveBlockedTime?: (id: string) => void;
+  excludedInstructors?: string[];
+  onToggleExcludeInstructor?: (instructorName: string) => void;
   onOpenInstructors?: () => void;
   onOpenStudyPlan?: () => void;
   isOwnerMode?: boolean;
@@ -127,6 +132,8 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
   onAddBlockedTime,
   onToggleBlockedTime,
   onRemoveBlockedTime,
+  excludedInstructors = [],
+  onToggleExcludeInstructor,
   onOpenInstructors: _onOpenInstructors,
   onOpenStudyPlan: _onOpenStudyPlan,
   isOwnerMode = false,
@@ -138,6 +145,9 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
     null
   );
   const [onlyOpenByCourse, setOnlyOpenByCourse] = useState<
+    Record<string, boolean>
+  >({});
+  const [onlyAssignedByCourse, setOnlyAssignedByCourse] = useState<
     Record<string, boolean>
   >({});
   const [editingFinalKey, setEditingFinalKey] = useState<string | null>(null);
@@ -183,9 +193,12 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
     if (activeBlocked > 0) {
       parts.push(`${activeBlocked} وقت محجوب`);
     }
+    if (excludedInstructors.length > 0) {
+      parts.push(`${excludedInstructors.length} محاضر مستبعد`);
+    }
     if (excludeClosed) parts.push('بدون مغلقة');
     return parts.join(' · ');
-  }, [offDays, minTime, maxTime, blockedTimes, excludeClosed]);
+  }, [offDays, minTime, maxTime, blockedTimes, excludedInstructors, excludeClosed]);
 
   return (
     <aside className="no-print order-2 lg:order-1 w-full lg:w-[400px] xl:w-[430px] shrink-0 flex flex-col gap-4">
@@ -352,6 +365,38 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
             onRemoveBlockedTime={onRemoveBlockedTime}
           />
         )}
+
+        {excludedInstructors.length > 0 && onToggleExcludeInstructor && (
+          <div className="space-y-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-semibold text-slate-600 dark:text-slate-400">
+                المحاضرون المستبعدون ({excludedInstructors.length})
+              </span>
+            </div>
+            <div className="divide-y divide-slate-100 dark:divide-slate-800/80">
+              {excludedInstructors.map((inst) => (
+                <div
+                  key={inst}
+                  className="py-1.5 flex items-center justify-between gap-2 text-xs"
+                >
+                  <span className="flex items-center gap-1.5 min-w-0 text-rose-700 dark:text-rose-300 font-medium">
+                    <UserX className="w-3.5 h-3.5 shrink-0" />
+                    <span className="truncate">{inst}</span>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => onToggleExcludeInstructor(inst)}
+                    aria-label={`إلغاء استبعاد ${inst}`}
+                    className="text-[11px] font-semibold text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white inline-flex items-center gap-0.5 whitespace-nowrap cursor-pointer shrink-0"
+                  >
+                    <span>إلغاء</span>
+                    <X className="w-3 h-3" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
         </div>
       </div>
 
@@ -375,12 +420,18 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
               )
             );
             const onlyOpen = Boolean(onlyOpenByCourse[cKey]);
+            const onlyAssigned = Boolean(onlyAssignedByCourse[cKey]);
+            const unassignedCount = selectedCourse.sections.filter(
+              (s) => !s.instructor?.trim()
+            ).length;
             const originalIndexByCrn = new Map(
               selectedCourse.sections.map((s, i) => [s.crn, i])
             );
-            const visibleSections = onlyOpen
-              ? selectedCourse.sections.filter((s) => !s.isClosed)
-              : selectedCourse.sections;
+            const visibleSections = selectedCourse.sections.filter((s) => {
+              if (onlyOpen && s.isClosed) return false;
+              if (onlyAssigned && !s.instructor?.trim()) return false;
+              return true;
+            });
 
             return (
               <div>
@@ -449,6 +500,7 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
 
                   {(courseInstructors.length > 1 ||
                     openCount < selectedCourse.sections.length ||
+                    unassignedCount > 0 ||
                     selectedCourse.preferredInstructor) && (
                     <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                       {courseInstructors.length > 1 &&
@@ -491,22 +543,40 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
                         </span>
                       )}
 
-                      {openCount < selectedCourse.sections.length && (
-                        <label className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap cursor-pointer">
-                          <input
-                            type="checkbox"
-                            checked={onlyOpen}
-                            onChange={(e) =>
-                              setOnlyOpenByCourse((prev) => ({
-                                ...prev,
-                                [cKey]: e.target.checked,
-                              }))
-                            }
-                            className="w-3.5 h-3.5 accent-teal-700 rounded cursor-pointer"
-                          />
-                          <span>المفتوحة فقط</span>
-                        </label>
-                      )}
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                        {openCount < selectedCourse.sections.length && (
+                          <label className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap cursor-pointer">
+                            <input
+                              type="checkbox"
+                              checked={onlyOpen}
+                              onChange={(e) =>
+                                setOnlyOpenByCourse((prev) => ({
+                                  ...prev,
+                                  [cKey]: e.target.checked,
+                                }))
+                              }
+                              className="w-3.5 h-3.5 accent-teal-700 rounded cursor-pointer"
+                            />
+                            <span>المفتوحة فقط</span>
+                          </label>
+                        )}
+                        {unassignedCount > 0 && unassignedCount < selectedCourse.sections.length && (
+                          <label className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap cursor-pointer">
+                            <input
+                              type="checkbox"
+                              checked={onlyAssigned}
+                              onChange={(e) =>
+                                setOnlyAssignedByCourse((prev) => ({
+                                  ...prev,
+                                  [cKey]: e.target.checked,
+                                }))
+                              }
+                              className="w-3.5 h-3.5 accent-teal-700 rounded cursor-pointer"
+                            />
+                            <span>بمحاضر فقط</span>
+                          </label>
+                        )}
+                      </div>
                     </div>
                   )}
 
@@ -541,13 +611,26 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
                 <div className="max-h-[62vh] overflow-y-auto p-3 space-y-3 bg-slate-200/60 dark:bg-slate-950/90">
                   {visibleSections.length === 0 ? (
                     <div className="py-10 text-center text-xs text-slate-500 dark:text-slate-400">
-                      لا توجد شعب مفتوحة حالياً لهذا المقرر.
+                      لا توجد شعب مطابقة للخيارات المحددة حالياً.
                     </div>
                   ) : (
                     visibleSections.map((sec, secIdx) => {
                       const isPinned = selectedCourse.pinnedCrn === sec.crn;
                       const isExcluded = selectedCourse.excludedCrns.includes(
                         sec.crn
+                      );
+                      const isExcludedByInstructor =
+                        isSectionExcludedByInstructor(
+                          sec.instructor,
+                          excludedInstructors
+                        );
+                      const isPreferredInst = Boolean(
+                        selectedCourse.preferredInstructor &&
+                          sec.instructor?.trim() &&
+                          instructorMatches(
+                            sec.instructor,
+                            selectedCourse.preferredInstructor
+                          )
                       );
                       const mismatchInstructor = Boolean(
                         selectedCourse.preferredInstructor &&
@@ -564,7 +647,7 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
 
                       const cardTone = isPinned
                         ? 'border-amber-400 dark:border-amber-500 bg-amber-50/85 dark:bg-amber-950/35 shadow-xs'
-                        : isExcluded
+                        : isExcluded || isExcludedByInstructor
                         ? 'border-dashed border-rose-300 dark:border-rose-800 bg-rose-50/30 dark:bg-rose-950/15 opacity-70'
                         : mismatchInstructor
                         ? 'border-slate-300/80 dark:border-slate-800 bg-white/60 dark:bg-slate-900/50 opacity-55'
@@ -647,6 +730,11 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
                                     · مستبعدة
                                   </span>
                                 )}
+                                {!isExcluded && isExcludedByInstructor && (
+                                  <span className="text-rose-600 dark:text-rose-400 font-bold">
+                                    · محاضر مستبعد
+                                  </span>
+                                )}
                               </div>
                             </div>
 
@@ -705,11 +793,74 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
                           {/* Card Body: Structured Clear Detail Rows */}
                           <div className="space-y-2.5">
                             <div className="space-y-2">
-                              <div className="flex items-start gap-2.5 text-sm font-bold text-slate-900 dark:text-slate-100 leading-snug">
-                                <User className="w-4 h-4 text-teal-700 dark:text-teal-400 shrink-0 mt-0.5" />
-                                <span>
-                                  {sec.instructor?.trim() || 'المحاضر غير محدد'}
-                                </span>
+                              <div className="flex items-start justify-between gap-2">
+                                <div className="flex items-start gap-2.5 text-sm font-bold text-slate-900 dark:text-slate-100 leading-snug min-w-0">
+                                  <User className="w-4 h-4 text-teal-700 dark:text-teal-400 shrink-0 mt-0.5" />
+                                  <span className="min-w-0 break-words">
+                                    {sec.instructor?.trim() || 'المحاضر غير محدد'}
+                                  </span>
+                                </div>
+                                {sec.instructor?.trim() &&
+                                  (onSetPreferredInstructor ||
+                                    onToggleExcludeInstructor) && (
+                                    <div className="flex items-center gap-1 shrink-0">
+                                      {onSetPreferredInstructor && (
+                                        <button
+                                          type="button"
+                                          onClick={() =>
+                                            onSetPreferredInstructor(
+                                              cKey,
+                                              isPreferredInst
+                                                ? null
+                                                : sec.instructor.trim()
+                                            )
+                                          }
+                                          title={
+                                            isPreferredInst
+                                              ? 'إلغاء تفضيل هذا المحاضر'
+                                              : 'حصر المقرر بهذا المحاضر'
+                                          }
+                                          className={`h-7 px-2 rounded-md border text-[11px] font-semibold inline-flex items-center gap-1 whitespace-nowrap transition-colors cursor-pointer ${
+                                            isPreferredInst
+                                              ? 'border-teal-600 bg-teal-700 text-white hover:bg-teal-800'
+                                              : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-teal-400 hover:text-teal-700 dark:hover:text-teal-300'
+                                          }`}
+                                        >
+                                          <UserCheck className="w-3 h-3" />
+                                          <span>
+                                            {isPreferredInst ? 'مفضّل' : 'تفضيل'}
+                                          </span>
+                                        </button>
+                                      )}
+                                      {onToggleExcludeInstructor && (
+                                        <button
+                                          type="button"
+                                          onClick={() =>
+                                            onToggleExcludeInstructor(
+                                              sec.instructor.trim()
+                                            )
+                                          }
+                                          title={
+                                            isExcludedByInstructor
+                                              ? 'إلغاء استبعاد هذا المحاضر'
+                                              : 'استبعاد هذا المحاضر من الجداول'
+                                          }
+                                          className={`h-7 px-2 rounded-md border text-[11px] font-semibold inline-flex items-center gap-1 whitespace-nowrap transition-colors cursor-pointer ${
+                                            isExcludedByInstructor
+                                              ? 'border-rose-400 dark:border-rose-700 bg-rose-100 dark:bg-rose-900/60 text-rose-700 dark:text-rose-200'
+                                              : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 hover:border-rose-300 hover:text-rose-600 dark:hover:text-rose-400'
+                                          }`}
+                                        >
+                                          <UserX className="w-3 h-3" />
+                                          <span>
+                                            {isExcludedByInstructor
+                                              ? 'مستبعد'
+                                              : 'استبعاد'}
+                                          </span>
+                                        </button>
+                                      )}
+                                    </div>
+                                  )}
                               </div>
                               {!sec.instructor?.trim() && (() => {
                                 const preds = predictSectionInstructors(
