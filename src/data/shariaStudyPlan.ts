@@ -1,12 +1,18 @@
 import type { BankCourse } from '../types/schedule.ts';
+import { USUL_DIN_PLANS } from './usulDinPlans.ts';
+import { HURAYMILA_COLLEGE_NAME, HURAYMILA_PLANS } from './huraymilaPlans.ts';
+import { ARABIC_COLLEGE_NAME, ARABIC_LANG_PLANS } from './arabicLangPlans.ts';
 
 export const SHARIA_PLAN_PROGRESS_STORAGE_KEY = 'khutta_sharia_plan_progress_v1';
+export const ACTIVE_STUDY_PLAN_STORAGE_KEY = 'khutta_active_study_plan_v1';
+export const PLAN_PROGRESS_KEY_PREFIX = 'khutta_plan_progress_v1_';
 
 export interface StudyPlanCourse {
   code: string;
   title: string;
   hours: number;
   prerequisites: string[];
+  note?: string;
 }
 
 export interface StudyPlanLevel {
@@ -44,8 +50,10 @@ export interface StudyPlanDefinition {
   coreCourses: number;
   coreHours: number;
   electiveRequiredHours: number;
+  sourceVerified?: boolean;
   sourceLabel: string;
-  prerequisitesSource: string;
+  prerequisitesVerified?: boolean;
+  prerequisitesSource?: string;
   prerequisitesNote: string;
   levels: StudyPlanLevel[];
   electiveGroups: StudyPlanElectiveGroup[];
@@ -75,7 +83,9 @@ export const SHARIA_STUDY_PLAN_1447: StudyPlanDefinition = {
   coreCourses: 64,
   coreHours: 160,
   electiveRequiredHours: 30,
+  sourceVerified: true,
   sourceLabel: 'خطة كلية الشريعة الرسمية — عمادة القبول والتسجيل (الفصل الأول 1447هـ)',
+  prerequisitesVerified: true,
   prerequisitesSource: 'ملف متطلبات كلية الشريعة',
   prerequisitesNote:
     'المتطلبات السابقة موثّقة ومطابقة في 33 مقرراً: المقررات غير المذكورة في قائمة القيود والمقررات من خارج التخصص لا تتطلب متطلبات سابقة، ويُكتفى باختيار مقرر بحث علمي واحد فقط لطلاب الدفعة 45 وما بعدها. يُنصح بالتحقق من نظام بانر عند أي تحديث جديد.',
@@ -394,8 +404,74 @@ for (const group of SHARIA_STUDY_PLAN_1447.electiveGroups) {
   }
 }
 
-export function getPlanCourseMetaByCode(code: string): PlanCourseMeta | null {
-  return PLAN_COURSE_BY_CODE.get(code) ?? null;
+export const ALL_STUDY_PLANS: StudyPlanDefinition[] = [
+  SHARIA_STUDY_PLAN_1447,
+  ...USUL_DIN_PLANS,
+  ...ARABIC_LANG_PLANS,
+  ...HURAYMILA_PLANS,
+];
+
+export const STUDY_PLAN_GROUPS: { college: string; plans: StudyPlanDefinition[] }[] = [
+  {
+    college: SHARIA_STUDY_PLAN_1447.college,
+    plans: [SHARIA_STUDY_PLAN_1447],
+  },
+  {
+    college: 'كلية أصول الدين والدعوة',
+    plans: USUL_DIN_PLANS,
+  },
+  {
+    college: ARABIC_COLLEGE_NAME,
+    plans: ARABIC_LANG_PLANS,
+  },
+  {
+    college: HURAYMILA_COLLEGE_NAME,
+    plans: HURAYMILA_PLANS,
+  },
+];
+
+export function getStudyPlanById(planId: string): StudyPlanDefinition {
+  return ALL_STUDY_PLANS.find((p) => p.id === planId) ?? SHARIA_STUDY_PLAN_1447;
+}
+
+export function getStorageKeyForPlan(planId: string): string {
+  if (planId === SHARIA_STUDY_PLAN_1447.id) {
+    return SHARIA_PLAN_PROGRESS_STORAGE_KEY;
+  }
+  return `${PLAN_PROGRESS_KEY_PREFIX}${planId}`;
+}
+
+export function getPlanCourseMetaByCode(
+  code: string,
+  plan: StudyPlanDefinition = SHARIA_STUDY_PLAN_1447
+): PlanCourseMeta | null {
+  if (plan.id === SHARIA_STUDY_PLAN_1447.id) {
+    return PLAN_COURSE_BY_CODE.get(code) ?? null;
+  }
+  for (const level of plan.levels) {
+    const hit = level.courses.find((c) => c.code === code);
+    if (hit) {
+      return {
+        course: hit,
+        isElective: false,
+        level: level.level,
+        levelLabel: level.label,
+      };
+    }
+  }
+  for (const group of plan.electiveGroups) {
+    const hit = group.courses.find((c) => c.code === code);
+    if (hit) {
+      return {
+        course: hit,
+        isElective: true,
+        level: group.level,
+        groupId: group.id,
+        groupTitle: group.title,
+      };
+    }
+  }
+  return null;
 }
 
 export function findPlanMetaForBankCourse(
@@ -428,21 +504,42 @@ export function findBankCourseForPlanCourse(
 
 export function getMissingPrerequisites(
   planCourse: StudyPlanCourse,
-  completedCodes: Set<string>
+  completedCodes: Set<string>,
+  plan: StudyPlanDefinition = SHARIA_STUDY_PLAN_1447
 ): StudyPlanCourse[] {
   const missing: StudyPlanCourse[] = [];
   for (const reqCode of planCourse.prerequisites) {
     if (!completedCodes.has(reqCode)) {
-      const reqMeta = PLAN_COURSE_BY_CODE.get(reqCode);
+      const reqMeta = getPlanCourseMetaByCode(reqCode, plan);
       if (reqMeta) missing.push(reqMeta.course);
     }
   }
   return missing;
 }
 
-export function loadCompletedPlanCodes(): Set<string> {
+export function loadActiveStudyPlanId(): string {
   try {
-    const raw = localStorage.getItem(SHARIA_PLAN_PROGRESS_STORAGE_KEY);
+    const saved = localStorage.getItem(ACTIVE_STUDY_PLAN_STORAGE_KEY);
+    if (saved && ALL_STUDY_PLANS.some((p) => p.id === saved)) {
+      return saved;
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return SHARIA_STUDY_PLAN_1447.id;
+}
+
+export function saveActiveStudyPlanId(planId: string): void {
+  try {
+    localStorage.setItem(ACTIVE_STUDY_PLAN_STORAGE_KEY, planId);
+  } catch {
+    // ignore storage errors
+  }
+}
+
+export function loadCompletedPlanCodesForPlan(planId: string): Set<string> {
+  try {
+    const raw = localStorage.getItem(getStorageKeyForPlan(planId));
     if (!raw) return new Set();
     const parsed = JSON.parse(raw);
     if (Array.isArray(parsed)) {
@@ -454,10 +551,21 @@ export function loadCompletedPlanCodes(): Set<string> {
   return new Set();
 }
 
-export function saveCompletedPlanCodes(codes: Set<string>): void {
+export function saveCompletedPlanCodesForPlan(
+  planId: string,
+  codes: Set<string>
+): void {
   try {
-    localStorage.setItem(SHARIA_PLAN_PROGRESS_STORAGE_KEY, JSON.stringify([...codes]));
+    localStorage.setItem(getStorageKeyForPlan(planId), JSON.stringify([...codes]));
   } catch {
     // ignore storage errors
   }
+}
+
+export function loadCompletedPlanCodes(): Set<string> {
+  return loadCompletedPlanCodesForPlan(SHARIA_STUDY_PLAN_1447.id);
+}
+
+export function saveCompletedPlanCodes(codes: Set<string>): void {
+  saveCompletedPlanCodesForPlan(SHARIA_STUDY_PLAN_1447.id, codes);
 }

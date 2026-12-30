@@ -25,8 +25,10 @@ import {
 } from 'lucide-react';
 import { DEFAULT_COURSE_BANK, INITIAL_COURSES } from './data/defaultCourseBank';
 import {
-  loadCompletedPlanCodes,
-  saveCompletedPlanCodes,
+  loadActiveStudyPlanId,
+  loadCompletedPlanCodesForPlan,
+  saveActiveStudyPlanId,
+  saveCompletedPlanCodesForPlan,
 } from './data/shariaStudyPlan';
 import type {
   AIPreferencesResult,
@@ -330,23 +332,46 @@ export default function App() {
   const [isCatalogModalOpen, setIsCatalogModalOpen] = useState(false);
   const [isInstructorModalOpen, setIsInstructorModalOpen] = useState(false);
   const [isStudyPlanModalOpen, setIsStudyPlanModalOpen] = useState(false);
-  const [completedPlanCodes, setCompletedPlanCodes] = useState<Set<string>>(() =>
-    loadCompletedPlanCodes()
+  const [activeStudyPlanId, setActiveStudyPlanId] = useState<string>(() =>
+    loadActiveStudyPlanId()
   );
-  const handleToggleCompletedPlanCode = useCallback((code: string) => {
-    setCompletedPlanCodes((prev) => {
-      const next = new Set(prev);
-      if (next.has(code)) next.delete(code);
-      else next.add(code);
-      saveCompletedPlanCodes(next);
-      return next;
-    });
+  const [completedPlanCodes, setCompletedPlanCodes] = useState<Set<string>>(() =>
+    loadCompletedPlanCodesForPlan(loadActiveStudyPlanId())
+  );
+  const handleChangeStudyPlan = useCallback((planId: string) => {
+    setActiveStudyPlanId(planId);
+    saveActiveStudyPlanId(planId);
+    setCompletedPlanCodes(loadCompletedPlanCodesForPlan(planId));
   }, []);
+  const handleToggleCompletedPlanCode = useCallback(
+    (code: string) => {
+      setCompletedPlanCodes((prev) => {
+        const next = new Set(prev);
+        if (next.has(code)) next.delete(code);
+        else next.add(code);
+        saveCompletedPlanCodesForPlan(activeStudyPlanId, next);
+        return next;
+      });
+    },
+    [activeStudyPlanId]
+  );
+  const handleMergeCompletedPlanCodes = useCallback(
+    (codes: string[]) => {
+      if (codes.length === 0) return;
+      setCompletedPlanCodes((prev) => {
+        const next = new Set(prev);
+        for (const c of codes) next.add(c);
+        saveCompletedPlanCodesForPlan(activeStudyPlanId, next);
+        return next;
+      });
+    },
+    [activeStudyPlanId]
+  );
   const handleResetCompletedPlanCodes = useCallback(() => {
     const empty = new Set<string>();
     setCompletedPlanCodes(empty);
-    saveCompletedPlanCodes(empty);
-  }, []);
+    saveCompletedPlanCodesForPlan(activeStudyPlanId, empty);
+  }, [activeStudyPlanId]);
   const [pendingInstructorKey, setPendingInstructorKey] = useState<string | null>(null);
   const handleConsumeInitialInstructor = useCallback(() => {
     setPendingInstructorKey(null);
@@ -2990,7 +3015,7 @@ export default function App() {
         </Suspense>
       )}
 
-      {/* Official Sharia 1447H Study Plan Tracker Modal (Lazy) */}
+      {/* Official Study Plan Tracker Modal (Sharia & Usul al-Din 1447H) */}
       {isStudyPlanModalOpen && (
         <Suspense fallback={null}>
           <LazyStudyPlanModal
@@ -3000,8 +3025,11 @@ export default function App() {
             activeCourses={campusCourses}
             campus={selectedCampus}
             onChangeCampus={handleChangeCampus}
+            activePlanId={activeStudyPlanId}
+            onChangePlan={handleChangeStudyPlan}
             completedCodes={completedPlanCodes}
             onToggleCompleted={handleToggleCompletedPlanCode}
+            onMergeCompletedCodes={handleMergeCompletedPlanCodes}
             onResetCompleted={handleResetCompletedPlanCodes}
             onAddCourse={handleAddCourseFromBank}
             onRemoveCourse={handleRemoveCourse}

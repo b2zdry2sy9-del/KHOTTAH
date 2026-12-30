@@ -57,7 +57,7 @@ const TOUR_STEPS: TourStep[] = [
   {
     id: 'study-plan',
     selectors: ['#study-plan-nav-btn', '#header-more-btn'],
-    title: 'تابع الخطة الدراسية للشريعة',
+    title: 'تابع خطتك الدراسية',
     description:
       'حدّد المواد التي أنهيتها لمتابعة ساعاتك المنجزة ومعرفة المقررات المتاحة لك حسب المتطلبات السابقة، مع إمكانية إضافة أي مقرر متاح مباشرة إلى جدولك.',
     icon: GraduationCap,

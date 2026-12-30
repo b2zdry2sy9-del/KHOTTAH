@@ -2138,11 +2138,11 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
                 <div className="flex items-center gap-2.5 text-slate-900 dark:text-white">
                   <BookOpen className="w-5 h-5 text-teal-700 dark:text-teal-400 shrink-0" />
                   <h3 className="text-base sm:text-lg font-bold">
-                    متابعة خطة الشريعة، التصنيف بالكليات، وربط الذكاء الاصطناعي
+                    متابعة الخطط الدراسية، التصنيف بالكليات، وربط الذكاء الاصطناعي
                   </h3>
                 </div>
                 <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl">
-                  تابع المواد المنجزة والمتبقية في خطة كلية الشريعة (1447هـ · 190 ساعة) وأضف المتاح منها لجدولك مباشرة، إلى جانب تصنيف المقررات بالكليات والأقسام، ونسخ ملخص موادك لأدوات الذكاء الاصطناعي، ودليل استخدام تفاعلي خطوة بخطوة.
+                  تابع المواد المنجزة والمتبقية في خطط الشريعة وأصول الدين والدعوة واللغة العربية وحريملاء (15 برنامجاً عبر 4 كليات) وأضف المتاح منها لجدولك مباشرة، إلى جانب تصنيف المقررات بالأقسام، وربط الذكاء الاصطناعي، ودليل استخدام تفاعلي.
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
