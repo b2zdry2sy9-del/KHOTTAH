@@ -549,18 +549,22 @@ export const StudyPlanModal: React.FC<StudyPlanModalProps> = ({
                   ? 'text-emerald-900/80 dark:text-emerald-200/85 line-through decoration-emerald-600/50'
                   : locked
                   ? 'text-slate-600 dark:text-slate-300'
-                  : 'text-slate-900 dark:text-white'
+                  : 'text-slate-950 dark:text-white'
               }`}
             >
               {course.title}
             </span>
-            <span className="sm:hidden text-[11px] font-medium text-slate-600 dark:text-slate-400 tabular-nums whitespace-nowrap">
-              {course.code} · {course.hours > 0 ? `${course.hours} س` : 'تدريب'}
+            <span className="sm:hidden text-[11px] font-medium tabular-nums whitespace-nowrap inline-flex items-center gap-1">
+              <span className="text-slate-500 dark:text-slate-400">{course.code}</span>
+              <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">·</span>
+              <span className="font-bold text-teal-700 dark:text-teal-300">
+                {course.hours > 0 ? `${course.hours} س` : 'تدريب'}
+              </span>
             </span>
           </div>
 
           <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] leading-snug">
-            <span className="sm:hidden text-slate-600 dark:text-slate-400 tabular-nums">
+            <span className="sm:hidden text-slate-500 dark:text-slate-400 tabular-nums">
               {isDone ? (
                 <span className="font-semibold text-emerald-700 dark:text-emerald-400">مكتمل</span>
               ) : bankMatch ? (
@@ -582,14 +586,14 @@ export const StudyPlanModal: React.FC<StudyPlanModalProps> = ({
             </span>
 
             {locked && (
-              <span className="inline-flex items-center gap-1 text-amber-800 dark:text-amber-300 font-medium">
+              <span className="inline-flex items-center gap-1 text-amber-700 dark:text-amber-300 font-medium">
                 <Lock className="w-3 h-3 shrink-0" />
                 <span>يتطلب: {missing.map((m) => m.title).join('، ')}</span>
               </span>
             )}
 
             {course.note && (
-              <span className="inline-flex items-center gap-1 text-amber-800 dark:text-amber-300 font-medium">
+              <span className="inline-flex items-center gap-1 text-amber-700 dark:text-amber-300 font-medium">
                 <AlertCircle className="w-3 h-3 shrink-0" />
                 <span>{course.note}</span>
               </span>
@@ -597,18 +601,24 @@ export const StudyPlanModal: React.FC<StudyPlanModalProps> = ({
           </div>
         </div>
 
-        {/* Desktop aligned metadata columns: code, hours, availability */}
-        <span className="hidden sm:block w-24 text-right text-xs font-semibold text-slate-600 dark:text-slate-300 tabular-nums whitespace-nowrap shrink-0">
+        {/* Desktop aligned metadata columns: muted code, accent hours, semantic status */}
+        <span className="hidden sm:block w-24 text-right text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums whitespace-nowrap shrink-0">
           {course.code}
         </span>
 
-        <span className="hidden sm:block w-14 text-right text-xs font-bold text-slate-800 dark:text-slate-200 tabular-nums whitespace-nowrap shrink-0">
+        <span
+          className={`hidden sm:block w-14 text-right text-xs font-bold tabular-nums whitespace-nowrap shrink-0 ${
+            isDone
+              ? 'text-emerald-700 dark:text-emerald-400'
+              : 'text-teal-700 dark:text-teal-300'
+          }`}
+        >
           {course.hours > 0 ? `${course.hours} س` : 'تدريب'}
         </span>
 
         <div className="hidden md:flex w-28 justify-end items-center text-[11px] font-semibold tabular-nums whitespace-nowrap shrink-0">
           {isDone ? (
-            <span className="text-teal-700 dark:text-teal-400">مكتمل</span>
+            <span className="text-emerald-700 dark:text-emerald-400">مكتمل</span>
           ) : bankMatch ? (
             <span
               className={
@@ -622,7 +632,7 @@ export const StudyPlanModal: React.FC<StudyPlanModalProps> = ({
                 : `${bankMatch.sections.length} مغلقة`}
             </span>
           ) : groupDone ? (
-            <span className="text-teal-700 dark:text-teal-400">مستوفى</span>
+            <span className="text-emerald-700 dark:text-emerald-400">مستوفى</span>
           ) : (
             <span className="font-normal text-slate-400 dark:text-slate-500">غير مطروح</span>
           )}
@@ -809,24 +819,32 @@ export const StudyPlanModal: React.FC<StudyPlanModalProps> = ({
                   </span>
 
                   <div className="min-w-0">
-                    <h3 className="text-sm font-extrabold text-slate-900 dark:text-white truncate">
+                    <h3 className="text-sm font-extrabold text-slate-950 dark:text-white truncate">
                       {lvl.label}
                     </h3>
-                    <div className="text-[11px] font-medium text-slate-600 dark:text-slate-300 tabular-nums flex items-center gap-1.5">
-                      <span>
+                    <div className="text-[11px] tabular-nums flex items-center gap-1.5">
+                      <span
+                        className={`font-bold ${
+                          summary.isComplete
+                            ? 'text-emerald-700 dark:text-emerald-400'
+                            : 'text-teal-800 dark:text-teal-300'
+                        }`}
+                      >
                         {summary.totalHours > 0
                           ? `${summary.doneHours} / ${summary.totalHours} س`
                           : `${summary.doneCoreCount} / ${summary.totalCoreCount} مقرر`}
                       </span>
                       {lvl.courses.length > 0 && (
                         <>
-                          <span aria-hidden="true">·</span>
-                          <span>{lvl.courses.length} مقررات</span>
+                          <span aria-hidden="true" className="text-slate-400 dark:text-slate-600">·</span>
+                          <span className="font-medium text-slate-500 dark:text-slate-400">
+                            {lvl.courses.length} مقررات
+                          </span>
                         </>
                       )}
                       {summary.isComplete && (
                         <>
-                          <span aria-hidden="true">·</span>
+                          <span aria-hidden="true" className="text-emerald-400/80">·</span>
                           <span className="font-bold text-emerald-700 dark:text-emerald-400">
                             مكتمل
                           </span>
@@ -1106,7 +1124,7 @@ export const StudyPlanModal: React.FC<StudyPlanModalProps> = ({
               {/* Program Identity */}
               <div className="px-5 pt-5 pb-4 border-b border-white/15 dark:border-slate-800 space-y-3">
                 <div className="space-y-1">
-                  <p className="text-[11px] font-semibold text-teal-200 leading-snug">
+                  <p className="text-[11px] font-semibold text-teal-200/90 leading-snug">
                     {activePlan.college}
                   </p>
                   <h2
@@ -1115,7 +1133,7 @@ export const StudyPlanModal: React.FC<StudyPlanModalProps> = ({
                   >
                     {activePlan.program}
                   </h2>
-                  <p className="text-[11px] text-teal-100/80 tabular-nums">
+                  <p className="text-[11px] text-slate-300/90 tabular-nums">
                     {activePlan.shortLabel} · {activePlan.totalLevels} مستويات
                   </p>
                 </div>
@@ -1129,7 +1147,7 @@ export const StudyPlanModal: React.FC<StudyPlanModalProps> = ({
                     <Layers className="w-3.5 h-3.5 text-teal-200" />
                     <span>تغيير الخطة ({totalPlansCount})</span>
                   </span>
-                  <ChevronDown className="w-3.5 h-3.5 text-teal-200" />
+                  <ChevronDown className="w-3.5 h-3.5 text-slate-300" />
                 </button>
               </div>
 
@@ -1139,41 +1157,41 @@ export const StudyPlanModal: React.FC<StudyPlanModalProps> = ({
                   <span className="text-3xl font-extrabold text-white tabular-nums tracking-tight">
                     {progress.pct}%
                   </span>
-                  <span className="text-xs font-semibold text-teal-100 tabular-nums">
+                  <span className="text-xs font-semibold text-slate-200 tabular-nums">
                     {progress.totalDoneHours} / {activePlan.totalHours} س
                   </span>
                 </div>
 
                 <div className="h-2 w-full rounded-full bg-white/20 overflow-hidden">
                   <div
-                    className="h-full bg-teal-300 dark:bg-teal-400 rounded-full transition-[width] duration-300"
+                    className="h-full bg-emerald-400 rounded-full transition-[width] duration-300"
                     style={{ width: `${progress.pct}%` }}
                   />
                 </div>
 
-                <div className="grid grid-cols-2 gap-x-3 gap-y-2 pt-1 text-[11px] tabular-nums">
+                <div className="grid grid-cols-2 gap-x-3 gap-y-2.5 pt-1 text-[11px] tabular-nums">
                   <div>
-                    <div className="text-teal-200/85">المتبقي</div>
+                    <div className="text-slate-300/85">المتبقي</div>
                     <div className="font-bold text-white">
                       {progress.remainingHours} ساعة
                     </div>
                   </div>
                   <div>
-                    <div className="text-teal-200/85">متاحة حالياً</div>
-                    <div className="font-bold text-teal-200">
+                    <div className="text-slate-300/85">متاحة حالياً</div>
+                    <div className="font-bold text-emerald-300">
                       {progress.readyCount} مقرر
                     </div>
                   </div>
                   <div>
-                    <div className="text-teal-200/85">الإجبارية</div>
-                    <div className="font-bold text-white">
+                    <div className="text-slate-300/85">الإجبارية</div>
+                    <div className="font-bold text-teal-100">
                       {progress.coreDoneHours} / {activePlan.coreHours} س
                     </div>
                   </div>
                   {activePlan.electiveRequiredHours > 0 && (
                     <div>
-                      <div className="text-teal-200/85">الاختياري</div>
-                      <div className="font-bold text-white">
+                      <div className="text-slate-300/85">الاختياري</div>
+                      <div className="font-bold text-amber-200">
                         {progress.electiveDoneHours} / {activePlan.electiveRequiredHours} س
                       </div>
                     </div>
@@ -1181,7 +1199,7 @@ export const StudyPlanModal: React.FC<StudyPlanModalProps> = ({
                 </div>
 
                 {copiedNotice ? (
-                  <p className="text-[11px] font-bold text-teal-200 inline-flex items-center gap-1 pt-0.5">
+                  <p className="text-[11px] font-bold text-emerald-300 inline-flex items-center gap-1 pt-0.5">
                     <Check className="w-3.5 h-3.5 shrink-0" />
                     <span>{copiedNotice}</span>
                   </p>
@@ -1204,7 +1222,7 @@ export const StudyPlanModal: React.FC<StudyPlanModalProps> = ({
                 aria-label="الانتقال السريع بين المستويات"
                 className="flex-1 overflow-y-auto px-3 py-3 space-y-0.5"
               >
-                <div className="px-2 pb-1.5 text-[11px] font-semibold text-teal-200/80">
+                <div className="px-2 pb-1.5 text-[11px] font-semibold text-slate-300/80">
                   المستويات الدراسية
                 </div>
                 {levelSummaries.map((s) => {
@@ -1218,7 +1236,9 @@ export const StudyPlanModal: React.FC<StudyPlanModalProps> = ({
                       className={`w-full px-2.5 py-2 rounded-lg flex items-center justify-between gap-2 text-right transition-colors cursor-pointer ${
                         isActive
                           ? 'bg-white/20 text-white'
-                          : 'text-teal-50/90 hover:bg-white/10 hover:text-white'
+                          : s.isComplete
+                          ? 'text-emerald-200 hover:bg-white/10 hover:text-emerald-100'
+                          : 'text-slate-100/90 hover:bg-white/10 hover:text-white'
                       }`}
                     >
                       <div className="flex items-center gap-2 min-w-0">
@@ -1237,7 +1257,11 @@ export const StudyPlanModal: React.FC<StudyPlanModalProps> = ({
                         </span>
                         <span className="text-xs font-semibold truncate">{s.label}</span>
                       </div>
-                      <span className="text-[11px] text-teal-200/90 tabular-nums whitespace-nowrap">
+                      <span
+                        className={`text-[11px] tabular-nums whitespace-nowrap ${
+                          s.isComplete ? 'text-emerald-300 font-semibold' : 'text-slate-300/85'
+                        }`}
+                      >
                         {s.totalHours > 0
                           ? `${s.doneHours}/${s.totalHours}`
                           : `${s.doneCoreCount}/${s.totalCoreCount}`}
@@ -1253,11 +1277,11 @@ export const StudyPlanModal: React.FC<StudyPlanModalProps> = ({
                     className={`w-full mt-1 px-2.5 py-2 rounded-lg flex items-center justify-between gap-2 text-right transition-colors cursor-pointer ${
                       activeJumpTarget === 'plan-electives-anchor'
                         ? 'bg-white/20 text-white'
-                        : 'text-teal-50/90 hover:bg-white/10 hover:text-white'
+                        : 'text-amber-100 hover:bg-white/10 hover:text-white'
                     }`}
                   >
                     <span className="text-xs font-semibold truncate">المقررات الاختيارية</span>
-                    <span className="text-[11px] text-teal-200/90 tabular-nums whitespace-nowrap">
+                    <span className="text-[11px] text-amber-200/95 tabular-nums whitespace-nowrap">
                       {progress.electiveDoneHours}/{activePlan.electiveRequiredHours}
                     </span>
                   </button>
